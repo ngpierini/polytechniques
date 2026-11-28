@@ -3166,7 +3166,12 @@
           Object.keys(seen).forEach(function (id) { absorbed[id] = true; });
         }
       }
-      bonds.forEach(function (b) {
+      // With exactly two bonds leaving the bracket, both are the chain ends, and
+      // absorbing either would leave fewer than two. That is a ring-bearing end
+      // group, not a pendant: a maleimide- or norbornene-capped PEG lost both its
+      // ends this way and was reported as a closed structure.
+      var crossings = bonds.filter(function (b) { return !interiorIds[b.a] !== !interiorIds[b.b]; }).length;
+      if (crossings !== 2) bonds.forEach(function (b) {
         if (interiorIds[b.a] && !interiorIds[b.b]) considerPendant(b.b);
         else if (interiorIds[b.b] && !interiorIds[b.a]) considerPendant(b.a);
       });
