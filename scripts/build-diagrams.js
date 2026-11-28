@@ -2083,6 +2083,61 @@ function acrylicTg() {
   return panel("acrylic-tg", "Glass transition temperature against the number of carbons in the linear alkyl ester for methacrylates and acrylates. Both fall as the ester lengthens; the methacrylate line sits above the acrylate line by " + g0.d + " K at methyl and " + gl.d + " K at butyl. Branched isobutyl and tert-butyl esters sit well above the linear butyl esters.", 680, Y1 + 46, b, caption, source);
 }
 
+// ---- family pages: the 3-alkylthiophene trade-off ------------------------------
+// Melting points are sourced library entries; the side-chain mass share is computed
+// from each repeat unit, so the two panels share one x axis and no dual y axis.
+function alkylthiophene() {
+  const DB = libraryDB();
+  const M = { C: 12.011, H: 1.008, S: 32.06 };
+  const pts = [["butyl", 4], ["hexyl", 6], ["octyl", 8], ["dodecyl", 12]].map(([r, n]) => {
+    const e = DB.find((x) => x.name === "Poly(3-" + r + "thiophene)");
+    if (!e) throw new Error("alkylthiophene: no " + r);
+    const nC = e.atoms.filter((a) => a.el === "C").length, nS = e.atoms.filter((a) => a.el === "S").length;
+    if (nC - 4 !== n || nS !== 1) throw new Error("alkylthiophene: " + e.name + " is not a 3-alkylthiophene with " + n + " side-chain carbons");
+    const side = n * M.C + (2 * n + 1) * M.H, total = (4 + n) * M.C + (2 * n + 2) * M.H + M.S;
+    return { r, n, share: 100 * side / total, tm: e.tmSource ? parseFloat(e.tm.replace("~", "")) : null };
+  });
+  const X0 = 70, X1 = 470, NMIN = 2, NMAX = 14, sx = (n) => X0 + (n - NMIN) / (NMAX - NMIN) * (X1 - X0);
+  // top: melting point
+  const Y0 = 24, Y1 = 164, TMIN = 140, TMAX = 290, sy = (t) => Y1 - (t - TMIN) / (TMAX - TMIN) * (Y1 - Y0);
+  let b = axes(X0, Y0, X1, Y1);
+  for (let t = 160; t <= 280; t += 40) {
+    b += '<line x1="' + X0 + '" y1="' + f1(sy(t)) + '" x2="' + X1 + '" y2="' + f1(sy(t)) + '" stroke="' + BORDER + '" stroke-width="0.6" stroke-dasharray="2 4"/>';
+    b += text(X0 - 8, sy(t) + 4, String(t), "small dim", ' text-anchor="end"');
+  }
+  b += text(X0 - 46, (Y0 + Y1) / 2, "T" + sub("m") + " (&#176;C)", "small dim", ' text-anchor="middle" transform="rotate(-90 ' + (X0 - 46) + " " + f1((Y0 + Y1) / 2) + ')"');
+  const melt = pts.filter((p) => p.tm !== null);
+  if (melt.length < 3) throw new Error("alkylthiophene: needs at least three sourced melting points");
+  b += '<path d="' + pathOf(melt.map((p) => [sx(p.n), sy(p.tm)])) + '" fill="none" stroke="' + BLUE + '" stroke-width="2"/>';
+  melt.forEach((p) => {
+    b += '<circle cx="' + f1(sx(p.n)) + '" cy="' + f1(sy(p.tm)) + '" r="5" fill="' + BLUE + '"/>';
+    b += text(sx(p.n) + 9, sy(p.tm) - 6, String(p.tm), "small");
+  });
+  // bottom: side-chain share of the repeat unit's mass
+  const Y2 = 190, Y3 = 290, sh = (v) => Y3 - v / 100 * (Y3 - Y2), BW = 26;
+  b += axes(X0, Y2, X1, Y3);
+  [0, 50, 100].forEach((v) => {
+    b += text(X0 - 8, sh(v) + 4, v + "%", "small dim", ' text-anchor="end"');
+    if (v) b += '<line x1="' + X0 + '" y1="' + f1(sh(v)) + '" x2="' + X1 + '" y2="' + f1(sh(v)) + '" stroke="' + BORDER + '" stroke-width="0.6" stroke-dasharray="2 4"/>';
+  });
+  b += text(X0 - 46, (Y2 + Y3) / 2, "side chain", "small dim", ' text-anchor="middle" transform="rotate(-90 ' + (X0 - 46) + " " + f1((Y2 + Y3) / 2) + ')"');
+  pts.forEach((p) => {
+    b += '<rect x="' + f1(sx(p.n) - BW / 2) + '" y="' + f1(sh(p.share)) + '" width="' + BW + '" height="' + f1(Y3 - sh(p.share)) + '" fill="' + GREEN + '" opacity="0.85"/>';
+    b += text(sx(p.n), sh(p.share) - 5, Math.round(p.share) + "%", "small", ' text-anchor="middle"');
+    b += text(sx(p.n), Y3 + 16, String(p.n), "small dim", ' text-anchor="middle"');
+    b += text(sx(p.n), Y3 + 30, p.r, "small dim", ' text-anchor="middle"');
+  });
+  b += text((X0 + X1) / 2, Y3 + 48, "carbons in the 3-alkyl side chain", "small dim", ' text-anchor="middle"');
+  const hx = pts.find((p) => p.n === 6), bu = melt[0], dd = melt[melt.length - 1];
+  const XK = 500;
+  b += text(XK, 44, "Top: the melting point", "small dim") + text(XK, 58, "falls " + (bu.tm - dd.tm) + " K from butyl", "small dim") + text(XK, 72, "to dodecyl.", "small dim");
+  b += text(XK, 104, "Bottom: the share of each", "small dim") + text(XK, 118, "repeat unit's mass that", "small dim") + text(XK, 132, "is alkyl chain, which", "small dim") + text(XK, 146, "carries no charge.", "small dim");
+  b += text(XK, 178, "Octyl has no point above:", "small dim") + text(XK, 192, "the source measured", "small dim") + text(XK, 206, "only these three.", "small dim");
+  const caption = "Polythiophene with no side chain is an intractable powder, and the alkyl chain hung on every ring is what lets it dissolve and be printed. The price shows in both panels. Lengthen the chain and the melting point falls, from about " + bu.tm + "&nbsp;&deg;C at butyl to " + hx.tm + " at hexyl and " + dd.tm + " at dodecyl, as the side chains push the stacked backbones further apart. And the conjugated ring, the only part that carries charge, becomes a minority of the material: at hexyl the side chain is already " + Math.round(hx.share) + "% of the mass, at dodecyl " + Math.round(pts[3].share) + "%. Hexyl became the standard as the compromise between those two curves, soluble in chloroform and still crystalline.";
+  const source = "Melting points from the library's entries, all from one study: Yazawa, Inoue, Yamamoto &amp; Asakawa, <i>Phys. Rev. B</i> 74 (2006) 094204, regioregular samples from one supplier, DSC first heating at 10&nbsp;K/min, endotherms reported near 545, 500 and 435&nbsp;K. Molar mass and regioregularity move these by tens of kelvin; other reports put P3HT nearer 234&nbsp;&deg;C. Mass shares computed from each library repeat unit (C 12.011, H 1.008, S 32.06).";
+  return panel("alkylthiophene", "Two panels sharing an x axis of side-chain carbons: butyl, hexyl, octyl and dodecyl thiophene. Top: melting point falls from about " + bu.tm + " degrees Celsius at butyl to " + dd.tm + " at dodecyl. Bottom: the side chain's share of the repeat unit mass rises from " + Math.round(pts[0].share) + "% to " + Math.round(pts[3].share) + "%.", 680, Y3 + 58, b, caption, source);
+}
+
 // ---- home page gallery ----------------------------------------------------
 // The home page shows every tool as a small version of its link-preview card:
 // the topic label, title and one line of text set as real HTML on the left,
@@ -2135,7 +2190,7 @@ function buildGallery() {
 // Diagrams that live on generated family pages. build-family-pages.js writes
 // those pages whole, so it calls these builders itself rather than having this
 // script patch its output.
-module.exports = { FAMILY_DIAGRAMS: { carothers, ringStrain, blockPhases, dieneTransitions, tacticity, bottlebrush, polyamideMelting, siloxaneChain, acrylicTg } };
+module.exports = { FAMILY_DIAGRAMS: { carothers, ringStrain, blockPhases, dieneTransitions, tacticity, bottlebrush, polyamideMelting, siloxaneChain, acrylicTg, alkylthiophene } };
 
 if (require.main === module) {
   const check = process.argv.includes("--check");

@@ -1658,12 +1658,12 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(3-hexylthiophene)", aka: ["P3HT", "poly(3-hexylthiophene-2,5-diyl)", "regioregular P3HT"],
-    monomer: "3-hexylthiophene", cls: "Step-growth (coupling)", cas: null,
+    monomer: "3-hexylthiophene", cls: "Step-growth (coupling)", cas: null, tm: "~227 °C", tmSource: "Yazawa, Inoue, Yamamoto & Asakawa, Phys. Rev. B 74 (2006) 094204: regioregular head-to-tail sample from Rieke Metals, DSC first heating at 10 K/min, melting endotherm near 500 K. Melting points of poly(3-alkylthiophene)s move by tens of kelvin with molar mass and regioregularity.",
     tags: ["conductive", "optical", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "S" }, { id: "S1", el: "*" }, { id: 8, el: "C" }, { id: 9, el: "C" }, { id: 10, el: "C" }, { id: 11, el: "C" }, { id: 12, el: "C" }, { id: 13, el: "C" }],
     bonds: [{ a: "S0", b: 2, order: 1 }, { a: 2, b: 3, order: 2 }, { a: 3, b: 4, order: 1 }, { a: 4, b: 5, order: 2 }, { a: 5, b: 6, order: 1 }, { a: 2, b: 6, order: 1 }, { a: 5, b: "S1", order: 1 }, { a: 4, b: 8, order: 1 }, { a: 8, b: 9, order: 1 }, { a: 9, b: 10, order: 1 }, { a: 10, b: 11, order: 1 }, { a: 11, b: 12, order: 1 }, { a: 12, b: 13, order: 1 }],
-    note: "The workhorse of organic electronics, and a lesson in why regiochemistry matters more than molar mass. A hexyl chain on every third position makes polythiophene soluble in chloroform without breaking the conjugation - but only if the rings are joined head-to-tail. Head-to-head junctions put two hexyls side by side, the rings twist out of plane to avoid each other, and the conjugation and the mobility collapse. Regioregular material stacks into ordered lamellae and carries charge along and between chains; the same polymer made carelessly is an insulator by comparison."
+    note: "The workhorse of organic electronics, and a lesson in why regiochemistry matters more than molar mass. A hexyl chain at the 3-position of every ring makes polythiophene soluble in chloroform without breaking the conjugation - but only if the rings are joined head-to-tail. Head-to-head junctions put two hexyls side by side, the rings twist out of plane to avoid each other, and the conjugation and the mobility collapse. Regioregular material stacks into ordered lamellae and carries charge along and between chains; the same polymer made carelessly is an insulator by comparison."
   },
   {
     name: "Poly(3,4-ethylenedioxythiophene)", aka: ["PEDOT", "PEDOT:PSS (as the cation)", "poly(3,4-ethylenedioxythiophene)"],
@@ -4063,7 +4063,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(3-butylthiophene)", aka: ["P3BT", "poly(3-butylthiophene)"],
-    monomer: "3-butylthiophene", cls: "Step-growth (coupling)", cas: null,
+    monomer: "3-butylthiophene", cls: "Step-growth (coupling)", cas: null, tm: "~272 °C", tmSource: "Yazawa, Inoue, Yamamoto & Asakawa, Phys. Rev. B 74 (2006) 094204: regioregular head-to-tail sample from Rieke Metals, DSC first heating at 10 K/min, melting endotherm near 545 K. A second endotherm near 340 K is a solid-solid transition, not the melt. Melting points of poly(3-alkylthiophene)s move by tens of kelvin with molar mass and regioregularity.",
     tags: ["conductive", "optical", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "S" }, { id: "S1", el: "*" }, { id: 8, el: "C" }, { id: 9, el: "C" }, { id: 10, el: "C" }, { id: 11, el: "C" }],
@@ -4072,7 +4072,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(3-dodecylthiophene)", aka: ["P3DDT", "poly(3-dodecylthiophene)"],
-    monomer: "3-dodecylthiophene", cls: "Step-growth (coupling)", cas: null,
+    monomer: "3-dodecylthiophene", cls: "Step-growth (coupling)", cas: null, tm: "~162 °C", tmSource: "Yazawa, Inoue, Yamamoto & Asakawa, Phys. Rev. B 74 (2006) 094204: regioregular head-to-tail sample from Rieke Metals, DSC first heating at 10 K/min, melting endotherm near 435 K. A second endotherm near 330 K is the side chains melting. Melting points of poly(3-alkylthiophene)s move by tens of kelvin with molar mass and regioregularity.",
     tags: ["conductive", "optical", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "S" }, { id: "S1", el: "*" }, { id: 8, el: "C" }, { id: 9, el: "C" }, { id: 10, el: "C" }, { id: 11, el: "C" }, { id: 12, el: "C" }, { id: 13, el: "C" }, { id: 14, el: "C" }, { id: 15, el: "C" }, { id: 16, el: "C" }, { id: 17, el: "C" }, { id: 18, el: "C" }, { id: 19, el: "C" }],
