@@ -376,6 +376,48 @@
   // and cyclohexadiene keep their own identities and neither becomes benzene.
   // Applied across the library it changed no entry's neighbours - 640 distinct
   // closed hashes before and after - so nothing merged that should not have.
+  // A polyelectrolyte drawn as its salt is the polymer the library stores in
+  // parent form: counter-ions left out, acids neutral, quaternary cations kept
+  // (PSS is stored as SO3H, PVBTMAC as N+ with no Cl-). Drawn as SO3- Na+ or
+  // COO-, it missed its own entry. This reduces a drawing to that form: keep
+  // only what is bonded to a chain end, drop alkali and alkaline-earth metals
+  // (the covalent O-Na drawing), then neutralise the leftover charge. Anions
+  // bonded to a cation (nitro, N-oxide, azide) and zwitterions are untouched.
+  var SALT_METALS = { Li: 1, Na: 1, K: 1, Rb: 1, Cs: 1, Mg: 1, Ca: 1, Sr: 1, Ba: 1 };
+  function parentForm(atoms, bonds) {
+    var byId = {}, adj = {}, keep = {}, stack = [];
+    atoms.forEach(function (a) { byId[a.id] = a; adj[a.id] = []; });
+    bonds.forEach(function (b) {
+      if (adj[b.a] && adj[b.b]) { adj[b.a].push({ n: b.b, o: b.order || 1 }); adj[b.b].push({ n: b.a, o: b.order || 1 }); }
+    });
+    atoms.forEach(function (a) { if (a.el === "*") { keep[a.id] = 1; stack.push(a.id); } });
+    if (!stack.length) return { atoms: atoms, bonds: bonds, changed: false };
+    while (stack.length) {
+      adj[stack.pop()].forEach(function (e) {
+        if (!keep[e.n] && !SALT_METALS[byId[e.n].el]) { keep[e.n] = 1; stack.push(e.n); }
+      });
+    }
+    var out = atoms.filter(function (a) { return keep[a.id]; })
+                   .map(function (a) { return { id: a.id, el: a.el, charge: a.charge }; });
+    var changed = out.length !== atoms.length, net = 0, chg = {};
+    out.forEach(function (a) { net += a.charge || 0; chg[a.id] = a.charge || 0; });
+    out.forEach(function (a) {
+      var nbs = adj[a.id].filter(function (e) { return keep[e.n]; });
+      var nextToIon = nbs.some(function (e) { return chg[e.n] !== 0; });
+      var valence = nbs.reduce(function (s, e) { return s + e.o; }, 0);
+      if (net < 0 && a.charge === -1 && /^(O|S|N)$/.test(a.el) && !nextToIon) { a.charge = 0; net++; changed = true; }
+      // An ammonium that still carries an H (fewer than four bonds) is a
+      // protonated amine; one with four is quaternary and stays charged.
+      else if (net > 0 && a.charge === 1 && a.el === "N" && valence < 4 && !nextToIon) { a.charge = 0; net--; changed = true; }
+    });
+    if (!changed) return { atoms: atoms, bonds: bonds, changed: false };
+    return {
+      atoms: out,
+      bonds: bonds.filter(function (b) { return keep[b.a] && keep[b.b]; }),
+      changed: true
+    };
+  }
+
   function closedHash(atoms, bonds, blind) {
     var reduced = foldRepeatUnit(atoms, bonds);
     var closed = closeRepeatUnit(reduced.atoms, reduced.bonds);
@@ -1656,7 +1698,7 @@
        { a: 1, b: 4, order: 1 }, { a: 1, b: 5, order: 1 }])
   };
 
-  return { wlHash: wlHash, closeRepeatUnit: closeRepeatUnit, closedHash: closedHash, blindHash: blindHash, hasUnsetStereo: hasUnsetStereo, inSameRing: inSameRing, foldRepeatUnit: foldRepeatUnit, chainCopies: chainCopies, MAX_VALENCE: MAX_VALENCE, overValentAtoms: overValentAtoms, deriveMonomer: deriveMonomer, repeatUnitFramings: repeatUnitFramings, elementProfile: elementProfile, profileDistance: profileDistance, aromaticRingBonds: aromaticRingBonds, aromaticBlindHash: aromaticBlindHash, backboneLinkages: backboneLinkages, stereocentres: stereocentres,
+  return { wlHash: wlHash, closeRepeatUnit: closeRepeatUnit, closedHash: closedHash, blindHash: blindHash, parentForm: parentForm, hasUnsetStereo: hasUnsetStereo, inSameRing: inSameRing, foldRepeatUnit: foldRepeatUnit, chainCopies: chainCopies, MAX_VALENCE: MAX_VALENCE, overValentAtoms: overValentAtoms, deriveMonomer: deriveMonomer, repeatUnitFramings: repeatUnitFramings, elementProfile: elementProfile, profileDistance: profileDistance, aromaticRingBonds: aromaticRingBonds, aromaticBlindHash: aromaticBlindHash, backboneLinkages: backboneLinkages, stereocentres: stereocentres,
     substructureMatch: substructureMatch,
     hasSubstructure: hasSubstructure,
     FRAGMENTS: FRAGMENTS
