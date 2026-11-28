@@ -227,7 +227,7 @@ const FAMILIES = [
     ],
     design: [
       "The conducting members share one practical problem: a rigid, planar, strongly interacting backbone is neither soluble nor fusible, and unsubstituted polythiophene or poly(<em>p</em>-phenylene) is an intractable powder. Nearly every processable conjugated polymer in this list is therefore a substituted one, where flexible side chains have been hung off the ring for no electronic reason at all &ndash; poly(3-hexylthiophene) is the canonical case, and the alkyl series from butyl to dodecyl here maps how much solubilising chain is needed against how much it dilutes the active material. Poly(3,4-ethylenedioxythiophene) solves the same problem differently, dispersed as a complex with a polyanion to give the transparent conductor used in displays and antistatic coatings. Polyaniline is the outlier: it is switched between insulating and conducting forms by protonation rather than by redox doping, so its conductivity depends on pH.",
-      "The non-conjugated half trades that electronic behaviour for temperature. Poly(ether ether ketone) melts at 343&nbsp;&deg;C with a T<sub>g</sub> of 143&nbsp;&deg;C, and is semicrystalline, so it keeps useful stiffness well above the glass transition &ndash; the reason it is machined into aerospace and implant components. Poly(<em>p</em>-phenylene sulfide) melts at 285&nbsp;&deg;C and crystallises readily. The amorphous members go higher in T<sub>g</sub> but have no crystal to fall back on: poly(ether sulfone) reaches 225&nbsp;&deg;C and poly(2,6-dimethyl-1,4-phenylene oxide) 210&nbsp;&deg;C, both transparent and both used up to but not beyond that transition. In each case the aryl rings supply the rigidity and the linking heteroatom supplies just enough rotational freedom to let the polymer be processed at all.",
+      "The non-conjugated half trades that electronic behaviour for temperature. Poly(ether ether ketone) melts at 343&nbsp;&deg;C with a T<sub>g</sub> of 143&nbsp;&deg;C, and is semicrystalline, so it keeps useful stiffness well above the glass transition &ndash; the reason it is machined into aerospace and implant components. Poly(<em>p</em>-phenylene sulfide) melts at 280&nbsp;&deg;C and crystallises readily. The amorphous members go higher in T<sub>g</sub> but have no crystal to fall back on: poly(ether sulfone) reaches 225&nbsp;&deg;C and poly(2,6-dimethyl-1,4-phenylene oxide) 215&nbsp;&deg;C, both transparent and both used up to but not beyond that transition. In each case the aryl rings supply the rigidity and the linking heteroatom supplies just enough rotational freedom to let the polymer be processed at all.",
     ],
     diagram: "alkylthiophene",
     related: [
@@ -615,9 +615,9 @@ const CITED = [
   // conjugated / high-performance
   ["Poly(ether ether ketone)", "tg", "143 °C"],
   ["Poly(ether ether ketone)", "tm", "343 °C"],
-  ["Poly(p-phenylene sulfide)", "tm", "285 °C"],
+  ["Poly(p-phenylene sulfide)", "tm", "280 °C"],
   ["Poly(ether sulfone)", "tg", "225 °C"],
-  ["Poly(2,6-dimethyl-1,4-phenylene oxide)", "tg", "210 °C"],
+  ["Poly(2,6-dimethyl-1,4-phenylene oxide)", "tg", "215 °C"],
 ];
 CITED.forEach(([name, field, expect]) => {
   const e = DB.find(x => x.name === name);
