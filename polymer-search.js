@@ -3608,6 +3608,49 @@
       };
     }
 
+    // What similarity fingerprints: three repeat units joined head to tail
+    // into a ring. One H-capped unit depended on where it was cut: cut at
+    // another backbone bond, a library polymer kept a mean Tanimoto of 0.52 to
+    // itself and 40% of its top-5 neighbours, so the bracket's position chose
+    // the "closest" list, and the caps' methyls dominated short units. A ring
+    // has no ends, so every environment is one the real chain has, wherever
+    // the unit was cut and however many units were drawn.
+    function similarityForm(atomList, bondList) {
+      var ends = atomList.filter(function (a) { return a.el === '*'; }).map(function (s) {
+        var b = bondList.filter(function (x) { return x.a === s.id || x.b === s.id; });
+        return b.length === 1 && { at: b[0].a === s.id ? b[0].b : b[0].a, order: b[0].order };
+      });
+      var core = stripStars(atomList, bondList);
+      if (ends.length !== 2 || !ends[0] || !ends[1]) return core;
+      var out = { atoms: [], bonds: [] }, link = Math.max(ends[0].order, ends[1].order);
+      for (var c = 0; c < 3; c++) {
+        core.atoms.forEach(function (a) { out.atoms.push({ id: c + '_' + a.id, el: a.el, charge: a.charge }); });
+        core.bonds.forEach(function (b) { out.bonds.push({ a: c + '_' + b.a, b: c + '_' + b.b, order: b.order }); });
+        out.bonds.push({ a: c + '_' + ends[1].at, b: ((c + 1) % 3) + '_' + ends[0].at, order: link });
+      }
+      return out;
+    }
+
+    // Binary Morgan bits say which environments occur, not how often, so
+    // nylon 15 and nylon 5,6 set identical bits. Similarity is the Tanimoto
+    // score weighted by heavy-atom composition (1 - half the summed difference
+    // in element fractions). Leave-one-out over 812 entries, nearest neighbour
+    // with the same backbone linkage: 82% before, 92% with ring + composition;
+    // nearest relative's measured Tg off by 44 K on average, was 50 K.
+    function compositionOf(atomList) {
+      var f = {}, n = 0;
+      atomList.forEach(function (a) { if (a.el !== '*' && a.el !== 'H') { f[a.el] = (f[a.el] || 0) + 1; n++; } });
+      Object.keys(f).forEach(function (k) { f[k] /= n; });
+      return f;
+    }
+    function compositionSimilarity(f, g) {
+      var d = 0, seen = {};
+      Object.keys(f).concat(Object.keys(g)).forEach(function (k) {
+        if (seen[k]) return; seen[k] = 1; d += Math.abs((f[k] || 0) - (g[k] || 0));
+      });
+      return 1 - d / 2;
+    }
+
     function prepRdkitLibrary(RDKit) {
       if (rdkitLib) return rdkitLib;
       rdkitLib = [];
@@ -3626,14 +3669,14 @@
         try { smiles = mol.get_smiles(); } catch (e) {}
         // Keep the with-dummies mol alive: substructure search matches against
         // it, where the dummies correctly act as repeat-unit boundaries.
-        var st = stripStars(p.atoms, p.bonds);
+        var st = similarityForm(p.atoms, p.bonds);
         var capped = molFrom(RDKit, molblockFrom(st.atoms, st.bonds));
         var fp = null;
         if (capped) {
           try { fp = capped.get_morgan_fp(FP_OPTS); } catch (e2) {}
           capped.delete();
         }
-        if (smiles && fp) rdkitLib.push({ p: p, smiles: smiles, fp: fp, mol: mol });
+        if (smiles && fp) rdkitLib.push({ p: p, smiles: smiles, fp: fp, mol: mol, comp: compositionOf(p.atoms) });
         else mol.delete();
 
         // The 46 entries that carry a depiction get a SECOND searchable form:
@@ -3654,7 +3697,7 @@
           if (dmol) {
             var dfp = null;
             try { dfp = dmol.get_morgan_fp(FP_OPTS); } catch (e3) {}
-            rdkitLib.push({ p: p, smiles: null, fp: dfp, mol: dmol, viaDepiction: true });
+            rdkitLib.push({ p: p, smiles: null, fp: dfp, mol: dmol, viaDepiction: true, comp: compositionOf(p.depiction.atoms) });
           }
         }
       });
@@ -3664,10 +3707,14 @@
     // Similarity threshold below which a library card is more noise than
     // signal: a 19%-similar polypropylene tells the user nothing about their
     // azlactone. Weak cards still render, but folded away.
-    var SIM_STRONG = 0.4;
+    // Both cut-offs were set at 0.40 and 0.25 on single capped units and moved
+    // with the switch to ring trimers weighted by composition (similarityForm,
+    // compositionSimilarity), so the same share of top-15 neighbours clears
+    // each one as before: 61% and 90% of them.
+    var SIM_STRONG = 0.33;
     // Below this a Morgan/Tanimoto score is not telling you anything useful
     // about a repeat unit, so there is no point listing it at all.
-    var SIM_WEAK_FLOOR = 0.25;
+    var SIM_WEAK_FLOOR = 0.18;
     var SIM_MAX_SHOWN = 15;
     function renderRanked(ranked) {
       var resultsEl = document.getElementById('mol-results');
@@ -6597,7 +6644,7 @@
         mol.delete();
         // Fingerprint the capped (star-stripped) form, matching how the
         // library fingerprints are computed in prepRdkitLibrary.
-        var exStripped = stripStars(ex.atoms, ex.bonds);
+        var exStripped = similarityForm(ex.atoms, ex.bonds);
         var molCapped = molFrom(RDKit, molblockFrom(exStripped.atoms, exStripped.bonds));
         if (molCapped) {
           try { fp = molCapped.get_morgan_fp(FP_OPTS); } catch (e1) {}
@@ -6615,8 +6662,9 @@
           renderPublications(identical[0].p);
           return;
         }
+        var qComp = compositionOf(ex.atoms);
         var ranked = lib.map(function (e) {
-          return { p: e.p, sim: tanimoto(fp, e.fp) };
+          return { p: e.p, sim: tanimoto(fp, e.fp) * compositionSimilarity(qComp, e.comp) };
         }).sort(function (x, y) { return y.sim - x.sim; });
         // Five was an arbitrary cut that could drop a genuinely close relative
         // just off the end. Keep everything that clears the weak floor, capped
