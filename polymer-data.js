@@ -766,7 +766,7 @@ window.POLYMER_DB = [
   {
     name: "Poly(p-phenylene sulfide)", aka: ["PPS", "Ryton"], monomer: "p-Dichlorobenzene + sodium sulfide",
     noScheme: "built by nucleophilic aromatic substitution, where a difluoro or dichloro aromatic displaces a bisphenoxide or thiolate, so the two leaving groups are the whole reaction and the repeat unit keeps no trace of them",
-    cas: "25212-74-2", tg: "88 °C", tm: "285 °C", tags: ["engineering", "specialty"],
+    cas: "25212-74-2", tg: "90 °C", tgSource: "Celanese, Fortron PPS Short-Term Properties Guide (PPS-012): every unreinforced grade lists melting temperature 280 °C and glass transition 90 °C by DSC at 10 °C/min, ISO 11357.", tm: "280 °C", tmSource: "Celanese, Fortron PPS Short-Term Properties Guide (PPS-012): every unreinforced grade lists melting temperature 280 °C and glass transition 90 °C by DSC at 10 °C/min, ISO 11357.", tags: ["engineering", "specialty"],
     atoms: [{ id: 1, el: "C" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "C" }, { id: 7, el: "S" }, { id: "S0", el: "*" }, { id: "S1", el: "*" }],
     bonds: [{ a: "S0", b: 1, order: 1 }, { a: 1, b: 2, order: 2 }, { a: 2, b: 3, order: 1 }, { a: 3, b: 4, order: 2 }, { a: 4, b: 5, order: 1 }, { a: 5, b: 6, order: 2 }, { a: 6, b: 1, order: 1 }, { a: 4, b: 7, order: 1 }, { a: 7, b: "S1", order: 1 }]
   },
@@ -818,7 +818,7 @@ window.POLYMER_DB = [
     },
     name: "Poly(2,6-dimethyl-1,4-phenylene oxide)", aka: ["PPO", "PPE", "poly(phenylene oxide)"], monomer: "2,6-Dimethylphenol",
     noScheme: "built by oxidative coupling of a single phenol, where a copper-amine catalyst and oxygen join the ring to the oxygen of its neighbour and the only by-product is water, so nothing in the repeat unit records which of the two coupling partners it came from",
-    cas: "25134-01-4", tg: "210 °C", tags: ["engineering", "polyether"],
+    cas: "25134-01-4", tg: "215 °C", tgSource: "SABIC, PPO 640 resin datasheet (poly(2,6-dimethyl-1,4-phenylene ether), Mn 19,900): Tg 216 °C (half width). SABIC's own product literature gives PPE resins a Tg of up to 215 °C.", tags: ["engineering", "polyether"],
     note: "Oxidative-coupling polymer; usually blended with polystyrene (Noryl).",
     atoms: [{ id: 1, el: "O" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "C" }, { id: 7, el: "C" }, { id: 8, el: "C" }, { id: 9, el: "C" }, { id: "S0", el: "*" }, { id: "S1", el: "*" }],
     bonds: [{ a: "S0", b: 1, order: 1 }, { a: 1, b: 2, order: 1 }, { a: 2, b: 3, order: 2 }, { a: 3, b: 4, order: 1 }, { a: 4, b: 5, order: 2 }, { a: 5, b: 6, order: 1 }, { a: 6, b: 7, order: 2 }, { a: 7, b: 2, order: 1 }, { a: 3, b: 8, order: 1 }, { a: 7, b: 9, order: 1 }, { a: 5, b: "S1", order: 1 }]
@@ -5523,7 +5523,7 @@ window.POLYMER_DB = [
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "S" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "C" }, { id: 7, el: "C" }, { id: 8, el: "C" }, { id: 9, el: "C" }, { id: 10, el: "O" }, { id: 11, el: "C" }, { id: 12, el: "C" }, { id: 13, el: "C" }, { id: 14, el: "C" }, { id: 15, el: "C" }, { id: 16, el: "C" }, { id: "S1", el: "*" }],
     bonds: [{ a: "S0", b: 2, order: 1 }, { a: 2, b: 3, order: 1 }, { a: 3, b: 4, order: 2 }, { a: 4, b: 5, order: 1 }, { a: 5, b: 6, order: 2 }, { a: 6, b: 7, order: 1 }, { a: 7, b: 8, order: 2 }, { a: 3, b: 8, order: 1 }, { a: 6, b: 9, order: 1 }, { a: 9, b: 10, order: 2 }, { a: 9, b: 11, order: 1 }, { a: 11, b: 12, order: 2 }, { a: 12, b: 13, order: 1 }, { a: 13, b: 14, order: 2 }, { a: 14, b: 15, order: 1 }, { a: 15, b: 16, order: 2 }, { a: 11, b: 16, order: 1 }, { a: 14, b: "S1", order: 1 }],
-    note: "PPS with a ketone inserted between phenylenes, giving a melting point near 350 C against PPS's 285 C. It sits in the gap between commodity PPS and the far more expensive PEEK, and the sulfur retains PPS's near-total resistance to solvents - there is no known solvent for it below 200 C."
+    note: "PPS with a ketone inserted between phenylenes, giving a melting point near 350 C against PPS's 280 C. It sits in the gap between commodity PPS and the far more expensive PEEK, and the sulfur retains PPS's near-total resistance to solvents - there is no known solvent for it below 200 C."
   },
   {
     name: "Poly(thioether ketone)", aka: ["PTK", "poly(thioether ketone)", "PEKS"],
