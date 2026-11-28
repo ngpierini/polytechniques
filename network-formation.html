@@ -271,7 +271,7 @@
     return n.toFixed(d === undefined ? 4 : d);
   }
 
-  function plotSol(A, B, rA, pGelA) {
+  function plotSol(A, B, rA, pGelLim, limitIsA) {
     var W = 680, H = 300, Mg = { left: 52, right: 14, top: 12, bottom: 42 };
     var pw = W - Mg.left - Mg.right, ph = H - Mg.top - Mg.bottom;
     function sx(p) { return Mg.left + p * pw; }
@@ -288,20 +288,20 @@
     var totMass = A.concat(B).reduce(function (s2, c) { return s2 + c.n * c.M; }, 0);
     var dSol = "", dGel = "", started = false;
     for (var i = 0; i <= 200; i++) {
-      var pA = i / 200;
+      var x = i / 200, pA = limitIsA ? x : x / rA;   // x: the limiting group's conversion, so neither p exceeds 1
       var r = solveP(A, B, pA, pA * rA);
       var sol = 0;
       A.forEach(function (c) { sol += c.n * c.M * Math.pow(r.PA, c.f); });
       B.forEach(function (c) { sol += c.n * c.M * Math.pow(r.PB, c.f); });
       sol /= totMass;
-      dSol += (started ? " L " : "M ") + sx(pA) + " " + sy(sol);
-      dGel += (started ? " L " : "M ") + sx(pA) + " " + sy(1 - sol);
+      dSol += (started ? " L " : "M ") + sx(x) + " " + sy(sol);
+      dGel += (started ? " L " : "M ") + sx(x) + " " + sy(1 - sol);
       started = true;
     }
-    if (isFinite(pGelA) && pGelA <= 1) {
-      s += '<line x1="' + sx(pGelA) + '" y1="' + Mg.top + '" x2="' + sx(pGelA) + '" y2="' + (H - Mg.bottom) +
+    if (isFinite(pGelLim) && pGelLim <= 1) {
+      s += '<line x1="' + sx(pGelLim) + '" y1="' + Mg.top + '" x2="' + sx(pGelLim) + '" y2="' + (H - Mg.bottom) +
         '" stroke="var(--danger, #d9534f)" stroke-width="1.5" stroke-dasharray="4 3"/>';
-      s += '<text x="' + (sx(pGelA) + 5) + '" y="' + (Mg.top + 12) + '" font-size="10" fill="var(--danger, #d9534f)">gel point</text>';
+      s += '<text x="' + (sx(pGelLim) + 5) + '" y="' + (Mg.top + 12) + '" font-size="10" fill="var(--danger, #d9534f)">gel point</text>';
     }
     s += '<path d="' + dSol + '" fill="none" stroke="var(--text-dim)" stroke-width="2"/>';
     s += '<path d="' + dGel + '" fill="none" stroke="var(--primary, #5b8def)" stroke-width="2.5"/>';
@@ -415,7 +415,7 @@
     }
     notes.innerHTML = n.map(function (t) { return '<p class="guide-note">' + t + "</p>"; }).join("");
 
-    $("nf-plot").innerHTML = plotSol(A, B, rA, limitIsA ? pGelA : pGelA * rA);
+    $("nf-plot").innerHTML = plotSol(A, B, rA, pGelLim, limitIsA);
     $("nf-caption").textContent = "Sol and gel fraction against the conversion of the limiting group. " +
       "The steepness just past the gel point is why extraction is such a sensitive test of cure.";
   }
