@@ -6477,6 +6477,9 @@
         renderResults([]);
         return;
       }
+      var parent = PG.parentForm(sub.atoms, sub.bonds);
+      var saltNote = parent.changed ? ' Compared in parent form: counter-ions dropped and ionised groups neutralised, as the library stores them.' : '';
+      if (parent.changed) { sub.atoms = parent.atoms; sub.bonds = parent.bonds; }
       // Match on the closed-graph hash so the SAME polymer matches no matter
       // where the user cut the repeat unit (*-CH2-S-S-CH2-* and
       // *-CH2-CH2-S-S-* are one polymer, two framings; before this, 186 of
@@ -6513,7 +6516,7 @@
           named.join(', ') + '.';
       }
       if (exact.length) {
-        statusEl.textContent = 'Exact match found:' + tacticityNote(exact) + compatibilityNote(compatible);
+        statusEl.textContent = 'Exact match found:' + tacticityNote(exact) + compatibilityNote(compatible) + saltNote;
         // The scheme stays tied to the exact hits: a merely geometry-compatible
         // entry must not be the one whose reaction gets drawn.
         renderResults(exact.concat(compatible), schemeCandidate(exact));

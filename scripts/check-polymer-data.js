@@ -329,6 +329,33 @@ const SUBSTRUCTURE_CASES = [
   ["Polycarbonate (bisphenol A)", "carbonate", true],
 ];
 
+// --- A salt drawing finds its parent-form entry ------------------------------
+// The library stores polyelectrolytes as the acid or the bare cation. A query
+// drawn as the sodium salt has to reduce to the same closed hash, and a
+// zwitterion or a nitro group must come through parentForm unchanged.
+function checkParentForm(entries, errors) {
+  const { parentForm } = require("../polymer-graph.js");
+  if (!parentForm) { errors.push("polymer-graph.js no longer exports parentForm"); return; }
+  const byName = {};
+  entries.forEach((e) => { if (e && e.name) byName[e.name] = e; });
+  const pss = byName["Poly(sodium 4-styrenesulfonate)"];
+  if (!pss || !pss.atoms.length) { errors.push("parentForm: PSS entry has no structure"); return; }
+  // The salt form: the entry plus a sodium on one sulfonate oxygen, drawn both ways.
+  const oxy = pss.bonds.filter((b) => b.order === 1).map((b) => [b.a, b.b])
+    .flat().find((id) => pss.atoms.find((a) => a.id === id).el === "O");
+  const ionic = { atoms: pss.atoms.map((a) => (a.id === oxy ? { ...a, charge: -1 } : a)).concat([{ id: "Na", el: "Na", charge: 1 }]), bonds: pss.bonds };
+  const covalent = { atoms: pss.atoms.concat([{ id: "Na", el: "Na" }]), bonds: pss.bonds.concat([{ a: oxy, b: "Na", order: 1 }]) };
+  const want = closedHash(pss.atoms, pss.bonds);
+  [["ionic", ionic], ["covalent", covalent]].forEach(([how, q]) => {
+    const p = parentForm(q.atoms, q.bonds);
+    if (closedHash(p.atoms, p.bonds) !== want) errors.push("parentForm: " + how + " sodium salt of PSS no longer matches its entry");
+  });
+  ["Poly(sulfobetaine methacrylate)", "Poly(4-vinylpyridine N-oxide)", "Poly(vinylbenzyl trimethylammonium chloride)"].forEach((n) => {
+    const e = byName[n];
+    if (e && parentForm(e.atoms, e.bonds).changed) errors.push("parentForm: changed " + n + ", which is already in parent form");
+  });
+}
+
 function checkSubstructures(entries, errors) {
   if (!hasSubstructure || !FRAGMENTS) {
     errors.push("polymer-graph.js no longer exports hasSubstructure/FRAGMENTS, " +
@@ -1126,6 +1153,7 @@ function main() {
   // Whole-library checks, after the per-entry pass.
   checkNoDuplicateGraphFns(errors);
   checkSubstructures(db, errors);
+  checkParentForm(db, errors);
 
   if (errors.length) {
     console.error("polymer-data.js failed integrity check (" + errors.length + " issue" + (errors.length === 1 ? "" : "s") + "):\n");
