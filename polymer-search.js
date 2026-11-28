@@ -7194,34 +7194,60 @@
     // fragment search reports a count and a percentage about a structure it
     // never shows you, which is most of the question unanswered: WHERE did my
     // fragment land, and is it the part I meant?
+    // Painted lazily: an RDKit layout per hit, all up front, held a 292-hit
+    // ester search for 0.9 s on a desktop before anything appeared. Now each
+    // canvas is laid out as it nears the viewport.
+    var hitObserver = null;
     function paintSubstructHits(hits) {
+      if (hitObserver) { hitObserver.disconnect(); hitObserver = null; }
       var canvases = document.querySelectorAll('canvas.mol-hit-canvas');
       if (!canvases.length) return;
       ensureRDKit().then(function (RDKit) {
         var styles = getComputedStyle(document.body);
         var textColor = (styles.getPropertyValue('--text') || '#111').trim() || '#111';
         var bgColor = (styles.getPropertyValue('--card-bg') || '#fff').trim() || '#fff';
-        for (var i = 0; i < canvases.length; i++) {
-          var cv = canvases[i];
+        var hlColor = (styles.getPropertyValue('--primary') || '').trim() || '#2563eb';
+        if (typeof IntersectionObserver !== 'function') {
+          for (var i = 0; i < canvases.length; i++) paintHit(canvases[i]);
+          return;
+        }
+        var obs = hitObserver = new IntersectionObserver(function (entries) {
+          entries.forEach(function (en) {
+            if (!en.isIntersecting) return;
+            obs.unobserve(en.target);
+            paintHit(en.target);
+          });
+        }, { rootMargin: '600px 0px' });
+        for (var j = 0; j < canvases.length; j++) obs.observe(canvases[j]);
+        function paintHit(cv) {
+          if (!cv.isConnected) return;
           var hit = hits[parseInt(cv.getAttribute('data-hit'), 10)];
-          if (!hit) continue;
+          if (!hit) return;
           var src = hit.viaDepiction ? hit.p.depiction : hit.p;
           var part = layoutGraph(RDKit, { atoms: src.atoms, bonds: src.bonds }, cv.width - 12, cv.height - 12);
-          if (!part) { cv.hidden = true; continue; }
+          if (!part) { cv.hidden = true; return; }
           part.atoms.forEach(function (a) { a.x += 6; a.y += 6; });
           var pctx = cv.getContext('2d');
           pctx.clearRect(0, 0, cv.width, cv.height);
           // The highlight goes UNDER the structure, so the atom labels stay
           // legible instead of being painted over.
+          // Bonds between matched atoms are shaded too, so the fragment reads as
+          // one connected shape rather than scattered dots. One stroke for the
+          // whole path keeps the alpha even where bands overlap, and the theme's
+          // own primary keeps it visible on the dark background.
+          var lit = {};
+          (hit.match || []).forEach(function (idx) { if (part.atoms[idx]) lit[part.atoms[idx].id] = part.atoms[idx]; });
           pctx.save();
-          pctx.fillStyle = CENTRE_COLOR;
-          (hit.match || []).forEach(function (idx) {
-            var a = part.atoms[idx];
-            if (!a) return;
-            pctx.beginPath();
-            pctx.arc(a.x, a.y, 11, 0, Math.PI * 2);
-            pctx.fill();
+          pctx.globalAlpha = 0.3;
+          pctx.strokeStyle = hlColor;
+          pctx.lineWidth = 22;
+          pctx.lineCap = pctx.lineJoin = 'round';
+          pctx.beginPath();
+          Object.keys(lit).forEach(function (id) { var a = lit[id]; pctx.moveTo(a.x, a.y); pctx.lineTo(a.x + 0.01, a.y); });
+          part.bonds.forEach(function (b) {
+            if (lit[b.a] && lit[b.b]) { pctx.moveTo(lit[b.a].x, lit[b.a].y); pctx.lineTo(lit[b.b].x, lit[b.b].y); }
           });
+          pctx.stroke();
           pctx.restore();
           var sa = atoms, sb = bonds, sbr = brackets, sc = ctx;
           var sh = hoverAtom, ss = selectedAtom, sg = selectedGroup;
