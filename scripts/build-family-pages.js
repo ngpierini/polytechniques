@@ -312,6 +312,9 @@ function indexKey(name) {
 
 const letterFor = name => (indexKey(name).charAt(0).toUpperCase() || "#");
 
+// Set once RDKit has loaded: (record, label) -> inline SVG of its repeat unit, or "".
+let drawUnit = () => "";
+
 function entryHtml(e) {
   const meta = [];
   if (e.aka && e.aka.length) meta.push(esc(e.aka.join(", ")));
@@ -322,6 +325,8 @@ function entryHtml(e) {
 
   let h = '    <div class="fam-entry" id="' + anchorFor(e.name) + '">\n';
   h += "      <h4>" + esc(e.name) + "</h4>\n";
+  const fig = drawUnit(e, esc(e.name));
+  if (fig) h += "      " + fig + "\n";
   if (meta.length) h += '      <p class="fam-meta"><span>' + meta.join("</span> <span>") + "</span></p>\n";
   if (e.note) h += "      <p>" + escNote(e.note) + "</p>\n";
   h += "    </div>\n";
@@ -376,7 +381,7 @@ function pageHtml(fam, entries) {
   h += '<meta name="theme-color" content="#f5f6f8" media="(prefers-color-scheme: light)">\n';
   h += '<meta name="theme-color" content="#16151a" media="(prefers-color-scheme: dark)">\n';
   h += '<link rel="apple-touch-icon" href="apple-touch-icon.png">\n';
-  h += '<link rel="stylesheet" href="style.css?v=141">\n';
+  h += '<link rel="stylesheet" href="style.css?v=142">\n';
   h += '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9553775926809206" crossorigin="anonymous"><\/script>\n';
   h += "</head>\n<body>\n\n";
 
@@ -488,7 +493,7 @@ function hubHtml(groups) {
   h += '<meta name="theme-color" content="#f5f6f8" media="(prefers-color-scheme: light)">\n';
   h += '<meta name="theme-color" content="#16151a" media="(prefers-color-scheme: dark)">\n';
   h += '<link rel="apple-touch-icon" href="apple-touch-icon.png">\n';
-  h += '<link rel="stylesheet" href="style.css?v=141">\n';
+  h += '<link rel="stylesheet" href="style.css?v=142">\n';
   h += '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9553775926809206" crossorigin="anonymous"><\/script>\n';
   h += "</head>\n<body>\n\n";
 
@@ -627,6 +632,13 @@ CITED.forEach(([name, field, expect]) => {
   }
 });
 
+// The drawings need RDKit, which loads asynchronously; everything from here
+// on runs once it has.
+require(path.join(ROOT, "vendor", "RDKit_minimal.js"))({ locateFile: () => path.join(ROOT, "vendor", "RDKit_minimal.wasm") })
+  .then((RDKit) => { drawUnit = require("./structure-svg.js").makeDrawer(RDKit); finish(); })
+  .catch((e) => { console.error("build-family-pages: " + (e && e.stack || e)); process.exit(1); });
+
+function finish() {
 let changed = 0;
 const written = [];
 const groups = [];
@@ -685,4 +697,5 @@ if (CHECK) {
   console.log("\nAll " + FAMILIES.length + " family pages are current.");
 } else {
   console.log("\n" + FAMILIES.length + " family pages written (" + changed + " changed).");
+}
 }
