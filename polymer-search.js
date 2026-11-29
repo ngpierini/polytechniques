@@ -1345,8 +1345,8 @@
               parts.map(function (r) {
                 return formatFormula(r.counts) + ' &middot; <strong>' + r.mass.toFixed(2) + '</strong>';
               }).join(' <span' + dim + '>+</span> ') +
-              ' <span' + dim + '>&middot; ' + total.toFixed(2) + ' g/mol between them. This is not one structure, ' +
-              'so it has no single formula &mdash; join the pieces, or delete all but one.</span>';
+              ' <span' + dim + '>&middot; ' + total.toFixed(2) + ' g/mol between them, with no single formula. ' +
+              'Search reads monomers drawn side by side as a pair; join the pieces if they are meant to be one structure.</span>';
             return;
           }
         }
@@ -9061,6 +9061,33 @@
         }
         for (k = 0; k < 6; k++) addBond(ring[k].id, ring[(k + 1) % 6].id, k % 2 === 0 ? 2 : 1);
         return finishExample();
+      }
+      if (key === 'mono-sb') {
+        // Two monomers side by side, no bracket: the monomer route, which
+        // names what they make together (SBR and the SBS/SB block copolymers).
+        var rc = { x: cx - 130, y: cy + 35 }, sr = [], m;
+        for (m = 0; m < 6; m++) {
+          var ra = (Math.PI / 180) * (60 * m - 90);
+          sr.push(addAtom('C', rc.x + Math.cos(ra) * BOND_LEN, rc.y + Math.sin(ra) * BOND_LEN));
+        }
+        for (m = 0; m < 6; m++) addBond(sr[m].id, sr[(m + 1) % 6].id, m % 2 === 0 ? 2 : 1, rc);
+        var v1p = { x: sr[0].x, y: sr[0].y - BOND_LEN }, v1 = addAtom('C', v1p.x, v1p.y);
+        var v2p = zigzagPos(v1p, -30), v2 = addAtom('C', v2p.x, v2p.y);
+        addBond(sr[0].id, v1.id, 1);
+        addBond(v1.id, v2.id, 2);
+        var bp = { x: cx + 40, y: cy + 10 }, prevB = addAtom('C', bp.x, bp.y);
+        [-30, 30, -30].forEach(function (ang, i) {
+          bp = zigzagPos(bp, ang);
+          var nb = addAtom('C', bp.x, bp.y);
+          addBond(prevB.id, nb.id, i === 1 ? 1 : 2);
+          prevB = nb;
+        });
+        resetView();
+        draw();
+        var monoStatus = document.getElementById('mol-status');
+        if (monoStatus) monoStatus.textContent = 'Monomers loaded: styrene and 1,3-butadiene. Click "Search this structure" to see what they make together.';
+        renderResults([]);
+        return;
       }
       if (key === 'pe') {
         var p0 = { x: cx - 130, y: cy + 10 };

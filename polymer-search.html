@@ -103,6 +103,7 @@
         <span><strong>1.</strong> Draw a bit more than one repeat unit &ndash; or press an <strong>Example</strong> button below to see the pattern</span>
         <span><strong>2.</strong> Drag the <strong>Bracket tool</strong> over just the repeat unit</span>
         <span><strong>3.</strong> Hit <strong>Search this structure</strong></span>
+        <span><strong>Or</strong> draw a monomer, or two or three side by side, and search with no bracket: it names the polymers they make</span>
       </div>
       <button type="button" id="mol-onboarding-dismiss" class="mol-onboarding-dismiss" aria-label="Dismiss this hint">Got it &times;</button>
     </div>
@@ -222,7 +223,7 @@
         Matching is graph based: your drawing is compared by its atoms and bonds, not by how it is laid out on the canvas, so the same repeat unit drawn at a different angle or size still matches. When nothing in the library is identical, the search falls back to ranking the closest structures by chemical similarity (Morgan fingerprints, the same idea behind similarity search in the big chemistry databases) with a percentage on each suggestion. The matching engine (RDKit, about 7 MB) loads the first time you run a structure search and stays cached after that.
       </p>
       <p class="guide-note">
-        This is a small, hand curated reference set, not an exhaustive registry like SciFinder or PubChem: it currently covers common addition, step growth, and ring opening homopolymers. Branched and crosslinked repeat units, and copolymers, aren't matched yet. Tg and Tm values shown are typical literature figures for reference only.
+        This is a small, hand curated reference set, not an exhaustive registry like SciFinder or PubChem: it currently covers common addition, step growth, and ring opening homopolymers. Branched and crosslinked repeat units aren't matched yet. Copolymers are, two ways: bracket each block of a drawn copolymer, or draw its monomers side by side. Tg and Tm values shown are typical literature figures for reference only.
       </p>
       <p class="guide-note">
         <strong>Asking a generic question.</strong> "Contains fragment" matches exactly what you drew &mdash; those elements, those bond orders. Some questions can't be drawn at all: <em>any</em> halogen, <em>any</em> aromatic ring, an ester however it happens to be substituted. Type a <strong>SMARTS</strong> pattern for those, or press one of the examples under the box to see the notation next to its answer. <code>[F,Cl,Br,I]</code> finds every halogenated polymer in the library; <code>[CX3](=O)[OX2H0]</code> finds every ester, including formates, because SMARTS counts implicit hydrogens.
@@ -231,7 +232,7 @@
         <strong>How it is made.</strong> Where a match's monomer can be recovered from its repeat unit, the result shows the polymerisation as a scheme: monomer, arrow, repeat unit. Addition and ring-opening are isomerisations &ndash; the repeat unit is the monomer with one bond moved &ndash; so the move can be reversed, and every derived monomer is checked by rebuilding the polymer from it before it is drawn. Around 230 entries qualify. Step-growth never does: a polyester repeat unit came from a diol <em>and</em> a diacid, and one unit cannot say which pair, so no scheme is drawn rather than a guessed one. <strong>Conditions are recorded for eight polymers only</strong>, each with the section of Odian it was read from printed beside it &ndash; low- and high-density polyethylene, polystyrene, PVC, PMMA, polyacrylonitrile, nylon 6,6 and PET. Where a source gives only the process and no numbers, that is all the entry says. For every other polymer the arrow names the mechanism and nothing more, because nothing more is known to this library. Conditions without a citation are rejected by the data check, so the set can only grow by someone reading a reference. <a href="mechanisms.html">Mechanisms</a> is where the actual chemistry of running these polymerisations lives.
       </p>
       <p class="guide-note">
-        <strong>Draw a monomer instead.</strong> The search runs both ways. Draw a repeat unit and it names the polymer; draw a <em>monomer</em> &ndash; styrene, caprolactam, methyl methacrylate &ndash; and it names what that monomer polymerises to, because the same verified derivation that draws the scheme is indexed in reverse. Butadiene returns both 1,4-polybutadienes, since one monomer gives either geometry and the catalyst decides. The bonds that actually change are shaded in the scheme, on both sides of the arrow: the alkene that opens, or the ring bond that breaks.
+        <strong>Draw a monomer instead.</strong> The search runs both ways. Draw a repeat unit and it names the polymer; draw a <em>monomer</em> &ndash; styrene, caprolactam, methyl methacrylate &ndash; and it names what that monomer polymerises to, because the same verified derivation that draws the scheme is indexed in reverse. Butadiene returns both 1,4-polybutadienes, since one monomer gives either geometry and the catalyst decides. Draw two or three monomers side by side and it names what they make together: ethylene glycol and terephthalic acid give PET, styrene and butadiene give SBR. An acid chloride or dimethyl ester is read as its diacid, a salt in its neutral parent form, and an initiator or solvent drawn alongside is left out. The bonds that actually change are shaded in the scheme, on both sides of the arrow: the alkene that opens, or the ring bond that breaks.
       </p>
       <p class="guide-note">
         <strong>Stereochemistry.</strong> The geometry of a backbone double bond is part of the match, because it is part of the polymer: cis-1,4-polyisoprene is natural rubber and the trans isomer is gutta-percha, a hard resin, from the same atoms joined the same way. Use the cis/trans tool on a double bond to state it &mdash; "cis" meaning the chain continues on the same side, which is what a polymer name means by it, not the CIP priority rule. Leave it unset and the search matches every isomer of that skeleton and says which ones they are. <strong>Tacticity is different</strong>: it describes how one repeat unit follows the next, so no single repeat unit can carry it. The four polypropylenes are one drawing, and a structure search returns all four together and says why.
@@ -314,6 +315,7 @@
         <button type="button" class="mol-example-btn copy-btn" data-example="pe">Polyethylene</button>
         <button type="button" class="mol-example-btn copy-btn" data-example="ps">Polystyrene</button>
         <button type="button" class="mol-example-btn copy-btn" data-example="nylon6">Nylon 6</button>
+        <button type="button" class="mol-example-btn copy-btn" data-example="mono-sb" title="Two monomers, no bracket: the search names the polymers they make together">Styrene + butadiene</button>
       </div>
       <div class="mol-tool-cluster">
         <span class="mol-toolbar-label" title="These draw a group rather than a whole repeat unit, which is what the Contains fragment button is for">Fragments</span>
@@ -461,7 +463,7 @@
 <script src="bracket-geometry.js?v=1"></script>
 <script src="superatoms.js?v=1"></script>
 <script src="ocr-decoders.js?v=1"></script>
-<script src="polymer-search.js?v=241"></script>
+<script src="polymer-search.js?v=242"></script>
 <script>
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }); });
