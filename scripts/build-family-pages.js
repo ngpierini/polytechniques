@@ -336,7 +336,7 @@ function entryHtml(e) {
   // The drawing opens this polymer in the structure search, where it can be
   // edited, searched by similarity and taken to its publications.
   const fig = drawUnit(e, esc(e.name));
-  if (fig) h += '      <a class="fam-fig" href="polymer-search.html?q=' + encodeURIComponent(e.name) +
+  if (fig) h += '      <a class="fam-fig" href="polymer-search.html?q=' + encodeURIComponent(e.name) + '&amp;draw=1' +
     '" aria-label="Open ' + esc(e.name) + ' in the structure search">' + fig + "</a>\n";
   if (meta.length) h += '      <p class="fam-meta"><span>' + meta.join("</span> <span>") + "</span></p>\n";
   if (e.note) h += "      <p>" + escNote(e.note) + "</p>\n";
