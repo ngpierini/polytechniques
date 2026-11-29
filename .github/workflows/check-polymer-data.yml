@@ -148,8 +148,10 @@ jobs:
         run: node scripts/check-trivia.js
 
       # Drawn monomers, pairs and comonomer sets still find the right
-      # polymers (and ABS is not offered for styrene + butadiene alone).
-      - name: Structure search still answers drawn monomers correctly
+      # polymers (and ABS is not offered for styrene + butadiene alone);
+      # every monomer record and every reframed repeat unit still matches;
+      # BigSMILES, side-chain and cross-unit substructure cases hold.
+      - name: Structure search still answers correctly
         run: node scripts/check-monomer-search.js
 
       # Fails if the AdSense publisher number stops matching between ads.txt,

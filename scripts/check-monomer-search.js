@@ -138,6 +138,18 @@ function run(R) {
     if (!ok || lost.length) errors.push("monomer record " + (rec.name || rec.formula) + ": " + (ok ? "does not list " + lost.join("; ") : "not recognised"));
     else roundTrips++;
   }
+  // A repeat unit matches however it was cut: every framing of every library
+  // repeat unit must close to the same hash as the stored one (186 of 253
+  // reframings failed before the closed-graph hash; this keeps it that way).
+  let framings = 0;
+  for (const p of window.POLYMER_DB) {
+    if (!Array.isArray(p.atoms) || !p.atoms.length) continue;
+    const h = PG.closedHash(p.atoms, p.bonds);
+    for (const g of PG.repeatUnitFramings(p.atoms, p.bonds) || []) {
+      framings++;
+      if (PG.closedHash(g.atoms, g.bonds) !== h) { errors.push(p.name + ": a reframed repeat unit no longer matches it"); break; }
+    }
+  }
   // Substructure patterns that cross the link between units are found on a
   // short chain, and the chain invents no ring.
   const CHAIN = [
@@ -187,7 +199,7 @@ function run(R) {
     process.exit(1);
   }
   console.log("check-monomer-search: " + CASES.length + " drawings answered as expected; all " + roundTrips +
-    " monomer records find their polymers.");
+    " monomer records find their polymers; all " + framings + " reframed repeat units match their polymer.");
 }
 
 require(path.join(ROOT, "vendor", "RDKit_minimal.js"))({ locateFile: () => path.join(ROOT, "vendor", "RDKit_minimal.wasm") })
