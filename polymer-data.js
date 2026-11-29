@@ -347,7 +347,7 @@ window.POLYMER_DB = [
     },
     name: "Polyoxymethylene", aka: ["POM", "acetal", "Delrin"], monomer: "Trioxane (or formaldehyde)", cls: "Ring-opening",
     noScheme: "polymerised from trioxane, which is three of these repeat units in one ring, so closing a single unit would draw a two-membered ring rather than the six-membered monomer that was actually charged",
-    cas: "9002-81-7", tg: "-60 °C", tm: "175 °C", tmSource: "Odian, Principles of Polymerization, 4th ed., Sec. 5-6d (p. 448), which gives POM a Tm of 175 °C in the text. Odian's own Table 1-3 prints 181 °C for the same polymer; the text figure is the one quoted here.", tags: ["engineering"],
+    cas: "9002-81-7", tg: "-83 °C", tgSource: "Odian, Principles of Polymerization, 4th ed., Table 1-3 (p. 31), which tabulates Brandrup et al. (1999); read from the page image. The unsourced -60 °C this replaced contradicted the note's own citation of the same table.", tm: "175 °C", tmSource: "Odian, Principles of Polymerization, 4th ed., Sec. 5-6d (p. 448), which gives POM a Tm of 175 °C in the text. Odian's own Table 1-3 prints 181 °C for the same polymer; the text figure is the one quoted here.", tags: ["engineering"],
     note: "Made two ways: cationic ring-opening copolymerisation of trioxane (the tougher acetal copolymer) or anionic chain polymerisation of formaldehyde (the Delrin homopolymer). Standard tables (Brandrup/Odian) list Tg near -83 °C and Tm near 181 °C.",
     atoms: [{ id: 1, el: "C" }, { id: 2, el: "O" }, { id: "S0", el: "*" }, { id: "S1", el: "*" }],
     bonds: [{ a: "S0", b: 1, order: 1 }, { a: 1, b: 2, order: 1 }, { a: 2, b: "S1", order: 1 }]
@@ -5288,12 +5288,12 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(isobornyl methacrylate)", aka: ["PIBOMA", "poly(isobornyl methacrylate)", "IBOMA"],
-    monomer: "isobornyl methacrylate", cls: "Addition (methacrylate)", tg: "110 °C", tgSource: "Sigma-Aldrich, technical article \"Thermal Transitions of Homopolymers: Glass Transition & Melting Point\" (literature values compiled from various sources), row \"Isobornyl methacrylate\".", cas: null,
+    monomer: "isobornyl methacrylate", cls: "Addition (methacrylate)", tg: "197 °C", tgSource: "Gunaydin et al., Polymers 13, 1626 (2021), doi:10.3390/polym13101626, Table 3: 194-201 °C by TMA for RAFT and free-radical samples of 12,000-283,000 g/mol, practically independent of molar mass. Replaces the 110 °C of the Sigma-Aldrich homopolymer table, a legacy handbook figure that measured samples do not reproduce.", cas: null,
     tags: ["methacrylate", "coating", "bio-based", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: "S1", el: "*" }, { id: 6, el: "C" }, { id: 7, el: "O" }, { id: 8, el: "O" }, { id: 9, el: "C" }, { id: 10, el: "C" }, { id: 11, el: "C" }, { id: 12, el: "C" }, { id: 13, el: "C" }, { id: 14, el: "C" }, { id: 15, el: "C" }, { id: 16, el: "C" }, { id: 17, el: "C" }, { id: 18, el: "C" }],
     bonds: [{ a: "S0", b: 2, order: 1 }, { a: 2, b: 3, order: 1 }, { a: 3, b: 4, order: 1 }, { a: 3, b: "S1", order: 1 }, { a: 3, b: 6, order: 1 }, { a: 6, b: 7, order: 2 }, { a: 6, b: 8, order: 1 }, { a: 8, b: 9, order: 1 }, { a: 9, b: 10, order: 1 }, { a: 10, b: 11, order: 1 }, { a: 11, b: 12, order: 1 }, { a: 12, b: 13, order: 1 }, { a: 13, b: 14, order: 1 }, { a: 9, b: 14, order: 1 }, { a: 14, b: 15, order: 1 }, { a: 14, b: 16, order: 1 }, { a: 11, b: 16, order: 1 }, { a: 16, b: 17, order: 1 }, { a: 16, b: 18, order: 1 }],
-    note: "A methacrylate with a rigid bicyclic cage where the ester alkyl usually is, which pushes the glass transition to about 180 °C - some 70 degrees above PMMA - without any aromatic ring. The camphene it comes from is a turpentine derivative, so it is the rare case of a bio-based monomer that raises rather than lowers the service temperature."
+    note: "A methacrylate with a rigid bicyclic cage where the ester alkyl usually is, which pushes the glass transition to about 195 °C - some 90 degrees above PMMA - without any aromatic ring. Older compilations still print 110 °C, but a 2021 study measured 194-201 °C on samples from 12,000 to 283,000 g/mol, with almost no dependence on chain length, so the low figure does not describe a well-characterised sample. The camphene it comes from is a turpentine derivative, so it is the rare case of a bio-based monomer that raises rather than lowers the service temperature."
   },
   {
     name: "Poly(isobornyl acrylate)", aka: ["PIBOA", "poly(isobornyl acrylate)", "IBOA"],
