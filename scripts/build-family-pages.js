@@ -320,6 +320,16 @@ function indexKey(name) {
 
 const letterFor = name => (indexKey(name).charAt(0).toUpperCase() || "#");
 
+// A monomer name as it reads mid-sentence ("from styrene", not "from Styrene"):
+// capitalised words are lowered, as polymer-search.js's midSentence does, but
+// named reactions and amino-acid codes keep their capital (Ziegler-Natta, Gly),
+// and locants, N-/L- prefixes and acronyms are untouched because only a
+// capital followed by two lower-case letters is lowered.
+const KEEP_CAPITAL = /^(Ziegler|Natta|Gilch|Wessling|Sonogashira|Gly|Ala|Pro|Lys|Glu|Asp|Ser|Leu|Val|Phe|Tyr|Arg|Cys|Met|Thr|Trp|His|Asn|Gln|Ile)$/;
+const midSentence = s => String(s).replace(/\b[A-Z][a-z]{2,}/g, w => (KEEP_CAPITAL.test(w) ? w : w.toLowerCase()));
+if (midSentence("Styrene, N-Vinylpyrrolidone, 2-Hydroxyethyl methacrylate, Bisphenol A, PVAc, Ziegler-Natta, L-lactide") !==
+    "styrene, N-vinylpyrrolidone, 2-hydroxyethyl methacrylate, bisphenol A, PVAc, Ziegler-Natta, L-lactide") throw new Error("midSentence() changed something it should not");
+
 // A related link: the destination's name is the link, and what it offers sits
 // under it in quieter type, instead of one underlined "Name - fragment" run.
 function relItem(href, label) {
@@ -335,7 +345,7 @@ function entryHtml(e) {
   const meta = [];
   if (e.aka && e.aka.length) meta.push(esc(e.aka.join(", ")));
   if (e.cas) meta.push("CAS " + esc(e.cas));
-  if (e.monomer) meta.push("from " + esc(e.monomer));
+  if (e.monomer) meta.push("from " + esc(midSentence(e.monomer)));
   if (e.tg) meta.push("T<sub>g</sub> " + minus(esc(e.tg)));
   if (e.tm) meta.push("T<sub>m</sub> " + minus(esc(e.tm)));
 

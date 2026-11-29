@@ -6662,7 +6662,12 @@
               escapeHtml(cond.detail) + ' <em>' + escapeHtml(cond.source) + '</em></span>'
             : '';
           var plural = job.monomer.kind === 'condensation' && (job.monomer.parts || []).length > 1;
-          note.innerHTML = escapeHtml(job.polymer.monomer || 'The monomer') +
+          // The monomer opens the sentence, and most are stored lower-case
+          // ("isobornyl methacrylate"); capitalise it, but not a prefix like
+          // "n-", "p-" or a locant, which keep their own case.
+          var mono = job.polymer.monomer || 'The monomer';
+          if (/^[a-z]{2}/.test(mono)) mono = mono.charAt(0).toUpperCase() + mono.slice(1);
+          note.innerHTML = escapeHtml(mono) +
             ' polymerises to this repeat unit. ' +
             (plural
               ? 'Both structures on the left are derived from the one on the right, by closing the repeat unit into a ring and cutting the linkages that formed when it polymerised, then checked by putting the polymer back together from them.'
