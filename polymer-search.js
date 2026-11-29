@@ -3636,6 +3636,25 @@
       return out;
     }
 
+    // n units joined head to tail in a line, open at both ends, for patterns
+    // that cross the link between units (PDMS's Si-O-Si; four carbons of
+    // polyethylene). Unlike ringOf it invents no ring, so cyclohexane does not
+    // match polyethylene. `unit[i]` is the index in atomList of chain atom i.
+    function chainOf(atomList, bondList, n) {
+      var ends = ringEnds(atomList, bondList), core = stripStars(atomList, bondList);
+      if (!ends) return null;
+      var idx = {}, out = { atoms: [], bonds: [], unit: [] }, link = Math.max(ends[0].order, ends[1].order);
+      atomList.forEach(function (a, i) { idx[a.id] = i; });
+      for (var c = 0; c < n; c++) {
+        core.atoms.forEach(function (a) { out.atoms.push({ id: c + '_' + a.id, el: a.el, charge: a.charge }); out.unit.push(idx[a.id]); });
+        core.bonds.forEach(function (b) { out.bonds.push({ a: c + '_' + b.a, b: c + '_' + b.b, order: b.order }); });
+        if (c) out.bonds.push({ a: (c - 1) + '_' + ends[1].at, b: c + '_' + ends[0].at, order: link });
+      }
+      out.atoms.push({ id: 'h*', el: '*' }, { id: 't*', el: '*' });
+      out.bonds.push({ a: 'h*', b: '0_' + ends[0].at, order: ends[0].order }, { a: 't*', b: (n - 1) + '_' + ends[1].at, order: ends[1].order });
+      return out;
+    }
+
     // Binary Morgan bits say which environments occur, not how often, so
     // nylon 15 and nylon 5,6 set identical bits. Similarity is the Tanimoto
     // score weighted by heavy-atom composition (1 - half the summed difference
@@ -7389,7 +7408,7 @@
         }
         var disconnected = smarts.indexOf('.') !== -1;
         var lib = prepRdkitLibrary(RDKit);
-        var hits = matchQmol(lib, qmol, frag.atoms.length, qfp);
+        var hits = matchQmol(RDKit, lib, qmol, frag.atoms.length, qfp);
         qmol.delete();
         statusEl.textContent = hits.length
           ? (hits.length + ' of ' + libPolymerCount(lib) + ' library polymers contain this fragment' +
@@ -7418,14 +7437,38 @@
       return seen.size;
     }
 
-    function matchQmol(lib, qmol, qHeavy, qfp) {
+    function matchQmol(RDKit, lib, qmol, qHeavy, qfp) {
       var hits = [];
+      var matchesOf = function (mol) {
+        var parsed = null;
+        try { parsed = JSON.parse(mol.get_substruct_matches(qmol)); } catch (e3) {}
+        // RDKit returns '{}' (not '[]') on no match - only an array is a hit
+        return Array.isArray(parsed) ? parsed : [];
+      };
       lib.forEach(function (e) {
         if (!e.mol) return;
-        var parsed = null;
-        try { parsed = JSON.parse(e.mol.get_substruct_matches(qmol)); } catch (e3) {}
-        // RDKit returns '{}' (not '[]') on no match - only an array is a hit
-        var arr = Array.isArray(parsed) ? parsed : [];
+        var arr = matchesOf(e.mol), across = false;
+        // One unit cannot show a pattern that crosses into the next unit, so
+        // try a short chain, long enough for the pattern (3 to 8 units).
+        if (!arr.length && !e.viaDepiction) {
+          var heavy = e.p.atoms.filter(function (a) { return a.el !== '*'; }).length || 1;
+          var k = Math.min(8, Math.max(3, Math.ceil(qHeavy / heavy) + 2));
+          e.chains = e.chains || {};
+          if (!(k in e.chains)) {
+            var ch = chainOf(e.p.atoms, e.p.bonds, k);
+            e.chains[k] = ch && { mol: molFrom(RDKit, molblockFrom(ch.atoms, ch.bonds)), unit: ch.unit };
+          }
+          var c = e.chains[k];
+          if (c && c.mol) {
+            arr = matchesOf(c.mol);
+            if (arr.length) {
+              across = true;
+              // Fold the first match back onto the drawn unit for shading.
+              var f0 = Array.isArray(arr[0]) ? arr[0] : (arr[0] && arr[0].atoms) || [];
+              arr = [f0.map(function (i) { return c.unit[i]; }).filter(function (i, j, all) { return i != null && all.indexOf(i) === j; })];
+            }
+          }
+        }
         if (!arr.length) return;
         var src = e.viaDepiction ? e.p.depiction : e.p;
         var tHeavy = src.atoms.filter(function (a) { return a.el !== '*'; }).length;
@@ -7439,7 +7482,7 @@
         // the plain array still works.
         var first = arr[0];
         var matchAtoms = Array.isArray(first) ? first : ((first && Array.isArray(first.atoms)) ? first.atoms : []);
-        hits.push({ p: e.p, count: arr.length, match: matchAtoms, viaDepiction: !!e.viaDepiction,
+        hits.push({ p: e.p, count: arr.length, across: across, match: matchAtoms, viaDepiction: !!e.viaDepiction,
           cov: tHeavy ? Math.min(1, qHeavy / tHeavy) : 0, sim: (qfp && e.fp) ? tanimoto(qfp, e.fp) : 0 });
       });
       // An entry can match in both its forms - an oxyethylene fragment is in
@@ -7502,11 +7545,12 @@
           return;
         }
         var lib = prepRdkitLibrary(RDKit);
-        var hits = matchQmol(lib, qmol, estimateSmartsSize(pattern), null);
+        var hits = matchQmol(RDKit, lib, qmol, estimateSmartsSize(pattern), null);
         qmol.delete();
+        var total = libPolymerCount(lib);
         statusEl.textContent = hits.length
-          ? hits.length + ' of ' + libPolymerCount(lib) + ' library polymers match ' + pattern +
-            (hits.length === lib.length ? ' — which is all of them, so the pattern is not narrowing anything.' : ':')
+          ? hits.length + ' of ' + total + ' library polymers match ' + pattern +
+            (hits.length === total ? ' — which is all of them, so the pattern is not narrowing anything.' : ':')
           : 'No library polymer matches ' + pattern + '. A pattern that matches nothing and a typo look the same here, so check it against a structure you know first.';
         renderSubstructHits(hits);
       }).catch(function () {
@@ -7597,8 +7641,10 @@
       renderPublications(null);
       resultsEl.innerHTML = hits.map(function (h, i) {
         return '<div class="mol-sim-item">' +
-          '<div style="font-size:var(--fs-xs);color:var(--text-dim);margin:10px 0 2px;">appears ' + h.count +
-          (h.count === 1 ? ' time' : ' times') + ' &middot; fragment is ' + Math.round(h.cov * 100) + '% of ' +
+          '<div style="font-size:var(--fs-xs);color:var(--text-dim);margin:10px 0 2px;">' +
+          (h.across ? 'spans the link between repeat units'
+                    : 'appears ' + h.count + (h.count === 1 ? ' time' : ' times')) +
+          ' &middot; fragment is ' + Math.round(h.cov * 100) + '% of ' +
           (h.viaDepiction ? 'the whole molecule &mdash; <strong>matched in the end group, not the repeat unit</strong>'
                           : 'the repeat unit') +
           (h.match && h.match.length ? ' &middot; shaded below' : '') + '</div>' +
