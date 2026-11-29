@@ -38,7 +38,7 @@ function grab(name) {
 const FUNCS = ["midSentence", "stripStars", "ringEnds", "ringOf", "schemeCandidate", "monomerRecordFor",
   "cyclosiloxaneFor", "asDiacid", "monomerHits", "withRecordHits", "monomerLabel",
   "partHits", "coversComponents", "searchAsMonomerPair", "searchAsMonomer", "reportMonomer", "monomerParent",
-  "bigSmilesToPSmiles"];
+  "bigSmilesToPSmiles", "padCol", "molblockFrom", "molFrom", "chainOf"];
 
 // Top-level `var NAME = ...;` (state and constants the functions use).
 const VARS = ["monomerByHash", "cyclosiloxaneIdx", "polymerByName", "RING_SIZE", "COUNTER_IONS"];
@@ -125,6 +125,22 @@ function run(R) {
     (want.has || []).forEach((n) => { if (got.indexOf(n) < 0) errors.push(smi + ": missing " + n + " (got " + got.join("; ") + ")"); });
     (want.not || []).forEach((n) => { if (got.indexOf(n) >= 0) errors.push(smi + ": should not offer " + n); });
     if (want.says && !want.says.test(status.textContent)) errors.push(smi + ": status \"" + status.textContent + "\" does not match " + want.says);
+  }
+  // Substructure patterns that cross the link between units are found on a
+  // short chain, and the chain invents no ring.
+  const CHAIN = [
+    ["Poly(dimethylsiloxane)", "[Si]O[Si]", 3, true],
+    ["Polyethylene", "CCCC", 4, true],
+    ["Polyethylene", "C1CCCCC1", 8, false]
+  ];
+  for (const [name, smarts, k, want] of CHAIN) {
+    const p = window.POLYMER_DB.find((x) => x.name === name);
+    const ch = ctx.chainOf(p.atoms, p.bonds, k);
+    const mol = ch && ctx.molFrom(R, ctx.molblockFrom(ch.atoms, ch.bonds));
+    const q = R.get_qmol(smarts);
+    const got = !!mol && Array.isArray(JSON.parse(mol.get_substruct_matches(q)));
+    q.delete(); if (mol) mol.delete();
+    if (got !== want) errors.push(name + " as " + k + " units " + (want ? "should" : "should not") + " match " + smarts);
   }
   // BigSMILES typed into the SMILES box becomes the right repeat unit.
   const BIG = [
