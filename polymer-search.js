@@ -2987,10 +2987,16 @@
       draw();
     }
 
+    // The chosen tool and element were shown by colour alone; mirror the
+    // "active" class into aria-pressed so a screen reader can say which is on.
+    function syncPressed(sel) {
+      document.querySelectorAll(sel).forEach(function (x) { x.setAttribute('aria-pressed', String(x.classList.contains('active'))); });
+    }
     function selectElement(el, fromFixedBtn) {
       currentEl = el;
       document.querySelectorAll('.mol-el-btn').forEach(function (x) { x.classList.remove('active'); });
       if (fromFixedBtn) fromFixedBtn.classList.add('active');
+      syncPressed('.mol-el-btn');
       var customInput = document.getElementById('mol-custom-el');
       if (customInput && !fromFixedBtn) customInput.value = el;
       else if (customInput) customInput.value = '';
@@ -3113,6 +3119,7 @@
         selectedAtom = null;
         document.querySelectorAll('.mol-mode-btn').forEach(function (x) { x.classList.remove('active'); });
         btn.classList.add('active');
+        syncPressed('.mol-mode-btn');
         // Arming the arrow tool brings up its shape row, so the order is the
         // one you would expect: choose the arrow you want, then click where it
         // goes. Nothing else in the toolbar needs the panel.
@@ -9626,6 +9633,7 @@
 
     var firstElBtn = document.querySelector('.mol-el-btn[data-el="C"]');
     if (firstElBtn) firstElBtn.classList.add('active');
+    syncPressed('.mol-el-btn');
     // ---------- folding the drawing editor away ----------
     //
     // It is the tallest thing on the page - 1156 pixels on a desktop - and it
@@ -9660,6 +9668,7 @@
 
     var firstModeBtn = document.querySelector('.mol-mode-btn[data-mode="draw"]');
     if (firstModeBtn) firstModeBtn.classList.add('active');
+    syncPressed('.mol-mode-btn');
 
     // Structure fingerprints come from the build-time search index (a lookup)
     // instead of hashing every entry on load. fingerprintOf falls back to
