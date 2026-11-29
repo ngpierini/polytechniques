@@ -39,6 +39,14 @@ const FUNCS = ["midSentence", "stripStars", "ringEnds", "ringOf", "schemeCandida
   "cyclosiloxaneFor", "asDiacid", "monomerHits", "withRecordHits", "monomerLabel",
   "partHits", "coversComponents", "searchAsMonomerPair", "searchAsMonomer", "reportMonomer", "monomerParent"];
 
+// Top-level `var NAME = ...;` (state and constants the functions use).
+const VARS = ["monomerByHash", "cyclosiloxaneIdx", "polymerByName", "RING_SIZE", "COUNTER_IONS"];
+function grabVar(name) {
+  const m = new RegExp("\\n    var " + name + " = [^\\n]*;").exec(SRC);
+  if (!m) throw new Error("polymer-search.js has no one-line var " + name);
+  return m[0];
+}
+
 const window = {};
 new Function("window", fs.readFileSync(path.join(ROOT, "polymer-data.js"), "utf8"))(window);
 new Function("window", fs.readFileSync(path.join(ROOT, "monomer-data.js"), "utf8"))(window);
@@ -51,10 +59,7 @@ const ctx = {
   expandSuperatoms(a, b) { return { atoms: a, bonds: b }; }
 };
 vm.createContext(ctx);
-vm.runInContext(
-  "var monomerByHash = null, cyclosiloxaneIdx = {}, polymerByName = null;\n" +
-  "var RING_SIZE = ['tri', 'tetra', 'penta', 'hexa'];\n" +
-  FUNCS.map(grab).join("\n"), ctx);
+vm.runInContext(VARS.map(grabVar).join("\n") + "\n" + FUNCS.map(grab).join("\n"), ctx);
 
 const Z = { 5: "B", 6: "C", 7: "N", 8: "O", 9: "F", 14: "Si", 15: "P", 16: "S", 17: "Cl", 35: "Br", 53: "I" };
 
@@ -80,6 +85,9 @@ const CASES = [
   // dropped, not reported as a second molecule.
   ["C=Cc1ccc(cc1)S(=O)(=O)[O-].[Na+]", { has: ["Poly(sodium 4-styrenesulfonate)"], says: /^That is [^.]*\. It polymerises/ }],
   ["C=CC(=O)OCC[N+](C)(C)C.[Cl-]", { has: ["Poly(2-(acryloyloxy)ethyl trimethylammonium chloride)"], says: /^That is [^.]*\. It polymerises/ }],
+  ["C=CC[N+](C)(C)CC=C.F[B-](F)(F)F", { has: ["Poly(diallyldimethylammonium chloride)"], says: /^That is [^.]*\. It polymerises/ }],
+  ["C=Cn1cc[n+](C)c1.FC(F)(F)S(=O)(=O)[N-]S(=O)(=O)C(F)(F)F", { has: ["Poly(vinylimidazolium)"], says: /^That is [^.]*\. It polymerises/ }],
+  ["C=CC(=O)OCC[N+](C)(C)C.Cc1ccc(cc1)S(=O)(=O)[O-]", { has: ["Poly(2-(acryloyloxy)ethyl trimethylammonium chloride)"], says: /^That is [^.]*\. It polymerises/ }],
   // A zwitterion (net charge 0) is left as drawn.
   ["C=C(C)C(=O)OCC[N+](C)(C)CCC(=O)[O-]", { has: ["Poly(carboxybetaine methacrylate)"] }],
   ["CC1COC(=O)O1", null],                // cyclic propylene carbonate: a by-product, not PPC's monomer
