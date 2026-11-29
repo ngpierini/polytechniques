@@ -38,7 +38,8 @@ function grab(name) {
 const FUNCS = ["midSentence", "stripStars", "ringEnds", "ringOf", "schemeCandidate", "monomerRecordFor",
   "cyclosiloxaneFor", "asDiacid", "monomerHits", "withRecordHits", "monomerLabel",
   "partHits", "coversComponents", "searchAsMonomerPair", "searchAsMonomer", "reportMonomer", "monomerParent",
-  "bigSmilesToPSmiles", "padCol", "molblockFrom", "molFrom", "chainOf", "expandSideChain", "sideChainIndex"];
+  "bigSmilesToPSmiles", "padCol", "molblockFrom", "molFrom", "chainOf", "expandSideChain", "sideChainIndex",
+  "fragmentOf", "fragmentCount", "bondInRing", "openedVinyl", "openedRing"];
 
 // Top-level `var NAME = ...;` (state and constants the functions use).
 const VARS = ["monomerByHash", "cyclosiloxaneIdx", "polymerByName", "RING_SIZE", "COUNTER_IONS", "sideChainIdx"];
@@ -54,7 +55,7 @@ new Function("window", fs.readFileSync(path.join(ROOT, "monomer-data.js"), "utf8
 const PG = require(path.join(ROOT, "polymer-graph.js"));
 
 const ctx = {
-  window, PG, wlHash: PG.wlHash, closedHash: PG.closedHash, atoms: [], bonds: [], rendered: null,
+  window, PG, wlHash: PG.wlHash, closedHash: PG.closedHash, inSameRing: PG.inSameRing, atoms: [], bonds: [], rendered: null,
   renderResults(list) { ctx.rendered = list.map((p) => p.name); },
   renderPublications() {},
   expandSuperatoms(a, b) { return { atoms: a, bonds: b }; }
@@ -165,6 +166,26 @@ function run(R) {
     const got = !!mol && Array.isArray(JSON.parse(mol.get_substruct_matches(q)));
     q.delete(); if (mol) mol.delete();
     if (got !== want) errors.push(name + " as " + k + " units " + (want ? "should" : "should not") + " match " + smarts);
+  }
+  // An unlisted monomer is searched as the repeat unit it opens to (C=C or
+  // ring), and the drawings that must not be opened are not.
+  const OPEN = [
+    ["C=C(C)C(=O)OCCCCCCCCCCCCCCCCCCCCCCCC", "*CC(*)(C)C(=O)OCCCCCCCCCCCCCCCCCCCCCCCC"],
+    ["O=C1CCCO1", "*OCCCC(=O)*"],
+    ["CC1CCOC(=O)CC1", "*OCCC(C)CCC(=O)*"],
+    ["CCCCC1CO1", "*OCC(*)CCCC"],
+    ["CC1COC(=O)O1", null],   // a five-membered cyclic carbonate: never opened
+    ["C1CCC=CC1", null],      // cyclic olefin
+    ["C=CC=CC=C", null]       // more than one C=C
+  ];
+  for (const [smi, want] of OPEN) {
+    const g = toGraph(R, smi);
+    ctx.atoms = g.atoms; ctx.bonds = g.bonds;
+    const sub = ctx.openedVinyl() || ctx.openedRing();
+    if (!want) { if (sub) errors.push(smi + ": should not be opened"); continue; }
+    if (!sub) { errors.push(smi + ": not opened"); continue; }
+    const w = toGraph(R, want);
+    if (PG.closedHash(sub.atoms, sub.bonds) !== PG.closedHash(w.atoms, w.bonds)) errors.push(smi + ": opened to the wrong repeat unit (want " + want + ")");
   }
   // A side chain the library brackets "n" matches when written out in full.
   const SIDE = [
