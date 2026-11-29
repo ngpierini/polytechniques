@@ -452,13 +452,6 @@ window.MONOMER_DB = [
     bonds: [{"a":6,"b":7,"order":2},{"a":6,"b":8,"order":1},{"a":8,"b":9,"order":2},{"a":6,"b":"__cap0","order":1},{"a":8,"b":"__cap1","order":1}]
   },
   {
-    name: "phenylacetylene", aka: [],
-    formula: "C8H6", mass: 102.14, role: "alkyne", kind: "alkyne/coupling",
-    polymers: ["Poly(phenylacetylene)","Poly(phenylene ethynylene)"],
-    atoms: [{"id":2,"el":"C"},{"id":3,"el":"C"},{"id":4,"el":"C"},{"id":5,"el":"C"},{"id":6,"el":"C"},{"id":7,"el":"C"},{"id":8,"el":"C"},{"id":9,"el":"C"}],
-    bonds: [{"a":2,"b":3,"order":3},{"a":3,"b":4,"order":1},{"a":4,"b":5,"order":2},{"a":5,"b":6,"order":1},{"a":6,"b":7,"order":2},{"a":7,"b":8,"order":1},{"a":8,"b":9,"order":2},{"a":4,"b":9,"order":1}]
-  },
-  {
     name: "poly(gamma-glutamic acid)", aka: ["D/L-glutamic acid (bacterial)"],
     formula: "C5H9NO4", mass: 147.13, role: "amino acid", kind: "condensation",
     polymers: ["Poly(gamma-glutamic acid)","Poly(gamma-glutamic acid) crosslinked hydrogel"],
@@ -659,6 +652,22 @@ window.MONOMER_DB = [
     polymers: ["Poly(1,3-dioxolane)"],
     atoms: [{"id":2,"el":"O"},{"id":3,"el":"C"},{"id":4,"el":"O"},{"id":5,"el":"C"},{"id":6,"el":"C"}],
     bonds: [{"a":2,"b":3,"order":1},{"a":3,"b":4,"order":1},{"a":4,"b":5,"order":1},{"a":5,"b":6,"order":1},{"a":2,"b":6,"order":1}]
+  },
+  {
+    name: "1,4-diethynylbenzene", aka: [],
+    formula: "C10H6", mass: 126.16, role: "alkyne", kind: "precursor",
+    polymers: ["Poly(phenylene ethynylene)"],
+    paired: ["Poly(phenylene ethynylene)"],
+    atoms: [{"id":1,"el":"C"},{"id":2,"el":"C"},{"id":3,"el":"C"},{"id":4,"el":"C"},{"id":5,"el":"C"},{"id":6,"el":"C"},{"id":7,"el":"C"},{"id":8,"el":"C"},{"id":9,"el":"C"},{"id":10,"el":"C"}],
+    bonds: [{"a":1,"b":2,"order":3},{"a":2,"b":3,"order":1},{"a":3,"b":4,"order":2},{"a":4,"b":5,"order":1},{"a":5,"b":6,"order":2},{"a":6,"b":7,"order":1},{"a":7,"b":8,"order":2},{"a":6,"b":9,"order":1},{"a":9,"b":10,"order":3},{"a":8,"b":3,"order":1}]
+  },
+  {
+    name: "1,4-diiodobenzene", aka: [],
+    formula: "C6H4I2", mass: 329.91, role: "alkene", kind: "precursor",
+    polymers: ["Poly(phenylene ethynylene)"],
+    paired: ["Poly(phenylene ethynylene)"],
+    atoms: [{"id":1,"el":"I"},{"id":2,"el":"C"},{"id":3,"el":"C"},{"id":4,"el":"C"},{"id":5,"el":"C"},{"id":6,"el":"I"},{"id":7,"el":"C"},{"id":8,"el":"C"}],
+    bonds: [{"a":1,"b":2,"order":1},{"a":2,"b":3,"order":2},{"a":3,"b":4,"order":1},{"a":4,"b":5,"order":2},{"a":5,"b":6,"order":1},{"a":5,"b":7,"order":1},{"a":7,"b":8,"order":2},{"a":8,"b":2,"order":1}]
   },
   {
     name: "1,7-heptanediol", aka: [],
@@ -1203,6 +1212,14 @@ window.MONOMER_DB = [
     bonds: [{"a":1,"b":2,"order":2},{"a":3,"b":4,"order":2},{"a":4,"b":5,"order":1},{"a":5,"b":6,"order":2},{"a":6,"b":7,"order":1},{"a":7,"b":8,"order":2},{"a":8,"b":3,"order":1},{"a":4,"b":9,"order":1},{"a":6,"b":10,"order":1},{"a":2,"b":3,"order":1}]
   },
   {
+    name: "2,5-bis(trimethylstannyl)thiophene", aka: [],
+    formula: "C10H20SSn2", mass: 409.75, role: "alkene", kind: "precursor",
+    polymers: ["Poly(benzothiadiazole-alt-thiophene)"],
+    paired: ["Poly(benzothiadiazole-alt-thiophene)"],
+    atoms: [{"id":1,"el":"C"},{"id":2,"el":"Sn"},{"id":3,"el":"C"},{"id":4,"el":"C"},{"id":5,"el":"C"},{"id":6,"el":"C"},{"id":7,"el":"C"},{"id":8,"el":"C"},{"id":9,"el":"S"},{"id":10,"el":"Sn"},{"id":11,"el":"C"},{"id":12,"el":"C"},{"id":13,"el":"C"}],
+    bonds: [{"a":1,"b":2,"order":1},{"a":2,"b":3,"order":1},{"a":2,"b":4,"order":1},{"a":2,"b":5,"order":1},{"a":5,"b":6,"order":2},{"a":6,"b":7,"order":1},{"a":7,"b":8,"order":2},{"a":8,"b":9,"order":1},{"a":8,"b":10,"order":1},{"a":10,"b":11,"order":1},{"a":10,"b":12,"order":1},{"a":10,"b":13,"order":1},{"a":9,"b":5,"order":1}]
+  },
+  {
     name: "2,6-dimethylphenol", aka: [],
     formula: "C8H10O", mass: 122.17, role: "alcohol", kind: "precursor",
     polymers: ["Poly(2,6-dimethyl-1,4-phenylene oxide)"],
@@ -1222,6 +1239,13 @@ window.MONOMER_DB = [
     polymers: ["Poly(2,6-diphenyl-1,4-phenylene oxide)"],
     atoms: [{"id":1,"el":"O"},{"id":2,"el":"C"},{"id":3,"el":"C"},{"id":4,"el":"C"},{"id":5,"el":"C"},{"id":6,"el":"C"},{"id":7,"el":"C"},{"id":8,"el":"C"},{"id":9,"el":"C"},{"id":10,"el":"C"},{"id":11,"el":"C"},{"id":12,"el":"C"},{"id":13,"el":"C"},{"id":14,"el":"C"},{"id":15,"el":"C"},{"id":16,"el":"C"},{"id":17,"el":"C"},{"id":18,"el":"C"},{"id":19,"el":"C"}],
     bonds: [{"a":1,"b":2,"order":1},{"a":2,"b":3,"order":2},{"a":3,"b":4,"order":1},{"a":4,"b":5,"order":2},{"a":5,"b":6,"order":1},{"a":6,"b":7,"order":2},{"a":7,"b":8,"order":1},{"a":8,"b":9,"order":2},{"a":3,"b":10,"order":1},{"a":10,"b":11,"order":2},{"a":11,"b":12,"order":1},{"a":12,"b":13,"order":2},{"a":13,"b":14,"order":1},{"a":14,"b":15,"order":2},{"a":15,"b":16,"order":1},{"a":16,"b":17,"order":2},{"a":17,"b":18,"order":1},{"a":18,"b":19,"order":2},{"a":13,"b":2,"order":1},{"a":19,"b":14,"order":1},{"a":9,"b":4,"order":1}]
+  },
+  {
+    name: "2,7-dibromo-9-methylcarbazole", aka: [],
+    formula: "C13H9Br2N", mass: 339.03, role: "alkene", kind: "precursor",
+    polymers: ["Poly(2,7-carbazole)"],
+    atoms: [{"id":1,"el":"C"},{"id":2,"el":"N"},{"id":3,"el":"C"},{"id":4,"el":"C"},{"id":5,"el":"C"},{"id":6,"el":"Br"},{"id":7,"el":"C"},{"id":8,"el":"C"},{"id":9,"el":"C"},{"id":10,"el":"C"},{"id":11,"el":"C"},{"id":12,"el":"C"},{"id":13,"el":"C"},{"id":14,"el":"Br"},{"id":15,"el":"C"},{"id":16,"el":"C"}],
+    bonds: [{"a":1,"b":2,"order":1},{"a":2,"b":3,"order":1},{"a":3,"b":4,"order":2},{"a":4,"b":5,"order":1},{"a":5,"b":6,"order":1},{"a":5,"b":7,"order":2},{"a":7,"b":8,"order":1},{"a":8,"b":9,"order":2},{"a":9,"b":10,"order":1},{"a":10,"b":11,"order":2},{"a":11,"b":12,"order":1},{"a":12,"b":13,"order":2},{"a":13,"b":14,"order":1},{"a":13,"b":15,"order":1},{"a":15,"b":16,"order":2},{"a":16,"b":2,"order":1},{"a":9,"b":3,"order":1},{"a":16,"b":10,"order":1}]
   },
   {
     name: "3-(dimethylamino)propyl acrylate", aka: [],
@@ -1427,6 +1451,13 @@ window.MONOMER_DB = [
     polymers: ["Poly(3,5,5-trimethylhexyl acrylate)"],
     atoms: [{"id":1,"el":"C"},{"id":2,"el":"C"},{"id":3,"el":"C"},{"id":4,"el":"O"},{"id":5,"el":"O"},{"id":6,"el":"C"},{"id":7,"el":"C"},{"id":8,"el":"C"},{"id":9,"el":"C"},{"id":10,"el":"C"},{"id":11,"el":"C"},{"id":12,"el":"C"},{"id":13,"el":"C"},{"id":14,"el":"C"}],
     bonds: [{"a":1,"b":2,"order":2},{"a":2,"b":3,"order":1},{"a":3,"b":4,"order":2},{"a":3,"b":5,"order":1},{"a":5,"b":6,"order":1},{"a":6,"b":7,"order":1},{"a":7,"b":8,"order":1},{"a":8,"b":9,"order":1},{"a":9,"b":10,"order":1},{"a":10,"b":11,"order":1},{"a":8,"b":12,"order":1},{"a":10,"b":13,"order":1},{"a":10,"b":14,"order":1}]
+  },
+  {
+    name: "3,7-dimethyloctyl methacrylate", aka: [],
+    formula: "C14H26O2", mass: 226.36, role: "alkene", kind: "vinyl",
+    polymers: ["Poly(tetrahydrogeranyl methacrylate)"],
+    atoms: [{"id":1,"el":"C"},{"id":2,"el":"C"},{"id":3,"el":"C"},{"id":4,"el":"C"},{"id":5,"el":"O"},{"id":6,"el":"O"},{"id":7,"el":"C"},{"id":8,"el":"C"},{"id":9,"el":"C"},{"id":10,"el":"C"},{"id":11,"el":"C"},{"id":12,"el":"C"},{"id":13,"el":"C"},{"id":14,"el":"C"},{"id":15,"el":"C"},{"id":16,"el":"C"}],
+    bonds: [{"a":1,"b":2,"order":2},{"a":1,"b":3,"order":1},{"a":1,"b":4,"order":1},{"a":4,"b":5,"order":2},{"a":4,"b":6,"order":1},{"a":6,"b":7,"order":1},{"a":7,"b":8,"order":1},{"a":8,"b":9,"order":1},{"a":9,"b":10,"order":1},{"a":9,"b":11,"order":1},{"a":11,"b":12,"order":1},{"a":12,"b":13,"order":1},{"a":13,"b":14,"order":1},{"a":14,"b":15,"order":1},{"a":14,"b":16,"order":1}]
   },
   {
     name: "4-acetoxystyrene", aka: [],
@@ -1670,6 +1701,14 @@ window.MONOMER_DB = [
     paired: ["Poly(benzoxazole)"],
     atoms: [{"id":1,"el":"N"},{"id":2,"el":"C"},{"id":3,"el":"C"},{"id":4,"el":"C"},{"id":5,"el":"N"},{"id":6,"el":"C"},{"id":7,"el":"O"},{"id":8,"el":"C"},{"id":9,"el":"C"},{"id":10,"el":"O"}],
     bonds: [{"a":1,"b":2,"order":1},{"a":2,"b":3,"order":2},{"a":3,"b":4,"order":1},{"a":4,"b":5,"order":1},{"a":4,"b":6,"order":2},{"a":6,"b":7,"order":1},{"a":6,"b":8,"order":1},{"a":8,"b":9,"order":2},{"a":9,"b":10,"order":1},{"a":9,"b":2,"order":1}]
+  },
+  {
+    name: "4,7-dibromo-2,1,3-benzothiadiazole", aka: [],
+    formula: "C6H2Br2N2S", mass: 293.96, role: "alkene", kind: "precursor",
+    polymers: ["Poly(benzothiadiazole-alt-thiophene)"],
+    paired: ["Poly(benzothiadiazole-alt-thiophene)"],
+    atoms: [{"id":1,"el":"Br"},{"id":2,"el":"C"},{"id":3,"el":"C"},{"id":4,"el":"C"},{"id":5,"el":"C"},{"id":6,"el":"Br"},{"id":7,"el":"C"},{"id":8,"el":"N"},{"id":9,"el":"S"},{"id":10,"el":"N"},{"id":11,"el":"C"}],
+    bonds: [{"a":1,"b":2,"order":1},{"a":2,"b":3,"order":2},{"a":3,"b":4,"order":1},{"a":4,"b":5,"order":2},{"a":5,"b":6,"order":1},{"a":5,"b":7,"order":1},{"a":7,"b":8,"order":2},{"a":8,"b":9,"order":1},{"a":9,"b":10,"order":1},{"a":10,"b":11,"order":2},{"a":11,"b":2,"order":1},{"a":11,"b":7,"order":1}]
   },
   {
     name: "6-methylmorpholine-2,5-dione", aka: [],
@@ -2764,13 +2803,6 @@ window.MONOMER_DB = [
     bonds: [{"a":1,"b":2,"order":2},{"a":2,"b":3,"order":1},{"a":3,"b":4,"order":2},{"a":3,"b":5,"order":1},{"a":5,"b":6,"order":1},{"a":6,"b":7,"order":1},{"a":7,"b":8,"order":1},{"a":8,"b":9,"order":1},{"a":9,"b":10,"order":1},{"a":10,"b":5,"order":1}]
   },
   {
-    name: "N-alkyl-2,7-dibromocarbazole", aka: [],
-    formula: "C13H11N", mass: 181.24, role: "alkene", kind: "coupling",
-    polymers: ["Poly(2,7-carbazole)"],
-    atoms: [{"id":2,"el":"C"},{"id":3,"el":"C"},{"id":4,"el":"C"},{"id":5,"el":"C"},{"id":6,"el":"C"},{"id":7,"el":"C"},{"id":8,"el":"C"},{"id":9,"el":"C"},{"id":10,"el":"C"},{"id":11,"el":"C"},{"id":12,"el":"C"},{"id":13,"el":"C"},{"id":14,"el":"N"},{"id":15,"el":"C"}],
-    bonds: [{"a":2,"b":3,"order":2},{"a":3,"b":4,"order":1},{"a":4,"b":5,"order":2},{"a":5,"b":6,"order":1},{"a":6,"b":7,"order":2},{"a":2,"b":7,"order":1},{"a":5,"b":8,"order":1},{"a":8,"b":9,"order":2},{"a":9,"b":10,"order":1},{"a":10,"b":11,"order":2},{"a":11,"b":12,"order":1},{"a":12,"b":13,"order":2},{"a":8,"b":13,"order":1},{"a":13,"b":14,"order":1},{"a":4,"b":14,"order":1},{"a":14,"b":15,"order":1}]
-  },
-  {
     name: "N-benzylacrylamide", aka: [],
     formula: "C10H11NO", mass: 161.2, role: "alkene", kind: "vinyl",
     polymers: ["Poly(N-benzylacrylamide)"],
@@ -3136,34 +3168,6 @@ window.MONOMER_DB = [
     bonds: [{"a":1,"b":2,"order":2},{"a":2,"b":3,"order":1},{"a":3,"b":4,"order":1},{"a":4,"b":5,"order":1},{"a":5,"b":6,"order":1},{"a":6,"b":7,"order":1},{"a":7,"b":3,"order":1},{"a":1,"b":5,"order":1}]
   },
   {
-    name: null, aka: [],
-    formula: "C14H26O2", mass: 226.36, role: "alkene", kind: "vinyl",
-    polymers: ["Poly(tetrahydrogeranyl methacrylate)"],
-    atoms: [{"id":1,"el":"C"},{"id":2,"el":"C"},{"id":3,"el":"C"},{"id":4,"el":"C"},{"id":5,"el":"O"},{"id":6,"el":"O"},{"id":7,"el":"C"},{"id":8,"el":"C"},{"id":9,"el":"C"},{"id":10,"el":"C"},{"id":11,"el":"C"},{"id":12,"el":"C"},{"id":13,"el":"C"},{"id":14,"el":"C"},{"id":15,"el":"C"},{"id":16,"el":"C"}],
-    bonds: [{"a":1,"b":2,"order":2},{"a":1,"b":3,"order":1},{"a":1,"b":4,"order":1},{"a":4,"b":5,"order":2},{"a":4,"b":6,"order":1},{"a":6,"b":7,"order":1},{"a":7,"b":8,"order":1},{"a":8,"b":9,"order":1},{"a":9,"b":10,"order":1},{"a":9,"b":11,"order":1},{"a":11,"b":12,"order":1},{"a":12,"b":13,"order":1},{"a":13,"b":14,"order":1},{"a":14,"b":15,"order":1},{"a":14,"b":16,"order":1}]
-  },
-  {
-    name: null, aka: [],
-    formula: "C22H26", mass: 290.45, role: "alkene", kind: "ring",
-    polymers: ["Polypentenamer bottlebrush"],
-    atoms: [{"id":2,"el":"C"},{"id":3,"el":"C"},{"id":4,"el":"C"},{"id":5,"el":"C"},{"id":6,"el":"C"},{"id":8,"el":"C"},{"id":9,"el":"C"},{"id":10,"el":"C"},{"id":11,"el":"C"},{"id":12,"el":"C"},{"id":13,"el":"C"},{"id":14,"el":"C"},{"id":15,"el":"C"},{"id":16,"el":"C"},{"id":17,"el":"C"},{"id":18,"el":"C"},{"id":19,"el":"C"},{"id":20,"el":"C"},{"id":21,"el":"C"},{"id":22,"el":"C"},{"id":23,"el":"C"},{"id":24,"el":"C"}],
-    bonds: [{"a":2,"b":3,"order":1},{"a":3,"b":4,"order":2},{"a":4,"b":5,"order":1},{"a":5,"b":6,"order":1},{"a":6,"b":8,"order":1},{"a":8,"b":9,"order":1},{"a":9,"b":10,"order":1},{"a":10,"b":11,"order":2},{"a":11,"b":12,"order":1},{"a":12,"b":13,"order":2},{"a":13,"b":14,"order":1},{"a":14,"b":15,"order":2},{"a":10,"b":15,"order":1},{"a":9,"b":16,"order":1},{"a":16,"b":17,"order":1},{"a":17,"b":18,"order":1},{"a":18,"b":19,"order":2},{"a":19,"b":20,"order":1},{"a":20,"b":21,"order":2},{"a":21,"b":22,"order":1},{"a":22,"b":23,"order":2},{"a":18,"b":23,"order":1},{"a":17,"b":24,"order":1},{"a":2,"b":6,"order":1}]
-  },
-  {
-    name: null, aka: [],
-    formula: "C10H6N2S2", mass: 218.29, role: "alkene", kind: "coupling",
-    polymers: ["Poly(benzothiadiazole-alt-thiophene)"],
-    atoms: [{"id":2,"el":"C"},{"id":3,"el":"C"},{"id":4,"el":"C"},{"id":5,"el":"C"},{"id":6,"el":"S"},{"id":7,"el":"C"},{"id":8,"el":"C"},{"id":9,"el":"C"},{"id":10,"el":"C"},{"id":11,"el":"N"},{"id":12,"el":"N"},{"id":13,"el":"S"},{"id":14,"el":"C"},{"id":15,"el":"C"}],
-    bonds: [{"a":2,"b":3,"order":2},{"a":3,"b":4,"order":1},{"a":4,"b":5,"order":2},{"a":5,"b":6,"order":1},{"a":2,"b":6,"order":1},{"a":5,"b":7,"order":1},{"a":7,"b":8,"order":2},{"a":8,"b":9,"order":1},{"a":9,"b":10,"order":2},{"a":10,"b":11,"order":1},{"a":11,"b":12,"order":2},{"a":12,"b":13,"order":1},{"a":13,"b":14,"order":1},{"a":10,"b":14,"order":1},{"a":14,"b":15,"order":2},{"a":7,"b":15,"order":1}]
-  },
-  {
-    name: null, aka: [],
-    formula: "C16H12", mass: 204.27, role: "alkyne", kind: "coupling",
-    polymers: ["Poly(phenylene ethynylene vinylene)"],
-    atoms: [{"id":2,"el":"C"},{"id":3,"el":"C"},{"id":4,"el":"C"},{"id":5,"el":"C"},{"id":6,"el":"C"},{"id":7,"el":"C"},{"id":8,"el":"C"},{"id":9,"el":"C"},{"id":10,"el":"C"},{"id":11,"el":"C"},{"id":12,"el":"C"},{"id":13,"el":"C"},{"id":14,"el":"C"},{"id":15,"el":"C"},{"id":16,"el":"C"},{"id":17,"el":"C"}],
-    bonds: [{"a":2,"b":3,"order":2},{"a":3,"b":4,"order":1},{"a":4,"b":5,"order":2},{"a":5,"b":6,"order":1},{"a":6,"b":7,"order":2},{"a":2,"b":7,"order":1},{"a":5,"b":8,"order":1},{"a":8,"b":9,"order":3},{"a":9,"b":10,"order":1},{"a":10,"b":11,"order":2},{"a":11,"b":12,"order":1},{"a":12,"b":13,"order":2},{"a":13,"b":14,"order":1},{"a":14,"b":15,"order":2},{"a":10,"b":15,"order":1},{"a":13,"b":16,"order":1},{"a":16,"b":17,"order":2}]
-  },
-  {
     name: "o-tolyl methacrylate", aka: [],
     formula: "C11H12O2", mass: 176.21, role: "alkene", kind: "vinyl",
     polymers: ["Poly(o-tolyl methacrylate)"],
@@ -3321,6 +3325,13 @@ window.MONOMER_DB = [
     polymers: ["Poly(phenyl methacrylate)"],
     atoms: [{"id":2,"el":"C"},{"id":3,"el":"C"},{"id":4,"el":"C"},{"id":6,"el":"C"},{"id":7,"el":"O"},{"id":8,"el":"O"},{"id":9,"el":"C"},{"id":10,"el":"C"},{"id":11,"el":"C"},{"id":12,"el":"C"},{"id":13,"el":"C"},{"id":14,"el":"C"}],
     bonds: [{"a":2,"b":3,"order":2},{"a":3,"b":4,"order":1},{"a":3,"b":6,"order":1},{"a":6,"b":7,"order":2},{"a":6,"b":8,"order":1},{"a":8,"b":9,"order":1},{"a":9,"b":10,"order":2},{"a":10,"b":11,"order":1},{"a":11,"b":12,"order":2},{"a":12,"b":13,"order":1},{"a":13,"b":14,"order":2},{"a":9,"b":14,"order":1}]
+  },
+  {
+    name: "phenylacetylene", aka: [],
+    formula: "C8H6", mass: 102.14, role: "alkyne", kind: "alkyne",
+    polymers: ["Poly(phenylacetylene)"],
+    atoms: [{"id":2,"el":"C"},{"id":3,"el":"C"},{"id":5,"el":"C"},{"id":6,"el":"C"},{"id":7,"el":"C"},{"id":8,"el":"C"},{"id":9,"el":"C"},{"id":10,"el":"C"}],
+    bonds: [{"a":2,"b":3,"order":3},{"a":3,"b":5,"order":1},{"a":5,"b":6,"order":2},{"a":6,"b":7,"order":1},{"a":7,"b":8,"order":2},{"a":8,"b":9,"order":1},{"a":9,"b":10,"order":2},{"a":5,"b":10,"order":1}]
   },
   {
     name: "phosgene", aka: [],

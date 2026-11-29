@@ -375,6 +375,13 @@ const PRECURSORS = [
   ["trichlorophenylsilane", "Cl[Si](Cl)(Cl)c1ccccc1", ["Poly(phenylsilsesquioxane)"]],
   ["methyltriethoxysilane", "CCO[Si](C)(OCC)OCC", ["Poly(methylethoxysiloxane)"]],
   ["benzene", "c1ccccc1", ["Poly(p-phenylene)"]],
+  ["3,7-dimethyloctyl methacrylate", "CC(C)CCCC(C)CCOC(=O)C(C)=C", ["Poly(tetrahydrogeranyl methacrylate)"]],
+  ["1,4-diethynylbenzene", "C#Cc1ccc(cc1)C#C", ["Poly(phenylene ethynylene)"]],
+  ["1,4-diiodobenzene", "Ic1ccc(I)cc1", ["Poly(phenylene ethynylene)"]],
+  ["4,7-dibromo-2,1,3-benzothiadiazole", "Brc1ccc(Br)c2nsnc12", ["Poly(benzothiadiazole-alt-thiophene)"]],
+  ["2,5-bis(trimethylstannyl)thiophene", "C[Sn](C)(C)c1ccc(s1)[Sn](C)(C)C", ["Poly(benzothiadiazole-alt-thiophene)"]],
+  // The library draws the N-alkyl group as methyl.
+  ["2,7-dibromo-9-methylcarbazole", "Cn1c2cc(Br)ccc2c2ccc(Br)cc21", ["Poly(2,7-carbazole)"]],
   ["1,2-dichloroethane", "ClCCCl", ["Poly(ethylene disulfide)"]],
   ["bis(2-chloroethyl) formal", "ClCCOCOCCCl", ["Polysulfide rubber"]],
   ["L-leucine N-carboxyanhydride", "CC(C)CC1NC(=O)OC1=O", ["Poly(L-leucine)"]],
@@ -392,7 +399,7 @@ const PRECURSORS = [
   ["perfluoropropyl vinyl ether", "FC(F)=C(F)OC(F)(F)C(F)(F)C(F)(F)F", ["Perfluoroalkoxy alkane"]],
   ["propylene", "CC=C", ["Poly(tetrafluoroethylene-alt-propylene)"]]
 ];
-const Z = { 5: "B", 6: "C", 7: "N", 8: "O", 9: "F", 14: "Si", 15: "P", 16: "S", 17: "Cl", 35: "Br", 53: "I" };
+const Z = { 5: "B", 6: "C", 7: "N", 8: "O", 9: "F", 14: "Si", 15: "P", 16: "S", 17: "Cl", 35: "Br", 50: "Sn", 53: "I" };
 
 function addPrecursors(list, R) {
   const monomerOf = new Map(loadDb().filter(Boolean).map(p => [p.name, p.monomer || ""]));
