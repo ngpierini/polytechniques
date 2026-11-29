@@ -788,6 +788,7 @@
     // draw() and by image export, which reuses this exact code against a
     // swapped-in offscreen or SVG-recording context so the exported file
     // always matches what's on screen pixel-for-pixel (line for line).
+    var hideStars = false;   // set only while the reaction scheme draws its bracketed unit
     function drawStructure(textColor, bgColor) {
       // Decided once per draw, not per atom.
       var darkBg = bgIsDark(bgColor);
@@ -801,6 +802,7 @@
         drawBond(a1, a2, b, textColor);
       });
       atoms.forEach(function (a) {
+        if (hideStars && a.el === '*') return;
         var hasLabel = a.el !== 'C';
         var labelRight = 6;
         if (hasLabel) {
@@ -6510,7 +6512,9 @@
           atoms = right.atoms; bonds = right.bonds;
           var unitBracket = repeatUnitBracket();
           brackets = unitBracket ? [unitBracket] : [];
-          drawStructure(textColor, bgColor);
+          // With the bracket drawn, a "*" beyond each bar says the same thing twice.
+          hideStars = !!unitBracket;
+          try { drawStructure(textColor, bgColor); } finally { hideStars = false; }
           brackets = [];
           plusPositions(left).forEach(function (p) {
             pctx.save();
@@ -6580,8 +6584,8 @@
               ? 'Both structures on the left are derived from the one on the right, by closing the repeat unit into a ring and cutting the linkages that formed when it polymerised, then checked by putting the polymer back together from them.'
               : 'The structure on the left is derived from the one on the right and checked by rebuilding the polymer from it.') +
             extra +
-            (cond ? '' : ' <strong>No conditions are recorded for this polymer.</strong> Only a handful of entries carry a sourced procedure; the arrow names the mechanism and nothing more for the rest. ') +
-            '<a href="mechanisms.html">Mechanisms</a> covers how these polymerisations are actually run.' + condHtml;
+            (cond ? '' : ' <strong>No conditions are recorded for this polymer.</strong> Only a handful of entries carry a sourced procedure; the arrow names the mechanism and nothing more for the rest.') +
+            ' <a href="mechanisms.html">Mechanisms</a> covers how these polymerisations are actually run.' + condHtml;
         }
       }).catch(function () { if (note) note.textContent = ''; });
     }
