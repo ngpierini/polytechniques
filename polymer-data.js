@@ -5269,7 +5269,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Cyanophycin", aka: ["multi-L-arginyl-poly(L-aspartic acid)", "CGP", "cyanophycin granule polypeptide"],
-    noScheme: "made by polymerising an N-carboxyanhydride, which expels carbon dioxide as it opens, so the repeat unit is a whole CO2 lighter than the monomer and closing it would draw an alpha-lactam that was never in the flask",
+    noScheme: "made by one enzyme, cyanophycin synthetase, which adds aspartate to the backbone and then arginine to each aspartate side chain, both by ATP-driven condensation; nothing is ring-opened, so closing this repeat unit would draw a cyclic monomer that never exists",
     monomer: "L-aspartic acid + L-arginine", cls: "Ring-opening (polyamide)", cas: null,
     tags: ["biopolymer", "water-soluble", "specialty"],
     verified: false,
@@ -5807,10 +5807,9 @@ window.POLYMER_DB = [
     note: "Glycerol has three hydroxyls but an enzyme will only use the two primary ones, so a lipase-catalysed polymerisation gives a linear polyester with a free secondary alcohol on every repeat unit. Chemical catalysis would give a crosslinked mess. That pendant hydroxyl is then the attachment point for drugs, and the selectivity is entirely the enzyme's doing."
   },
   {
-    noScheme: "the repeat unit here does not correspond to morpholine-2,5-dione atom for atom, so a derived monomer would contradict the named one",
     name: "Poly(depsipeptide)", aka: ["polydepsipeptide", "poly(ester amide) alpha", "PDP"],
     queryTerms: ["depsipeptide poly(ester amide) morpholine-2,5-dione"],
-    monomer: "morpholine-2,5-dione", cls: "Ring-opening (polyamide)", cas: null,
+    monomer: "6-methylmorpholine-2,5-dione", cls: "Ring-opening (polyamide)", cas: null,
     tags: ["biodegradable", "biopolymer", "biomedical", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "O" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "O" }, { id: 7, el: "N" }, { id: 8, el: "C" }, { id: 9, el: "C" }, { id: 10, el: "O" }, { id: "S1", el: "*" }],
