@@ -4854,10 +4854,35 @@
       });
     }
 
+    // BigSMILES -> PSMILES for the two forms that are one repeat unit: a single
+    // unit, {[][$]CC([$])c1ccccc1[]}, and a step-growth A-B pair whose ends
+    // pair <-to-> ({[][<]OCCO[<],[>]C(=O)c1ccc(cc1)C(=O)[>][]} is PET). End
+    // groups outside the braces are dropped. Returns null for plain SMILES.
+    function bigSmilesToPSmiles(text) {
+      var m = /\{\[[^\]]*\]([\s\S]*?)\[[^\]]*\]\}/.exec(text);
+      if (!m) return null;
+      var DESC = /\[[$<>]\d*\]/g, units = m[1].split(';')[0].split(',').map(function (u) { return u.trim(); });
+      var count = function (u) { return (u.match(DESC) || []).length; };
+      if (units.length === 1 && count(units[0]) === 2) return { smiles: units[0].replace(DESC, '[*]') };
+      var ends = /^\[([$<>])\d*\]([\s\S]*)\[([$<>])\d*\]$/;   // with count() === 2, nothing in between
+      var a = units.length === 2 && ends.exec(units[0]), b = units.length === 2 && ends.exec(units[1]);
+      var pairs = function (x, y) { return (x === '<' && y === '>') || (x === '>' && y === '<'); };
+      if (a && b && count(units[0]) === 2 && count(units[1]) === 2) {
+        if (pairs(a[3], b[1])) return { smiles: '[*]' + a[2] + b[2] + '[*]' };
+        if (pairs(b[3], a[1])) return { smiles: '[*]' + b[2] + a[2] + '[*]' };
+      }
+      return { error: units.length > 1
+        ? 'That BigSMILES has ' + units.length + ' repeat units that are not one alternating A-B pair (a random or block copolymer, perhaps). Search each unit on its own, or draw them as blocks with the Bracket tool.'
+        : 'That BigSMILES could not be read as one repeat unit: it needs exactly two bonding descriptors such as [$] or [<] and [>].' };
+    }
+
     function importSmiles() {
       var input = document.getElementById('mol-smiles-input');
       var text = input && input.value.trim();
       if (!text) { smilesNote('Paste a SMILES string first, e.g. CC(c1ccccc1) for a polystyrene backbone.'); return; }
+      var big = bigSmilesToPSmiles(text);
+      if (big && big.error) { smilesNote(big.error); return; }
+      if (big) text = big.smiles;
       smilesNote(rdkitPromise ? 'Reading structure…' : 'Loading the chemistry engine (about 7 MB, one time; it stays cached)…');
       ensureRDKit().then(function (RDKit) {
         var mol = null;
