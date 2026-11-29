@@ -157,10 +157,12 @@ function run(R) {
     ["{[][$]CC([$])c1ccccc1[]}", "Polystyrene"],
     ["{[][<]OCCO[<],[>]C(=O)c1ccc(cc1)C(=O)[>][]}", "Poly(ethylene terephthalate)"],
     ["C{[$][$]CC[$][$]}C", "Polyethylene"],
-    ["{[][$]CC[$],[$]CC(C)[$][]}", null]   // a random copolymer: refused, not guessed
+    ["{[][$]CC[$],[$]CC(C)[$][]}", 2],     // a copolymer: handed back as its two units
+    ["{[][$]CC([$])C[$][]}", null]         // three descriptors, a branch point: refused
   ];
   for (const [big, name] of BIG) {
     const r = ctx.bigSmilesToPSmiles(big);
+    if (typeof name === "number") { if (!r || !r.units || r.units.length !== name) errors.push(big + ": should give " + name + " units"); continue; }
     if (!name) { if (!r || !r.error) errors.push(big + ": should be refused"); continue; }
     if (!r || !r.smiles) { errors.push(big + ": not converted (" + (r && r.error) + ")"); continue; }
     const g = toGraph(R, r.smiles.replace(/\[\*\]/g, "*"));
