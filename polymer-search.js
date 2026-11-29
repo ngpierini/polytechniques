@@ -6412,47 +6412,37 @@
       catch (e) { return null; }
     }
 
-    var monomerIdx = null;
-    function monomerIndex() {
-      if (monomerIdx) return monomerIdx;
-      monomerIdx = {};
-      (window.POLYMER_DB || []).forEach(function (p) {
-        if (!Array.isArray(p.atoms) || !p.atoms.length || p.noScheme) return;
-        var m = PG.deriveMonomer(p.atoms, p.bonds, p.cls);
-        if (!m) return;
-        var parts = (m.parts && m.parts.length) ? m.parts : [{ atoms: m.atoms, bonds: m.bonds }];
-        parts.forEach(function (part) {
-          var h = wlHash(part.atoms, part.bonds);
-          (monomerIdx[h] || (monomerIdx[h] = [])).push({ p: p, m: m, ofPair: parts.length > 1 });
-        });
-      });
-      return monomerIdx;
-    }
     // 78 silicones are made by ring-opening a cyclosiloxane, and decline a
     // scheme because one unit closed on itself is a two-membered ring that
-    // never existed. That left D3 and D4 themselves unrecognised. Index the
+    // never existed. That left D3 and D4 themselves unrecognised. Match the
     // real rings instead: three to six -[SiR2-O]- units closed into one (D3 is
     // the anionic living-ROP monomer, D4 the industrial one, D5/D6 also sold).
-    var cyclosiloxaneIdx = null;
-    function cyclosiloxaneIndex() {
-      if (cyclosiloxaneIdx) return cyclosiloxaneIdx;
-      cyclosiloxaneIdx = {};
-      (window.POLYMER_DB || []).forEach(function (p) {
-        if (p.cls !== 'Ring-opening (silicone)' || !Array.isArray(p.atoms) || !p.atoms.length) return;
-        var ends = ringEnds(p.atoms, p.bonds), byId = {};
-        if (!ends) return;
-        p.atoms.forEach(function (a) { byId[a.id] = a; });
-        var els = [byId[ends[0].at].el, byId[ends[1].at].el].sort().join('');
-        var linked = p.bonds.some(function (b) {
-          return (b.a === ends[0].at && b.b === ends[1].at) || (b.a === ends[1].at && b.b === ends[0].at);
-        });
-        if (els !== 'OSi' || !linked) return;
-        [3, 4, 5, 6].forEach(function (n) {
+    // Rings are built only for the silicon count drawn, and cached by it:
+    // building all four sizes for every silicone cost ~350 ms on first search.
+    var cyclosiloxaneIdx = {};
+    function cyclosiloxaneFor(al, bl) {
+      var si = al.filter(function (a) { return a.el === 'Si'; }).length;
+      if (si < 3) return null;
+      var idx = cyclosiloxaneIdx[si];
+      if (!idx) {
+        idx = cyclosiloxaneIdx[si] = {};
+        (window.POLYMER_DB || []).forEach(function (p) {
+          if (p.cls !== 'Ring-opening (silicone)' || !Array.isArray(p.atoms) || !p.atoms.length) return;
+          var perUnit = p.atoms.filter(function (a) { return a.el === 'Si'; }).length, n = si / perUnit;
+          if (!perUnit || n !== Math.floor(n) || n < 3 || n > 6) return;
+          var ends = ringEnds(p.atoms, p.bonds), byId = {};
+          if (!ends) return;
+          p.atoms.forEach(function (a) { byId[a.id] = a; });
+          var els = [byId[ends[0].at].el, byId[ends[1].at].el].sort().join('');
+          var linked = p.bonds.some(function (b) {
+            return (b.a === ends[0].at && b.b === ends[1].at) || (b.a === ends[1].at && b.b === ends[0].at);
+          });
+          if (els !== 'OSi' || !linked) return;
           var r = ringOf(p.atoms, p.bonds, n), h = PG.aromaticBlindHash(r.atoms, r.bonds);
-          (cyclosiloxaneIdx[h] || (cyclosiloxaneIdx[h] = { n: n, polymers: [] })).polymers.push(p);
+          (idx[h] || (idx[h] = { n: n, polymers: [] })).polymers.push(p);
         });
-      });
-      return cyclosiloxaneIdx;
+      }
+      try { return idx[PG.aromaticBlindHash(al, bl)] || null; } catch (e) { return null; }
     }
 
     // Step-growth diacids are drawn as the acid chloride (the nylon rope trick)
@@ -6484,34 +6474,32 @@
         bonds: bl.filter(function (b) { return !drop[b.a] && !drop[b.b]; })
       };
     }
-    // Look a drawn molecule up in the monomer index, as drawn and then as the
+    // Look a drawn molecule up in the monomer library, as drawn and then as the
     // diacid it may stand in for. Returns { hits, atoms, bonds, via }.
     function monomerHits(al, bl) {
-      var plain = function (l) { return l.map(function (b) { return { a: b.a, b: b.b, order: b.order }; }); };
-      var hits = withRecordHits(monomerIndex()[wlHash(al, plain(bl))], al, bl);
+      var hits = withRecordHits(al, bl);
       if (hits.length) return { hits: hits, atoms: al, bonds: bl, via: '' };
       var acid = asDiacid(al, bl);
-      hits = acid ? withRecordHits(monomerIndex()[wlHash(acid.atoms, plain(acid.bonds))], acid.atoms, acid.bonds) : [];
+      hits = acid ? withRecordHits(acid.atoms, acid.bonds) : [];
       return hits.length ? { hits: hits, atoms: acid.atoms, bonds: acid.bonds, via: acid.kind } : null;
     }
-    // monomer-data.js also lists the real monomers of polymers whose repeat
-    // unit cannot be reversed (an oxazoline, an NCA, maleic anhydride, an SNAr
-    // dihalide), and Kekule variants the index above hashes apart. Add those.
+    // monomer-data.js holds every monomer derived from a repeat unit (worked
+    // out at build time, so the page no longer re-derives ~900 of them on the
+    // first search) plus the real monomers of polymers whose repeat unit cannot
+    // be reversed. `paired` marks the polymers it makes only with a partner.
+    // Hits made alone come first (polyethylene and its grades before ETFE),
+    // each group in library order.
     var polymerByName = null;
-    function withRecordHits(hits, al, bl) {
-      hits = (hits || []).slice();
+    function withRecordHits(al, bl) {
       var rec = monomerRecordFor(al, bl);
-      if (!rec || !rec.polymers) return hits;
+      if (!rec || !rec.polymers) return [];
       if (!polymerByName) {
         polymerByName = {};
-        (window.POLYMER_DB || []).forEach(function (p) { if (p && p.name) polymerByName[p.name] = p; });
+        (window.POLYMER_DB || []).forEach(function (p, i) { if (p && p.name) polymerByName[p.name] = { p: p, i: i }; });
       }
-      rec.polymers.forEach(function (n) {
-        var p = polymerByName[n];
-        if (!p || hits.some(function (x) { return x.p === p; })) return;
-        hits.push({ p: p, m: { kind: rec.kind }, ofPair: /\+/.test(p.monomer || '') });
-      });
-      return hits;
+      return rec.polymers.filter(function (n) { return polymerByName[n]; }).map(function (n) {
+        return { p: polymerByName[n].p, i: polymerByName[n].i, m: { kind: rec.kind }, ofPair: (rec.paired || []).indexOf(n) >= 0 };
+      }).sort(function (a, b) { return (a.ofPair - b.ofPair) || (a.i - b.i); });
     }
     function monomerLabel(r) {
       if (r.label) return r.label;
@@ -6525,7 +6513,7 @@
     function partHits(al, bl) {
       var r = monomerHits(al, bl);
       if (r) return r;
-      var cyc = cyclosiloxaneIndex()[PG.aromaticBlindHash(al, bl)];
+      var cyc = cyclosiloxaneFor(al, bl);
       return cyc ? {
         hits: cyc.polymers.map(function (p) { return { p: p, m: { kind: 'ring' }, ofPair: false }; }),
         atoms: al, bonds: bl, via: '', label: 'a cyclo' + RING_SIZE[cyc.n - 3] + 'siloxane'
@@ -6598,7 +6586,7 @@
       var hits = found && found.hits;
       if (!hits) {
         if (searchAsMonomerPair(ex, statusEl)) return true;
-        var cyc = cyclosiloxaneIndex()[PG.aromaticBlindHash(ex.atoms, ex.bonds)];
+        var cyc = cyclosiloxaneFor(ex.atoms, ex.bonds);
         if (!cyc) return false;
         statusEl.textContent = 'That is a cyclo' + RING_SIZE[cyc.n - 3] + 'siloxane, a ring of ' + cyc.n +
           ' Si–O units. Ring-opening polymerisation gives ' +
