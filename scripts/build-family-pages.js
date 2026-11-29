@@ -322,7 +322,7 @@ function entryHtml(e) {
 
   let h = '    <div class="fam-entry" id="' + anchorFor(e.name) + '">\n';
   h += "      <h4>" + esc(e.name) + "</h4>\n";
-  if (meta.length) h += '      <p class="fam-meta">' + meta.join(" &middot; ") + "</p>\n";
+  if (meta.length) h += '      <p class="fam-meta"><span>' + meta.join("</span> <span>") + "</span></p>\n";
   if (e.note) h += "      <p>" + escNote(e.note) + "</p>\n";
   h += "    </div>\n";
   return h;
@@ -376,7 +376,7 @@ function pageHtml(fam, entries) {
   h += '<meta name="theme-color" content="#f5f6f8" media="(prefers-color-scheme: light)">\n';
   h += '<meta name="theme-color" content="#16151a" media="(prefers-color-scheme: dark)">\n';
   h += '<link rel="apple-touch-icon" href="apple-touch-icon.png">\n';
-  h += '<link rel="stylesheet" href="style.css?v=134">\n';
+  h += '<link rel="stylesheet" href="style.css?v=141">\n';
   h += '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9553775926809206" crossorigin="anonymous"><\/script>\n';
   h += "</head>\n<body>\n\n";
 
@@ -488,7 +488,7 @@ function hubHtml(groups) {
   h += '<meta name="theme-color" content="#f5f6f8" media="(prefers-color-scheme: light)">\n';
   h += '<meta name="theme-color" content="#16151a" media="(prefers-color-scheme: dark)">\n';
   h += '<link rel="apple-touch-icon" href="apple-touch-icon.png">\n';
-  h += '<link rel="stylesheet" href="style.css?v=134">\n';
+  h += '<link rel="stylesheet" href="style.css?v=141">\n';
   h += '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9553775926809206" crossorigin="anonymous"><\/script>\n';
   h += "</head>\n<body>\n\n";
 
@@ -522,7 +522,7 @@ function hubHtml(groups) {
   h += '    <p class="guide-note">How well does it work? Take each structure&rsquo;s eight nearest neighbours on the map and ask how often they come from the same family: <strong>45&nbsp;%</strong>, against <strong>13&nbsp;%</strong> if the points were scattered at random &ndash; a 3.4&times; lift. In the full thirty-dimensional descriptor space that figure is 54&nbsp;%, so flattening it to a picture costs about a fifth of the structure it found. That gap is the honest limit of any two-dimensional map, and it is why this one is for browsing rather than for drawing conclusions from a distance.</p>\n';
   h += '    <p class="guide-note">The families overlap, and that is chemistry rather than a failure of the method: an acrylate and a methacrylate differ by one methyl group, a polyester and a polyamide by a single atom in the linkage. Where the map does separate them cleanly, it is telling you the backbones really are different.</p>\n';
   h += '  </div>\n\n';
-  h += '  <div class="card">\n    <h3>Families</h3>\n';
+  h += '  <div class="card">\n    <h3>Families</h3>\n    <div class="fam-grid">\n';
   groups.forEach(g => {
     h += '    <div class="fam-entry">\n';
     h += '      <h4><a href="' + g.fam.slug + '.html">' + esc(g.fam.title) + "</a></h4>\n";
@@ -530,7 +530,7 @@ function hubHtml(groups) {
     h += "      <p>" + g.fam.lede + ".</p>\n";
     h += "    </div>\n";
   });
-  h += "  </div>\n\n";
+  h += "    </div>\n  </div>\n\n";
 
   h += '  <div class="card">\n    <h3>Related</h3>\n    <ul>\n';
   h += '      <li><a href="polymer-search.html">Structure search</a> &ndash; draw a repeat unit and identify it against this library</li>\n';

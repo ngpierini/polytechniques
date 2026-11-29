@@ -3540,25 +3540,40 @@ tr.sg-current { background: color-mix(in srgb, var(--primary) 12%, transparent);
    does not scroll at that width - the padding absorbs it - but the name still
    ran past the edge. Names containing a hyphen already wrapped, because CSS
    breaks after a hyphen, which is why only the hyphen-free ones showed. */
-.fam-entry h4 {
-  margin: 0 0 3px;
-  font-size: var(--fs-md);
+/* #guide-qualified: the generic "#guide .card h4" rule outranks a bare class
+   and had been shrinking every name below its own note text. The name takes the
+   heading serif, so a page of entries reads like a reference book. */
+#guide .fam-entry h4 {
+  margin: 0 0 4px;
+  font-family: "Iowan Old Style", "Palatino Linotype", Cambria, Charter, Georgia, serif;
+  font-size: 1.12rem;
   font-weight: 600;
+  line-height: 1.25;
   color: var(--text);
   overflow-wrap: break-word;
 }
+/* The letter cards: one large serif initial, the only bold thing on the page. */
+#guide .card[id^="letter-"] > h3 { font-size: 2rem; line-height: 1; margin-bottom: 14px; color: var(--text-dim); }
 /* Curated notes carry chemical names, and some of them are one long token
    with no spaces - "acrylate/methacrylate/acrylamide/methacrylamide" is 47
    characters and CSS does not break at a slash. That one scrolled
    methacrylate-polymers.html sideways by 21px on a phone. .fam-meta below
    already sets this; the note paragraph was the one that did not. */
-.fam-entry p { margin: 0 0 6px; font-size: var(--fs-base); overflow-wrap: break-word; }
+.fam-entry p { margin: 0 0 6px; max-width: 75ch; font-size: var(--fs-base); overflow-wrap: break-word; }
 .fam-entry p:last-child { margin-bottom: 0; }
 .fam-meta {
   color: var(--text-dim);
   font-size: var(--fs-xs) !important;
   overflow-wrap: break-word;
 }
+/* The hub's list of families: two columns where there is room, so eleven short
+   entries fill the card instead of a narrow strip down its left side. */
+.fam-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr)); column-gap: 40px; }
+.fam-grid .fam-entry,
+.fam-grid .fam-entry:first-of-type,
+.fam-grid .fam-entry:last-child { padding: 14px 0; border-bottom: none; border-top: 1px solid var(--border); }
+/* Each fact its own span, spaced apart rather than strung on middle dots. */
+#guide .fam-meta { display: flex; flex-wrap: wrap; column-gap: 1.4em; row-gap: 2px; margin-bottom: 8px; }
 /* The A-Z jump strip. A family can run to two hundred entries, so landing
    part-way down the page matters more here than on any other page. */
 .fam-index { margin: 10px 0 0; display: flex; flex-wrap: wrap; gap: 6px; }
