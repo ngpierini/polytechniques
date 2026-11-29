@@ -5306,11 +5306,16 @@
       smilesNote(rdkitPromise ? '' : 'Loading the chemistry engine (about 7 MB, one time)…');
       ensureRDKit().then(function (RDKit) {
         var out = null;
-        if (kind === 'psmiles') {
+        if (kind === 'psmiles' || kind === 'bigsmiles') {
           out = canonicalPSmiles(RDKit, atoms, bonds);
+          // One repeat unit is one stochastic object; [<] ... [>] pairs each
+          // unit's tail with the next one's head, the order PSMILES implies.
+          var star = 0;
+          if (out && kind === 'bigsmiles') out = '{[]' + out.replace(/\[\*\]/g, function () { return star++ ? '[>]' : '[<]'; }) + '[]}';
           if (!out) {
-            smilesNote('PSMILES needs a repeat unit: bracket the unit so it has exactly two open ' +
-                       'chain ends. A whole molecule with no attachment points has no PSMILES form.');
+            var fmt = kind === 'bigsmiles' ? 'BigSMILES' : 'PSMILES';
+            smilesNote(fmt + ' needs a repeat unit: bracket the unit so it has exactly two open ' +
+                       'chain ends. A whole molecule with no attachment points has no ' + fmt + ' form.');
             return;
           }
         } else {
@@ -5383,6 +5388,8 @@
       if (copySmi) copySmi.addEventListener('click', function () { copyCanvasAs('smiles', copySmi); });
       if (copyInchi) copyInchi.addEventListener('click', function () { copyCanvasAs('inchi', copyInchi); });
       if (copyPs) copyPs.addEventListener('click', function () { copyCanvasAs('psmiles', copyPs); });
+      var copyBig = document.getElementById('mol-copy-bigsmiles');
+      if (copyBig) copyBig.addEventListener('click', function () { copyCanvasAs('bigsmiles', copyBig); });
       if (cleanBtn) cleanBtn.addEventListener('click', cleanUpStructure);
     })();
 

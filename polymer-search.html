@@ -373,7 +373,7 @@
       <summary>SMILES, SMARTS and other formats</summary>
       <div class="mol-toolbar-row" style="margin-top:8px;">
         <div class="mol-tool-cluster" style="flex:1 1 260px;">
-          <input type="text" id="mol-smiles-input" placeholder="Paste a SMILES, e.g. CC(c1ccccc1)&hellip;" style="flex:1;min-width:160px;" aria-label="SMILES input">
+          <input type="text" id="mol-smiles-input" placeholder="Paste a SMILES or BigSMILES, e.g. CC(c1ccccc1)&hellip;" style="flex:1;min-width:160px;" aria-label="SMILES input">
           <button type="button" id="mol-smiles-load" class="copy-btn">Load SMILES</button>
         </div>
         <div class="mol-tool-cluster" style="flex:1 1 260px;">
@@ -397,6 +397,7 @@
           <button type="button" id="mol-copy-smiles" class="copy-btn" title="Copy the drawn structure as canonical SMILES">Copy SMILES</button>
           <button type="button" id="mol-copy-inchi" class="copy-btn" title="Copy the drawn structure as an InChI string">Copy InChI</button>
           <button type="button" id="mol-copy-psmiles" class="copy-btn" title="Copy the repeat unit as canonical PSMILES: [*]-terminated SMILES, folded to the shortest period and framed canonically. The identifier open polymer datasets use.">Copy PSMILES</button>
+          <button type="button" id="mol-copy-bigsmiles" class="copy-btn" title="Copy the repeat unit as BigSMILES, one stochastic object with head-to-tail bonding descriptors: {[][&lt;]CC([&gt;])c1ccccc1[]} for polystyrene">Copy BigSMILES</button>
           <button type="button" id="mol-cleanup" class="copy-btn" title="Redraw the structure with ideal geometry">&#10024; Clean up</button>
         </div>
       </div>
@@ -460,7 +461,7 @@
 <script src="bracket-geometry.js?v=1"></script>
 <script src="superatoms.js?v=1"></script>
 <script src="ocr-decoders.js?v=1"></script>
-<script src="polymer-search.js?v=239"></script>
+<script src="polymer-search.js?v=240"></script>
 <script>
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }); });
