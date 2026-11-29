@@ -1557,6 +1557,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Polypentenamer bottlebrush", aka: ["PCP bottlebrush", "polypentenamer-g-polystyrene", "cyclopentene-based bottlebrush"],
+    noScheme: "a bottlebrush is made from a macromonomer or by growing side chains off a finished backbone, so there is no small-molecule monomer that closes to this repeat unit - the backbone and the side chain come from different polymerisations",
     arch: "bottlebrush",
     monomer: "cyclopentene-based macromonomer, polymerised by ROMP", cls: "Ring-opening", cas: null,
     tags: ["bottlebrush", "styrenic", "specialty"],
@@ -2920,6 +2921,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(phenylene ethynylene)", aka: ["PPE", "poly(p-phenylene ethynylene)"],
+    noScheme: "made by Sonogashira coupling of a diethynylarene with a diiodoarene; capping the repeat unit with hydrogens gives phenylacetylene, which polymerises through its triple bond to a different polymer, poly(phenylacetylene)",
     monomer: "diethynylbenzene + diiodobenzene (Sonogashira)", cls: "Step-growth (coupling)", cas: null,
     tags: ["conductive", "optical", "specialty"],
     verified: false,
@@ -2957,6 +2959,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(2,7-carbazole)", aka: ["polycarbazole", "poly(N-alkyl-2,7-carbazole)", "PCz"],
+    noScheme: "made by Suzuki or Yamamoto coupling of a 2,7-dihalocarbazole; oxidising the carbazole itself couples it at the 3,6-positions instead, so the hydrogen-capped unit is not a monomer that gives this polymer",
     monomer: "N-alkyl-2,7-dibromocarbazole", cls: "Step-growth (coupling)", cas: null,
     tags: ["conductive", "optical", "specialty"],
     verified: false,
@@ -5637,6 +5640,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(benzothiadiazole-alt-thiophene)", aka: ["PTBT", "poly(benzothiadiazole-alt-thiophene)", "BT polymer"],
+    noScheme: "made by cross-coupling two different monomers, a dibromobenzothiadiazole with a bis(stannyl)thiophene, so the repeat unit spans one of each and capping it with hydrogens draws a coupled dimer that is never used",
     monomer: "benzothiadiazole + thiophene", cls: "Step-growth (coupling)", cas: null,
     tags: ["conductive", "specialty"],
     verified: false,
@@ -5646,6 +5650,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(phenylene ethynylene vinylene)", aka: ["PPEV", "poly(phenylene ethynylene-alt-vinylene)"],
+    noScheme: "made by coupling two different monomers, so the repeat unit spans one of each and capping it with hydrogens draws a single compound that is never used; the monomer field names no definite pair to draw",
     monomer: "diethynylbenzene + divinylbenzene route", cls: "Step-growth (coupling)", cas: null,
     tags: ["conductive", "optical", "specialty"],
     verified: false,

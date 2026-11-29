@@ -71,6 +71,9 @@ const CASES = [
   ["C=Cc1ccccc1.OC(=O)CCCCC(=O)O", { has: ["Polystyrene", "Nylon 6,6"], says: /made from both/ }],
   ["O=C1OC(=O)c2cc3C(=O)OC(=O)c3cc12.Nc1ccc(Oc2ccc(N)cc2)cc1", { has: ["Polyimide (PMDA-ODA)"] }],
   ["NC(CC(=O)O)C(=O)O.NC(=N)NCCCC(N)C(=O)O", { has: ["Cyanophycin"] }],
+  // Phenylacetylene is the hydrogen-capped PPE unit but polymerises to something else.
+  ["C#Cc1ccccc1", { has: ["Poly(phenylacetylene)"], not: ["Poly(phenylene ethynylene)"] }],
+  ["C#Cc1ccc(cc1)C#C.Ic1ccc(I)cc1", { has: ["Poly(phenylene ethynylene)"] }],
   ["CC1COC(=O)O1", null],                // cyclic propylene carbonate: a by-product, not PPC's monomer
   // A monomer beside an initiator or solvent is answered for the monomer.
   ["C=Cc1ccccc1.CC(C)(C#N)N=NC(C)(C)C#N", { has: ["Polystyrene"], says: /^That is styrene\. The other molecule is not a monomer/ }],
