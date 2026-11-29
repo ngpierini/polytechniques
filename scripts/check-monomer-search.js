@@ -39,7 +39,7 @@ const FUNCS = ["midSentence", "stripStars", "ringEnds", "ringOf", "schemeCandida
   "cyclosiloxaneFor", "asDiacid", "monomerHits", "withRecordHits", "monomerLabel",
   "partHits", "coversComponents", "searchAsMonomerPair", "searchAsMonomer", "reportMonomer", "monomerParent",
   "bigSmilesToPSmiles", "padCol", "molblockFrom", "molFrom", "chainOf", "expandSideChain", "sideChainIndex",
-  "fragmentOf", "fragmentCount", "bondInRing", "openedVinyl", "openedRing"];
+  "fragmentOf", "fragmentCount", "bondInRing", "openedVinyl", "openedRing", "tgOf"];
 
 // Top-level `var NAME = ...;` (state and constants the functions use).
 const VARS = ["monomerByHash", "cyclosiloxaneIdx", "polymerByName", "RING_SIZE", "COUNTER_IONS", "sideChainIdx"];
@@ -214,6 +214,11 @@ function run(R) {
     const g = toGraph(R, r.smiles.replace(/\[\*\]/g, "*"));
     const p = window.POLYMER_DB.find((x) => x.name === name);
     if (PG.closedHash(g.atoms, g.bonds) !== PG.closedHash(p.atoms, p.bonds)) errors.push(big + " -> " + r.smiles + ": is not " + name);
+  }
+  // tgOf reads a hyphen as a minus only when no digit precedes it, so a range
+  // ("170-180 °C") never parses as a negative glass transition.
+  for (const [s, want] of [["-110 °C", -110], ["~92 °C", 92], ["185 °C (dry)", 185], ["170-180 °C", 180], ["55 – 65 °C", 65]]) {
+    if (ctx.tgOf({ tg: s }) !== want) errors.push("tgOf(" + JSON.stringify(s) + ") gave " + ctx.tgOf({ tg: s }) + ", want " + want);
   }
   if (errors.length) {
     console.error("check-monomer-search: " + errors.length + " failure(s)\n  " + errors.join("\n  "));

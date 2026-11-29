@@ -3825,7 +3825,10 @@
     // that HAS one is usually not among the similarity cards above.
     var TG_ANALOGUES = 4;
     function tgOf(p) {
-      var m = /(-?\d+(?:\.\d+)?)\s*°?\s*C/.exec(p && p.tg);
+      // The "-" is a minus only where no digit precedes it: "170-180 °C" is a
+      // range, and reading its second half as -180 would rank a glassy polymer
+      // with the rubbers.
+      var m = /(?:^|[^\d.])(-?\d+(?:\.\d+)?)\s*°?\s*C/.exec(p && p.tg);
       return m ? parseFloat(m[1]) : null;
     }
     function tgAnaloguePanel(ranked) {
