@@ -2323,19 +2323,22 @@ button.mol-search-btn:hover { color: var(--card-bg); border-color: var(--primary
 .mol-telechelic { font-style: normal; border-left: 3px solid var(--accent, #3b6ea5); padding-left: 8px; margin-top: 6px; }
 .mol-telechelic em { font-style: normal; opacity: 0.75; font-size: 0.94em; }
 .mol-result-actions { margin-top: 10px; }
+/* Each card's own action, so an outline rather than a fill: a page of
+   results was a column of solid blue buttons competing with Search itself.
+   Card colour inside, because the result card is already primary-tinted. */
 .mol-draw-btn {
   font: inherit;
   font-size: var(--fs-xs);
   font-weight: 600;
-  color: var(--on-primary);
-  background: var(--primary);
+  color: var(--primary);
+  background: var(--card-bg);
   border: 1px solid var(--primary);
   border-radius: 8px;
   padding: 6px 12px;
   cursor: pointer;
-  transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.12s ease;
+  transition: background 0.12s ease, color 0.12s ease, border-color 0.12s ease;
 }
-.mol-draw-btn:hover { transform: translateY(-1px); box-shadow: 0 4px 10px rgba(16, 24, 40, 0.15); filter: brightness(1.05); }
+.mol-draw-btn:hover { background: var(--primary); color: var(--on-primary); }
 .mol-pub-links { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--border); }
 .mol-pub-label { font-size: var(--fs-3xs); font-weight: 600; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.02em; margin-right: 2px; }
 .mol-pub-link {
@@ -2452,19 +2455,17 @@ button.mol-search-btn:hover { color: var(--card-bg); border-color: var(--primary
   transition: background 0.12s ease, color 0.12s ease, border-color 0.12s ease;
 }
 .mol-pub-refresh:hover { border-color: var(--primary); background: var(--primary); color: var(--on-primary); }
+/* A reading list, not a stack of cards: hairline dividers instead of a
+   boxed, blue-barred tile per paper. */
 .mol-pub-paper {
   display: block;
   text-decoration: none;
   color: var(--text);
-  background: var(--card-bg);
-  border: 1px solid var(--border);
-  border-left: 3px solid var(--primary);
-  border-radius: 8px;
-  padding: 9px 12px;
-  margin-bottom: 8px;
-  transition: transform 0.12s ease, box-shadow 0.12s ease;
+  border-bottom: 1px solid var(--border);
+  padding: 10px 2px;
 }
-.mol-pub-paper:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(16, 24, 40, 0.12); }
+.mol-pub-paper:last-child { border-bottom: 0; }
+.mol-pub-paper:hover .mol-pub-paper-title { text-decoration: underline; }
 .mol-pub-paper-title { display: block; font-size: var(--fs-sm); font-weight: 600; line-height: 1.35; color: var(--primary); }
 .mol-pub-paper-meta { display: block; font-size: var(--fs-2xs); color: var(--text-dim); margin-top: 2px; }
 .mol-pub-foot { margin-top: 6px; font-size: var(--fs-2xs); }
@@ -3419,18 +3420,16 @@ tr.sg-current { background: color-mix(in srgb, var(--primary) 12%, transparent);
    recovered from the polymer and verified. Framed as a note, not a result. */
 .mol-scheme {
   margin: 4px 0 14px;
-  padding: 12px 14px;
+  padding: 14px 16px;
   border: 1px solid var(--border);
-  border-left: 3px solid var(--primary);
   border-radius: var(--radius);
   background: var(--card-bg);
 }
 .mol-scheme h4 {
   margin: 0 0 6px;
   font-size: var(--fs-sm);
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
-  color: var(--text-dim);
+  font-weight: 600;
+  color: var(--text);
 }
 .mol-scheme canvas { display: block; width: 100%; height: auto; max-width: 100%; }
 .mol-scheme p {
