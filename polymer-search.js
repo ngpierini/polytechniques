@@ -9036,6 +9036,19 @@
       if (deepQ) {
         nameInput.value = deepQ;
         nameInput.dispatchEvent(new Event('input', { bubbles: true }));
+        // &draw=1 (the family pages' drawings link with it): the visitor clicked
+        // a structure, so put that structure on the canvas rather than leaving
+        // them one more click away from it. Only an exact name match is drawn.
+        if (new URLSearchParams(location.search).get('draw') === '1') {
+          var tries = 0;
+          (function drawWhenListed() {
+            var btn = [].filter.call(document.querySelectorAll('#mol-results .mol-draw-btn'), function (b) {
+              return b.getAttribute('data-poly-name') === deepQ;
+            })[0];
+            if (btn) btn.click();
+            else if (++tries < 20) setTimeout(drawWhenListed, 100);
+          })();
+        }
       }
 
       // ...and the same link back out. The page has always READ ?q= - the
