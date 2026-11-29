@@ -6589,11 +6589,30 @@
     // works from the chain ends, which a monomer has none of): lone
     // counter-ions dropped, ionised acids and protonated amines neutralised,
     // so sodium styrenesulfonate drawn as SO3- and Na+ is one molecule again.
+    // Common polyatomic counter-ions by heavy-atom composition (elements in
+    // alphabetical order): BF4-, PF6-, tosylate, triflate, TFSI, methyl and
+    // ethyl sulfate, hydrogen sulfate, acetate.
+    var COUNTER_IONS = { BF4: 1, F6P: 1, C7O3S: 1, CF3O3S: 1, C2F6NO4S2: 1, CO4S: 1, C2O4S: 1, O4S: 1, C2O2: 1 };
     function monomerParent(al, bl) {
-      var bonded = {}, adj = {};
-      al.forEach(function (a) { adj[a.id] = []; });
-      bl.forEach(function (b) { bonded[b.a] = bonded[b.b] = 1; if (adj[b.a] && adj[b.b]) { adj[b.a].push(b); adj[b.b].push(b); } });
-      var out = al.filter(function (a) { return bonded[a.id] || !(a.charge || /^(Li|Na|K|Rb|Cs|Mg|Ca|Ba)$/.test(a.el)); });
+      var bonded = {}, adj = {}, comp = {};
+      al.forEach(function (a) { adj[a.id] = []; comp[a.id] = a.id; });
+      function root(x) { while (comp[x] !== x) x = comp[x] = comp[comp[x]]; return x; }
+      bl.forEach(function (b) {
+        bonded[b.a] = bonded[b.b] = 1;
+        if (adj[b.a] && adj[b.b]) { adj[b.a].push(b); adj[b.b].push(b); comp[root(b.a)] = root(b.b); }
+      });
+      // A charged piece whose composition is a known counter-ion goes, as a
+      // lone Na+ or Cl- does.
+      var pieces = {};
+      al.forEach(function (a) { var r = root(a.id); (pieces[r] || (pieces[r] = [])).push(a); });
+      var counter = {};
+      Object.keys(pieces).forEach(function (r) {
+        var ps = pieces[r], q = 0, n = {};
+        ps.forEach(function (a) { q += a.charge || 0; n[a.el] = (n[a.el] || 0) + 1; });
+        var key = Object.keys(n).sort().map(function (el) { return el + (n[el] > 1 ? n[el] : ''); }).join('');
+        if (q && COUNTER_IONS[key] && ps.length < al.length) ps.forEach(function (a) { counter[a.id] = 1; });
+      });
+      var out = al.filter(function (a) { return !counter[a.id] && (bonded[a.id] || !(a.charge || /^(Li|Na|K|Rb|Cs|Mg|Ca|Ba)$/.test(a.el))); });
       if (!out.length || !out.concat(al).some(function (a) { return a.charge; })) return { atoms: al, bonds: bl };
       var chg = {}, net = 0;
       out = out.map(function (a) { chg[a.id] = a.charge || 0; net += a.charge || 0; return { id: a.id, el: a.el, charge: a.charge }; });
@@ -6604,7 +6623,7 @@
         if (net < 0 && a.charge === -1 && /^(O|S|N)$/.test(a.el) && !nextToIon) { a.charge = 0; net++; }
         else if (net > 0 && a.charge === 1 && a.el === 'N' && valence < 4 && !nextToIon) { a.charge = 0; net--; }
       });
-      return { atoms: out, bonds: bl };
+      return { atoms: out, bonds: bl.filter(function (b) { return !counter[b.a] && !counter[b.b]; }) };
     }
 
     function searchAsMonomer(statusEl) {
