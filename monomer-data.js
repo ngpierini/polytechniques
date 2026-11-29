@@ -127,7 +127,7 @@ window.MONOMER_DB = [
     bonds: [{"a":1,"b":2,"order":2}]
   },
   {
-    name: "ethylene oxide grown on a polyol core", aka: ["ethylene oxide","ethylene oxide grown on pentaerythritol","ethylene oxide, methyl-capped at both ends"],
+    name: "ethylene oxide", aka: [],
     formula: "C2H4O", mass: 44.05, role: "epoxide", kind: "ring",
     polymers: ["4-arm PEG-OH, 10 kDa","8-arm PEG-OH, 20 kDa (hexaglycerol core)","8-arm PEG-OH, 20 kDa (tripentaerythritol core)","Poly(ethylene glycol) dimethyl ether","Poly(ethylene oxide)"],
     atoms: [{"id":1,"el":"C"},{"id":2,"el":"C"},{"id":3,"el":"O"}],

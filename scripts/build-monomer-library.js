@@ -150,7 +150,7 @@ function splitField(s) {
 // Strip the process notes the polymer's monomer field carries. "ethylene oxide
 // grown on pentaerythritol" is a route, not a compound, and the compound is
 // what belongs in a monomer library.
-const PROCESS = /\s*(\(|,\s)(grown on|from |via |by |usually|with |then |ring-opening|coordination|stereospecific|metallocene|non-stereospecific|free-radical|trans-|cis-|radiation|chemically|catalys|high pressure|peroxide|silane)[^)]*\)?\s*$/i;
+const PROCESS = /\s*(\(|,\s|\s(?=grown on ))(grown on|[\w-]*capped |from |via |by |usually|with |then |ring-opening|coordination|stereospecific|metallocene|non-stereospecific|free-radical|trans-|cis-|radiation|chemically|catalys|high pressure|peroxide|silane)[^)]*\)?\s*$/i;
 function cleanName(s) {
   let n = String(s).trim();
   for (let i = 0; i < 3; i++) {

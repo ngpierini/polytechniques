@@ -3615,18 +3615,23 @@
     // the "closest" list, and the caps' methyls dominated short units. A ring
     // has no ends, so every environment is one the real chain has, wherever
     // the unit was cut and however many units were drawn.
-    function similarityForm(atomList, bondList) {
+    // n units in a ring; also builds the cyclosiloxane monomers (ringEnds says
+    // which atoms the two chain ends hang off).
+    function ringEnds(atomList, bondList) {
       var ends = atomList.filter(function (a) { return a.el === '*'; }).map(function (s) {
         var b = bondList.filter(function (x) { return x.a === s.id || x.b === s.id; });
         return b.length === 1 && { at: b[0].a === s.id ? b[0].b : b[0].a, order: b[0].order };
       });
-      var core = stripStars(atomList, bondList);
-      if (ends.length !== 2 || !ends[0] || !ends[1]) return core;
+      return ends.length === 2 && ends[0] && ends[1] ? ends : null;
+    }
+    function ringOf(atomList, bondList, n) {
+      var ends = ringEnds(atomList, bondList), core = stripStars(atomList, bondList);
+      if (!ends) return core;
       var out = { atoms: [], bonds: [] }, link = Math.max(ends[0].order, ends[1].order);
-      for (var c = 0; c < 3; c++) {
+      for (var c = 0; c < n; c++) {
         core.atoms.forEach(function (a) { out.atoms.push({ id: c + '_' + a.id, el: a.el, charge: a.charge }); });
         core.bonds.forEach(function (b) { out.bonds.push({ a: c + '_' + b.a, b: c + '_' + b.b, order: b.order }); });
-        out.bonds.push({ a: c + '_' + ends[1].at, b: ((c + 1) % 3) + '_' + ends[0].at, order: link });
+        out.bonds.push({ a: c + '_' + ends[1].at, b: ((c + 1) % n) + '_' + ends[0].at, order: link });
       }
       return out;
     }
@@ -3669,7 +3674,7 @@
         try { smiles = mol.get_smiles(); } catch (e) {}
         // Keep the with-dummies mol alive: substructure search matches against
         // it, where the dummies correctly act as repeat-unit boundaries.
-        var st = similarityForm(p.atoms, p.bonds);
+        var st = ringOf(p.atoms, p.bonds, 3);
         var capped = molFrom(RDKit, molblockFrom(st.atoms, st.bonds));
         var fp = null;
         if (capped) {
@@ -3708,7 +3713,7 @@
     // signal: a 19%-similar polypropylene tells the user nothing about their
     // azlactone. Weak cards still render, but folded away.
     // Both cut-offs were set at 0.40 and 0.25 on single capped units and moved
-    // with the switch to ring trimers weighted by composition (similarityForm,
+    // with the switch to ring trimers weighted by composition (ringOf,
     // compositionSimilarity), so the same share of top-15 neighbours clears
     // each one as before: 61% and 90% of them.
     var SIM_STRONG = 0.33;
@@ -6407,13 +6412,48 @@
       });
       return monomerIdx;
     }
+    // 78 silicones are made by ring-opening a cyclosiloxane, and decline a
+    // scheme because one unit closed on itself is a two-membered ring that
+    // never existed. That left D3 and D4 themselves unrecognised. Index the
+    // real rings instead: three and four -[SiR2-O]- units closed into one.
+    var cyclosiloxaneIdx = null;
+    function cyclosiloxaneIndex() {
+      if (cyclosiloxaneIdx) return cyclosiloxaneIdx;
+      cyclosiloxaneIdx = {};
+      (window.POLYMER_DB || []).forEach(function (p) {
+        if (p.cls !== 'Ring-opening (silicone)' || !Array.isArray(p.atoms) || !p.atoms.length) return;
+        var ends = ringEnds(p.atoms, p.bonds), byId = {};
+        if (!ends) return;
+        p.atoms.forEach(function (a) { byId[a.id] = a; });
+        var els = [byId[ends[0].at].el, byId[ends[1].at].el].sort().join('');
+        var linked = p.bonds.some(function (b) {
+          return (b.a === ends[0].at && b.b === ends[1].at) || (b.a === ends[1].at && b.b === ends[0].at);
+        });
+        if (els !== 'OSi' || !linked) return;
+        [3, 4].forEach(function (n) {
+          var r = ringOf(p.atoms, p.bonds, n), h = PG.aromaticBlindHash(r.atoms, r.bonds);
+          (cyclosiloxaneIdx[h] || (cyclosiloxaneIdx[h] = { n: n, polymers: [] })).polymers.push(p);
+        });
+      });
+      return cyclosiloxaneIdx;
+    }
+
     function searchAsMonomer(statusEl) {
       if (!atoms.length) return false;
       if (atoms.some(function (a) { return a.el === '*'; })) return false;  // that is a repeat unit
       var ex = expandSuperatoms(atoms, bonds);
       var h = wlHash(ex.atoms, ex.bonds.map(function (b) { return { a: b.a, b: b.b, order: b.order }; }));
       var hits = monomerIndex()[h];
-      if (!hits || !hits.length) return false;
+      if (!hits || !hits.length) {
+        var cyc = cyclosiloxaneIndex()[PG.aromaticBlindHash(ex.atoms, ex.bonds)];
+        if (!cyc) return false;
+        statusEl.textContent = 'That is a cyclo' + (cyc.n === 3 ? 'tri' : 'tetra') + 'siloxane, a ring of ' + cyc.n +
+          ' Si–O units. Ring-opening polymerisation gives ' +
+          (cyc.polymers.length === 1 ? cyc.polymers[0].name + ':' : cyc.polymers.length + ' polymers in this library:');
+        renderResults(cyc.polymers, null);
+        renderPublications(cyc.polymers[0]);
+        return true;
+      }
       var names = hits.map(function (x) { return x.p.name; });
       // Dienes are the interesting case: one monomer, two polymers, and the
       // catalyst decides which. Say so rather than listing them silently.
@@ -6644,7 +6684,7 @@
         mol.delete();
         // Fingerprint the capped (star-stripped) form, matching how the
         // library fingerprints are computed in prepRdkitLibrary.
-        var exStripped = similarityForm(ex.atoms, ex.bonds);
+        var exStripped = ringOf(ex.atoms, ex.bonds, 3);
         var molCapped = molFrom(RDKit, molblockFrom(exStripped.atoms, exStripped.bonds));
         if (molCapped) {
           try { fp = molCapped.get_morgan_fp(FP_OPTS); } catch (e1) {}
