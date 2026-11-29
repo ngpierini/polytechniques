@@ -88,6 +88,8 @@
   // was a chain continuation rather than a side group. That is why this exists,
   // and why its floor stays small - a cramped bar means a crowded drawing, not
   // a wrong bracket, and raising the floor would bring that bug back.
+  var LABEL_R = 11;   // px: a heteroatom label's half-height plus a little air
+
   function clipBarHalf(atoms, bonds, bar, want, floor) {
     var at = indexAtoms(atoms);
     var ux = bar.ax, uy = bar.ay;
@@ -105,6 +107,18 @@
       var t = (-ex * ry + rx * ey) / det;
       if (t > 0) pos = Math.min(pos, t - margin);
       else neg = Math.min(neg, -t - margin);
+    });
+    // Atom labels too, not only bonds. The carbonyl O at the end of a nylon or
+    // PET repeat unit sits beside the closing bar without its C=O bond ever
+    // crossing the bar's line, so the bar ran straight through the letter.
+    atoms.forEach(function (a) {
+      if (a.el === 'C' || a.el === '*' || a.id === bar.cutA || a.id === bar.cutB) return;
+      var ex = a.x - bar.x, ey = a.y - bar.y;
+      var d = Math.abs(ex * uy - ey * ux);         // distance from the bar's line
+      if (d >= LABEL_R) return;
+      var t = ex * ux + ey * uy, half = Math.sqrt(LABEL_R * LABEL_R - d * d);
+      if (t > 0) pos = Math.min(pos, t - half);
+      else neg = Math.min(neg, -t - half);
     });
     var f = floor || 0;
     return { pos: Math.max(pos, f), neg: Math.max(neg, f) };

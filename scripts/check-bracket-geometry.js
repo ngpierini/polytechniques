@@ -133,6 +133,23 @@ for (let deg = 0; deg < 360; deg += 15) {
   }
 }
 
+// ---- 6. A heteroatom label beside the bar clips it; a carbon does not -----
+// The carbonyl O at the end of a nylon or PET unit sits next to the closing
+// bar without its C=O bond crossing the bar's line, and the bar ran through
+// the letter. Same geometry with a carbon there must leave the bar alone.
+{
+  const make = (el) => [atomAt(1, 0, 0), atomAt(2, BOND, 0), Object.assign(atomAt(3, BOND / 2 + 4, -BOND * 0.6), { el: el })];
+  const bonds = [{ a: 1, b: 2 }];
+  const withO = BG.clipBarHalf(make("O"), bonds, BG.barOnBond(make("O")[0], make("O")[1], true, 0), BOND, FLOOR);
+  if (!(withO.neg < BOND * 0.6 - 8 && withO.pos === BOND)) {
+    errors.push("a bar beside an O label was not clipped short of it (" + JSON.stringify(withO) + ")");
+  }
+  const withC = BG.clipBarHalf(make("C"), bonds, BG.barOnBond(make("C")[0], make("C")[1], true, 0), BOND, FLOOR);
+  if (withC.neg !== BOND || withC.pos !== BOND) {
+    errors.push("a bar beside an unlabelled carbon was clipped (" + JSON.stringify(withC) + ")");
+  }
+}
+
 if (errors.length) {
   console.error("bracket geometry failed its check (" + errors.length + " issue" + (errors.length > 1 ? "s" : "") + "):\n");
   errors.slice(0, 12).forEach(function (e) { console.error("  - " + e); });
