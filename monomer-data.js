@@ -2558,6 +2558,13 @@ window.MONOMER_DB = [
     bonds: [{"a":1,"b":2,"order":2},{"a":2,"b":3,"order":1},{"a":3,"b":4,"order":2},{"a":3,"b":5,"order":1}]
   },
   {
+    name: "methyltriethoxysilane", aka: [],
+    formula: "C7H18O3Si", mass: 178.3, role: "other", kind: "precursor",
+    polymers: ["Poly(methylethoxysiloxane)"],
+    atoms: [{"id":1,"el":"C"},{"id":2,"el":"C"},{"id":3,"el":"O"},{"id":4,"el":"Si"},{"id":5,"el":"C"},{"id":6,"el":"O"},{"id":7,"el":"C"},{"id":8,"el":"C"},{"id":9,"el":"O"},{"id":10,"el":"C"},{"id":11,"el":"C"}],
+    bonds: [{"a":1,"b":2,"order":1},{"a":2,"b":3,"order":1},{"a":3,"b":4,"order":1},{"a":4,"b":5,"order":1},{"a":4,"b":6,"order":1},{"a":6,"b":7,"order":1},{"a":7,"b":8,"order":1},{"a":4,"b":9,"order":1},{"a":9,"b":10,"order":1},{"a":10,"b":11,"order":1}]
+  },
+  {
     name: "myristyl methacrylate", aka: [],
     formula: "C18H34O2", mass: 282.47, role: "alkene", kind: "vinyl",
     polymers: ["Poly(myristyl methacrylate)"],

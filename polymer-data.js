@@ -1320,7 +1320,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Bottlebrush poly(dimethylsiloxane) elastomer", aka: ["PDMS bottlebrush elastomer", "supersoft elastomer", "solvent-free gel"],
-    noScheme: "the monomer is a cyclic siloxane - D4, D3 or a substituted ring - and one repeat unit is only a quarter or a third of it, so closing this unit would draw a two-membered ring that does not exist rather than the cyclotetrasiloxane that was actually charged",
+    noScheme: "a bottlebrush is made from a macromonomer or by growing side chains off a finished backbone, so there is no small-molecule monomer that closes to this repeat unit - the backbone and the side chain come from different polymerisations",
     type: "copolymer", arch: "bottlebrush", components: ["Poly(dimethylsiloxane)", "Poly(methyl methacrylate)"],
     monomer: "PDMS methacrylate macromonomer, crosslinked", cls: "Bottlebrush network (elastomer)", cas: null,
     tags: ["copolymer", "bottlebrush", "elastomer", "silicone", "biomedical", "specialty"],
@@ -3594,7 +3594,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(N-substituted glycine)", aka: ["peptoid", "polypeptoid", "poly-N-substituted glycine"],
-    noScheme: "made by polymerising an N-carboxyanhydride, which expels carbon dioxide as it opens, so the repeat unit is a whole CO2 lighter than the monomer and closing it would draw an alpha-lactam that was never in the flask",
+    noScheme: "made on a solid support by the submonomer route: each unit is built in two steps, acylation with bromoacetic acid and then displacement of the bromide by a primary amine, so no single monomer for this repeat unit is ever used",
     monomer: "N-substituted glycine (submonomer solid-phase synthesis)", cls: "Ring-opening (polyamide)", cas: null,
     tags: ["biopolymer", "biomedical", "specialty"],
     verified: false,
@@ -4890,7 +4890,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(disulfide)", aka: ["polydisulfide", "poly(disulphide)", "dynamic disulfide polymer"],
-    noScheme: "made by displacing halide from a dihalide with a polysulfide salt, so both leaving groups are gone from the repeat unit and the sulfur rank in the chain is set by the salt rather than by anything the drawing shows",
+    noScheme: "made by oxidising a dithiol, which joins two thiols into a disulfide and loses only two hydrogens; that S-S bond is not a link this tool reverses, and the monomer field names no particular dithiol to draw",
     monomer: "dithiol, oxidatively coupled", cls: "Step-growth (polyester)", cas: null,
     tags: ["biodegradable", "specialty"],
     verified: false,
@@ -5779,7 +5779,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(thiosemicarbazide)", aka: ["polythiosemicarbazide", "poly(thiosemicarbazide)"],
-    noScheme: "a urea linkage is symmetric in its two nitrogens, so nothing in the repeat unit says which of them came from the diamine and which from the diisocyanate; both readings fit the structure and choosing one would be a guess",
+    noScheme: "made by adding hydrazine across the N=C=S groups of a diisothiocyanate, an addition that expels nothing, so the monomers are a diisothiocyanate and hydrazine rather than the diamine and diisocyanate of a urea; the monomer field names no particular diisothiocyanate to draw",
     monomer: "diisothiocyanate + hydrazine", cls: "Step-growth (polyamide)", cas: null,
     tags: ["specialty"],
     verified: false,
@@ -6029,7 +6029,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Teichoic acid", aka: ["teichoic acid", "lipoteichoic acid", "poly(glycerol phosphate)"],
-    noScheme: "the backbone is a glycosidic linkage built by enzymes from an activated sugar nucleotide, not by condensing the free sugar, so a monomer derived by cutting the linkage would name a reagent no organism uses",
+    noScheme: "built by enzymes that transfer glycerol- or ribitol-phosphate units from CDP-glycerol or CDP-ribitol, joining them by phosphodiester bonds, so a monomer derived by cutting the linkage would name a reagent no organism uses",
     monomer: "glycerol or ribitol phosphate", cls: "Step-growth (polyester)", cas: null,
     tags: ["biopolymer", "polyelectrolyte", "specialty"],
     verified: false,
@@ -8073,7 +8073,7 @@ window.POLYMER_DB = [
   {
     // *-O-Si(R)(R')-*, the library's siloxane repeat unit; formula C3H8O2Si, repeat mass 104.2.
     name: "Poly(methylethoxysiloxane)", aka: [], monomer: "methyltriethoxysilane",
-    noScheme: "the monomer is a cyclic siloxane - D4, D3 or a substituted ring - and one repeat unit is only a quarter or a third of it, so closing this unit would draw a two-membered ring that does not exist rather than the cyclotetrasiloxane that was actually charged",
+    noScheme: "made by partial hydrolysis and condensation of methyltriethoxysilane: Si-O-Si links form as ethanol and water leave between silanols generated in situ, so the repeat unit keeps one ethoxy of the three and no cut returns the silane",
     cls: "Ring-opening (silicone)", cas: null,
     tags: ["silicone","coating","specialty"],
     note: "An alkoxy-functional siloxane that keeps condensing on exposure to moisture. Used as a masonry water repellent and as a silica precursor, where the ethoxy groups hydrolyse in place.",
