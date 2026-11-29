@@ -3841,7 +3841,7 @@
       return '<div class="mol-tg-analogues">' +
         '<h4>Measured T<sub>g</sub> of the nearest relatives</h4>' +
         '<ul>' + hits.map(function (h) {
-          return '<li><span class="mol-tg-val">' + h.tg + ' &deg;C</span> ' +
+          return '<li><span class="mol-tg-val">' + trueMinus(h.tg) + ' &deg;C</span> ' +
             escapeHtml(h.p.name) + ' <span class="mol-tg-sim">' + Math.round(h.sim * 100) + '% similar</span></li>';
         }).join('') + '</ul>' +
         '<p>These are <strong>measured values for other polymers</strong>, not an estimate for your structure. ' +
