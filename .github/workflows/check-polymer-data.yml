@@ -147,6 +147,11 @@ jobs:
       - name: Trivia questions still agree with the polymer library
         run: node scripts/check-trivia.js
 
+      # Drawn monomers, pairs and comonomer sets still find the right
+      # polymers (and ABS is not offered for styrene + butadiene alone).
+      - name: Structure search still answers drawn monomers correctly
+        run: node scripts/check-monomer-search.js
+
       # Fails if the AdSense publisher number stops matching between ads.txt,
       # nav.js and the page heads - a mismatch stops serving without any
       # visible error on the site itself.
