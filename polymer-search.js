@@ -9297,9 +9297,9 @@
         // "-130 to -40" style, never a bare dash: a range dash next to a
         // negative sign reads as "–-40".
         var rangeText = function (label, lo, hi) {
-          if (lo != null && hi != null) return label + ' ' + lo + ' to ' + hi + ' °C';
-          if (lo != null) return label + ' ≥ ' + lo + ' °C';
-          return label + ' ≤ ' + hi + ' °C';
+          if (lo != null && hi != null) return trueMinus(label + ' ' + lo + ' to ' + hi + ' °C');
+          if (lo != null) return trueMinus(label + ' ≥ ' + lo + ' °C');
+          return trueMinus(label + ' ≤ ' + hi + ' °C');
         };
         var parts = [];
         // " + " rather than ", ": a comma list reads as "any of these", which is

@@ -2375,8 +2375,9 @@ button.mol-search-btn:hover { color: var(--card-bg); border-color: var(--primary
 .mol-prop-group { display: inline-flex; align-items: center; gap: 5px; }
 .mol-prop-label { font-weight: 700; color: var(--text); }
 .mol-prop-label sub { font-size: 0.7em; }
-.mol-prop-input {
-  width: 64px;
+/* input.: the global input[type="number"] rule outranks a bare class and stretched these to 194px. */
+input.mol-prop-input {
+  width: 72px;
   font: inherit;
   padding: 4px 6px;
   border: 1px solid var(--border);
