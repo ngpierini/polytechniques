@@ -392,7 +392,7 @@ function pageHtml(fam, entries) {
   h += '<meta name="theme-color" content="#f5f6f8" media="(prefers-color-scheme: light)">\n';
   h += '<meta name="theme-color" content="#16151a" media="(prefers-color-scheme: dark)">\n';
   h += '<link rel="apple-touch-icon" href="apple-touch-icon.png">\n';
-  h += '<link rel="stylesheet" href="style.css?v=148">\n';
+  h += '<link rel="stylesheet" href="style.css?v=149">\n';
   h += '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9553775926809206" crossorigin="anonymous"><\/script>\n';
   h += "</head>\n<body>\n\n";
 
@@ -417,8 +417,12 @@ function pageHtml(fam, entries) {
   // The library itself.
   h += '  <div class="card">\n';
   h += "    <h3>All " + entries.length + " in the library</h3>\n";
-  h += '    <p class="guide-note">Sorted by parent name, ignoring the leading "poly" and any locants &ndash; so '
-    + "poly(2-hydroxyethyl methacrylate) files under H. " + withNote + " of the " + entries.length
+  // The sort-order example comes from this page: one with a locant if there is
+  // one, since that is the case the rule exists for, else any "Poly(...)".
+  const ex = entries.find(e => /^poly\s*\(\s*\d/i.test(e.name)) || entries.find(e => /^poly\s*\(/i.test(e.name));
+  h += '    <p class="guide-note">Sorted by parent name, ignoring the leading "poly" and any locants'
+    + (ex ? " &ndash; so " + esc(ex.name.replace(/^Poly/, "poly")) + " files under " + letterFor(ex.name) + ". " : ". ")
+    + withNote + " of the " + entries.length
     + " carry a note, and every one is searchable by drawn structure on the "
     + '<a href="polymer-search.html">structure search</a> page. ' + withCas + " have a CAS registry number "
     + "for the <em>polymer</em>; most specialty polymers have never been assigned one, and the number you find "
@@ -504,7 +508,7 @@ function hubHtml(groups) {
   h += '<meta name="theme-color" content="#f5f6f8" media="(prefers-color-scheme: light)">\n';
   h += '<meta name="theme-color" content="#16151a" media="(prefers-color-scheme: dark)">\n';
   h += '<link rel="apple-touch-icon" href="apple-touch-icon.png">\n';
-  h += '<link rel="stylesheet" href="style.css?v=148">\n';
+  h += '<link rel="stylesheet" href="style.css?v=149">\n';
   h += '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9553775926809206" crossorigin="anonymous"><\/script>\n';
   h += "</head>\n<body>\n\n";
 
