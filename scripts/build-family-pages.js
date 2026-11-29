@@ -288,7 +288,15 @@ const esc = s => String(s).replace(/&(?![a-zA-Z#0-9]+;)/g, "&amp;")
 
 // Notes are prose written for a reader, so let the few HTML entities they
 // contain through, but nothing else.
-const escNote = s => esc(s);
+const escNote = s => minus(esc(s));
+
+// A sub-zero temperature typed with a hyphen ("-125 °C") set with a true minus
+// sign. Display only: the data keeps the hyphen, which the checks compare.
+// Only a hyphen that starts a number after a space, "(", "~" or "≈" changes, so
+// ranges (60-70), locants (2-hydroxyethyl) and CAS numbers are left alone.
+const minus = s => String(s).replace(/(^|[\s(~≈≥≤])-(?=\d)/g, "$1−");
+if (minus("-125 °C, near -60 (~-5), 60-70 °C, 2-hydroxyethyl, CAS 9002-88-4") !==
+    "−125 °C, near −60 (~−5), 60-70 °C, 2-hydroxyethyl, CAS 9002-88-4") throw new Error("minus() changed something it should not");
 
 const anchorFor = name => "p-" + name.toLowerCase()
   .replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
@@ -320,8 +328,8 @@ function entryHtml(e) {
   if (e.aka && e.aka.length) meta.push(esc(e.aka.join(", ")));
   if (e.cas) meta.push("CAS " + esc(e.cas));
   if (e.monomer) meta.push("from " + esc(e.monomer));
-  if (e.tg) meta.push("T<sub>g</sub> " + esc(e.tg));
-  if (e.tm) meta.push("T<sub>m</sub> " + esc(e.tm));
+  if (e.tg) meta.push("T<sub>g</sub> " + minus(esc(e.tg)));
+  if (e.tm) meta.push("T<sub>m</sub> " + minus(esc(e.tm)));
 
   let h = '    <div class="fam-entry" id="' + anchorFor(e.name) + '">\n';
   h += "      <h4>" + esc(e.name) + "</h4>\n";

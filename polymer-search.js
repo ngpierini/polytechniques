@@ -3269,6 +3269,13 @@
       return { atoms: subAtoms, bonds: subBonds, boundaryCount: boundaryCount, atomCount: count };
     }
 
+    // A sub-zero temperature typed with a hyphen ("-125 °C") set with a true
+    // minus sign, for display only (scripts/build-family-pages.js does the same).
+    // Ranges, locants and CAS numbers have a digit before the hyphen and are left alone.
+    function trueMinus(s) {
+      return String(s).replace(/(^|[\s(~≈≥≤])-(?=\d)/g, '$1−');
+    }
+
     function escapeHtml(s) {
       return String(s).replace(/[&<>"']/g, function (c) {
         return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
@@ -3403,8 +3410,8 @@
 
     function polymerCard(p) {
       var props = [];
-      if (p.tg) props.push('T<sub>g</sub> ≈ ' + escapeHtml(p.tg));
-      if (p.tm) props.push('T<sub>m</sub> ≈ ' + escapeHtml(p.tm));
+      if (p.tg) props.push('T<sub>g</sub> ≈ ' + trueMinus(escapeHtml(p.tg)));
+      if (p.tm) props.push('T<sub>m</sub> ≈ ' + trueMinus(escapeHtml(p.tm)));
       if (p.cas) props.push('CAS ' + escapeHtml(p.cas));
       if (p.tacticity) props.push(escapeHtml(p.tacticity));
       return '<div class="mol-result-card">' +
@@ -3413,7 +3420,7 @@
         '<div class="mol-result-meta mol-facts">' + [p.monomer, p.cls].filter(Boolean).map(function (s) { return '<span>' + escapeHtml(s) + '</span>'; }).join(' ') + '</div>' +
         (props.length ? '<div class="mol-result-props mol-facts"><span>' + props.join('</span> <span>') + '</span></div>' : '') +
         telechelicHtml(p) +
-        (p.note ? '<div class="mol-result-note">' + escapeHtml(p.note) + '</div>' : '') +
+        (p.note ? '<div class="mol-result-note">' + trueMinus(escapeHtml(p.note)) + '</div>' : '') +
         tacticityHtml(p) +
         (canDrawEntry(p)
           ? '<div class="mol-result-actions">' +
