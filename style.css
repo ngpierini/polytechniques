@@ -3584,6 +3584,11 @@ tr.sg-current { background: color-mix(in srgb, var(--primary) 12%, transparent);
   #guide .fam-entry:has(> .fam-svg) > * { grid-column: 1; }
   #guide .fam-entry > .fam-svg { grid-column: 2; grid-row: 1 / span 4; width: auto; max-width: min(440px, 45vw); max-height: 200px; margin: 2px 0 0; }
 }
+/* On the hub each archetype sits above its family's name in a fixed-height
+   slot, foot-aligned, so the names line up across a row and every drawing
+   keeps the same bond length. */
+.fam-arch { height: 92px; display: flex; align-items: flex-end; margin-bottom: 10px; }
+.fam-arch .fam-svg { margin: 0; max-height: 92px; width: auto; }
 /* Each fact its own span, spaced apart rather than strung on middle dots. */
 #guide .fam-meta { display: flex; flex-wrap: wrap; column-gap: 1.4em; row-gap: 2px; margin-bottom: 8px; }
 /* The A-Z jump strip. A family can run to two hundred entries, so landing

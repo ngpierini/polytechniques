@@ -381,7 +381,7 @@ function pageHtml(fam, entries) {
   h += '<meta name="theme-color" content="#f5f6f8" media="(prefers-color-scheme: light)">\n';
   h += '<meta name="theme-color" content="#16151a" media="(prefers-color-scheme: dark)">\n';
   h += '<link rel="apple-touch-icon" href="apple-touch-icon.png">\n';
-  h += '<link rel="stylesheet" href="style.css?v=142">\n';
+  h += '<link rel="stylesheet" href="style.css?v=146">\n';
   h += '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9553775926809206" crossorigin="anonymous"><\/script>\n';
   h += "</head>\n<body>\n\n";
 
@@ -493,7 +493,7 @@ function hubHtml(groups) {
   h += '<meta name="theme-color" content="#f5f6f8" media="(prefers-color-scheme: light)">\n';
   h += '<meta name="theme-color" content="#16151a" media="(prefers-color-scheme: dark)">\n';
   h += '<link rel="apple-touch-icon" href="apple-touch-icon.png">\n';
-  h += '<link rel="stylesheet" href="style.css?v=142">\n';
+  h += '<link rel="stylesheet" href="style.css?v=146">\n';
   h += '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9553775926809206" crossorigin="anonymous"><\/script>\n';
   h += "</head>\n<body>\n\n";
 
@@ -528,8 +528,22 @@ function hubHtml(groups) {
   h += '    <p class="guide-note">The families overlap, and that is chemistry rather than a failure of the method: an acrylate and a methacrylate differ by one methyl group, a polyester and a polyamide by a single atom in the linkage. Where the map does separate them cleanly, it is telling you the backbones really are different.</p>\n';
   h += '  </div>\n\n';
   h += '  <div class="card">\n    <h3>Families</h3>\n    <div class="fam-grid">\n';
+  // Each family headed by its archetype's repeat unit. Block copolymers and
+  // bottlebrushes have no single unit to stand for them, so they go without.
+  const ARCHETYPE = {
+    "acrylate-polymers": "Poly(methyl acrylate)", "methacrylate-polymers": "Poly(methyl methacrylate)",
+    "silicone-polymers": "Poly(dimethylsiloxane)", "vinyl-polymers": "Polystyrene",
+    "diene-elastomers": "Polyisoprene (cis-1,4)", "polyesters": "Poly(ethylene terephthalate)",
+    "polyamides": "Nylon 6", "ring-opening-polymers": "Poly(ethylene oxide)",
+    "conjugated-polymers": "Poly(3-hexylthiophene)",
+  };
   groups.forEach(g => {
+    const rep = DB.find(e => e.name === ARCHETYPE[g.fam.slug]);
+    if (ARCHETYPE[g.fam.slug] && !rep) problems.push("hub archetype " + ARCHETYPE[g.fam.slug] + " is not in the library");
+    const fig = rep ? drawUnit(rep, esc(rep.name)) : "";
     h += '    <div class="fam-entry">\n';
+    // An empty slot where there is no archetype, so names still line up across the row.
+    h += '      <div class="fam-arch"' + (fig ? ">" + fig : ' aria-hidden="true">') + "</div>\n";
     h += '      <h4><a href="' + g.fam.slug + '.html">' + esc(g.fam.title) + "</a></h4>\n";
     h += '      <p class="fam-meta">' + g.entries.length + " polymers</p>\n";
     h += "      <p>" + g.fam.lede + ".</p>\n";
