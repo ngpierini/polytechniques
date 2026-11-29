@@ -256,7 +256,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(4-vinylpyridine)", aka: ["P4VP"], monomer: "4-Vinylpyridine", cls: "Addition (vinyl)",
-    cas: "25232-41-1", tg: "150 °C", tags: ["specialty"],
+    cas: "25232-41-1", tg: "148 °C", tgSource: "Urakawa & Yasue, Polymers 11, 1153 (2019), doi:10.3390/polym11071153, Table 1: 148 °C by DSC (second heating) for Mw 60,000. P4VP is hygroscopic and water lowers it sharply: an as-made sample read 86 °C and about 140 °C once dried (Polymers 14, 804 (2022), doi:10.3390/polym14040804).", tags: ["specialty"],
     atoms: [{ id: 1, el: "C" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "N" }, { id: 7, el: "C" }, { id: 8, el: "C" }, { id: "S0", el: "*" }, { id: "S1", el: "*" }],
     bonds: [{ a: "S0", b: 1, order: 1 }, { a: 1, b: 2, order: 1 }, { a: 2, b: 3, order: 1 }, { a: 3, b: 4, order: 2 }, { a: 4, b: 5, order: 1 }, { a: 5, b: 6, order: 2 }, { a: 6, b: 7, order: 1 }, { a: 7, b: 8, order: 2 }, { a: 8, b: 3, order: 1 }, { a: 2, b: "S1", order: 1 }]
   },
@@ -934,7 +934,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(2-vinylpyridine)", aka: ["P2VP"], monomer: "2-Vinylpyridine",
-    cls: "Addition (vinyl)", cas: "25014-15-7", tg: "104 °C", tags: ["specialty"],
+    cls: "Addition (vinyl)", cas: "25014-15-7", tg: "102 °C", tgSource: "Winkler et al., J. Phys. Chem. B 125, 5991 (2021), doi:10.1021/acs.jpcb.1c01245: bulk Tg 375 K by DSC (second heating, 10 K/min) for Mw ~54,000, against 373 K they cite for Mw 1,020,000. Urakawa & Yasue, Polymers 11, 1153 (2019) give 99.0 °C for Mw 39,000.", tags: ["specialty"],
     note: "The ring nitrogen makes it pH-responsive and metal-coordinating; a common block-copolymer segment.",
     atoms: [{ id: 1, el: "C" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: 4, el: "N" }, { id: 5, el: "C" }, { id: 6, el: "C" }, { id: 7, el: "C" }, { id: 8, el: "C" }, { id: "S0", el: "*" }, { id: "S1", el: "*" }],
     bonds: [{ a: "S0", b: 1, order: 1 }, { a: 1, b: 2, order: 1 }, { a: 2, b: "S1", order: 1 }, { a: 2, b: 3, order: 1 }, { a: 3, b: 4, order: 2 }, { a: 4, b: 5, order: 1 }, { a: 5, b: 6, order: 2 }, { a: 6, b: 7, order: 1 }, { a: 7, b: 8, order: 2 }, { a: 8, b: 3, order: 1 }]
