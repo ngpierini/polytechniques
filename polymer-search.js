@@ -5454,6 +5454,13 @@
           ? w[0].toUpperCase() + w.slice(1) : w;
       });
     }
+    // "poly(" + the monomer's name, minus PubChem's title case. Lower-casing
+    // the whole name also lowered what belongs to it: poly(n-isopropyl...),
+    // bisphenol a. Only capitalised words are lowered; single capitals
+    // (N-, O-, D/L, E/Z, bisphenol A) and acronyms stay.
+    function polyNameOf(name) {
+      return 'poly(' + String(name).replace(/\b[A-Z][a-z]{2,}/g, function (w) { return w.toLowerCase(); }) + ')';
+    }
     function pcPickCommonName(synonyms, title) {
       var seen = {}, cands = [];
       var tk = title ? pcNorm(title) : null;
@@ -5713,7 +5720,11 @@
     function liftPublications(el) {
       // Sit the publications right under the identification, ahead of the
       // weak "closest in library" cards, so the search visibly continues
-      // into the papers for the identified polymer.
+      // into the papers for the identified polymer. Only ahead of WEAK ones:
+      // a close analogue (a card above SIM_STRONG, outside the folded weak
+      // list) is what the status line just announced, so it stays first.
+      var resultsEl = document.getElementById('mol-results');
+      if (resultsEl && resultsEl.querySelector(':scope > .mol-sim-item')) return;
       var pubEl = document.getElementById('mol-publications');
       if (pubEl && el.nextSibling !== pubEl) el.parentNode.insertBefore(pubEl, el.nextSibling);
     }
@@ -5781,7 +5792,7 @@
           if (myToken !== identifyToken) return;
           var common = pcPickCommonName(syn, hit.title) || pcPrettyCase(hit.title);
           var cas = pcExtractCAS(syn);
-          var polyName = 'poly(' + common.toLowerCase() + ')';
+          var polyName = polyNameOf(common);
           liftPublications(el);
           el.innerHTML = HEAD + '<div class="mol-id-body">' + MECH[recon.kind] + pcLink(hit.cid, common) +
             (cas ? ' (CAS ' + escapeHtml(cas) + ')' : ' (CID ' + hit.cid + ')') +
@@ -5789,7 +5800,7 @@
           renderPublications({ name: polyName, aka: [common], queryTerms: [polyName, common] });
         }).catch(function () {
           if (myToken !== identifyToken) return;
-          var polyName = 'poly(' + hit.title.toLowerCase() + ')';
+          var polyName = polyNameOf(hit.title);
           liftPublications(el);
           el.innerHTML = HEAD + '<div class="mol-id-body">' + MECH[recon.kind] + pcLink(hit.cid, pcPrettyCase(hit.title)) +
             ' (CID ' + hit.cid + '), so the polymer is likely <strong>' + escapeHtml(polyName) + '</strong>.</div>';
@@ -6892,8 +6903,8 @@
         if (recon.kind === 'fragment') return { name: pcPrettyCase(hit.title), cid: hit.cid };
         return pcSynonyms(hit.cid).then(function (syn) {
           var common = pcPickCommonName(syn, hit.title) || pcPrettyCase(hit.title);
-          return { name: 'poly(' + common.toLowerCase() + ')', cid: hit.cid };
-        }).catch(function () { return { name: 'poly(' + String(hit.title).toLowerCase() + ')', cid: hit.cid }; });
+          return { name: polyNameOf(common), cid: hit.cid };
+        }).catch(function () { return { name: polyNameOf(hit.title), cid: hit.cid }; });
       }).catch(function () { return null; });
     }
 
