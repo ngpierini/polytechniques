@@ -3283,6 +3283,14 @@
       return String(s).replace(/(^|[\s(~≈≥≤])-(?=\d)/g, '$1−');
     }
 
+    // A monomer name where it opens a sentence or stands alone. Most are stored
+    // lower-case ("isobornyl methacrylate"); capitalise those, but not a prefix
+    // like "n-" or "p-" or a locant, which keep their own case.
+    function capFirst(s) {
+      s = String(s);
+      return /^[a-z]{2}/.test(s) ? s.charAt(0).toUpperCase() + s.slice(1) : s;
+    }
+
     function escapeHtml(s) {
       return String(s).replace(/[&<>"']/g, function (c) {
         return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
@@ -3424,7 +3432,7 @@
       return '<div class="mol-result-card">' +
         '<div class="mol-result-name">' + escapeHtml(p.name) + '</div>' +
         (p.aka && p.aka.length ? '<div class="mol-result-aka">' + escapeHtml(p.aka.join(', ')) + '</div>' : '') +
-        '<div class="mol-result-meta mol-facts">' + [p.monomer, p.cls].filter(Boolean).map(function (s) { return '<span>' + escapeHtml(s) + '</span>'; }).join(' ') + '</div>' +
+        '<div class="mol-result-meta mol-facts">' + [p.monomer && capFirst(p.monomer), p.cls].filter(Boolean).map(function (s) { return '<span>' + escapeHtml(s) + '</span>'; }).join(' ') + '</div>' +
         (props.length ? '<div class="mol-result-props mol-facts"><span>' + props.join('</span> <span>') + '</span></div>' : '') +
         telechelicHtml(p) +
         (p.note ? '<div class="mol-result-note">' + trueMinus(escapeHtml(p.note)) + '</div>' : '') +
@@ -6665,9 +6673,7 @@
           // The monomer opens the sentence, and most are stored lower-case
           // ("isobornyl methacrylate"); capitalise it, but not a prefix like
           // "n-", "p-" or a locant, which keep their own case.
-          var mono = job.polymer.monomer || 'The monomer';
-          if (/^[a-z]{2}/.test(mono)) mono = mono.charAt(0).toUpperCase() + mono.slice(1);
-          note.innerHTML = escapeHtml(mono) +
+          note.innerHTML = escapeHtml(capFirst(job.polymer.monomer || 'The monomer')) +
             ' polymerises to this repeat unit. ' +
             (plural
               ? 'Both structures on the left are derived from the one on the right, by closing the repeat unit into a ring and cutting the linkages that formed when it polymerised, then checked by putting the polymer back together from them.'
