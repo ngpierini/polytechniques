@@ -9228,7 +9228,9 @@
         (p.tags || []).forEach(function (t) { tagSet[t] = true; });
       });
       var tags = Object.keys(tagSet).sort();
-      container.innerHTML = tags.map(function (t) {
+      // Labelled like the rows above it: the category chips carry only the
+      // commonest tags, and this is where the rare ones are.
+      container.innerHTML = '<span class="mol-recent-label">Every tag:</span>' + tags.map(function (t) {
         return '<button type="button" class="mol-tag-chip" data-tag="' + escapeHtml(t) + '">' + escapeHtml(t) + '</button>';
       }).join('');
       container.querySelectorAll('.mol-tag-chip').forEach(function (btn) {
