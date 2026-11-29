@@ -126,6 +126,18 @@ function run(R) {
     (want.not || []).forEach((n) => { if (got.indexOf(n) >= 0) errors.push(smi + ": should not offer " + n); });
     if (want.says && !want.says.test(status.textContent)) errors.push(smi + ": status \"" + status.textContent + "\" does not match " + want.says);
   }
+  // Every monomer record, drawn as stored, finds every polymer it lists: a
+  // record the search cannot reach is a record the page silently ignores.
+  let roundTrips = 0;
+  for (const rec of window.MONOMER_DB) {
+    ctx.atoms = rec.atoms; ctx.bonds = rec.bonds; ctx.rendered = null;
+    const status = { textContent: "" };
+    const ok = ctx.searchAsMonomer(status);
+    const got = ctx.rendered || [];
+    const lost = rec.polymers.filter((n) => got.indexOf(n) < 0);
+    if (!ok || lost.length) errors.push("monomer record " + (rec.name || rec.formula) + ": " + (ok ? "does not list " + lost.join("; ") : "not recognised"));
+    else roundTrips++;
+  }
   // Substructure patterns that cross the link between units are found on a
   // short chain, and the chain invents no ring.
   const CHAIN = [
@@ -174,7 +186,8 @@ function run(R) {
     console.error("check-monomer-search: " + errors.length + " failure(s)\n  " + errors.join("\n  "));
     process.exit(1);
   }
-  console.log("check-monomer-search: " + CASES.length + " drawings answered as expected.");
+  console.log("check-monomer-search: " + CASES.length + " drawings answered as expected; all " + roundTrips +
+    " monomer records find their polymers.");
 }
 
 require(path.join(ROOT, "vendor", "RDKit_minimal.js"))({ locateFile: () => path.join(ROOT, "vendor", "RDKit_minimal.wasm") })
