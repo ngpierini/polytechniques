@@ -9231,7 +9231,7 @@
       // Labelled like the rows above it: the category chips carry only the
       // commonest tags, and this is where the rare ones are.
       container.innerHTML = '<span class="mol-recent-label">Every tag:</span>' + tags.map(function (t) {
-        return '<button type="button" class="mol-tag-chip" data-tag="' + escapeHtml(t) + '">' + escapeHtml(t) + '</button>';
+        return '<button type="button" class="mol-tag-chip" data-tag="' + escapeHtml(t) + '">' + escapeHtml(facetLabel(t)) + '</button>';
       }).join('');
       container.querySelectorAll('.mol-tag-chip').forEach(function (btn) {
         btn.addEventListener('click', function () {
