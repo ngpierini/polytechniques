@@ -2173,8 +2173,12 @@ h4.guide-subhead { margin: 14px 0 8px; font-size: var(--fs-sm); }
   background: var(--primary-dim);
   color: var(--primary);
 }
-.mol-custom-el {
+/* Element-qualified: the site-wide text-input rule outranks a bare class, so
+   this 84px field was stretching to the full card width and pushing the ring
+   tools onto a row of their own. */
+input.mol-custom-el {
   width: 84px;
+  flex: 0 0 auto;
   padding: 5px 8px;
   font-size: var(--fs-xs);
   height: 32px;
