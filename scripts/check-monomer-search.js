@@ -37,7 +37,7 @@ function grab(name) {
 
 const FUNCS = ["midSentence", "stripStars", "ringEnds", "ringOf", "schemeCandidate", "monomerRecordFor",
   "cyclosiloxaneFor", "asDiacid", "monomerHits", "withRecordHits", "monomerLabel",
-  "partHits", "coversComponents", "searchAsMonomerPair", "searchAsMonomer"];
+  "partHits", "coversComponents", "searchAsMonomerPair", "searchAsMonomer", "reportMonomer"];
 
 const window = {};
 new Function("window", fs.readFileSync(path.join(ROOT, "polymer-data.js"), "utf8"))(window);
@@ -72,7 +72,10 @@ const CASES = [
   ["O=C1OC(=O)c2cc3C(=O)OC(=O)c3cc12.Nc1ccc(Oc2ccc(N)cc2)cc1", { has: ["Polyimide (PMDA-ODA)"] }],
   ["NC(CC(=O)O)C(=O)O.NC(=N)NCCCC(N)C(=O)O", { has: ["Cyanophycin"] }],
   ["CC1COC(=O)O1", null],                // cyclic propylene carbonate: a by-product, not PPC's monomer
-  ["C=Cc1ccccc1.C1CCCCC1", null]         // a monomer next to a solvent is not a pair
+  // A monomer beside an initiator or solvent is answered for the monomer.
+  ["C=Cc1ccccc1.CC(C)(C#N)N=NC(C)(C)C#N", { has: ["Polystyrene"], says: /^That is styrene\. The other molecule is not a monomer/ }],
+  ["C=Cc1ccccc1.C=CC=C.C1CCCCC1", { has: ["Styrene-butadiene copolymer"], says: /left out\. Together they give/ }],
+  ["C1CCCCC1.Cc1ccccc1", null]           // two non-monomers (cyclohexane, toluene): nothing to answer
 ];
 
 function toGraph(R, smi) {

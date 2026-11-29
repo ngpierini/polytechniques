@@ -6547,7 +6547,14 @@
         var bl = ex.bonds.filter(function (b) { return root(b.a) === r; });
         return partHits(al, bl);
       });
-      if (parts.some(function (r) { return !r; })) return false;
+      // A monomer drawn beside an initiator, a solvent or a stray fragment is
+      // still a monomer: answer for the pieces that are, and say what was left out.
+      var known = parts.filter(Boolean), skipped = parts.length - known.length;
+      if (!known.length) return false;
+      var aside = !skipped ? '' : ' The other ' + (skipped === 1 ? 'molecule is' : skipped + ' molecules are') +
+        ' not a monomer of any polymer here, so ' + (skipped === 1 ? 'it is' : 'they are') + ' left out.';
+      if (known.length === 1) { reportMonomer(known[0], statusEl, aside); return true; }
+      parts = known;
       var both = parts.length !== 2 ? [] : parts[0].hits.filter(function (x) {
         return x.ofPair && parts[1].hits.some(function (y) { return y.p === x.p; });
       }).map(function (x) { return x.p; });
@@ -6559,7 +6566,7 @@
         if (Array.isArray(p.components) && both.indexOf(p) < 0 && coversComponents(p.components, made)) both.push(p);
       });
       var labels = parts.map(monomerLabel);
-      var names = 'Those are ' + labels.slice(0, -1).join(', ') + ' and ' + labels[labels.length - 1] + '. ';
+      var names = 'Those are ' + labels.slice(0, -1).join(', ') + ' and ' + labels[labels.length - 1] + '.' + aside + ' ';
       if (!both.length) {
         // Real monomers that share no polymer here are still answers each.
         var each = [];
@@ -6595,6 +6602,13 @@
         renderPublications(cyc.polymers[0]);
         return true;
       }
+      reportMonomer(found, statusEl, '');
+      return true;
+    }
+    // Say what one recognised monomer polymerises to. `aside` is a sentence
+    // added after its name (what else in the drawing was left out).
+    function reportMonomer(found, statusEl, aside) {
+      var hits = found.hits;
       var names = hits.map(function (x) { return x.p.name; });
       // Dienes are the interesting case: one monomer, two polymers, and the
       // catalyst decides which. Say so rather than listing them silently.
@@ -6606,7 +6620,7 @@
       // terephthalic acid does not polymerise on its own. The scheme drawn
       // below shows the partner, so the message only has to point at it.
       var allPaired = hits.every(function (x) { return x.ofPair; });
-      var what = 'That is ' + monomerLabel(found) + '.';
+      var what = 'That is ' + monomerLabel(found) + '.' + aside;
       var lead = allPaired ? what + ' With its co-monomer it gives '
                            : what + ' It polymerises to ';
       statusEl.textContent = hits.length === 1

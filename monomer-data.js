@@ -1819,6 +1819,13 @@ window.MONOMER_DB = [
     bonds: [{"a":2,"b":3,"order":2},{"a":3,"b":4,"order":1},{"a":3,"b":6,"order":1},{"a":6,"b":7,"order":2},{"a":6,"b":8,"order":1},{"a":8,"b":9,"order":1},{"a":9,"b":10,"order":1},{"a":10,"b":11,"order":1},{"a":11,"b":12,"order":1},{"a":12,"b":13,"order":1},{"a":13,"b":14,"order":1},{"a":14,"b":15,"order":1},{"a":15,"b":16,"order":1},{"a":16,"b":17,"order":1},{"a":17,"b":18,"order":1},{"a":18,"b":19,"order":1},{"a":19,"b":20,"order":1},{"a":20,"b":21,"order":1},{"a":21,"b":22,"order":1},{"a":22,"b":23,"order":1},{"a":23,"b":24,"order":1},{"a":24,"b":25,"order":1},{"a":25,"b":26,"order":1},{"a":26,"b":27,"order":1},{"a":27,"b":28,"order":1},{"a":28,"b":29,"order":1},{"a":29,"b":30,"order":1}]
   },
   {
+    name: "benzene", aka: [],
+    formula: "C6H6", mass: 78.11, role: "alkene", kind: "coupling",
+    polymers: ["Poly(p-phenylene)"],
+    atoms: [{"id":2,"el":"C"},{"id":3,"el":"C"},{"id":4,"el":"C"},{"id":5,"el":"C"},{"id":6,"el":"C"},{"id":7,"el":"C"}],
+    bonds: [{"a":2,"b":3,"order":2},{"a":3,"b":4,"order":1},{"a":4,"b":5,"order":2},{"a":5,"b":6,"order":1},{"a":6,"b":7,"order":2},{"a":2,"b":7,"order":1}]
+  },
+  {
     name: "benzo[1,2-b:4,5-b']dithiophene", aka: [],
     formula: "C10H6S2", mass: 190.28, role: "alkene", kind: "coupling",
     polymers: ["Poly(benzodithiophene)"],
@@ -3141,13 +3148,6 @@ window.MONOMER_DB = [
     polymers: ["Polypentenamer bottlebrush"],
     atoms: [{"id":2,"el":"C"},{"id":3,"el":"C"},{"id":4,"el":"C"},{"id":5,"el":"C"},{"id":6,"el":"C"},{"id":8,"el":"C"},{"id":9,"el":"C"},{"id":10,"el":"C"},{"id":11,"el":"C"},{"id":12,"el":"C"},{"id":13,"el":"C"},{"id":14,"el":"C"},{"id":15,"el":"C"},{"id":16,"el":"C"},{"id":17,"el":"C"},{"id":18,"el":"C"},{"id":19,"el":"C"},{"id":20,"el":"C"},{"id":21,"el":"C"},{"id":22,"el":"C"},{"id":23,"el":"C"},{"id":24,"el":"C"}],
     bonds: [{"a":2,"b":3,"order":1},{"a":3,"b":4,"order":2},{"a":4,"b":5,"order":1},{"a":5,"b":6,"order":1},{"a":6,"b":8,"order":1},{"a":8,"b":9,"order":1},{"a":9,"b":10,"order":1},{"a":10,"b":11,"order":2},{"a":11,"b":12,"order":1},{"a":12,"b":13,"order":2},{"a":13,"b":14,"order":1},{"a":14,"b":15,"order":2},{"a":10,"b":15,"order":1},{"a":9,"b":16,"order":1},{"a":16,"b":17,"order":1},{"a":17,"b":18,"order":1},{"a":18,"b":19,"order":2},{"a":19,"b":20,"order":1},{"a":20,"b":21,"order":2},{"a":21,"b":22,"order":1},{"a":22,"b":23,"order":2},{"a":18,"b":23,"order":1},{"a":17,"b":24,"order":1},{"a":2,"b":6,"order":1}]
-  },
-  {
-    name: null, aka: [],
-    formula: "C6H6", mass: 78.11, role: "alkene", kind: "coupling",
-    polymers: ["Poly(p-phenylene)"],
-    atoms: [{"id":2,"el":"C"},{"id":3,"el":"C"},{"id":4,"el":"C"},{"id":5,"el":"C"},{"id":6,"el":"C"},{"id":7,"el":"C"}],
-    bonds: [{"a":2,"b":3,"order":2},{"a":3,"b":4,"order":1},{"a":4,"b":5,"order":2},{"a":5,"b":6,"order":1},{"a":6,"b":7,"order":2},{"a":2,"b":7,"order":1}]
   },
   {
     name: null, aka: [],
