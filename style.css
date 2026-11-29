@@ -2479,16 +2479,22 @@ button.mol-search-btn:hover { color: var(--card-bg); border-color: var(--primary
 .mol-pub-foot { margin-top: 6px; font-size: var(--fs-2xs); }
 
 .mol-tag-filter { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
+/* The same chip as the category rows above it (weight, padding, fill), so the
+   panel reads as one set of filters rather than two styles. */
 .mol-tag-chip {
   font-size: var(--fs-xs);
-  font-weight: 600;
+  font-weight: 400;
   color: var(--text);
-  background: var(--card-bg);
+  background: var(--bg);
   border: 1px solid var(--border);
   border-radius: 999px;
-  padding: 5px 12px;
+  padding: 4px 11px;
   cursor: pointer;
 }
+/* Each group's label on its own line above its chips, not wedged in front of
+   the first one with the rest wrapping underneath. */
+.mol-facet-row > .mol-recent-label,
+.mol-tag-filter > .mol-recent-label { flex-basis: 100%; margin-top: 10px; }
 .mol-tag-chip:hover { border-color: var(--primary); color: var(--primary); }
 .mol-tag-chip.active { border-color: var(--primary); background: var(--primary-dim); color: var(--primary); }
 
