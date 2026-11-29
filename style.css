@@ -2343,6 +2343,9 @@ button.mol-search-btn:hover { color: var(--card-bg); border-color: var(--primary
   transition: background 0.12s ease, color 0.12s ease, border-color 0.12s ease;
 }
 .mol-draw-btn:hover { background: var(--primary); color: var(--on-primary); }
+.mol-sim-label { display: flex; align-items: center; gap: 8px; font-size: var(--fs-xs); color: var(--text-dim); margin: 14px 0 4px; font-variant-numeric: tabular-nums; }
+.mol-sim-meter { flex: 0 0 auto; width: 56px; height: 4px; border-radius: 2px; background: var(--border); overflow: hidden; }
+.mol-sim-meter > span { display: block; height: 100%; background: var(--primary); border-radius: 2px; }
 .mol-pub-links { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--border); }
 .mol-pub-label { font-size: var(--fs-3xs); font-weight: 600; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.02em; margin-right: 2px; }
 .mol-pub-link {

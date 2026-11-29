@@ -3782,9 +3782,11 @@
       var resultsEl = document.getElementById('mol-results');
       if (!resultsEl) return;
       function card(r) {
+        var pct = Math.round(r.sim * 100);
+        // A short bar beside the number, so a ranked list reads at a glance.
         return '<div class="mol-sim-item">' +
-          '<div style="font-size:var(--fs-xs);color:var(--text-dim);margin:10px 0 2px;">' +
-          Math.round(r.sim * 100) + '% similar</div>' + polymerCard(r.p) + '</div>';
+          '<div class="mol-sim-label"><span class="mol-sim-meter" aria-hidden="true"><span style="width:' + pct + '%"></span></span>' +
+          pct + '% similar</div>' + polymerCard(r.p) + '</div>';
       }
       var strong = ranked.filter(function (r) { return r.sim >= SIM_STRONG; });
       var weak = ranked.filter(function (r) { return r.sim < SIM_STRONG; });
