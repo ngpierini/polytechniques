@@ -3578,10 +3578,20 @@ tr.sg-current { background: color-mix(in srgb, var(--primary) 12%, transparent);
    in currentColor, so it follows the theme; dimmed a touch so it sits behind
    the name rather than competing with it. */
 .fam-svg { display: block; max-width: 100%; height: auto; margin: 6px 0 8px; color: var(--text); opacity: 0.88; }
+/* On an entry the drawing is a link into the structure search. It keeps the
+   text colour (the generic ".fam-entry a" rule would paint it blue) and takes
+   the accent on hover or keyboard focus, which is the only sign it is a link. */
+#guide .fam-entry a.fam-fig { display: block; width: fit-content; max-width: 100%; margin: 6px 0 8px; border-radius: 6px; color: var(--text); text-decoration: none; }
+.fam-fig .fam-svg { margin: 0; color: inherit; transition: opacity 0.15s; }
+#guide .fam-entry a.fam-fig:hover, #guide .fam-entry a.fam-fig:focus-visible { color: var(--primary); }
+.fam-fig:hover .fam-svg, .fam-fig:focus-visible .fam-svg { opacity: 1; }
+.fam-fig:focus-visible { outline: 2px solid var(--primary); outline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) { .fam-fig .fam-svg { transition: none; } }
 @media (min-width: 720px) {
-  #guide .fam-entry:has(> .fam-svg) { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 28px; align-items: start; }
-  #guide .fam-entry:has(> .fam-svg) > * { grid-column: 1; }
-  #guide .fam-entry > .fam-svg { grid-column: 2; grid-row: 1 / span 4; width: auto; max-width: min(440px, 45vw); max-height: 200px; margin: 2px 0 0; }
+  #guide .fam-entry:has(> .fam-fig) { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 28px; align-items: start; }
+  #guide .fam-entry:has(> .fam-fig) > * { grid-column: 1; }
+  #guide .fam-entry > a.fam-fig { grid-column: 2; grid-row: 1 / span 4; margin: 2px 0 0; }
+  .fam-entry > .fam-fig .fam-svg { width: auto; max-width: min(440px, 45vw); max-height: 200px; }
 }
 /* On the hub each archetype sits above its family's name in a fixed-height
    slot, foot-aligned, so the names line up across a row and every drawing

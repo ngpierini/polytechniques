@@ -333,8 +333,11 @@ function entryHtml(e) {
 
   let h = '    <div class="fam-entry" id="' + anchorFor(e.name) + '">\n';
   h += "      <h4>" + esc(e.name) + "</h4>\n";
+  // The drawing opens this polymer in the structure search, where it can be
+  // edited, searched by similarity and taken to its publications.
   const fig = drawUnit(e, esc(e.name));
-  if (fig) h += "      " + fig + "\n";
+  if (fig) h += '      <a class="fam-fig" href="polymer-search.html?q=' + encodeURIComponent(e.name) +
+    '" aria-label="Open ' + esc(e.name) + ' in the structure search">' + fig + "</a>\n";
   if (meta.length) h += '      <p class="fam-meta"><span>' + meta.join("</span> <span>") + "</span></p>\n";
   if (e.note) h += "      <p>" + escNote(e.note) + "</p>\n";
   h += "    </div>\n";
@@ -389,7 +392,7 @@ function pageHtml(fam, entries) {
   h += '<meta name="theme-color" content="#f5f6f8" media="(prefers-color-scheme: light)">\n';
   h += '<meta name="theme-color" content="#16151a" media="(prefers-color-scheme: dark)">\n';
   h += '<link rel="apple-touch-icon" href="apple-touch-icon.png">\n';
-  h += '<link rel="stylesheet" href="style.css?v=146">\n';
+  h += '<link rel="stylesheet" href="style.css?v=148">\n';
   h += '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9553775926809206" crossorigin="anonymous"><\/script>\n';
   h += "</head>\n<body>\n\n";
 
@@ -501,7 +504,7 @@ function hubHtml(groups) {
   h += '<meta name="theme-color" content="#f5f6f8" media="(prefers-color-scheme: light)">\n';
   h += '<meta name="theme-color" content="#16151a" media="(prefers-color-scheme: dark)">\n';
   h += '<link rel="apple-touch-icon" href="apple-touch-icon.png">\n';
-  h += '<link rel="stylesheet" href="style.css?v=146">\n';
+  h += '<link rel="stylesheet" href="style.css?v=148">\n';
   h += '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9553775926809206" crossorigin="anonymous"><\/script>\n';
   h += "</head>\n<body>\n\n";
 
