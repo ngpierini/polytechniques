@@ -2316,11 +2316,13 @@ button.mol-search-btn:hover { color: var(--card-bg); border-color: var(--primary
   padding: 10px 12px;
   background: var(--primary-dim);
 }
-.mol-result-name { font-weight: 700; font-size: var(--fs-md); }
+.mol-result-name { font-family: "Iowan Old Style", "Palatino Linotype", Cambria, Charter, Georgia, serif; font-weight: 600; font-size: 1.12rem; line-height: 1.25; }
 .mol-result-aka { font-size: var(--fs-xs); color: var(--text-dim); margin-top: 1px; }
 .mol-result-meta { font-size: var(--fs-xs); margin-top: 4px; }
 .mol-result-props { font-size: var(--fs-xs); margin-top: 4px; font-variant-numeric: tabular-nums; }
-.mol-result-note { font-size: var(--fs-xs); color: var(--text-dim); margin-top: 4px; font-style: italic; }
+.mol-result-note { font-size: var(--fs-xs); color: var(--text-dim); margin-top: 4px; font-style: italic; max-width: 75ch; }
+/* The card's facts as spaced spans, the same treatment as the family pages, instead of middle dots. */
+.mol-facts { display: flex; flex-wrap: wrap; column-gap: 1.2em; row-gap: 2px; }
 /* The end-group block carries numbers someone weighs against, so it is set
    upright rather than italic like the prose note, and given a rule to separate
    the specification from the commentary underneath it. */
@@ -2347,7 +2349,7 @@ button.mol-search-btn:hover { color: var(--card-bg); border-color: var(--primary
 .mol-sim-meter { flex: 0 0 auto; width: 56px; height: 4px; border-radius: 2px; background: var(--border); overflow: hidden; }
 .mol-sim-meter > span { display: block; height: 100%; background: var(--primary); border-radius: 2px; }
 .mol-pub-links { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--border); }
-.mol-pub-label { font-size: var(--fs-3xs); font-weight: 600; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.02em; margin-right: 2px; }
+.mol-pub-label { font-size: var(--fs-xs); font-weight: 600; color: var(--text-dim); margin-right: 2px; }
 .mol-pub-link {
   font-size: var(--fs-2xs);
   font-weight: 600;

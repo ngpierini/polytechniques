@@ -3410,8 +3410,8 @@
       return '<div class="mol-result-card">' +
         '<div class="mol-result-name">' + escapeHtml(p.name) + '</div>' +
         (p.aka && p.aka.length ? '<div class="mol-result-aka">' + escapeHtml(p.aka.join(', ')) + '</div>' : '') +
-        '<div class="mol-result-meta">' + escapeHtml(p.monomer || '') + (p.cls ? ' &middot; ' + escapeHtml(p.cls) : '') + '</div>' +
-        (props.length ? '<div class="mol-result-props">' + props.join(' &nbsp;&middot;&nbsp; ') + '</div>' : '') +
+        '<div class="mol-result-meta mol-facts">' + [p.monomer, p.cls].filter(Boolean).map(function (s) { return '<span>' + escapeHtml(s) + '</span>'; }).join(' ') + '</div>' +
+        (props.length ? '<div class="mol-result-props mol-facts"><span>' + props.join('</span> <span>') + '</span></div>' : '') +
         telechelicHtml(p) +
         (p.note ? '<div class="mol-result-note">' + escapeHtml(p.note) + '</div>' : '') +
         tacticityHtml(p) +
