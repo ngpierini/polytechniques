@@ -6004,6 +6004,25 @@
         '" target="_blank" rel="noopener noreferrer">PubChem</a>.</div>';
     }
 
+    // The drawing as a vinyl monomer's repeat unit: one connected molecule
+    // with exactly one C=C outside any ring (so not a diene, an allene or a
+    // cyclic olefin), opened to a single bond with a chain end on each carbon.
+    function openedVinyl() {
+      if (!atoms.length || atoms.some(function (a) { return a.el === '*' || a.charge; }) || fragmentCount() !== 1) return null;
+      var byId = {};
+      atoms.forEach(function (a) { byId[a.id] = a; });
+      var cc = bonds.filter(function (b) { return b.order === 2 && byId[b.a].el === 'C' && byId[b.b].el === 'C' && !bondInRing(b); });
+      if (cc.length !== 1) return null;
+      var dbl = cc[0];
+      if (bonds.some(function (b) { return b !== dbl && b.order >= 2 && (b.a === dbl.a || b.b === dbl.a || b.a === dbl.b || b.b === dbl.b) && byId[b.a].el === 'C' && byId[b.b].el === 'C'; })) return null;
+      var subAtoms = atoms.map(function (a) { return { id: a.id, el: a.el, charge: a.charge }; })
+        .concat([{ id: 'S0', el: '*' }, { id: 'S1', el: '*' }]);
+      var subBonds = bonds.map(function (b) {
+        return b === dbl ? { a: b.a, b: b.b, order: 1 } : { a: b.a, b: b.b, order: b.order, stereo: b.geom || undefined };
+      }).concat([{ a: 'S0', b: dbl.a, order: 1 }, { a: 'S1', b: dbl.b, order: 1 }]);
+      return { atoms: subAtoms, bonds: subBonds, boundaryCount: 2, atomCount: atoms.length };
+    }
+
     function runStructureSearch() {
       var statusEl = document.getElementById('mol-status');
       if (!statusEl) return;
@@ -6039,6 +6058,14 @@
         // name one - it does it for unrecognised repeat units. Answering "draw a
         // monomer" to someone who has just drawn one is the least useful reply
         // available.
+        // A vinyl monomer the library does not list still says what it would
+        // make: open its one C=C and search that repeat unit, which finds the
+        // polymer if it is here under another route and the nearest ones if not.
+        var opened = openedVinyl();
+        if (opened) {
+          searchSub(opened, 'That is not a listed monomer, so the search used the repeat unit its C=C opens to. ');
+          return;
+        }
         if (atoms.some(function (a) { return a.el !== '*'; })) {
           identifyDrawnMolecule(statusEl);
           return;
@@ -6919,9 +6946,15 @@
       return sideChainIdx;
     }
 
-    function searchSub(sub) {
+    function searchSub(sub, prefix) {
       var statusEl = document.getElementById('mol-status');
       if (!statusEl) return;
+      // Every message below, including the asynchronous ones, gets the
+      // caller's lead-in (the opened-monomer route says what it searched).
+      if (prefix) {
+        var realStatus = statusEl;
+        statusEl = { get textContent() { return realStatus.textContent; }, set textContent(v) { realStatus.textContent = prefix + v; } };
+      }
       if (sub.atomCount === 0) {
         statusEl.textContent = 'No atoms found inside the bracket. Drag the bracket over your repeat unit backbone.';
         renderResults([]);
