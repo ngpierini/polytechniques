@@ -3602,6 +3602,12 @@ tr.sg-current { background: color-mix(in srgb, var(--primary) 12%, transparent);
 #guide .fam-meta { display: flex; flex-wrap: wrap; column-gap: 1.4em; row-gap: 2px; margin-bottom: 8px; }
 /* The A-Z jump strip. A family can run to two hundred entries, so landing
    part-way down the page matters more here than on any other page. */
+/* Related links: the name is the link, its description sits beneath in the
+   note style. No bullets - the spacing separates them. */
+#guide ul.fam-related { list-style: none; padding: 0; margin: 4px 0 0; }
+#guide ul.fam-related li { margin: 0 0 12px; }
+#guide ul.fam-related li:last-child { margin-bottom: 0; }
+.fam-related-desc { display: block; margin-top: 1px; font-size: var(--fs-sm); color: var(--text-dim); }
 /* A thumb index in the heading serif, matching the large initial each letter
    card opens on, rather than a row of boxed buttons. "#guide p." outranks the
    generic "#guide p a" link rule, which would otherwise underline them blue. */

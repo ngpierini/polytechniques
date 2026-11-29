@@ -320,6 +320,14 @@ function indexKey(name) {
 
 const letterFor = name => (indexKey(name).charAt(0).toUpperCase() || "#");
 
+// A related link: the destination's name is the link, and what it offers sits
+// under it in quieter type, instead of one underlined "Name - fragment" run.
+function relItem(href, label) {
+  const [name, ...rest] = label.split(" &ndash; ");
+  return '      <li><a href="' + href + '">' + name + "</a>" +
+    (rest.length ? '<span class="fam-related-desc">' + (d => d.charAt(0).toUpperCase() + d.slice(1))(rest.join(" &ndash; ")) + "</span>" : "") + "</li>\n";
+}
+
 // Set once RDKit has loaded: (record, label) -> inline SVG of its repeat unit, or "".
 let drawUnit = () => "";
 
@@ -392,7 +400,7 @@ function pageHtml(fam, entries) {
   h += '<meta name="theme-color" content="#f5f6f8" media="(prefers-color-scheme: light)">\n';
   h += '<meta name="theme-color" content="#16151a" media="(prefers-color-scheme: dark)">\n';
   h += '<link rel="apple-touch-icon" href="apple-touch-icon.png">\n';
-  h += '<link rel="stylesheet" href="style.css?v=149">\n';
+  h += '<link rel="stylesheet" href="style.css?v=150">\n';
   h += '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9553775926809206" crossorigin="anonymous"><\/script>\n';
   h += "</head>\n<body>\n\n";
 
@@ -447,10 +455,8 @@ function pageHtml(fam, entries) {
   // Cross-links: the ones this family declares, then every other family and
   // the hub. Without those a family page was a dead end, and the hub had one
   // inbound link in the whole site.
-  h += '  <div class="card">\n    <h3>Related</h3>\n    <ul>\n';
-  fam.related.forEach(([href, label]) => {
-    h += '      <li><a href="' + href + '">' + label + "</a></li>\n";
-  });
+  h += '  <div class="card">\n    <h3>Related</h3>\n    <ul class="fam-related">\n';
+  fam.related.forEach(([href, label]) => { h += relItem(href, label); });
   const declaredHrefs = new Set(fam.related.map(([href]) => href));
   const siblings = FAMILIES
     .filter((f) => f.slug !== fam.slug && !declaredHrefs.has(f.slug + ".html"))
@@ -508,7 +514,7 @@ function hubHtml(groups) {
   h += '<meta name="theme-color" content="#f5f6f8" media="(prefers-color-scheme: light)">\n';
   h += '<meta name="theme-color" content="#16151a" media="(prefers-color-scheme: dark)">\n';
   h += '<link rel="apple-touch-icon" href="apple-touch-icon.png">\n';
-  h += '<link rel="stylesheet" href="style.css?v=149">\n';
+  h += '<link rel="stylesheet" href="style.css?v=150">\n';
   h += '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9553775926809206" crossorigin="anonymous"><\/script>\n';
   h += "</head>\n<body>\n\n";
 
@@ -566,10 +572,10 @@ function hubHtml(groups) {
   });
   h += "    </div>\n  </div>\n\n";
 
-  h += '  <div class="card">\n    <h3>Related</h3>\n    <ul>\n';
-  h += '      <li><a href="polymer-search.html">Structure search</a> &ndash; draw a repeat unit and identify it against this library</li>\n';
-  h += '      <li><a href="glossary.html">Glossary</a> &ndash; the terms used throughout these pages</li>\n';
-  h += '      <li><a href="mechanisms.html">Mechanisms</a> &ndash; how each polymerisation in this list actually runs</li>\n';
+  h += '  <div class="card">\n    <h3>Related</h3>\n    <ul class="fam-related">\n';
+  h += relItem("polymer-search.html", "Structure search &ndash; draw a repeat unit and identify it against this library");
+  h += relItem("glossary.html", "Glossary &ndash; the terms used throughout these pages");
+  h += relItem("mechanisms.html", "Mechanisms &ndash; how each polymerisation in this list actually runs");
   h += "    </ul>\n  </div>\n\n";
 
   h += "</main>\n\n";
