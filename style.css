@@ -2202,11 +2202,11 @@ input.mol-custom-el {
 .mol-editor-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
 .mol-editor-head h3 { margin: 0; }
 .mol-fs-btn {
-  display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0;
-  border: 1px solid var(--border); background: var(--card-bg); color: var(--text);
-  border-radius: 8px; padding: 6px 11px; font-size: var(--fs-xs); font-weight: 600; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0; font: inherit;
+  border: 1px solid var(--border); background: var(--card-bg);
+  border-radius: 999px; padding: 5px 11px; font-size: var(--fs-xs); font-weight: 400; color: var(--text-dim); cursor: pointer;
 }
-.mol-fs-btn:hover { border-color: var(--primary); color: var(--primary); }
+.mol-fs-btn:hover { color: var(--text); border-color: var(--text-dim); }   /* same quiet pill as "Hide the canvas" beside it */
 .mol-fs-icon { font-size: var(--fs-md); line-height: 1; }
 
 /* ---- Structure editor: immersive (fullscreen) drawing ----
@@ -3519,7 +3519,7 @@ tr.sg-current { background: color-mix(in srgb, var(--primary) 12%, transparent);
   margin-left: auto;
   font: inherit;
   font-size: var(--fs-xs);
-  padding: 4px 10px;
+  padding: 5px 11px;
   border-radius: 999px;
   border: 1px solid var(--border, #d6dbe4);
   background: var(--card-bg, #fff);
