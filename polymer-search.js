@@ -6585,10 +6585,33 @@
       return true;
     }
 
+    // A drawn monomer gets the parent form a repeat unit gets (PG.parentForm
+    // works from the chain ends, which a monomer has none of): lone
+    // counter-ions dropped, ionised acids and protonated amines neutralised,
+    // so sodium styrenesulfonate drawn as SO3- and Na+ is one molecule again.
+    function monomerParent(al, bl) {
+      var bonded = {}, adj = {};
+      al.forEach(function (a) { adj[a.id] = []; });
+      bl.forEach(function (b) { bonded[b.a] = bonded[b.b] = 1; if (adj[b.a] && adj[b.b]) { adj[b.a].push(b); adj[b.b].push(b); } });
+      var out = al.filter(function (a) { return bonded[a.id] || !(a.charge || /^(Li|Na|K|Rb|Cs|Mg|Ca|Ba)$/.test(a.el)); });
+      if (!out.length || !out.concat(al).some(function (a) { return a.charge; })) return { atoms: al, bonds: bl };
+      var chg = {}, net = 0;
+      out = out.map(function (a) { chg[a.id] = a.charge || 0; net += a.charge || 0; return { id: a.id, el: a.el, charge: a.charge }; });
+      out.forEach(function (a) {
+        var nbs = adj[a.id].map(function (b) { return b.a === a.id ? b.b : b.a; });
+        var nextToIon = nbs.some(function (n) { return chg[n]; });
+        var valence = adj[a.id].reduce(function (s, b) { return s + (b.order || 1); }, 0);
+        if (net < 0 && a.charge === -1 && /^(O|S|N)$/.test(a.el) && !nextToIon) { a.charge = 0; net++; }
+        else if (net > 0 && a.charge === 1 && a.el === 'N' && valence < 4 && !nextToIon) { a.charge = 0; net--; }
+      });
+      return { atoms: out, bonds: bl };
+    }
+
     function searchAsMonomer(statusEl) {
       if (!atoms.length) return false;
       if (atoms.some(function (a) { return a.el === '*'; })) return false;  // that is a repeat unit
       var ex = expandSuperatoms(atoms, bonds);
+      ex = monomerParent(ex.atoms, ex.bonds);
       var found = monomerHits(ex.atoms, ex.bonds);
       var hits = found && found.hits;
       if (!hits) {

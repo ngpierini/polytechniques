@@ -37,7 +37,7 @@ function grab(name) {
 
 const FUNCS = ["midSentence", "stripStars", "ringEnds", "ringOf", "schemeCandidate", "monomerRecordFor",
   "cyclosiloxaneFor", "asDiacid", "monomerHits", "withRecordHits", "monomerLabel",
-  "partHits", "coversComponents", "searchAsMonomerPair", "searchAsMonomer", "reportMonomer"];
+  "partHits", "coversComponents", "searchAsMonomerPair", "searchAsMonomer", "reportMonomer", "monomerParent"];
 
 const window = {};
 new Function("window", fs.readFileSync(path.join(ROOT, "polymer-data.js"), "utf8"))(window);
@@ -76,6 +76,12 @@ const CASES = [
   ["C#Cc1ccc(cc1)C#C.Ic1ccc(I)cc1", { has: ["Poly(phenylene ethynylene)"] }],
   ["CCCCCCc1cc(Br)sc1Br", { has: ["Poly(3-hexylthiophene)"] }],
   ["CCCCCCCCC1(CCCCCCCC)c2cc(Br)ccc2-c2ccc(Br)cc21", { has: ["Poly(9,9-dioctylfluorene)"] }],
+  // Salts are read in parent form, as repeat units are: the counter-ion is
+  // dropped, not reported as a second molecule.
+  ["C=Cc1ccc(cc1)S(=O)(=O)[O-].[Na+]", { has: ["Poly(sodium 4-styrenesulfonate)"], says: /^That is [^.]*\. It polymerises/ }],
+  ["C=CC(=O)OCC[N+](C)(C)C.[Cl-]", { has: ["Poly(2-(acryloyloxy)ethyl trimethylammonium chloride)"], says: /^That is [^.]*\. It polymerises/ }],
+  // A zwitterion (net charge 0) is left as drawn.
+  ["C=C(C)C(=O)OCC[N+](C)(C)CCC(=O)[O-]", { has: ["Poly(carboxybetaine methacrylate)"] }],
   ["CC1COC(=O)O1", null],                // cyclic propylene carbonate: a by-product, not PPC's monomer
   // A monomer beside an initiator or solvent is answered for the monomer.
   ["C=Cc1ccccc1.CC(C)(C#N)N=NC(C)(C)C#N", { has: ["Polystyrene"], says: /^That is styrene\. The other molecule is not a monomer/ }],
