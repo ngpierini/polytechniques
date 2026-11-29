@@ -6488,11 +6488,30 @@
     // diacid it may stand in for. Returns { hits, atoms, bonds, via }.
     function monomerHits(al, bl) {
       var plain = function (l) { return l.map(function (b) { return { a: b.a, b: b.b, order: b.order }; }); };
-      var hits = monomerIndex()[wlHash(al, plain(bl))];
-      if (hits && hits.length) return { hits: hits, atoms: al, bonds: bl, via: '' };
+      var hits = withRecordHits(monomerIndex()[wlHash(al, plain(bl))], al, bl);
+      if (hits.length) return { hits: hits, atoms: al, bonds: bl, via: '' };
       var acid = asDiacid(al, bl);
-      hits = acid && monomerIndex()[wlHash(acid.atoms, plain(acid.bonds))];
-      return hits && hits.length ? { hits: hits, atoms: acid.atoms, bonds: acid.bonds, via: acid.kind } : null;
+      hits = acid ? withRecordHits(monomerIndex()[wlHash(acid.atoms, plain(acid.bonds))], acid.atoms, acid.bonds) : [];
+      return hits.length ? { hits: hits, atoms: acid.atoms, bonds: acid.bonds, via: acid.kind } : null;
+    }
+    // monomer-data.js also lists the real monomers of polymers whose repeat
+    // unit cannot be reversed (an oxazoline, an NCA, maleic anhydride, an SNAr
+    // dihalide), and Kekule variants the index above hashes apart. Add those.
+    var polymerByName = null;
+    function withRecordHits(hits, al, bl) {
+      hits = (hits || []).slice();
+      var rec = monomerRecordFor(al, bl);
+      if (!rec || !rec.polymers) return hits;
+      if (!polymerByName) {
+        polymerByName = {};
+        (window.POLYMER_DB || []).forEach(function (p) { if (p && p.name) polymerByName[p.name] = p; });
+      }
+      rec.polymers.forEach(function (n) {
+        var p = polymerByName[n];
+        if (!p || hits.some(function (x) { return x.p === p; })) return;
+        hits.push({ p: p, m: { kind: rec.kind }, ofPair: /\+/.test(p.monomer || '') });
+      });
+      return hits;
     }
     function monomerLabel(r) {
       var known = monomerRecordFor(r.atoms, r.bonds);
@@ -6519,7 +6538,8 @@
       }).map(function (x) { return x.p; });
       if (!both.length) return false;
       statusEl.textContent = 'Those are ' + monomerLabel(parts[0]) + ' and ' + monomerLabel(parts[1]) + '. Together they give ' +
-        (both.length === 1 ? both[0].name + ' — the scheme below shows the pair:' : both.length + ' polymers in this library:');
+        (both.length === 1 ? both[0].name + (both[0].noScheme ? ':' : ' — the scheme below shows the pair:')
+                           : both.length + ' polymers in this library:');
       renderResults(both, both.length === 1 ? schemeCandidate(both) : null);
       renderPublications(both[0]);
       return true;
@@ -6557,7 +6577,7 @@
       var lead = allPaired ? what + ' With its co-monomer it gives '
                            : what + ' It polymerises to ';
       statusEl.textContent = hits.length === 1
-        ? lead + names[0] + (allPaired ? ' — the scheme below shows the pair:' : ':')
+        ? lead + names[0] + (allPaired && !hits[0].p.noScheme ? ' — the scheme below shows the pair:' : ':')
         : lead + hits.length + ' polymers in this library' +
           (isDiene ? ' — same monomer, and the catalyst decides which geometry you get' : '') +
           (allPaired ? ', each with a different partner:' : ':');

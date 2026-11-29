@@ -791,6 +791,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(2-ethyl-2-oxazoline)", aka: ["PEtOx", "PEOX"], monomer: "2-Ethyl-2-oxazoline",
+    noScheme: "a 2-oxazoline rearranges as it polymerises: the five-membered ring becomes an amide-linked backbone, so closing this repeat unit gives a three-membered acetylaziridine with the right molecular formula and the wrong structure entirely",
     cls: "Ring-opening", cas: "25805-17-8", tg: "~60 °C", tags: ["water-soluble", "biomedical"],
     note: "A pseudo-polypeptide; studied as a stealth alternative to PEG.",
     atoms: [{ id: 1, el: "N" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "O" }, { id: 6, el: "C" }, { id: 7, el: "C" }, { id: "S0", el: "*" }, { id: "S1", el: "*" }],
@@ -10809,6 +10810,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(2-propyl-2-oxazoline)", aka: ["PnPrOx", "poly(N-butyrylethylenimine)"], monomer: "2-Propyl-2-oxazoline",
+    noScheme: "a 2-oxazoline rearranges as it polymerises: the five-membered ring becomes an amide-linked backbone, so closing this repeat unit gives a three-membered acetylaziridine with the right molecular formula and the wrong structure entirely",
     cls: "Ring-opening", cas: "25822-74-6",
     tags: ["water-soluble", "biomedical", "specialty"],
     note: "Cationic ring-opening turns the oxazoline inside out: the ring nitrogen ends up in the backbone and the 2-substituent becomes an N-acyl group, so the polymer is a tertiary polyamide, a close structural relative of a polypeptide. One methylene longer than poly(2-ethyl-2-oxazoline), which is enough to bring its cloud point down into the useful range for thermoresponsive behaviour in water.",

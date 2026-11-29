@@ -4,7 +4,8 @@
 // of a polymer repeat unit through polymer-graph.js deriveMonomer, which only
 // returns a monomer it could put back together into the polymer it came from.
 // So a monomer entry cannot disagree with the polymer that produced it: there
-// is one source of truth and this file is a projection of it.
+// is one source of truth and this file is a projection of it. The one typed
+// exception is PRECURSORS below, for polymers no repeat unit can be reversed to.
 //
 // The names come from the library too. Each polymer already records what it is
 // made from in its `monomer` field - "ethylene glycol + terephthalic acid" -
@@ -277,11 +278,100 @@ function render(list) {
     "// each polymer's own `monomer` field, matched to the right half of a pair by\n" +
     "// functional group rather than by the order they happen to be written in.\n" +
     "// A monomer with name: null is one no polymer named unambiguously.\n" +
+    "// The exception is kind: \"precursor\" - the real monomer of a polymer whose\n" +
+    "// repeat unit cannot be reversed into it, typed as SMILES in the builder.\n" +
     "window.MONOMER_DB = [\n" + body + "\n];\n";
 }
 
-function main() {
+// --- precursors -------------------------------------------------------------
+// Some polymers have a real monomer that no repeat unit can be reversed into:
+// a 2-oxazoline rearranges, an NCA loses CO2, an SNAr dihalide loses its
+// halides, trioxane is three repeat units in one ring. Those polymers carry
+// noScheme, so nothing above derives a monomer for them, and drawing maleic
+// anhydride answered "not a monomer of any polymer in this library". This is
+// the one typed part of the file: names and partners from each polymer's own
+// `monomer` field, structures as SMILES converted by the site's own RDKit.
+// The build fails if a SMILES does not parse or a named polymer is missing.
+const PRECURSORS = [
+  ["trioxane", "C1OCOCO1", ["Polyoxymethylene"]],
+  ["bisphenol A", "CC(C)(c1ccc(O)cc1)c1ccc(O)cc1", ["Polycarbonate (bisphenol A)", "Polysulfone"]],
+  ["phosgene", "O=C(Cl)Cl", ["Polycarbonate (bisphenol A)"]],
+  ["diphenyl carbonate", "O=C(Oc1ccccc1)Oc1ccccc1", ["Polycarbonate (bisphenol A)"]],
+  ["dimethyl carbonate", "COC(=O)OC", ["Poly(butylene carbonate)", "Poly(hexamethylene carbonate)"]],
+  ["p-dichlorobenzene", "Clc1ccc(Cl)cc1", ["Poly(p-phenylene sulfide)"]],
+  ["2,6-dimethylphenol", "Cc1cccc(C)c1O", ["Poly(2,6-dimethyl-1,4-phenylene oxide)"]],
+  ["2,6-diphenylphenol", "Oc1c(-c2ccccc2)cccc1-c1ccccc1", ["Poly(2,6-diphenyl-1,4-phenylene oxide)"]],
+  ["4,4'-difluorobenzophenone", "O=C(c1ccc(F)cc1)c1ccc(F)cc1", ["Poly(ether ether ketone)", "Poly(phenylene ether ketone)"]],
+  ["hydroquinone", "Oc1ccc(O)cc1", ["Poly(ether ether ketone)", "Poly(ether sulfone)", "Poly(phenylene ether ketone)"]],
+  ["4,4'-dichlorodiphenyl sulfone", "O=S(=O)(c1ccc(Cl)cc1)c1ccc(Cl)cc1", ["Poly(ether sulfone)", "Polysulfone", "Poly(phenylene sulfide sulfone)"]],
+  ["4,4'-dichlorobenzophenone", "O=C(c1ccc(Cl)cc1)c1ccc(Cl)cc1", ["Poly(phenylene sulfide ketone)"]],
+  ["diallyldimethylammonium", "C=CC[N+](C)(C)CC=C", ["Poly(diallyldimethylammonium chloride)"]],
+  ["2-methyl-2-oxazoline", "CC1=NCCO1", ["Poly(2-methyl-2-oxazoline)"]],
+  ["2-ethyl-2-oxazoline", "CCC1=NCCO1", ["Poly(2-ethyl-2-oxazoline)"]],
+  ["2-propyl-2-oxazoline", "CCCC1=NCCO1", ["Poly(2-propyl-2-oxazoline)"]],
+  ["2-isopropyl-2-oxazoline", "CC(C)C1=NCCO1", ["Poly(2-isopropyl-2-oxazoline)"]],
+  ["2-butyl-2-oxazoline", "CCCCC1=NCCO1", ["Poly(2-butyl-2-oxazoline)"]],
+  ["2-nonyl-2-oxazoline", "CCCCCCCCCC1=NCCO1", ["Poly(2-nonyl-2-oxazoline)"]],
+  ["2-phenyl-2-oxazoline", "C1COC(=N1)c1ccccc1", ["Poly(2-phenyl-2-oxazoline)"]],
+  ["2-methyl-2-oxazine", "CC1=NCCCO1", ["Poly(2-oxazine)"]],
+  ["glycine N-carboxyanhydride", "O=C1CNC(=O)O1", ["Polyglycine"]],
+  ["sarcosine N-carboxyanhydride", "CN1CC(=O)OC1=O", ["Poly(sarcosine)"]],
+  ["L-glutamic acid N-carboxyanhydride", "O=C1NC(CCC(=O)O)C(=O)O1", ["Poly(L-glutamic acid)"]],
+  ["gamma-benzyl-L-glutamate N-carboxyanhydride", "O=C1NC(CCC(=O)OCc2ccccc2)C(=O)O1", ["Poly(gamma-benzyl-L-glutamate)"]],
+  ["L-lysine N-carboxyanhydride", "NCCCCC1NC(=O)OC1=O", ["Poly(L-lysine)"]],
+  ["dichlorodimethylsilane", "C[Si](C)(Cl)Cl", ["Polydimethylsilane"]],
+  ["hexachlorocyclotriphosphazene", "ClP1(Cl)=NP(Cl)(Cl)=NP(Cl)(Cl)=N1", ["Poly(dichlorophosphazene)"]],
+  ["[2.2]paracyclophane", "C1Cc2ccc(cc2)CCc2ccc1cc2", ["Parylene N"]],
+  ["vinylene carbonate", "O=C1OC=CO1", ["Poly(vinylene carbonate)"]],
+  ["maleic anhydride", "O=C1C=CC(=O)O1", ["Poly(maleic anhydride)", "Poly(styrene-alt-maleic anhydride)", "Poly(vinyl methyl ether-alt-maleic anhydride)"]],
+  ["N-ethylmaleimide", "CCN1C(=O)C=CC1=O", ["Poly(N-ethylmaleimide)"]],
+  ["N-butylmaleimide", "CCCCN1C(=O)C=CC1=O", ["Poly(N-butylmaleimide)"]],
+  ["N-hexylmaleimide", "CCCCCCN1C(=O)C=CC1=O", ["Poly(N-hexylmaleimide)"]],
+  ["N-octylmaleimide", "CCCCCCCCN1C(=O)C=CC1=O", ["Poly(N-octylmaleimide)"]],
+  ["N-cyclohexylmaleimide", "O=C1C=CC(=O)N1C1CCCCC1", ["Poly(N-cyclohexylmaleimide)"]],
+  ["N-phenylmaleimide", "O=C1C=CC(=O)N1c1ccccc1", ["Poly(N-phenylmaleimide)"]],
+  ["furfuryl alcohol", "OCc1ccco1", ["Poly(furfuryl alcohol)"]]
+];
+const Z = { 5: "B", 6: "C", 7: "N", 8: "O", 9: "F", 14: "Si", 15: "P", 16: "S", 17: "Cl", 35: "Br", 53: "I" };
+
+function addPrecursors(list, R) {
+  const names = new Set(loadDb().map(p => p && p.name));
+  const byHash = new Map(list.map(m => [PG.aromaticBlindHash(m.atoms, m.bonds), m]));
+  PRECURSORS.forEach(([name, smi, polymers]) => {
+    polymers.forEach(n => { if (!names.has(n)) throw new Error("precursor " + name + ": no polymer named " + n); });
+    let mol = null;
+    try { mol = R.get_mol(smi); } catch (e) {}
+    if (!mol || !mol.is_valid()) throw new Error("precursor " + name + ": SMILES does not parse: " + smi);
+    const J = JSON.parse(mol.get_json()).molecules[0];
+    mol.delete();
+    const atoms = J.atoms.map((x, i) => {
+      const a = { id: i + 1, el: Z[x.z == null ? 6 : x.z] };
+      if (!a.el) throw new Error("precursor " + name + ": element " + x.z + " has no symbol here");
+      if (x.chg) a.charge = x.chg;
+      return a;
+    });
+    const bonds = (J.bonds || []).map(b => ({ a: b.atoms[0] + 1, b: b.atoms[1] + 1, order: b.bo == null ? 1 : b.bo }));
+    const h = PG.aromaticBlindHash(atoms, bonds);
+    const have = byHash.get(h);
+    if (have) {
+      // Already derived from some other polymer (hydroquinone, bisphenol A):
+      // add the polymers it is also the monomer of, keep the derived structure.
+      have.polymers = [...new Set(have.polymers.concat(polymers))].sort();
+      if (!have.name) have.name = name;
+      return;
+    }
+    const f = formulaOf(atoms, bonds);
+    const rec = { name, aka: [], formula: f.formula, mass: f.mass, role: roleOf(classify(atoms, bonds)),
+                  kind: "precursor", polymers: polymers.slice().sort(), atoms, bonds };
+    list.push(rec);
+    byHash.set(h, rec);
+  });
+  list.sort((a, b) => (b.polymers.length - a.polymers.length) || String(a.name).localeCompare(String(b.name)));
+}
+
+function main(R) {
   const list = build();
+  addPrecursors(list, R);
   const text = render(list);
 // A working copy checked out on Windows has CRLF where the committed file has
 // LF, so comparing raw strings reports "out of date" for a file that is
@@ -310,4 +400,6 @@ function sameText(a, b) {
   console.log("  " + Object.entries(byRole).sort((a, b) => b[1] - a[1])
     .map(([k, v]) => k + " " + v).join(", "));
 }
-main();
+require(path.join(ROOT, "vendor", "RDKit_minimal.js"))({ locateFile: () => path.join(ROOT, "vendor", "RDKit_minimal.wasm") })
+  .then(main)
+  .catch(e => { console.error(e && e.message || e); process.exit(1); });
