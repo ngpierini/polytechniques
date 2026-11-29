@@ -3432,7 +3432,7 @@ tr.sg-current { background: color-mix(in srgb, var(--primary) 12%, transparent);
   border-radius: var(--radius);
   background: var(--card-bg);
 }
-.mol-scheme h4 {
+#guide .mol-scheme h4 {   /* #guide: the generic "#guide .card h4" rule added a 20px top gap */
   margin: 0 0 6px;
   font-size: var(--fs-sm);
   font-weight: 600;

@@ -6375,10 +6375,65 @@
       };
     }
 
+    // Two or more molecules, each laid out on its own at the same bond length
+    // and set side by side with room for a "+" between. Laid out as one, RDKit
+    // packed the fragments as it pleased: PET's ethylene glycol sat on
+    // terephthalic acid's hydroxyl with the "+" drawn over the ring. Atoms keep
+    // their source order, which highlightCentre relies on.
+    function layoutParts(RDKit, graph, w, h) {
+      var idx = {}, comp = graph.atoms.map(function () { return -1; }), n = 0;
+      graph.atoms.forEach(function (a, i) { idx[a.id] = i; });
+      graph.atoms.forEach(function (a, i) {
+        if (comp[i] >= 0) return;
+        var stack = [i]; comp[i] = n;
+        while (stack.length) {
+          var c = stack.pop();
+          graph.bonds.forEach(function (b) {
+            var j = idx[b.a] === c ? idx[b.b] : idx[b.b] === c ? idx[b.a] : -1;
+            if (j >= 0 && comp[j] < 0) { comp[j] = n; stack.push(j); }
+          });
+        }
+        n++;
+      });
+      if (n < 2) return layoutGraph(RDKit, graph, w, h);
+      // GAP is screen pixels between the outermost atom centres of neighbours,
+      // not scaled with the molecules: the labels and the "+" it has to hold
+      // stay full size however small the structures are drawn.
+      var BIG = 10000, GAP = 56, pieces = [];
+      for (var k = 0; k < n; k++) {
+        var sub = { atoms: graph.atoms.filter(function (a, i) { return comp[i] === k; }) };
+        var keep = {}; sub.atoms.forEach(function (a) { keep[a.id] = 1; });
+        sub.bonds = graph.bonds.filter(function (b) { return keep[b.a]; });
+        var laid = layoutGraph(RDKit, sub, BIG, BIG);
+        if (!laid || laid.atoms.length !== sub.atoms.length) return layoutGraph(RDKit, graph, w, h);
+        var xs = laid.atoms.map(function (a) { return a.x; }), ys = laid.atoms.map(function (a) { return a.y; });
+        pieces.push({ laid: laid, minX: Math.min.apply(null, xs), maxX: Math.max.apply(null, xs),
+          cy: (Math.min.apply(null, ys) + Math.max.apply(null, ys)) / 2, hgt: Math.max.apply(null, ys) - Math.min.apply(null, ys) });
+      }
+      var total = pieces.reduce(function (s, p) { return s + p.maxX - p.minX; }, 0);
+      var tall = Math.max.apply(null, pieces.map(function (p) { return p.hgt; }));
+      var s = Math.min(1, (w - 70 - GAP * (n - 1)) / (total || 1), (h - 70) / (tall || 1));
+      var out = { atoms: new Array(graph.atoms.length), bonds: [] }, x = w / 2 - (total * s + GAP * (n - 1)) / 2, seen = 0;
+      pieces.forEach(function (p, k) {
+        var members = [];
+        graph.atoms.forEach(function (a, i) { if (comp[i] === k) members.push(i); });
+        p.laid.atoms.forEach(function (a, j) {
+          out.atoms[members[j]] = { id: members[j] + 1, el: a.el, x: x + (a.x - p.minX) * s, y: h / 2 + (a.y - p.cy) * s };
+        });
+        p.laid.bonds.forEach(function (b) {
+          var ia = members[b.a - 1], ib = members[b.b - 1];
+          out.bonds.push({ id: (ia + 1) * 1000 + ib + 1, a: ia + 1, b: ib + 1, order: b.order });
+        });
+        x += (p.maxX - p.minX) * s + GAP;
+        seen += members.length;
+      });
+      return seen === graph.atoms.length ? out : layoutGraph(RDKit, graph, w, h);
+    }
+
     function schemeLayout(RDKit, job, boxW, boxH) {
       function layout(graph, w, h, textbook) { return layoutGraph(RDKit, graph, w, h, textbook); }
       var third = Math.round(boxW * 0.36);
-      var left = layout(job.monomer, third, boxH);
+      var left = layoutParts(RDKit, job.monomer, third, boxH);
       var right = layout({ atoms: job.polymer.atoms, bonds: job.polymer.bonds }, third, boxH, true);
       if (!left || !right) return null;
       right.atoms.forEach(function (a) { a.x += boxW - third; });
