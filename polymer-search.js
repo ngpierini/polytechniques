@@ -6072,7 +6072,46 @@
       return { atoms: subAtoms, bonds: subBonds, boundaryCount: 2, atomCount: atoms.length };
     }
 
+    // Under the status after an opened-monomer search: the repeat unit the
+    // search actually used is not on the canvas, so offer to put it there
+    // (through the SMILES import, which lays it out and brackets it).
+    function showDerivedUnit(sub) {
+      var status = document.getElementById('mol-status');
+      if (!status) return;
+      var el = document.getElementById('mol-derived');
+      if (!el) {
+        el = document.createElement('p');
+        el.id = 'mol-derived';
+        el.className = 'guide-note';
+        status.parentNode.insertBefore(el, status.nextSibling);
+        // Any other search rewrites the status without the opened-monomer
+        // lead-in; the offer goes with it.
+        new MutationObserver(function () {
+          if (!/^That is not a listed monomer/.test(status.textContent)) el.hidden = true;
+        }).observe(status, { childList: true, characterData: true, subtree: true });
+      }
+      el.hidden = false;
+      el.innerHTML = 'The results above are for the repeat unit, not the monomer you drew. ' +
+        '<button type="button" class="copy-btn" id="mol-derived-draw">Put that repeat unit on the canvas</button>';
+      document.getElementById('mol-derived-draw').addEventListener('click', function () {
+        ensureRDKit().then(function (RDKit) {
+          var mol = molFrom(RDKit, molblockFrom(sub.atoms, sub.bonds)), smi = null;
+          if (mol) { try { smi = mol.get_smiles(); } catch (e) {} mol.delete(); }
+          var input = document.getElementById('mol-smiles-input');
+          if (!smi || !input) return;
+          input.value = smi;
+          el.hidden = true;
+          importSmiles();
+        });
+      });
+    }
+    function hideDerivedUnit() {
+      var el = document.getElementById('mol-derived');
+      if (el) el.hidden = true;
+    }
+
     function runStructureSearch() {
+      hideDerivedUnit();
       var statusEl = document.getElementById('mol-status');
       if (!statusEl) return;
       // Explicit "*" attachment points define the repeat unit's ends more
@@ -6113,11 +6152,13 @@
         var opened = openedVinyl();
         if (opened) {
           searchSub(opened, 'That is not a listed monomer, so the search used the repeat unit its C=C opens to. ');
+          showDerivedUnit(opened);
           return;
         }
         var ring = openedRing();
         if (ring) {
           searchSub(ring, 'That is not a listed monomer, so the search used the repeat unit its ring opens to. ');
+          showDerivedUnit(ring);
           return;
         }
         if (atoms.some(function (a) { return a.el !== '*'; })) {
