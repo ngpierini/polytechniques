@@ -1163,6 +1163,13 @@ window.MONOMER_DB = [
     bonds: [{"a":2,"b":3,"order":2},{"a":3,"b":5,"order":1},{"a":5,"b":6,"order":2},{"a":6,"b":7,"order":1},{"a":7,"b":8,"order":2},{"a":8,"b":9,"order":1},{"a":9,"b":10,"order":2},{"a":5,"b":10,"order":1},{"a":10,"b":11,"order":1}]
   },
   {
+    name: "2,2-bis(trifluoromethyl)oxetane", aka: [],
+    formula: "C5H4F6O", mass: 194.07, role: "other", kind: "ring",
+    polymers: ["Poly(hexafluoroisopropylidene oxide)"],
+    atoms: [{"id":2,"el":"O"},{"id":3,"el":"C"},{"id":4,"el":"C"},{"id":5,"el":"F"},{"id":6,"el":"F"},{"id":7,"el":"F"},{"id":8,"el":"C"},{"id":9,"el":"F"},{"id":10,"el":"F"},{"id":11,"el":"F"},{"id":12,"el":"C"},{"id":13,"el":"C"}],
+    bonds: [{"a":2,"b":3,"order":1},{"a":3,"b":4,"order":1},{"a":4,"b":5,"order":1},{"a":4,"b":6,"order":1},{"a":4,"b":7,"order":1},{"a":3,"b":8,"order":1},{"a":8,"b":9,"order":1},{"a":8,"b":10,"order":1},{"a":8,"b":11,"order":1},{"a":3,"b":12,"order":1},{"a":12,"b":13,"order":1},{"a":2,"b":13,"order":1}]
+  },
+  {
     name: "2,2,2-trifluoroethyl acrylate", aka: [],
     formula: "C5H5F3O2", mass: 154.09, role: "alkene", kind: "vinyl",
     polymers: ["Poly(trifluoroethyl acrylate)"],
@@ -2433,13 +2440,6 @@ window.MONOMER_DB = [
     polymers: ["Poly(hexadecyl acrylate)"],
     atoms: [{"id":1,"el":"C"},{"id":2,"el":"C"},{"id":3,"el":"C"},{"id":4,"el":"O"},{"id":5,"el":"O"},{"id":6,"el":"C"},{"id":7,"el":"C"},{"id":8,"el":"C"},{"id":9,"el":"C"},{"id":10,"el":"C"},{"id":11,"el":"C"},{"id":12,"el":"C"},{"id":13,"el":"C"},{"id":14,"el":"C"},{"id":15,"el":"C"},{"id":16,"el":"C"},{"id":17,"el":"C"},{"id":18,"el":"C"},{"id":19,"el":"C"},{"id":20,"el":"C"},{"id":21,"el":"C"}],
     bonds: [{"a":1,"b":2,"order":2},{"a":2,"b":3,"order":1},{"a":3,"b":4,"order":2},{"a":3,"b":5,"order":1},{"a":5,"b":6,"order":1},{"a":6,"b":7,"order":1},{"a":7,"b":8,"order":1},{"a":8,"b":9,"order":1},{"a":9,"b":10,"order":1},{"a":10,"b":11,"order":1},{"a":11,"b":12,"order":1},{"a":12,"b":13,"order":1},{"a":13,"b":14,"order":1},{"a":14,"b":15,"order":1},{"a":15,"b":16,"order":1},{"a":16,"b":17,"order":1},{"a":17,"b":18,"order":1},{"a":18,"b":19,"order":1},{"a":19,"b":20,"order":1},{"a":20,"b":21,"order":1}]
-  },
-  {
-    name: "hexafluoroacetone-derived epoxide", aka: [],
-    formula: "C5H4F6O", mass: 194.07, role: "other", kind: "ring",
-    polymers: ["Poly(hexafluoroisopropylidene oxide)"],
-    atoms: [{"id":2,"el":"O"},{"id":3,"el":"C"},{"id":4,"el":"C"},{"id":5,"el":"F"},{"id":6,"el":"F"},{"id":7,"el":"F"},{"id":8,"el":"C"},{"id":9,"el":"F"},{"id":10,"el":"F"},{"id":11,"el":"F"},{"id":12,"el":"C"},{"id":13,"el":"C"}],
-    bonds: [{"a":2,"b":3,"order":1},{"a":3,"b":4,"order":1},{"a":4,"b":5,"order":1},{"a":4,"b":6,"order":1},{"a":4,"b":7,"order":1},{"a":3,"b":8,"order":1},{"a":8,"b":9,"order":1},{"a":8,"b":10,"order":1},{"a":8,"b":11,"order":1},{"a":3,"b":12,"order":1},{"a":12,"b":13,"order":1},{"a":2,"b":13,"order":1}]
   },
   {
     name: "hexafluoroisopropyl acrylate", aka: [],
