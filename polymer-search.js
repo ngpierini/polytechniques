@@ -9045,7 +9045,20 @@
             var btn = [].filter.call(document.querySelectorAll('#mol-results .mol-draw-btn'), function (b) {
               return b.getAttribute('data-poly-name') === deepQ;
             })[0];
-            if (btn) btn.click();
+            // ...and take them to it: on a phone the canvas is ~3000px down the page.
+            // An instant jump, then once more after the scheme and publications
+            // have rendered above it: measured, the smooth scroll the draw button
+            // starts was undone by that re-layout about one time in two, leaving
+            // the visitor at the top. Never once they have started scrolling.
+            if (btn) {
+              btn.click();
+              var card = document.getElementById('mol-editor-card'), moved = false;
+              var stop = function () { moved = true; };
+              ['wheel', 'touchstart', 'keydown'].forEach(function (t) { window.addEventListener(t, stop, { once: true, passive: true }); });
+              var jump = function () { if (!moved && card) card.scrollIntoView({ block: 'start' }); };
+              jump();
+              [500, 1300, 2600].forEach(function (ms) { setTimeout(jump, ms); });   // a cold chemistry engine can take a second or two
+            }
             else if (++tries < 20) setTimeout(drawWhenListed, 100);
           })();
         }
