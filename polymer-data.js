@@ -348,7 +348,7 @@ window.POLYMER_DB = [
     name: "Polyoxymethylene", aka: ["POM", "acetal", "Delrin"], monomer: "Trioxane (or formaldehyde)", cls: "Ring-opening",
     noScheme: "polymerised from trioxane, which is three of these repeat units in one ring, so closing a single unit would draw a two-membered ring rather than the six-membered monomer that was actually charged",
     cas: "9002-81-7", tg: "-60 °C", tm: "175 °C", tmSource: "Odian, Principles of Polymerization, 4th ed., Sec. 5-6d (p. 448), which gives POM a Tm of 175 °C in the text. Odian's own Table 1-3 prints 181 °C for the same polymer; the text figure is the one quoted here.", tags: ["engineering"],
-    note: "Made two ways: cationic ring-opening copolymerization of trioxane (the tougher acetal copolymer) or anionic chain polymerization of formaldehyde (the Delrin homopolymer). Standard tables (Brandrup/Odian) list Tg near -83 °C and Tm near 181 °C.",
+    note: "Made two ways: cationic ring-opening copolymerisation of trioxane (the tougher acetal copolymer) or anionic chain polymerisation of formaldehyde (the Delrin homopolymer). Standard tables (Brandrup/Odian) list Tg near -83 °C and Tm near 181 °C.",
     atoms: [{ id: 1, el: "C" }, { id: 2, el: "O" }, { id: "S0", el: "*" }, { id: "S1", el: "*" }],
     bonds: [{ a: "S0", b: 1, order: 1 }, { a: 1, b: 2, order: 1 }, { a: 2, b: "S1", order: 1 }]
   },
@@ -362,7 +362,7 @@ window.POLYMER_DB = [
     name: "Poly(dimethylsiloxane)", aka: ["PDMS", "silicone rubber"], monomer: "Dimethylsiloxane / D4 or D3 cyclics",
     noScheme: "the monomer is a cyclic siloxane - D4, D3 or a substituted ring - and one repeat unit is only a quarter or a third of it, so closing this unit would draw a two-membered ring that does not exist rather than the cyclotetrasiloxane that was actually charged",
     cls: "Ring-opening (silicone)", cas: "9016-00-6", tg: "-125 °C", tm: "-40 °C", tmSource: "Odian, Principles of Polymerization, 4th ed., Table 1-3 (p. 31), which tabulates Brandrup et al. (1999). Transcribed from the page image: a -layout text extraction of this table interleaves its rows and has already produced one wrong value here.", tags: ["silicone", "elastomer"],
-    note: "Crystallizes only well below room temperature, so its melting point (Odian's Table 1-3) is far sub-ambient.",
+    note: "Crystallises only well below room temperature, so its melting point (Odian's Table 1-3) is far sub-ambient.",
     atoms: [{ id: 1, el: "Si" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: 4, el: "O" }, { id: "S0", el: "*" }, { id: "S1", el: "*" }],
     bonds: [{ a: "S0", b: 1, order: 1 }, { a: 1, b: 2, order: 1 }, { a: 1, b: 3, order: 1 }, { a: 1, b: 4, order: 1 }, { a: 4, b: "S1", order: 1 }]
   },
@@ -983,7 +983,7 @@ window.POLYMER_DB = [
     name: "Poly(geranyl methacrylate)", aka: ["poly(geraniol methacrylate)", "PGerMA", "geraniol methacrylate polymer"],
     monomer: "geranyl methacrylate (geraniol methacrylate)", cls: "Addition (methacrylate)",
     tags: ["acrylic", "methacrylate", "bio-based", "terpene"], verified: false,
-    note: "A bio-based methacrylate: the methacrylate ester of the terpene alcohol geraniol. The pendant geranyl group keeps its two C=C double bonds (2,6-diene), which remain available for post-polymerization crosslinking. Studied for greener coatings and binders. Monomer C14H22O2, ~222.3 g/mol.",
+    note: "A bio-based methacrylate: the methacrylate ester of the terpene alcohol geraniol. The pendant geranyl group keeps its two C=C double bonds (2,6-diene), which remain available for post-polymerisation crosslinking. Studied for greener coatings and binders. Monomer C14H22O2, ~222.3 g/mol.",
     atoms: [{ id: 1, el: "C" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "O" }, { id: 6, el: "O" }, { id: 7, el: "C" }, { id: 8, el: "C" }, { id: 9, el: "C" }, { id: 10, el: "C" }, { id: 11, el: "C" }, { id: 12, el: "C" }, { id: 13, el: "C" }, { id: 14, el: "C" }, { id: 15, el: "C" }, { id: 16, el: "C" }, { id: "S0", el: "*" }, { id: "S1", el: "*" }],
     bonds: [{ a: "S0", b: 1, order: 1 }, { a: 1, b: 2, order: 1 }, { a: 2, b: "S1", order: 1 }, { a: 1, b: 3, order: 1 }, { a: 1, b: 4, order: 1 }, { a: 4, b: 5, order: 2 }, { a: 4, b: 6, order: 1 }, { a: 6, b: 7, order: 1 }, { a: 7, b: 8, order: 1 }, { a: 8, b: 9, order: 2 }, { a: 9, b: 10, order: 1 }, { a: 9, b: 11, order: 1 }, { a: 11, b: 12, order: 1 }, { a: 12, b: 13, order: 1 }, { a: 13, b: 14, order: 2 }, { a: 14, b: 15, order: 1 }, { a: 14, b: 16, order: 1 }]
   },
@@ -1048,7 +1048,7 @@ window.POLYMER_DB = [
     type: "copolymer", arch: "random", components: ["Polyethylene", "Polypropylene"],
     monomer: "Ethylene + propylene (+ a diene for EPDM)", cls: "Copolymer (addition)", cas: "9010-79-1",
     tags: ["copolymer", "elastomer", "weather-resistant"],
-    note: "A saturated-backbone rubber with excellent weather and ozone resistance; EPDM adds a small amount of a diene to allow sulfur vulcanization."
+    note: "A saturated-backbone rubber with excellent weather and ozone resistance; EPDM adds a small amount of a diene to allow sulfur vulcanisation."
   },
   {
     name: "Polystyrene-b-poly(ethylene oxide)", aka: ["PS-b-PEO", "PS-b-PEG", "polystyrene-b-poly(ethylene glycol)", "PS-PEO"],
