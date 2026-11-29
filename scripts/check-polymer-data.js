@@ -247,7 +247,6 @@ const THERMAL_NO_SOURCE_LEGACY = new Set([
   "Polyethylene",
   "Polyisobutylene",
   "Polyisoprene (cis-1,4)",
-  "Polyoxymethylene",
   "Polypropylene",
 ]);
 
