@@ -881,6 +881,25 @@
 
       drawStructure(textColor, bgColor);
 
+      // An empty sheet says what it is for, quietly, and steps aside at the
+      // first atom. Screen coordinates, so zoom and pan never move it.
+      if (!atoms.length && !arrows.length && !labels.length && !brackets.length) {
+        var dim = (styles.getPropertyValue('--text-dim') || '#888').trim() || '#888';
+        var family = styles.getPropertyValue('font-family') || 'sans-serif';
+        ctx.save();
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillStyle = dim;
+        ctx.globalAlpha = 0.8;
+        ctx.font = '500 15px ' + family;
+        ctx.fillText('Draw a repeat unit or a monomer', w / 2, h / 2 - 11);
+        ctx.font = '13px ' + family;
+        ctx.globalAlpha = 0.6;
+        ctx.fillText('or start from an example below', w / 2, h / 2 + 12);
+        ctx.restore();
+      }
+
       // Over-valent atoms are marked as you draw them. Before this, a
       // five-bond carbon was accepted silently and only surfaced at search
       // time as "check valences", which named no atom and sent you hunting.
