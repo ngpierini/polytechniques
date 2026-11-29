@@ -4890,9 +4890,69 @@
         if (pairs(a[3], b[1])) return { smiles: '[*]' + a[2] + b[2] + '[*]' };
         if (pairs(b[3], a[1])) return { smiles: '[*]' + b[2] + a[2] + '[*]' };
       }
+      // Several units, each with two ends, that are not one A-B pair: a
+      // copolymer ({[][$]CC[$],[$]CC(C)[$][]} is ethylene-propylene).
+      if (units.length > 1 && units.every(function (u) { return count(u) === 2; })) {
+        return { units: units.map(function (u) { return u.replace(DESC, '[*]'); }) };
+      }
       return { error: units.length > 1
         ? 'That BigSMILES has ' + units.length + ' repeat units that are not one alternating A-B pair (a random or block copolymer, perhaps). Search each unit on its own, or draw them as blocks with the Bracket tool.'
         : 'That BigSMILES could not be read as one repeat unit: it needs exactly two bonding descriptors such as [$] or [<] and [>].' };
+    }
+
+    // A copolymer BigSMILES is answered straight from the box: each unit is
+    // matched to its homopolymer, and the copolymers those make up are listed
+    // (the same component rule as monomers drawn side by side).
+    function searchBigSmilesCopolymer(units) {
+      var statusEl = document.getElementById('mol-status');
+      smilesNote(rdkitPromise ? 'Reading the units…' : 'Loading the chemistry engine (about 7 MB, one time; it stays cached)…');
+      ensureRDKit().then(function (RDKit) {
+        var db = window.POLYMER_DB || [];
+        var found = units.map(function (u) {
+          var mol = null, mb = null;
+          try { mol = RDKit.get_mol(u); } catch (e) { mol = null; }
+          if (!mol) return null;
+          try { mol.convert_to_kekule_form(); } catch (e1) {}
+          try { mb = mol.get_molblock(); } catch (e2) {}
+          mol.delete();
+          var parsed = mb && parseMolblockToEditor(mb);
+          if (!parsed) return null;
+          var al = parsed.atoms.map(function (a, i) { return { id: i + 1, el: a.el, charge: parsed.charges[i + 1] }; });
+          var h = null, hb = null;
+          try { h = closedHash(al, parsed.bonds); hb = blindHash(al, parsed.bonds); } catch (e3) {}
+          // A unit that states no C=C geometry (CC=CC) is any of them, as a
+          // drawn repeat unit is: butadiene here has to reach cis-1,4 for ABS.
+          var hits = db.filter(function (p) { var f = fingerprintOf(p); return (h != null && f._chash === h) || (hb != null && f._bhash === hb); });
+          return hits.length ? hits : null;
+        });
+        smilesNote('');
+        var missing = found.map(function (f, i) { return f ? null : units[i]; }).filter(Boolean);
+        if (missing.length) {
+          statusEl.textContent = 'That BigSMILES is a copolymer of ' + units.length + ' units, and ' +
+            (missing.length === 1 ? 'one of them, ' + missing[0] + ', matches' : missing.length + ' of them match') +
+            ' no homopolymer in this library, so its copolymers cannot be looked up.';
+          renderResults([]);
+          return;
+        }
+        var made = found.map(function (hits) { return hits.map(function (p) { return p.name; }); });
+        var copolymers = db.filter(function (p) { return Array.isArray(p.components) && coversComponents(p.components, made); });
+        var names = found.map(function (hits) {   // the plain homopolymer, not a grade of it
+          // ... and without a geometry the unit did not state: "Polybutadiene", not "(cis-1,4)".
+          return hits.map(function (p) { return p.name; }).sort(function (a, b) { return a.length - b.length; })[0].replace(/ \([^()]*\)$/, '');
+        });
+        var of = names.slice(0, -1).join(', ') + ' and ' + names[names.length - 1];
+        if (copolymers.length) {
+          statusEl.textContent = 'That BigSMILES is a copolymer of ' + of + ' units. In this library:';
+          renderResults(copolymers, null);
+          renderPublications(copolymers[0]);
+        } else {
+          statusEl.textContent = 'That BigSMILES is a copolymer of ' + of + ' units; no copolymer of exactly those is in this library. The homopolymers:';
+          var each = [];
+          found.forEach(function (hits) { hits.forEach(function (p) { if (each.indexOf(p) < 0) each.push(p); }); });
+          renderResults(each, null);
+          renderPublications(null);
+        }
+      }).catch(function () { smilesNote('The chemistry engine could not load.'); });
     }
 
     function importSmiles() {
@@ -4901,6 +4961,7 @@
       if (!text) { smilesNote('Paste a SMILES string first, e.g. CC(c1ccccc1) for a polystyrene backbone.'); return; }
       var big = bigSmilesToPSmiles(text);
       if (big && big.error) { smilesNote(big.error); return; }
+      if (big && big.units) { searchBigSmilesCopolymer(big.units); return; }
       if (big) text = big.smiles;
       smilesNote(rdkitPromise ? 'Reading structure…' : 'Loading the chemistry engine (about 7 MB, one time; it stays cached)…');
       ensureRDKit().then(function (RDKit) {
