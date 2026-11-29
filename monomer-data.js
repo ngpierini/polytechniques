@@ -654,6 +654,13 @@ window.MONOMER_DB = [
     bonds: [{"a":2,"b":3,"order":1},{"a":3,"b":4,"order":1},{"a":4,"b":5,"order":1},{"a":5,"b":6,"order":1},{"a":2,"b":6,"order":1}]
   },
   {
+    name: "1,4-dibromobenzene", aka: [],
+    formula: "C6H4Br2", mass: 235.91, role: "alkene", kind: "precursor",
+    polymers: ["Poly(p-phenylene)"],
+    atoms: [{"id":1,"el":"Br"},{"id":2,"el":"C"},{"id":3,"el":"C"},{"id":4,"el":"C"},{"id":5,"el":"C"},{"id":6,"el":"Br"},{"id":7,"el":"C"},{"id":8,"el":"C"}],
+    bonds: [{"a":1,"b":2,"order":1},{"a":2,"b":3,"order":2},{"a":3,"b":4,"order":1},{"a":4,"b":5,"order":2},{"a":5,"b":6,"order":1},{"a":5,"b":7,"order":1},{"a":7,"b":8,"order":2},{"a":8,"b":2,"order":1}]
+  },
+  {
     name: "1,4-diethynylbenzene", aka: [],
     formula: "C10H6", mass: 126.16, role: "alkyne", kind: "precursor",
     polymers: ["Poly(phenylene ethynylene)"],
@@ -1220,6 +1227,41 @@ window.MONOMER_DB = [
     bonds: [{"a":1,"b":2,"order":1},{"a":2,"b":3,"order":1},{"a":2,"b":4,"order":1},{"a":2,"b":5,"order":1},{"a":5,"b":6,"order":2},{"a":6,"b":7,"order":1},{"a":7,"b":8,"order":2},{"a":8,"b":9,"order":1},{"a":8,"b":10,"order":1},{"a":10,"b":11,"order":1},{"a":10,"b":12,"order":1},{"a":10,"b":13,"order":1},{"a":9,"b":5,"order":1}]
   },
   {
+    name: "2,5-dibromo-3-butylthiophene", aka: [],
+    formula: "C8H10Br2S", mass: 298.04, role: "alkene", kind: "precursor",
+    polymers: ["Poly(3-butylthiophene)"],
+    atoms: [{"id":1,"el":"C"},{"id":2,"el":"C"},{"id":3,"el":"C"},{"id":4,"el":"C"},{"id":5,"el":"C"},{"id":6,"el":"C"},{"id":7,"el":"C"},{"id":8,"el":"Br"},{"id":9,"el":"S"},{"id":10,"el":"C"},{"id":11,"el":"Br"}],
+    bonds: [{"a":1,"b":2,"order":1},{"a":2,"b":3,"order":1},{"a":3,"b":4,"order":1},{"a":4,"b":5,"order":1},{"a":5,"b":6,"order":1},{"a":6,"b":7,"order":2},{"a":7,"b":8,"order":1},{"a":7,"b":9,"order":1},{"a":9,"b":10,"order":1},{"a":10,"b":11,"order":1},{"a":10,"b":5,"order":2}]
+  },
+  {
+    name: "2,5-dibromo-3-dodecylthiophene", aka: [],
+    formula: "C16H26Br2S", mass: 410.25, role: "alkene", kind: "precursor",
+    polymers: ["Poly(3-dodecylthiophene)"],
+    atoms: [{"id":1,"el":"C"},{"id":2,"el":"C"},{"id":3,"el":"C"},{"id":4,"el":"C"},{"id":5,"el":"C"},{"id":6,"el":"C"},{"id":7,"el":"C"},{"id":8,"el":"C"},{"id":9,"el":"C"},{"id":10,"el":"C"},{"id":11,"el":"C"},{"id":12,"el":"C"},{"id":13,"el":"C"},{"id":14,"el":"C"},{"id":15,"el":"C"},{"id":16,"el":"Br"},{"id":17,"el":"S"},{"id":18,"el":"C"},{"id":19,"el":"Br"}],
+    bonds: [{"a":1,"b":2,"order":1},{"a":2,"b":3,"order":1},{"a":3,"b":4,"order":1},{"a":4,"b":5,"order":1},{"a":5,"b":6,"order":1},{"a":6,"b":7,"order":1},{"a":7,"b":8,"order":1},{"a":8,"b":9,"order":1},{"a":9,"b":10,"order":1},{"a":10,"b":11,"order":1},{"a":11,"b":12,"order":1},{"a":12,"b":13,"order":1},{"a":13,"b":14,"order":1},{"a":14,"b":15,"order":2},{"a":15,"b":16,"order":1},{"a":15,"b":17,"order":1},{"a":17,"b":18,"order":1},{"a":18,"b":19,"order":1},{"a":18,"b":13,"order":2}]
+  },
+  {
+    name: "2,5-dibromo-3-hexylthiophene", aka: [],
+    formula: "C10H14Br2S", mass: 326.09, role: "alkene", kind: "precursor",
+    polymers: ["Poly(3-hexylthiophene)"],
+    atoms: [{"id":1,"el":"C"},{"id":2,"el":"C"},{"id":3,"el":"C"},{"id":4,"el":"C"},{"id":5,"el":"C"},{"id":6,"el":"C"},{"id":7,"el":"C"},{"id":8,"el":"C"},{"id":9,"el":"C"},{"id":10,"el":"Br"},{"id":11,"el":"S"},{"id":12,"el":"C"},{"id":13,"el":"Br"}],
+    bonds: [{"a":1,"b":2,"order":1},{"a":2,"b":3,"order":1},{"a":3,"b":4,"order":1},{"a":4,"b":5,"order":1},{"a":5,"b":6,"order":1},{"a":6,"b":7,"order":1},{"a":7,"b":8,"order":1},{"a":8,"b":9,"order":2},{"a":9,"b":10,"order":1},{"a":9,"b":11,"order":1},{"a":11,"b":12,"order":1},{"a":12,"b":13,"order":1},{"a":12,"b":7,"order":2}]
+  },
+  {
+    name: "2,5-dibromo-3-octylthiophene", aka: [],
+    formula: "C12H18Br2S", mass: 354.14, role: "alkene", kind: "precursor",
+    polymers: ["Poly(3-octylthiophene)"],
+    atoms: [{"id":1,"el":"C"},{"id":2,"el":"C"},{"id":3,"el":"C"},{"id":4,"el":"C"},{"id":5,"el":"C"},{"id":6,"el":"C"},{"id":7,"el":"C"},{"id":8,"el":"C"},{"id":9,"el":"C"},{"id":10,"el":"C"},{"id":11,"el":"C"},{"id":12,"el":"Br"},{"id":13,"el":"S"},{"id":14,"el":"C"},{"id":15,"el":"Br"}],
+    bonds: [{"a":1,"b":2,"order":1},{"a":2,"b":3,"order":1},{"a":3,"b":4,"order":1},{"a":4,"b":5,"order":1},{"a":5,"b":6,"order":1},{"a":6,"b":7,"order":1},{"a":7,"b":8,"order":1},{"a":8,"b":9,"order":1},{"a":9,"b":10,"order":1},{"a":10,"b":11,"order":2},{"a":11,"b":12,"order":1},{"a":11,"b":13,"order":1},{"a":13,"b":14,"order":1},{"a":14,"b":15,"order":1},{"a":14,"b":9,"order":2}]
+  },
+  {
+    name: "2,5-dibromothiophene", aka: [],
+    formula: "C4H2Br2S", mass: 241.93, role: "alkene", kind: "precursor",
+    polymers: ["Polythiophene"],
+    atoms: [{"id":1,"el":"Br"},{"id":2,"el":"C"},{"id":3,"el":"C"},{"id":4,"el":"C"},{"id":5,"el":"C"},{"id":6,"el":"Br"},{"id":7,"el":"S"}],
+    bonds: [{"a":1,"b":2,"order":1},{"a":2,"b":3,"order":2},{"a":3,"b":4,"order":1},{"a":4,"b":5,"order":2},{"a":5,"b":6,"order":1},{"a":5,"b":7,"order":1},{"a":7,"b":2,"order":1}]
+  },
+  {
     name: "2,6-dimethylphenol", aka: [],
     formula: "C8H10O", mass: 122.17, role: "alcohol", kind: "precursor",
     polymers: ["Poly(2,6-dimethyl-1,4-phenylene oxide)"],
@@ -1246,6 +1288,27 @@ window.MONOMER_DB = [
     polymers: ["Poly(2,7-carbazole)"],
     atoms: [{"id":1,"el":"C"},{"id":2,"el":"N"},{"id":3,"el":"C"},{"id":4,"el":"C"},{"id":5,"el":"C"},{"id":6,"el":"Br"},{"id":7,"el":"C"},{"id":8,"el":"C"},{"id":9,"el":"C"},{"id":10,"el":"C"},{"id":11,"el":"C"},{"id":12,"el":"C"},{"id":13,"el":"C"},{"id":14,"el":"Br"},{"id":15,"el":"C"},{"id":16,"el":"C"}],
     bonds: [{"a":1,"b":2,"order":1},{"a":2,"b":3,"order":1},{"a":3,"b":4,"order":2},{"a":4,"b":5,"order":1},{"a":5,"b":6,"order":1},{"a":5,"b":7,"order":2},{"a":7,"b":8,"order":1},{"a":8,"b":9,"order":2},{"a":9,"b":10,"order":1},{"a":10,"b":11,"order":2},{"a":11,"b":12,"order":1},{"a":12,"b":13,"order":2},{"a":13,"b":14,"order":1},{"a":13,"b":15,"order":1},{"a":15,"b":16,"order":2},{"a":16,"b":2,"order":1},{"a":9,"b":3,"order":1},{"a":16,"b":10,"order":1}]
+  },
+  {
+    name: "2,7-dibromo-9,9-dihexylfluorene", aka: [],
+    formula: "C25H32Br2", mass: 492.34, role: "alkene", kind: "precursor",
+    polymers: ["Poly(9,9-dihexylfluorene)"],
+    atoms: [{"id":1,"el":"C"},{"id":2,"el":"C"},{"id":3,"el":"C"},{"id":4,"el":"C"},{"id":5,"el":"C"},{"id":6,"el":"C"},{"id":7,"el":"C"},{"id":8,"el":"C"},{"id":9,"el":"C"},{"id":10,"el":"C"},{"id":11,"el":"C"},{"id":12,"el":"C"},{"id":13,"el":"C"},{"id":14,"el":"C"},{"id":15,"el":"C"},{"id":16,"el":"C"},{"id":17,"el":"Br"},{"id":18,"el":"C"},{"id":19,"el":"C"},{"id":20,"el":"C"},{"id":21,"el":"C"},{"id":22,"el":"C"},{"id":23,"el":"C"},{"id":24,"el":"C"},{"id":25,"el":"Br"},{"id":26,"el":"C"},{"id":27,"el":"C"}],
+    bonds: [{"a":1,"b":2,"order":1},{"a":2,"b":3,"order":1},{"a":3,"b":4,"order":1},{"a":4,"b":5,"order":1},{"a":5,"b":6,"order":1},{"a":6,"b":7,"order":1},{"a":7,"b":8,"order":1},{"a":8,"b":9,"order":1},{"a":9,"b":10,"order":1},{"a":10,"b":11,"order":1},{"a":11,"b":12,"order":1},{"a":12,"b":13,"order":1},{"a":7,"b":14,"order":1},{"a":14,"b":15,"order":2},{"a":15,"b":16,"order":1},{"a":16,"b":17,"order":1},{"a":16,"b":18,"order":2},{"a":18,"b":19,"order":1},{"a":19,"b":20,"order":2},{"a":20,"b":21,"order":1},{"a":21,"b":22,"order":2},{"a":22,"b":23,"order":1},{"a":23,"b":24,"order":2},{"a":24,"b":25,"order":1},{"a":24,"b":26,"order":1},{"a":26,"b":27,"order":2},{"a":27,"b":7,"order":1},{"a":20,"b":14,"order":1},{"a":27,"b":21,"order":1}]
+  },
+  {
+    name: "2,7-dibromo-9,9-dioctylfluorene", aka: [],
+    formula: "C29H40Br2", mass: 548.45, role: "alkene", kind: "precursor",
+    polymers: ["Poly(9,9-dioctylfluorene)"],
+    atoms: [{"id":1,"el":"C"},{"id":2,"el":"C"},{"id":3,"el":"C"},{"id":4,"el":"C"},{"id":5,"el":"C"},{"id":6,"el":"C"},{"id":7,"el":"C"},{"id":8,"el":"C"},{"id":9,"el":"C"},{"id":10,"el":"C"},{"id":11,"el":"C"},{"id":12,"el":"C"},{"id":13,"el":"C"},{"id":14,"el":"C"},{"id":15,"el":"C"},{"id":16,"el":"C"},{"id":17,"el":"C"},{"id":18,"el":"C"},{"id":19,"el":"C"},{"id":20,"el":"C"},{"id":21,"el":"Br"},{"id":22,"el":"C"},{"id":23,"el":"C"},{"id":24,"el":"C"},{"id":25,"el":"C"},{"id":26,"el":"C"},{"id":27,"el":"C"},{"id":28,"el":"C"},{"id":29,"el":"Br"},{"id":30,"el":"C"},{"id":31,"el":"C"}],
+    bonds: [{"a":1,"b":2,"order":1},{"a":2,"b":3,"order":1},{"a":3,"b":4,"order":1},{"a":4,"b":5,"order":1},{"a":5,"b":6,"order":1},{"a":6,"b":7,"order":1},{"a":7,"b":8,"order":1},{"a":8,"b":9,"order":1},{"a":9,"b":10,"order":1},{"a":10,"b":11,"order":1},{"a":11,"b":12,"order":1},{"a":12,"b":13,"order":1},{"a":13,"b":14,"order":1},{"a":14,"b":15,"order":1},{"a":15,"b":16,"order":1},{"a":16,"b":17,"order":1},{"a":9,"b":18,"order":1},{"a":18,"b":19,"order":2},{"a":19,"b":20,"order":1},{"a":20,"b":21,"order":1},{"a":20,"b":22,"order":2},{"a":22,"b":23,"order":1},{"a":23,"b":24,"order":2},{"a":24,"b":25,"order":1},{"a":25,"b":26,"order":2},{"a":26,"b":27,"order":1},{"a":27,"b":28,"order":2},{"a":28,"b":29,"order":1},{"a":28,"b":30,"order":1},{"a":30,"b":31,"order":2},{"a":31,"b":9,"order":1},{"a":24,"b":18,"order":1},{"a":31,"b":25,"order":1}]
+  },
+  {
+    name: "2,7-dibromo-9,9'-spirobifluorene", aka: [],
+    formula: "C25H14Br2", mass: 474.2, role: "alkene", kind: "precursor",
+    polymers: ["Poly(spirobifluorene)"],
+    atoms: [{"id":1,"el":"Br"},{"id":2,"el":"C"},{"id":3,"el":"C"},{"id":4,"el":"C"},{"id":5,"el":"C"},{"id":6,"el":"C"},{"id":7,"el":"C"},{"id":8,"el":"C"},{"id":9,"el":"C"},{"id":10,"el":"Br"},{"id":11,"el":"C"},{"id":12,"el":"C"},{"id":13,"el":"C"},{"id":14,"el":"C"},{"id":15,"el":"C"},{"id":16,"el":"C"},{"id":17,"el":"C"},{"id":18,"el":"C"},{"id":19,"el":"C"},{"id":20,"el":"C"},{"id":21,"el":"C"},{"id":22,"el":"C"},{"id":23,"el":"C"},{"id":24,"el":"C"},{"id":25,"el":"C"},{"id":26,"el":"C"},{"id":27,"el":"C"}],
+    bonds: [{"a":1,"b":2,"order":1},{"a":2,"b":3,"order":2},{"a":3,"b":4,"order":1},{"a":4,"b":5,"order":2},{"a":5,"b":6,"order":1},{"a":6,"b":7,"order":2},{"a":7,"b":8,"order":1},{"a":8,"b":9,"order":2},{"a":9,"b":10,"order":1},{"a":9,"b":11,"order":1},{"a":11,"b":12,"order":2},{"a":12,"b":13,"order":1},{"a":13,"b":14,"order":1},{"a":14,"b":15,"order":2},{"a":13,"b":16,"order":1},{"a":16,"b":17,"order":2},{"a":17,"b":18,"order":1},{"a":18,"b":19,"order":2},{"a":19,"b":20,"order":1},{"a":20,"b":21,"order":2},{"a":21,"b":22,"order":1},{"a":22,"b":23,"order":2},{"a":23,"b":24,"order":1},{"a":24,"b":25,"order":2},{"a":25,"b":26,"order":1},{"a":26,"b":27,"order":2},{"a":15,"b":2,"order":1},{"a":21,"b":16,"order":1},{"a":27,"b":22,"order":1},{"a":14,"b":5,"order":1},{"a":12,"b":6,"order":1},{"a":27,"b":13,"order":1}]
   },
   {
     name: "3-(dimethylamino)propyl acrylate", aka: [],
