@@ -72,7 +72,7 @@ window.POLYMER_DB = [
     verified: true,
     tacticity: "syndiotactic",
     tm: "270 °C",
-    tmSource: "Odian, Principles of Polymerization, 4th ed., Sec. 8-11f: \"Syndiotactic polystyrene has recently been commercialized as an engineering thermoplastic. It is a highly crystalline polymer (Tm 270 C) with very good strength properties, and a fast crystallization rate.\"",
+    tmSource: "Odian, Principles of Polymerization, 4th ed., Sec. 8-11f: \"Syndiotactic polystyrene has recently been commercialized as an engineering thermoplastic. It is a highly crystalline polymer (Tm 270 °C) with very good strength properties, and a fast crystallization rate.\"",
     note: "Phenyl rings alternating regularly from side to side, which lets a polymer everyone knows as a clear amorphous commodity crystallise instead - and melt 170 °C above the temperature at which ordinary polystyrene merely softens. Made with single-site metallocene catalysts rather than free radicals, and sold as an engineering thermoplastic for its heat and chemical resistance. The same monomer, the same repeat unit, a different arrangement of successive units.",
     atoms: [{ id: 1, el: "C" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "C" },
       { id: 6, el: "C" }, { id: 7, el: "C" }, { id: 8, el: "C" }, { id: "S0", el: "*" }, { id: "S1", el: "*" }],
@@ -269,7 +269,7 @@ window.POLYMER_DB = [
     },
     name: "Polyisobutylene", aka: ["PIB", "butyl rubber base"], monomer: "Isobutylene", cls: "Addition (vinyl)",
     cas: "9003-27-4", tg: "-70 °C", tags: ["elastomer"],
-    note: "Amorphous at rest, so only Tg applies in ordinary use; the 44 C melting point in Odian's Table 1-3 is for the strain-crystallised form, which is why a stretched butyl rubber behaves differently from a relaxed one.",
+    note: "Amorphous at rest, so only Tg applies in ordinary use; the 44 °C melting point in Odian's Table 1-3 is for the strain-crystallised form, which is why a stretched butyl rubber behaves differently from a relaxed one.",
     atoms: [{ id: 1, el: "C" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: "S0", el: "*" }, { id: "S1", el: "*" }],
     bonds: [{ a: "S0", b: 1, order: 1 }, { a: 1, b: 2, order: 1 }, { a: 2, b: 3, order: 1 }, { a: 2, b: 4, order: 1 }, { a: 2, b: "S1", order: 1 }]
   },
@@ -317,7 +317,7 @@ window.POLYMER_DB = [
     tg: "-83 °C", tgSource: "Odian, Principles of Polymerization, 4th ed., Table 8-1 (p. 633), which tabulates Brandrup et al. (1999). Transcribed from the page image, because a -layout text extraction collapses the two isomer rows under one polymer name.", tm: "145 °C", tmSource: "Odian, Principles of Polymerization, 4th ed., Table 8-1 (p. 633), which tabulates Brandrup et al. (1999). Transcribed from the page image, because a -layout text extraction collapses the two isomer rows under one polymer name.", tags: ["elastomer", "specialty"],
     atoms: [{ id: 1, el: "C" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: "S0", el: "*" }, { id: "S1", el: "*" }],
     bonds: [{ a: "S0", b: 1, order: 1 }, { a: 1, b: 2, order: 1 }, { a: 2, b: 3, order: 2, stereo: "trans" }, { a: 3, b: 4, order: 1 }, { a: 4, b: "S1", order: 1 }],
-    note: "The same four carbons as butadiene rubber with the double bond the other way round, and a 139 C higher melting point for it: the trans chain is symmetric enough to crystallise, so this is a hard thermoplastic rather than an elastomer. Tg and Tm from Odian's Table 8-1. Commercial \"polybutadiene rubber\" is the cis isomer; the trans form turns up in golf-ball cores and as a crystallising component in tyre compounds."
+    note: "The same four carbons as butadiene rubber with the double bond the other way round, and a 139 °C higher melting point for it: the trans chain is symmetric enough to crystallise, so this is a hard thermoplastic rather than an elastomer. Tg and Tm from Odian's Table 8-1. Commercial \"polybutadiene rubber\" is the cis isomer; the trans form turns up in golf-ball cores and as a crystallising component in tyre compounds."
   },
   {
     conditions: {
@@ -1069,7 +1069,7 @@ window.POLYMER_DB = [
     type: "copolymer", arch: "block", components: ["Polystyrene", "Polybutadiene (cis-1,4)"],
     monomer: "Styrene + butadiene", cls: "Block copolymer (thermoplastic elastomer)", cas: null,
     tags: ["copolymer", "block", "elastomer", "thermoplastic elastomer", "adhesive", "commodity"],
-    note: "Glassy polystyrene end-blocks phase-separate into domains that act as physical, thermally reversible crosslinks, tying both ends of the rubbery polybutadiene mid-block into a network: rubber elasticity without vulcanisation, and melt processability above the PS Tg. Reinforcement fades from about 60-70 C, well below the PS domain Tg, which sets the service ceiling near 80 C. Commercial grades run 25-40 wt% styrene; the base polymer for hot-melt adhesives, bitumen modification and footwear."
+    note: "Glassy polystyrene end-blocks phase-separate into domains that act as physical, thermally reversible crosslinks, tying both ends of the rubbery polybutadiene mid-block into a network: rubber elasticity without vulcanisation, and melt processability above the PS Tg. Reinforcement fades from about 60-70 °C, well below the PS domain Tg, which sets the service ceiling near 80 °C. Commercial grades run 25-40 wt% styrene; the base polymer for hot-melt adhesives, bitumen modification and footwear."
   },
   {
     name: "Polystyrene-b-polyisoprene-b-polystyrene", aka: ["SIS","styrene-isoprene-styrene","Kraton D","styrene-isoprene-styrene block copolymer"],
@@ -1153,7 +1153,7 @@ window.POLYMER_DB = [
     type: "copolymer", arch: "block", components: ["Poly(ethylene oxide)", "Poly(caprolactone)"],
     monomer: "Ethylene oxide + caprolactone", cls: "Block copolymer (amphiphilic, degradable)", cas: null,
     tags: ["copolymer", "block", "amphiphilic", "self-assembly", "drug delivery", "biodegradable", "biomedical", "polyester", "polyether"],
-    note: "The rubbery, semicrystalline PCL core takes higher drug loadings than a glassy polyester core such as PDLLA, and degrades over months to years without the acid-autocatalysed burst that PLGA depots show. Both blocks crystallise and both have a glass transition near -60 C, so the amorphous fraction is small and the Tg step is often not detectable at all in bulk DSC - the melting endotherms, not the glass transitions, are what the trace shows."
+    note: "The rubbery, semicrystalline PCL core takes higher drug loadings than a glassy polyester core such as PDLLA, and degrades over months to years without the acid-autocatalysed burst that PLGA depots show. Both blocks crystallise and both have a glass transition near -60 °C, so the amorphous fraction is small and the Tg step is often not detectable at all in bulk DSC - the melting endotherms, not the glass transitions, are what the trace shows."
   },
   {
     name: "Poly(caprolactone)-b-poly(lactide)", aka: ["PCL-b-PLA", "PCL-PLA"],
@@ -1174,7 +1174,7 @@ window.POLYMER_DB = [
     type: "copolymer", arch: "block", components: ["Poly(N-isopropylacrylamide)", "Poly(ethylene oxide)"],
     monomer: "N-isopropylacrylamide + ethylene oxide", cls: "Block copolymer (double-hydrophilic, thermoresponsive)", cas: null,
     tags: ["copolymer", "block", "self-assembly", "water-soluble", "drug delivery", "biomedical", "specialty", "polyether"],
-    note: "Double-hydrophilic below about 32 C, where both blocks are hydrated, and amphiphilic above it, where the PNIPAM block dehydrates and collapses into a core while the PEO block keeps the particle colloidally stable - the reason this micellises reversibly on warming where PNIPAM homopolymer simply precipitates. The 32 C transition is a solution cloud point (LCST), not a glass transition, and will not appear on a dry DSC scan."
+    note: "Double-hydrophilic below about 32 °C, where both blocks are hydrated, and amphiphilic above it, where the PNIPAM block dehydrates and collapses into a core while the PEO block keeps the particle colloidally stable - the reason this micellises reversibly on warming where PNIPAM homopolymer simply precipitates. The 32 °C transition is a solution cloud point (LCST), not a glass transition, and will not appear on a dry DSC scan."
   },
   {
     name: "Poly(methyl methacrylate)-b-poly(butyl acrylate)-b-poly(methyl methacrylate)", aka: ["MAM", "PMMA-b-PnBA-b-PMMA", "Nanostrength"],
@@ -1202,7 +1202,7 @@ window.POLYMER_DB = [
     type: "copolymer", arch: "block", components: ["Poly(dimethylsiloxane)", "Poly(methyl methacrylate)"],
     monomer: "Dimethylsiloxane + methyl methacrylate", cls: "Block copolymer (diblock)", cas: null,
     tags: ["copolymer", "block", "self-assembly", "silicone", "specialty"],
-    note: "The same silicon-versus-organic etch contrast as PS-b-PDMS with a polar organic block, which changes the surface-energy balance and the selective solvents available. The two blocks are about as far apart in glass transition as any pair here - PDMS near -125 C against PMMA near 105 C - so the material is a rubbery phase and a glassy phase side by side at room temperature."
+    note: "The same silicon-versus-organic etch contrast as PS-b-PDMS with a polar organic block, which changes the surface-energy balance and the selective solvents available. The two blocks are about as far apart in glass transition as any pair here - PDMS near -125 °C against PMMA near 105 °C - so the material is a rubbery phase and a glassy phase side by side at room temperature."
   },
   {
     name: "Polyether block amide", aka: ["PEBA","Pebax","polyether-block-amide","poly(nylon 12-b-tetramethylene oxide)","TPE-A","poly(ether block amide)"],
@@ -1223,7 +1223,7 @@ window.POLYMER_DB = [
     type: "copolymer", arch: "block", components: ["Polybutadiene (cis-1,4)", "Poly(ethylene oxide)"],
     monomer: "Butadiene + ethylene oxide", cls: "Block copolymer (amphiphilic)", cas: null,
     tags: ["copolymer", "block", "amphiphilic", "self-assembly", "surfactant", "drug delivery", "biomedical", "specialty"],
-    note: "The reference amphiphile for polymersomes, where the aggregate shape follows the hydrophilic weight fraction rather than the chemistry: near 0.35 it forms bilayer vesicles, 0.40-0.50 gives wormlike micelles and Y-junction networks, and above about 0.55 curvature forces spheres. The membranes are an order of magnitude tougher and far less permeable than a phospholipid bilayer, and the residual backbone double bonds are a convenient handle for crosslinking after assembly. Note the polymersome-grade material is 1,2-rich polybutadiene made anionically, not the stereoregular cis-1,4 linked here: the block Tg differs by roughly 70 C between the two microstructures, so do not carry the cis-1,4 value across."
+    note: "The reference amphiphile for polymersomes, where the aggregate shape follows the hydrophilic weight fraction rather than the chemistry: near 0.35 it forms bilayer vesicles, 0.40-0.50 gives wormlike micelles and Y-junction networks, and above about 0.55 curvature forces spheres. The membranes are an order of magnitude tougher and far less permeable than a phospholipid bilayer, and the residual backbone double bonds are a convenient handle for crosslinking after assembly. Note the polymersome-grade material is 1,2-rich polybutadiene made anionically, not the stereoregular cis-1,4 linked here: the block Tg differs by roughly 70 °C between the two microstructures, so do not carry the cis-1,4 value across."
   },
   {
     name: "Poly(ethylene oxide)-b-poly(acrylic acid)", aka: ["PEO-b-PAA", "PEG-b-PAA", "poly(ethylene glycol)-block-poly(acrylic acid)"],
@@ -1958,7 +1958,7 @@ window.POLYMER_DB = [
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "O" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "C" }, { id: 7, el: "C" }, { id: 8, el: "C" }, { id: 9, el: "C" }, { id: 10, el: "C" }, { id: 11, el: "C" }, { id: 12, el: "C" }, { id: 13, el: "C" }, { id: 14, el: "C" }, { id: 15, el: "C" }, { id: 16, el: "C" }, { id: 17, el: "C" }, { id: 18, el: "O" }, { id: 19, el: "C" }, { id: 20, el: "C" }, { id: 21, el: "C" }, { id: 22, el: "C" }, { id: 23, el: "C" }, { id: 24, el: "C" }, { id: 25, el: "S" }, { id: 26, el: "O" }, { id: 27, el: "O" }, { id: 28, el: "C" }, { id: 29, el: "C" }, { id: 30, el: "C" }, { id: 31, el: "C" }, { id: 32, el: "C" }, { id: 33, el: "C" }, { id: "S1", el: "*" }],
     bonds: [{ a: "S0", b: 2, order: 1 }, { a: 2, b: 3, order: 1 }, { a: 3, b: 4, order: 2 }, { a: 4, b: 5, order: 1 }, { a: 5, b: 6, order: 2 }, { a: 6, b: 7, order: 1 }, { a: 7, b: 8, order: 2 }, { a: 3, b: 8, order: 1 }, { a: 6, b: 9, order: 1 }, { a: 9, b: 10, order: 1 }, { a: 9, b: 11, order: 1 }, { a: 9, b: 12, order: 1 }, { a: 12, b: 13, order: 2 }, { a: 13, b: 14, order: 1 }, { a: 14, b: 15, order: 2 }, { a: 15, b: 16, order: 1 }, { a: 16, b: 17, order: 2 }, { a: 12, b: 17, order: 1 }, { a: 15, b: 18, order: 1 }, { a: 18, b: 19, order: 1 }, { a: 19, b: 20, order: 2 }, { a: 20, b: 21, order: 1 }, { a: 21, b: 22, order: 2 }, { a: 22, b: 23, order: 1 }, { a: 23, b: 24, order: 2 }, { a: 19, b: 24, order: 1 }, { a: 22, b: 25, order: 1 }, { a: 25, b: 26, order: 2 }, { a: 25, b: 27, order: 2 }, { a: 25, b: 28, order: 1 }, { a: 28, b: 29, order: 2 }, { a: 29, b: 30, order: 1 }, { a: 30, b: 31, order: 2 }, { a: 31, b: 32, order: 1 }, { a: 32, b: 33, order: 2 }, { a: 28, b: 33, order: 1 }, { a: 31, b: "S1", order: 1 }],
-    note: "A transparent, autoclavable engineering thermoplastic, and the membrane material behind most of the world's haemodialysis. The sulfone group is already fully oxidised, so it resists further oxidation and hydrolysis, and the aromatic backbone holds the glass transition near 185 C - high enough to steam-sterilise repeatedly. Differs from poly(ether sulfone) by the bisphenol A unit, which adds flexibility and lowers the glass transition in exchange for easier processing."
+    note: "A transparent, autoclavable engineering thermoplastic, and the membrane material behind most of the world's haemodialysis. The sulfone group is already fully oxidised, so it resists further oxidation and hydrolysis, and the aromatic backbone holds the glass transition near 185 °C - high enough to steam-sterilise repeatedly. Differs from poly(ether sulfone) by the bisphenol A unit, which adds flexibility and lowers the glass transition in exchange for easier processing."
   },
   {
     name: "Polyimide (PMDA-ODA)", aka: ["PI", "Kapton", "PMDA-ODA polyimide", "poly(pyromellitimide)", "aromatic polyimide"],
@@ -1968,7 +1968,7 @@ window.POLYMER_DB = [
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "N" }, { id: 3, el: "C" }, { id: 4, el: "O" }, { id: 5, el: "C" }, { id: 6, el: "C" }, { id: 7, el: "C" }, { id: 8, el: "C" }, { id: 9, el: "C" }, { id: 10, el: "C" }, { id: 11, el: "C" }, { id: 12, el: "O" }, { id: 13, el: "C" }, { id: 14, el: "O" }, { id: 15, el: "N" }, { id: 16, el: "C" }, { id: 17, el: "O" }, { id: 18, el: "C" }, { id: 19, el: "C" }, { id: 20, el: "C" }, { id: 21, el: "C" }, { id: 22, el: "C" }, { id: 23, el: "C" }, { id: 24, el: "O" }, { id: 25, el: "C" }, { id: 26, el: "C" }, { id: 27, el: "C" }, { id: 28, el: "C" }, { id: 29, el: "C" }, { id: 30, el: "C" }, { id: "S1", el: "*" }],
     bonds: [{ a: "S0", b: 2, order: 1 }, { a: 2, b: 3, order: 1 }, { a: 3, b: 4, order: 2 }, { a: 3, b: 5, order: 1 }, { a: 5, b: 6, order: 2 }, { a: 6, b: 7, order: 1 }, { a: 7, b: 8, order: 2 }, { a: 8, b: 9, order: 1 }, { a: 9, b: 10, order: 2 }, { a: 5, b: 10, order: 1 }, { a: 10, b: 11, order: 1 }, { a: 2, b: 11, order: 1 }, { a: 11, b: 12, order: 2 }, { a: 8, b: 13, order: 1 }, { a: 13, b: 14, order: 2 }, { a: 13, b: 15, order: 1 }, { a: 15, b: 16, order: 1 }, { a: 7, b: 16, order: 1 }, { a: 16, b: 17, order: 2 }, { a: 15, b: 18, order: 1 }, { a: 18, b: 19, order: 2 }, { a: 19, b: 20, order: 1 }, { a: 20, b: 21, order: 2 }, { a: 21, b: 22, order: 1 }, { a: 22, b: 23, order: 2 }, { a: 18, b: 23, order: 1 }, { a: 21, b: 24, order: 1 }, { a: 24, b: 25, order: 1 }, { a: 25, b: 26, order: 2 }, { a: 26, b: 27, order: 1 }, { a: 27, b: 28, order: 2 }, { a: 28, b: 29, order: 1 }, { a: 29, b: 30, order: 2 }, { a: 25, b: 30, order: 1 }, { a: 28, b: "S1", order: 1 }],
-    note: "The film that goes to space and into every flexible circuit. Fully aromatic with imide rings locking the backbone, it keeps its properties from about -270 C to over 400 C and does not melt at all. That intractability is handled by processing the soluble poly(amic acid) precursor first - cast it, then heat to close the imide rings in place - which is why polyimide is bought as a film or a varnish rather than as pellets."
+    note: "The film that goes to space and into every flexible circuit. Fully aromatic with imide rings locking the backbone, it keeps its properties from about -270 °C to over 400 °C and does not melt at all. That intractability is handled by processing the soluble poly(amic acid) precursor first - cast it, then heat to close the imide rings in place - which is why polyimide is bought as a film or a varnish rather than as pellets."
   },
   {
     name: "Polybenzimidazole", aka: ["PBI", "poly(2,2'-m-phenylene-5,5'-bibenzimidazole)", "Celazole"],
@@ -1978,7 +1978,7 @@ window.POLYMER_DB = [
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "C" }, { id: 3, el: "N" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "C" }, { id: 7, el: "C" }, { id: 8, el: "C" }, { id: 9, el: "C" }, { id: 10, el: "N" }, { id: 11, el: "C" }, { id: 12, el: "N" }, { id: 13, el: "C" }, { id: 14, el: "C" }, { id: 15, el: "C" }, { id: 16, el: "C" }, { id: 17, el: "C" }, { id: 18, el: "C" }, { id: 19, el: "N" }, { id: 20, el: "C" }, { id: 21, el: "C" }, { id: 22, el: "C" }, { id: 23, el: "C" }, { id: 24, el: "C" }, { id: 25, el: "C" }, { id: "S1", el: "*" }],
     bonds: [{ a: "S0", b: 2, order: 1 }, { a: 2, b: 3, order: 2 }, { a: 3, b: 4, order: 1 }, { a: 4, b: 5, order: 2 }, { a: 5, b: 6, order: 1 }, { a: 6, b: 7, order: 2 }, { a: 7, b: 8, order: 1 }, { a: 8, b: 9, order: 2 }, { a: 4, b: 9, order: 1 }, { a: 9, b: 10, order: 1 }, { a: 2, b: 10, order: 1 }, { a: 8, b: 11, order: 1 }, { a: 11, b: 12, order: 2 }, { a: 12, b: 13, order: 1 }, { a: 13, b: 14, order: 2 }, { a: 14, b: 15, order: 1 }, { a: 15, b: 16, order: 2 }, { a: 16, b: 17, order: 1 }, { a: 17, b: 18, order: 2 }, { a: 13, b: 18, order: 1 }, { a: 18, b: 19, order: 1 }, { a: 11, b: 19, order: 1 }, { a: 17, b: 20, order: 1 }, { a: 20, b: 21, order: 2 }, { a: 21, b: 22, order: 1 }, { a: 22, b: 23, order: 2 }, { a: 23, b: 24, order: 1 }, { a: 24, b: 25, order: 2 }, { a: 20, b: 25, order: 1 }, { a: 24, b: "S1", order: 1 }],
-    note: "The polymer used where nothing else survives: firefighters' and astronauts' suits, and high-temperature fuel cell membranes. Fused imidazole rings give one of the highest glass transitions of any thermoplastic, around 425 C, with no melting point and essentially no flammability. The N-H on the imidazole takes up phosphoric acid, which lets a PBI membrane conduct protons at 160 C without any water present - the property that made high-temperature PEM fuel cells possible."
+    note: "The polymer used where nothing else survives: firefighters' and astronauts' suits, and high-temperature fuel cell membranes. Fused imidazole rings give one of the highest glass transitions of any thermoplastic, around 425 °C, with no melting point and essentially no flammability. The N-H on the imidazole takes up phosphoric acid, which lets a PBI membrane conduct protons at 160 °C without any water present - the property that made high-temperature PEM fuel cells possible."
   },
   {
     conditions: {
@@ -2003,7 +2003,7 @@ window.POLYMER_DB = [
     verified: false,
     atoms: [], bonds: [],
     needsStructure: true,
-    note: "A high-temperature poly(ether sulfone) built around a twisted, non-coplanar phthalazinone unit rather than a flat aromatic one. The twist is deliberate: it stops chains packing and crystallising, so the polymer stays amorphous and soluble in ordinary solvents while its glass transition sits above 260 C - unusually, both processable and heat-resistant, which the fully planar aromatics are not. Not drawn: the phthalazinone unit is reported with several attachment patterns and drawing one would assert a regiochemistry the class does not fix."
+    note: "A high-temperature poly(ether sulfone) built around a twisted, non-coplanar phthalazinone unit rather than a flat aromatic one. The twist is deliberate: it stops chains packing and crystallising, so the polymer stays amorphous and soluble in ordinary solvents while its glass transition sits above 260 °C - unusually, both processable and heat-resistant, which the fully planar aromatics are not. Not drawn: the phthalazinone unit is reported with several attachment patterns and drawing one would assert a regiochemistry the class does not fix."
   },
   {
     conditions: {
@@ -2057,7 +2057,7 @@ window.POLYMER_DB = [
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "C" }, { id: 3, el: "F" }, { id: 4, el: "F" }, { id: 5, el: "C" }, { id: 6, el: "F" }, { id: 7, el: "F" }, { id: 8, el: "C" }, { id: 9, el: "F" }, { id: 10, el: "O" }, { id: 11, el: "C" }, { id: 12, el: "F" }, { id: 13, el: "F" }, { id: 14, el: "C" }, { id: 15, el: "F" }, { id: 16, el: "F" }, { id: 17, el: "C" }, { id: 18, el: "F" }, { id: 19, el: "F" }, { id: 20, el: "F" }, { id: 21, el: "C" }, { id: 22, el: "F" }, { id: 23, el: "F" }, { id: "S1", el: "*" }],
     bonds: [{ a: "S0", b: 2, order: 1 }, { a: 2, b: 3, order: 1 }, { a: 2, b: 4, order: 1 }, { a: 2, b: 5, order: 1 }, { a: 5, b: 6, order: 1 }, { a: 5, b: 7, order: 1 }, { a: 5, b: 8, order: 1 }, { a: 8, b: 9, order: 1 }, { a: 8, b: 10, order: 1 }, { a: 10, b: 11, order: 1 }, { a: 11, b: 12, order: 1 }, { a: 11, b: 13, order: 1 }, { a: 11, b: 14, order: 1 }, { a: 14, b: 15, order: 1 }, { a: 14, b: 16, order: 1 }, { a: 14, b: 17, order: 1 }, { a: 17, b: 18, order: 1 }, { a: 17, b: 19, order: 1 }, { a: 17, b: 20, order: 1 }, { a: 8, b: 21, order: 1 }, { a: 21, b: 22, order: 1 }, { a: 21, b: 23, order: 1 }, { a: 21, b: "S1", order: 1 }],
-    note: "PTFE that can be melt-processed. A small fraction of a perfluoroalkyl vinyl ether comonomer puts flexible ether branches along the chain, which lowers the melt viscosity enough to injection-mould and extrude while keeping essentially all of PTFE's chemical inertness and its service temperature near 260 C. That is the whole reason it exists: PTFE itself does not flow even above its melting point and has to be sintered like a ceramic. The drawn unit shows one branch point in context, not the true comonomer ratio."
+    note: "PTFE that can be melt-processed. A small fraction of a perfluoroalkyl vinyl ether comonomer puts flexible ether branches along the chain, which lowers the melt viscosity enough to injection-mould and extrude while keeping essentially all of PTFE's chemical inertness and its service temperature near 260 °C. That is the whole reason it exists: PTFE itself does not flow even above its melting point and has to be sintered like a ceramic. The drawn unit shows one branch point in context, not the true comonomer ratio."
   },
   {
     name: "Poly(methylphenylsiloxane)", aka: ["PMPS", "poly(methyl phenyl siloxane)", "phenyl silicone"],
@@ -2105,7 +2105,7 @@ window.POLYMER_DB = [
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "C" }, { id: 7, el: "C" }, { id: "S1", el: "*" }],
     bonds: [{ a: "S0", b: 2, order: 1 }, { a: 2, b: 3, order: 1 }, { a: 3, b: 4, order: 1 }, { a: 4, b: 5, order: 1 }, { a: 5, b: 6, order: 1 }, { a: 5, b: 7, order: 1 }, { a: 3, b: "S1", order: 1 }],
-    note: "The transparent polyolefin, and the least dense solid commercial polymer at about 0.83 g/cm3. Its bulky isobutyl side group makes the crystal so loosely packed that the crystalline and amorphous phases have nearly the same refractive index, so light passes without scattering at the boundaries - a semicrystalline polymer that is nonetheless clear. It also melts near 235 C, high for a polyolefin, which is why it is used for autoclavable labware and release film."
+    note: "The transparent polyolefin, and the least dense solid commercial polymer at about 0.83 g/cm3. Its bulky isobutyl side group makes the crystal so loosely packed that the crystalline and amorphous phases have nearly the same refractive index, so light passes without scattering at the boundaries - a semicrystalline polymer that is nonetheless clear. It also melts near 235 °C, high for a polyolefin, which is why it is used for autoclavable labware and release film."
   },
   {
     name: "Poly(4-hydroxystyrene)", aka: ["PHS", "poly(vinylphenol)", "poly(4-vinylphenol)"],
@@ -2123,7 +2123,7 @@ window.POLYMER_DB = [
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: "S1", el: "*" }, { id: 5, el: "C" }, { id: 6, el: "C" }, { id: 7, el: "C" }, { id: 8, el: "C" }, { id: 9, el: "Cl" }, { id: 10, el: "C" }, { id: 11, el: "C" }],
     bonds: [{ a: "S0", b: 2, order: 1 }, { a: 2, b: 3, order: 1 }, { a: 3, b: "S1", order: 1 }, { a: 3, b: 5, order: 1 }, { a: 5, b: 6, order: 2 }, { a: 6, b: 7, order: 1 }, { a: 7, b: 8, order: 2 }, { a: 8, b: 9, order: 1 }, { a: 8, b: 10, order: 1 }, { a: 10, b: 11, order: 2 }, { a: 5, b: 11, order: 1 }],
-    note: "Polystyrene with a chlorine para on the ring, which raises the glass transition by about 20 C and the refractive index with it. Its main use is as a model: it is nearly isomorphous with polystyrene but has a very different electron density, so a block copolymer of the two gives sharp X-ray contrast between domains that would otherwise be invisible."
+    note: "Polystyrene with a chlorine para on the ring, which raises the glass transition by about 20 °C and the refractive index with it. Its main use is as a model: it is nearly isomorphous with polystyrene but has a very different electron density, so a block copolymer of the two gives sharp X-ray contrast between domains that would otherwise be invisible."
   },
   {
     name: "Poly(pentafluorostyrene)", aka: ["PPFS", "poly(2,3,4,5,6-pentafluorostyrene)"],
@@ -2150,7 +2150,7 @@ window.POLYMER_DB = [
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: "S1", el: "*" }, { id: 5, el: "O" }, { id: 6, el: "C" }, { id: 7, el: "O" }, { id: 8, el: "C" }, { id: 9, el: "C" }, { id: 10, el: "C" }],
     bonds: [{ a: "S0", b: 2, order: 1 }, { a: 2, b: 3, order: 1 }, { a: 3, b: "S1", order: 1 }, { a: 3, b: 5, order: 1 }, { a: 5, b: 6, order: 1 }, { a: 6, b: 7, order: 2 }, { a: 6, b: 8, order: 1 }, { a: 8, b: 9, order: 1 }, { a: 9, b: 10, order: 1 }],
-    note: "Poly(vinyl acetate) with a longer acyl group, which pushes the glass transition down by roughly 50 C - the ester acts as a built-in plasticiser. It is useful mostly as a term in the series: comparing the vinyl esters from acetate through propionate to butyrate isolates the effect of side-group length on chain packing with everything else held constant. Not to be confused with poly(vinyl butyral), the acetal used in laminated glass."
+    note: "Poly(vinyl acetate) with a longer acyl group, which pushes the glass transition down by roughly 50 °C - the ester acts as a built-in plasticiser. It is useful mostly as a term in the series: comparing the vinyl esters from acetate through propionate to butyrate isolates the effect of side-group length on chain packing with everything else held constant. Not to be confused with poly(vinyl butyral), the acetal used in laminated glass."
   },
   {
     name: "Poly(2-hydroxyethyl acrylate)", aka: ["PHEA", "poly(hydroxyethyl acrylate)"],
@@ -2259,7 +2259,7 @@ window.POLYMER_DB = [
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: "S1", el: "*" }, { id: 5, el: "C" }, { id: 6, el: "C" }, { id: 7, el: "C" }, { id: 8, el: "C" }, { id: 9, el: "C" }, { id: 10, el: "C" }, { id: 11, el: "C" }, { id: 12, el: "C" }, { id: 13, el: "C" }, { id: 14, el: "C" }],
     bonds: [{ a: "S0", b: 2, order: 1 }, { a: 2, b: 3, order: 1 }, { a: 3, b: "S1", order: 1 }, { a: 3, b: 5, order: 1 }, { a: 5, b: 6, order: 2 }, { a: 6, b: 7, order: 1 }, { a: 7, b: 8, order: 2 }, { a: 8, b: 9, order: 1 }, { a: 9, b: 10, order: 2 }, { a: 10, b: 11, order: 1 }, { a: 11, b: 12, order: 2 }, { a: 7, b: 12, order: 1 }, { a: 12, b: 13, order: 1 }, { a: 13, b: 14, order: 2 }, { a: 5, b: 14, order: 1 }],
-    note: "Polystyrene with a second fused ring, which raises the glass transition to about 150 C and the refractive index above 1.68 - high for an all-hydrocarbon polymer. The naphthalene also forms excimers between neighbouring side groups, so its fluorescence reports on how close the chain segments are, which made it a standard probe for chain conformation and for miscibility in blends."
+    note: "Polystyrene with a second fused ring, which raises the glass transition to about 150 °C and the refractive index above 1.68 - high for an all-hydrocarbon polymer. The naphthalene also forms excimers between neighbouring side groups, so its fluorescence reports on how close the chain segments are, which made it a standard probe for chain conformation and for miscibility in blends."
   },
   {
     name: "Poly(vinyl formal)", aka: ["PVFM", "Formvar", "poly(vinyl formal)"],
@@ -2297,7 +2297,7 @@ window.POLYMER_DB = [
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: "S1", el: "*" }, { id: 6, el: "C" }, { id: 7, el: "O" }, { id: 8, el: "O" }, { id: 9, el: "C" }, { id: 10, el: "C" }, { id: 11, el: "C" }, { id: 12, el: "C" }, { id: 13, el: "C" }, { id: 14, el: "C" }, { id: 15, el: "C" }, { id: 16, el: "C" }],
     bonds: [{ a: "S0", b: 2, order: 1 }, { a: 2, b: 3, order: 1 }, { a: 3, b: 4, order: 1 }, { a: 3, b: "S1", order: 1 }, { a: 3, b: 6, order: 1 }, { a: 6, b: 7, order: 2 }, { a: 6, b: 8, order: 1 }, { a: 8, b: 9, order: 1 }, { a: 9, b: 10, order: 1 }, { a: 10, b: 11, order: 1 }, { a: 11, b: 12, order: 1 }, { a: 10, b: 13, order: 1 }, { a: 13, b: 14, order: 1 }, { a: 14, b: 15, order: 1 }, { a: 15, b: 16, order: 1 }],
-    note: "A methacrylate with a branched eight-carbon ester, which puts the glass transition around -10 C - soft where PMMA is hard, from the side group alone. The branch is what does it: a linear octyl ester of the same mass packs better and sits higher. Used where an acrylic needs to stay flexible, in pressure-sensitive adhesives and as the soft phase of acrylic block copolymers."
+    note: "A methacrylate with a branched eight-carbon ester, which puts the glass transition around -10 °C - soft where PMMA is hard, from the side group alone. The branch is what does it: a linear octyl ester of the same mass packs better and sits higher. Used where an acrylic needs to stay flexible, in pressure-sensitive adhesives and as the soft phase of acrylic block copolymers."
   },
   {
     name: "Poly(furfuryl methacrylate)", aka: ["PFMA", "poly(furfuryl methacrylate)"],
@@ -2315,7 +2315,7 @@ window.POLYMER_DB = [
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "O" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "C" }, { id: 7, el: "O" }, { id: 8, el: "C" }, { id: 9, el: "O" }, { id: 10, el: "C" }, { id: 11, el: "C" }, { id: 12, el: "C" }, { id: 13, el: "C" }, { id: 14, el: "C" }, { id: 15, el: "O" }, { id: "S1", el: "*" }],
     bonds: [{ a: "S0", b: 2, order: 1 }, { a: 2, b: 3, order: 1 }, { a: 3, b: 4, order: 1 }, { a: 4, b: 5, order: 1 }, { a: 5, b: 6, order: 1 }, { a: 6, b: 7, order: 1 }, { a: 7, b: 8, order: 1 }, { a: 8, b: 9, order: 2 }, { a: 8, b: 10, order: 1 }, { a: 10, b: 11, order: 1 }, { a: 11, b: 12, order: 1 }, { a: 12, b: 13, order: 1 }, { a: 13, b: 14, order: 1 }, { a: 14, b: 15, order: 2 }, { a: 14, b: "S1", order: 1 }],
-    note: "A wholly aliphatic polyester, readily attacked by soil enzymes, and the flexible half of the compostable copolyesters. On its own it melts near 60 C and is too weak to use, which is exactly why it is copolymerised with terephthalate; it also serves as the soft block of hydrolysable polyurethanes."
+    note: "A wholly aliphatic polyester, readily attacked by soil enzymes, and the flexible half of the compostable copolyesters. On its own it melts near 60 °C and is too weak to use, which is exactly why it is copolymerised with terephthalate; it also serves as the soft block of hydrolysable polyurethanes."
   },
   {
     name: "Poly(hexamethylene adipamide-co-terephthalamide)", aka: ["PA 66/6T", "nylon 66/6T", "semi-aromatic polyamide"],
@@ -2324,7 +2324,7 @@ window.POLYMER_DB = [
     verified: false,
     atoms: [], bonds: [],
     needsStructure: true,
-    note: "Nylon with some of the adipic acid replaced by terephthalic, which lifts the melting point above 300 C and holds stiffness far better when hot and wet - the failing that keeps ordinary nylon out of under-bonnet parts. The aromatic content is kept below the level at which the polymer stops melting before it decomposes, which is the constraint the whole semi-aromatic family works inside. Not drawn: it is a random copolyamide and one repeat cannot represent it."
+    note: "Nylon with some of the adipic acid replaced by terephthalic, which lifts the melting point above 300 °C and holds stiffness far better when hot and wet - the failing that keeps ordinary nylon out of under-bonnet parts. The aromatic content is kept below the level at which the polymer stops melting before it decomposes, which is the constraint the whole semi-aromatic family works inside. Not drawn: it is a random copolyamide and one repeat cannot represent it."
   },
   {
     name: "Poly(ethylene sebacate)", aka: ["PES (sebacate)", "poly(ethylene sebacate)"],
@@ -2380,7 +2380,7 @@ window.POLYMER_DB = [
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "N" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "C" }, { id: 7, el: "C" }, { id: 8, el: "C" }, { id: 9, el: "N" }, { id: 10, el: "C" }, { id: 11, el: "O" }, { id: 12, el: "C" }, { id: 13, el: "C" }, { id: 14, el: "C" }, { id: 15, el: "C" }, { id: 16, el: "C" }, { id: 17, el: "C" }, { id: 18, el: "C" }, { id: 19, el: "O" }, { id: 20, el: "C" }, { id: 21, el: "O" }, { id: "S1", el: "*" }],
     bonds: [{ a: "S0", b: 2, order: 1 }, { a: 2, b: 3, order: 1 }, { a: 3, b: 4, order: 2 }, { a: 4, b: 5, order: 1 }, { a: 5, b: 6, order: 2 }, { a: 6, b: 7, order: 1 }, { a: 7, b: 8, order: 2 }, { a: 3, b: 8, order: 1 }, { a: 6, b: 9, order: 1 }, { a: 9, b: 10, order: 1 }, { a: 10, b: 11, order: 2 }, { a: 10, b: 12, order: 1 }, { a: 12, b: 13, order: 2 }, { a: 13, b: 14, order: 1 }, { a: 14, b: 15, order: 2 }, { a: 15, b: 16, order: 1 }, { a: 16, b: 17, order: 2 }, { a: 12, b: 17, order: 1 }, { a: 17, b: 18, order: 1 }, { a: 9, b: 18, order: 1 }, { a: 18, b: 19, order: 2 }, { a: 16, b: 20, order: 1 }, { a: 20, b: 21, order: 2 }, { a: 20, b: "S1", order: 1 }],
-    note: "Half polyimide, half aromatic polyamide, and the compromise between them. The imide rings supply the heat resistance, the amide links supply enough chain flexibility that the polymer can actually be melt-processed - which the fully imide polymers cannot. It holds strength to about 275 C and is machined into bearings and valve seats that run hot and dry. Drawn with p-phenylenediamine, the simplest of the aromatic diamines used; commercial grades usually use a bridged one, which lengthens the repeat without changing the argument."
+    note: "Half polyimide, half aromatic polyamide, and the compromise between them. The imide rings supply the heat resistance, the amide links supply enough chain flexibility that the polymer can actually be melt-processed - which the fully imide polymers cannot. It holds strength to about 275 °C and is machined into bearings and valve seats that run hot and dry. Drawn with p-phenylenediamine, the simplest of the aromatic diamines used; commercial grades usually use a bridged one, which lengthens the repeat without changing the argument."
   },
   {
     name: "Poly(benzoxazole)", aka: ["PBO", "Zylon", "poly(p-phenylene benzobisoxazole)"],
@@ -2410,7 +2410,7 @@ window.POLYMER_DB = [
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "N" }, { id: 3, el: "P" }, { id: 4, el: "O" }, { id: 5, el: "C" }, { id: 6, el: "C" }, { id: 7, el: "F" }, { id: 8, el: "F" }, { id: 9, el: "F" }, { id: 10, el: "O" }, { id: 11, el: "C" }, { id: 12, el: "C" }, { id: 13, el: "F" }, { id: 14, el: "F" }, { id: 15, el: "F" }, { id: "S1", el: "*" }],
     bonds: [{ a: "S0", b: 2, order: 1 }, { a: 2, b: 3, order: 2 }, { a: 3, b: 4, order: 1 }, { a: 4, b: 5, order: 1 }, { a: 5, b: 6, order: 1 }, { a: 6, b: 7, order: 1 }, { a: 6, b: 8, order: 1 }, { a: 6, b: 9, order: 1 }, { a: 3, b: 10, order: 1 }, { a: 10, b: 11, order: 1 }, { a: 11, b: 12, order: 1 }, { a: 12, b: 13, order: 1 }, { a: 12, b: 14, order: 1 }, { a: 12, b: 15, order: 1 }, { a: 3, b: "S1", order: 1 }],
-    note: "The best-known derivative of poly(dichlorophosphazene), made by displacing both chlorines with a fluorinated alkoxide. The inorganic backbone is extraordinarily flexible - the glass transition is around -66 C - while the fluorinated side groups give a low-energy, blood-compatible surface, so it is used as a stent coating and as a fuel-resistant elastomer. It shows what the parent polymer is for: the backbone stays, the properties come entirely from what was substituted."
+    note: "The best-known derivative of poly(dichlorophosphazene), made by displacing both chlorines with a fluorinated alkoxide. The inorganic backbone is extraordinarily flexible - the glass transition is around -66 °C - while the fluorinated side groups give a low-energy, blood-compatible surface, so it is used as a stent coating and as a fuel-resistant elastomer. It shows what the parent polymer is for: the backbone stays, the properties come entirely from what was substituted."
   },
   {
     name: "Cellulose acetate", aka: ["CA", "acetylated cellulose", "cellulose triacetate"],
@@ -2483,7 +2483,7 @@ window.POLYMER_DB = [
     verified: false,
     atoms: [], bonds: [],
     needsStructure: true,
-    note: "The adhesive and composite matrix that works because nothing leaves. An amine opens the epoxide ring and adds across it, generating the hydroxyl that helps it stick to metal and glass, with no water or other by-product to escape - so it cures in a thick section without voids and barely shrinks, which is why it bonds and why it holds carbon fibre. Cure chemistry sets everything: an aliphatic amine cures at room temperature and softens near 60 C, an aromatic one needs an oven and reaches 200 C. Not drawn: a network with no repeat unit."
+    note: "The adhesive and composite matrix that works because nothing leaves. An amine opens the epoxide ring and adds across it, generating the hydroxyl that helps it stick to metal and glass, with no water or other by-product to escape - so it cures in a thick section without voids and barely shrinks, which is why it bonds and why it holds carbon fibre. Cure chemistry sets everything: an aliphatic amine cures at room temperature and softens near 60 °C, an aromatic one needs an oven and reaches 200 °C. Not drawn: a network with no repeat unit."
   },
   {
     name: "Vulcanised natural rubber", aka: ["vulcanized rubber", "sulfur-crosslinked polyisoprene", "ebonite (high sulfur)"],
@@ -2558,7 +2558,7 @@ window.POLYMER_DB = [
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "O" }, { id: 3, el: "Si" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "C" }, { id: 7, el: "C" }, { id: 8, el: "F" }, { id: 9, el: "F" }, { id: 10, el: "F" }, { id: "S1", el: "*" }],
     bonds: [{ a: "S0", b: 2, order: 1 }, { a: 2, b: 3, order: 1 }, { a: 3, b: 4, order: 1 }, { a: 3, b: 5, order: 1 }, { a: 5, b: 6, order: 1 }, { a: 6, b: 7, order: 1 }, { a: 7, b: 8, order: 1 }, { a: 7, b: 9, order: 1 }, { a: 7, b: 10, order: 1 }, { a: 3, b: "S1", order: 1 }],
-    note: "Silicone that survives contact with fuel. Ordinary PDMS swells badly in hydrocarbons, which rules it out for seals in engines and aircraft; replacing one methyl per silicon with a trifluoropropyl group raises the solubility parameter enough to resist that swelling while keeping the siloxane backbone's flexibility down to about -60 C."
+    note: "Silicone that survives contact with fuel. Ordinary PDMS swells badly in hydrocarbons, which rules it out for seals in engines and aircraft; replacing one methyl per silicon with a trifluoropropyl group raises the solubility parameter enough to resist that swelling while keeping the siloxane backbone's flexibility down to about -60 °C."
   },
   {
     name: "Poly(diphenylsiloxane)", aka: ["PDPS", "poly(diphenyl siloxane)"],
@@ -2568,7 +2568,7 @@ window.POLYMER_DB = [
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "O" }, { id: 3, el: "Si" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "C" }, { id: 7, el: "C" }, { id: 8, el: "C" }, { id: 9, el: "C" }, { id: 10, el: "C" }, { id: 11, el: "C" }, { id: 12, el: "C" }, { id: 13, el: "C" }, { id: 14, el: "C" }, { id: 15, el: "C" }, { id: "S1", el: "*" }],
     bonds: [{ a: "S0", b: 2, order: 1 }, { a: 2, b: 3, order: 1 }, { a: 3, b: 4, order: 1 }, { a: 4, b: 5, order: 2 }, { a: 5, b: 6, order: 1 }, { a: 6, b: 7, order: 2 }, { a: 7, b: 8, order: 1 }, { a: 8, b: 9, order: 2 }, { a: 4, b: 9, order: 1 }, { a: 3, b: 10, order: 1 }, { a: 10, b: 11, order: 2 }, { a: 11, b: 12, order: 1 }, { a: 12, b: 13, order: 2 }, { a: 13, b: 14, order: 1 }, { a: 14, b: 15, order: 2 }, { a: 10, b: 15, order: 1 }, { a: 3, b: "S1", order: 1 }],
-    note: "The rigid extreme of the siloxane family. Two phenyls per silicon make the chain stiff and highly crystalline, so unlike PDMS it is a solid that melts above 250 C rather than an oil. Used almost entirely as a comonomer, where a small fraction raises the thermal stability and refractive index of an otherwise dimethyl silicone."
+    note: "The rigid extreme of the siloxane family. Two phenyls per silicon make the chain stiff and highly crystalline, so unlike PDMS it is a solid that melts above 250 °C rather than an oil. Used almost entirely as a comonomer, where a small fraction raises the thermal stability and refractive index of an otherwise dimethyl silicone."
   },
   {
     name: "Poly(methylhydrosiloxane)", aka: ["PMHS", "poly(methylhydrosiloxane)", "polymethylhydrosiloxane"],
@@ -2616,7 +2616,7 @@ window.POLYMER_DB = [
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "N" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "C" }, { id: 7, el: "N" }, { id: 8, el: "C" }, { id: 9, el: "O" }, { id: 10, el: "C" }, { id: 11, el: "C" }, { id: 12, el: "C" }, { id: 13, el: "C" }, { id: 14, el: "C" }, { id: 15, el: "O" }, { id: "S1", el: "*" }],
     bonds: [{ a: "S0", b: 2, order: 1 }, { a: 2, b: 3, order: 1 }, { a: 3, b: 4, order: 1 }, { a: 4, b: 5, order: 1 }, { a: 5, b: 6, order: 1 }, { a: 6, b: 7, order: 1 }, { a: 7, b: 8, order: 1 }, { a: 8, b: 9, order: 2 }, { a: 8, b: 10, order: 1 }, { a: 10, b: 11, order: 1 }, { a: 11, b: 12, order: 1 }, { a: 12, b: 13, order: 1 }, { a: 13, b: 14, order: 1 }, { a: 14, b: 15, order: 2 }, { a: 14, b: "S1", order: 1 }],
-    note: "The highest-melting aliphatic nylon in commercial use, near 295 C. Shortening the diamine from six carbons to four raises the amide density and lets every amide hydrogen bond, so the crystal is unusually perfect and stiffness is retained far closer to the melting point than nylon 6,6 manages - which is why it appears in gears and engine components that run hot."
+    note: "The highest-melting aliphatic nylon in commercial use, near 295 °C. Shortening the diamine from six carbons to four raises the amide density and lets every amide hydrogen bond, so the crystal is unusually perfect and stiffness is retained far closer to the melting point than nylon 6,6 manages - which is why it appears in gears and engine components that run hot."
   },
   {
     name: "Nylon 6,12", aka: ["PA 612", "polyamide 6,12"],
@@ -2634,7 +2634,7 @@ window.POLYMER_DB = [
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "N" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "C" }, { id: 7, el: "C" }, { id: 8, el: "C" }, { id: 9, el: "C" }, { id: 10, el: "C" }, { id: 11, el: "C" }, { id: 12, el: "C" }, { id: 13, el: "N" }, { id: 14, el: "C" }, { id: 15, el: "O" }, { id: 16, el: "C" }, { id: 17, el: "C" }, { id: 18, el: "C" }, { id: 19, el: "C" }, { id: 20, el: "C" }, { id: 21, el: "C" }, { id: 22, el: "C" }, { id: 23, el: "C" }, { id: 24, el: "C" }, { id: 25, el: "O" }, { id: "S1", el: "*" }],
     bonds: [{ a: "S0", b: 2, order: 1 }, { a: 2, b: 3, order: 1 }, { a: 3, b: 4, order: 1 }, { a: 4, b: 5, order: 1 }, { a: 5, b: 6, order: 1 }, { a: 6, b: 7, order: 1 }, { a: 7, b: 8, order: 1 }, { a: 8, b: 9, order: 1 }, { a: 9, b: 10, order: 1 }, { a: 10, b: 11, order: 1 }, { a: 11, b: 12, order: 1 }, { a: 12, b: 13, order: 1 }, { a: 13, b: 14, order: 1 }, { a: 14, b: 15, order: 2 }, { a: 14, b: 16, order: 1 }, { a: 16, b: 17, order: 1 }, { a: 17, b: 18, order: 1 }, { a: 18, b: 19, order: 1 }, { a: 19, b: 20, order: 1 }, { a: 20, b: 21, order: 1 }, { a: 21, b: 22, order: 1 }, { a: 22, b: 23, order: 1 }, { a: 23, b: 24, order: 1 }, { a: 24, b: 25, order: 2 }, { a: 24, b: "S1", order: 1 }],
-    note: "A nylon made almost entirely from castor oil, both monomers deriving from ricinoleic acid, and one of the earliest bio-based engineering plastics - produced in China at scale since the 1960s. The long aliphatic runs make it flexible and nearly indifferent to water, with a melting point around 200 C."
+    note: "A nylon made almost entirely from castor oil, both monomers deriving from ricinoleic acid, and one of the earliest bio-based engineering plastics - produced in China at scale since the 1960s. The long aliphatic runs make it flexible and nearly indifferent to water, with a melting point around 200 °C."
   },
   {
     name: "Poly(2-methylstyrene)", aka: ["P2MS", "poly(ortho-methylstyrene)"],
@@ -2643,7 +2643,7 @@ window.POLYMER_DB = [
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: "S1", el: "*" }, { id: 5, el: "C" }, { id: 6, el: "C" }, { id: 7, el: "C" }, { id: 8, el: "C" }, { id: 9, el: "C" }, { id: 10, el: "C" }, { id: 11, el: "C" }],
     bonds: [{ a: "S0", b: 2, order: 1 }, { a: 2, b: 3, order: 1 }, { a: 3, b: "S1", order: 1 }, { a: 3, b: 5, order: 1 }, { a: 5, b: 6, order: 2 }, { a: 6, b: 7, order: 1 }, { a: 7, b: 8, order: 2 }, { a: 8, b: 9, order: 1 }, { a: 9, b: 10, order: 2 }, { a: 5, b: 10, order: 1 }, { a: 10, b: 11, order: 1 }],
-    note: "A methyl in the ortho position, right beside the backbone attachment, which hinders rotation of the ring and pushes the glass transition about 30 C above polystyrene's. Compared with the para isomer, which sits only a few degrees above polystyrene, it isolates how much of a substituent's effect comes from where it sits rather than what it is."
+    note: "A methyl in the ortho position, right beside the backbone attachment, which hinders rotation of the ring and pushes the glass transition about 30 °C above polystyrene's. Compared with the para isomer, which sits only a few degrees above polystyrene, it isolates how much of a substituent's effect comes from where it sits rather than what it is."
   },
   {
     name: "Poly(3-methylstyrene)", aka: ["P3MS", "poly(meta-methylstyrene)"],
@@ -2771,7 +2771,7 @@ window.POLYMER_DB = [
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "S" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: "S1", el: "*" }],
     bonds: [{ a: "S0", b: 2, order: 1 }, { a: 2, b: 3, order: 1 }, { a: 3, b: 4, order: 1 }, { a: 4, b: "S1", order: 1 }],
-    note: "Poly(ethylene oxide) with sulfur in place of oxygen, and almost its opposite: highly crystalline, melting near 200 C, and insoluble in water despite the analogy. Sulfur's larger size and weaker hydrogen-bond acceptance change the chain's whole character, which makes the pair a clean demonstration that a backbone heteroatom is not a minor substitution."
+    note: "Poly(ethylene oxide) with sulfur in place of oxygen, and almost its opposite: highly crystalline, melting near 200 °C, and insoluble in water despite the analogy. Sulfur's larger size and weaker hydrogen-bond acceptance change the chain's whole character, which makes the pair a clean demonstration that a backbone heteroatom is not a minor substitution."
   },
   {
     name: "Poly(vinyl stearate)", aka: ["PVS (stearate)", "poly(vinyl octadecanoate)"],
@@ -2780,7 +2780,7 @@ window.POLYMER_DB = [
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: "S1", el: "*" }, { id: 5, el: "O" }, { id: 6, el: "C" }, { id: 7, el: "O" }, { id: 8, el: "C" }, { id: 9, el: "C" }, { id: 10, el: "C" }, { id: 11, el: "C" }, { id: 12, el: "C" }, { id: 13, el: "C" }, { id: 14, el: "C" }, { id: 15, el: "C" }, { id: 16, el: "C" }, { id: 17, el: "C" }, { id: 18, el: "C" }, { id: 19, el: "C" }, { id: 20, el: "C" }, { id: 21, el: "C" }, { id: 22, el: "C" }, { id: 23, el: "C" }, { id: 24, el: "C" }],
     bonds: [{ a: "S0", b: 2, order: 1 }, { a: 2, b: 3, order: 1 }, { a: 3, b: "S1", order: 1 }, { a: 3, b: 5, order: 1 }, { a: 5, b: 6, order: 1 }, { a: 6, b: 7, order: 2 }, { a: 6, b: 8, order: 1 }, { a: 8, b: 9, order: 1 }, { a: 9, b: 10, order: 1 }, { a: 10, b: 11, order: 1 }, { a: 11, b: 12, order: 1 }, { a: 12, b: 13, order: 1 }, { a: 13, b: 14, order: 1 }, { a: 14, b: 15, order: 1 }, { a: 15, b: 16, order: 1 }, { a: 16, b: 17, order: 1 }, { a: 17, b: 18, order: 1 }, { a: 18, b: 19, order: 1 }, { a: 19, b: 20, order: 1 }, { a: 20, b: 21, order: 1 }, { a: 21, b: 22, order: 1 }, { a: 22, b: 23, order: 1 }, { a: 23, b: 24, order: 1 }],
-    note: "A vinyl ester with an eighteen-carbon tail, long enough that the side chains crystallise among themselves independently of the backbone. That side-chain crystallisation gives a sharp melting transition near 45 C that has nothing to do with the main chain - the basis of comb-like phase change materials and of pour-point depressants for waxy oils."
+    note: "A vinyl ester with an eighteen-carbon tail, long enough that the side chains crystallise among themselves independently of the backbone. That side-chain crystallisation gives a sharp melting transition near 45 °C that has nothing to do with the main chain - the basis of comb-like phase change materials and of pour-point depressants for waxy oils."
   },
   {
     name: "Poly(vinyl pivalate)", aka: ["PVPi", "poly(vinyl trimethylacetate)"],
@@ -2818,7 +2818,7 @@ window.POLYMER_DB = [
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: "S1", el: "*" }, { id: 6, el: "C" }, { id: 7, el: "O" }, { id: 8, el: "O" }, { id: 9, el: "C" }, { id: 10, el: "C" }, { id: 11, el: "C" }, { id: 12, el: "C" }],
     bonds: [{ a: "S0", b: 2, order: 1 }, { a: 2, b: 3, order: 1 }, { a: 3, b: 4, order: 1 }, { a: 3, b: "S1", order: 1 }, { a: 3, b: 6, order: 1 }, { a: 6, b: 7, order: 2 }, { a: 6, b: 8, order: 1 }, { a: 8, b: 9, order: 1 }, { a: 9, b: 10, order: 1 }, { a: 10, b: 11, order: 1 }, { a: 10, b: 12, order: 1 }],
-    note: "The branched isomer of poly(butyl methacrylate), and about 30 C higher in glass transition because the branch resists the rotation that a straight butyl chain allows freely. The two are a clean demonstration that side-chain shape, not just length, sets where a polymer softens."
+    note: "The branched isomer of poly(butyl methacrylate), and about 30 °C higher in glass transition because the branch resists the rotation that a straight butyl chain allows freely. The two are a clean demonstration that side-chain shape, not just length, sets where a polymer softens."
   },
   {
     name: "Poly(hexyl methacrylate)", aka: ["PHMA", "poly(n-hexyl methacrylate)"],
@@ -2827,7 +2827,7 @@ window.POLYMER_DB = [
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: "S1", el: "*" }, { id: 6, el: "C" }, { id: 7, el: "O" }, { id: 8, el: "O" }, { id: 9, el: "C" }, { id: 10, el: "C" }, { id: 11, el: "C" }, { id: 12, el: "C" }, { id: 13, el: "C" }, { id: 14, el: "C" }],
     bonds: [{ a: "S0", b: 2, order: 1 }, { a: 2, b: 3, order: 1 }, { a: 3, b: 4, order: 1 }, { a: 3, b: "S1", order: 1 }, { a: 3, b: 6, order: 1 }, { a: 6, b: 7, order: 2 }, { a: 6, b: 8, order: 1 }, { a: 8, b: 9, order: 1 }, { a: 9, b: 10, order: 1 }, { a: 10, b: 11, order: 1 }, { a: 11, b: 12, order: 1 }, { a: 12, b: 13, order: 1 }, { a: 13, b: 14, order: 1 }],
-    note: "A middle term in the n-alkyl methacrylate series, where the glass transition falls steadily from PMMA's 105 C as the ester lengthens - internal plasticisation, the side chain diluting the backbone's own interactions. The trend reverses past about twelve carbons once the side chains begin to crystallise among themselves."
+    note: "A middle term in the n-alkyl methacrylate series, where the glass transition falls steadily from PMMA's 105 °C as the ester lengthens - internal plasticisation, the side chain diluting the backbone's own interactions. The trend reverses past about twelve carbons once the side chains begin to crystallise among themselves."
   },
   {
     name: "Poly(stearyl methacrylate)", aka: ["PSMA", "poly(octadecyl methacrylate)"],
@@ -2836,7 +2836,7 @@ window.POLYMER_DB = [
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: "S1", el: "*" }, { id: 6, el: "C" }, { id: 7, el: "O" }, { id: 8, el: "O" }, { id: 9, el: "C" }, { id: 10, el: "C" }, { id: 11, el: "C" }, { id: 12, el: "C" }, { id: 13, el: "C" }, { id: 14, el: "C" }, { id: 15, el: "C" }, { id: 16, el: "C" }, { id: 17, el: "C" }, { id: 18, el: "C" }, { id: 19, el: "C" }, { id: 20, el: "C" }, { id: 21, el: "C" }, { id: 22, el: "C" }, { id: 23, el: "C" }, { id: 24, el: "C" }, { id: 25, el: "C" }, { id: 26, el: "C" }],
     bonds: [{ a: "S0", b: 2, order: 1 }, { a: 2, b: 3, order: 1 }, { a: 3, b: 4, order: 1 }, { a: 3, b: "S1", order: 1 }, { a: 3, b: 6, order: 1 }, { a: 6, b: 7, order: 2 }, { a: 6, b: 8, order: 1 }, { a: 8, b: 9, order: 1 }, { a: 9, b: 10, order: 1 }, { a: 10, b: 11, order: 1 }, { a: 11, b: 12, order: 1 }, { a: 12, b: 13, order: 1 }, { a: 13, b: 14, order: 1 }, { a: 14, b: 15, order: 1 }, { a: 15, b: 16, order: 1 }, { a: 16, b: 17, order: 1 }, { a: 17, b: 18, order: 1 }, { a: 18, b: 19, order: 1 }, { a: 19, b: 20, order: 1 }, { a: 20, b: 21, order: 1 }, { a: 21, b: 22, order: 1 }, { a: 22, b: 23, order: 1 }, { a: 23, b: 24, order: 1 }, { a: 24, b: 25, order: 1 }, { a: 25, b: 26, order: 1 }],
-    note: "The far end of the n-alkyl methacrylate series, where the eighteen-carbon side chains pack into their own crystalline domains and melt near 35 C independently of the backbone. Comb polymers like this are the active ingredient in pour-point depressants: the side chains co-crystallise with the wax in a fuel and stop it forming a continuous network."
+    note: "The far end of the n-alkyl methacrylate series, where the eighteen-carbon side chains pack into their own crystalline domains and melt near 35 °C independently of the backbone. Comb polymers like this are the active ingredient in pour-point depressants: the side chains co-crystallise with the wax in a fuel and stop it forming a continuous network."
   },
   {
     name: "Poly(phenyl methacrylate)", aka: ["PPhMA", "poly(phenyl methacrylate)"],
@@ -2845,7 +2845,7 @@ window.POLYMER_DB = [
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: "S1", el: "*" }, { id: 6, el: "C" }, { id: 7, el: "O" }, { id: 8, el: "O" }, { id: 9, el: "C" }, { id: 10, el: "C" }, { id: 11, el: "C" }, { id: 12, el: "C" }, { id: 13, el: "C" }, { id: 14, el: "C" }],
     bonds: [{ a: "S0", b: 2, order: 1 }, { a: 2, b: 3, order: 1 }, { a: 3, b: 4, order: 1 }, { a: 3, b: "S1", order: 1 }, { a: 3, b: 6, order: 1 }, { a: 6, b: 7, order: 2 }, { a: 6, b: 8, order: 1 }, { a: 8, b: 9, order: 1 }, { a: 9, b: 10, order: 2 }, { a: 10, b: 11, order: 1 }, { a: 11, b: 12, order: 2 }, { a: 12, b: 13, order: 1 }, { a: 13, b: 14, order: 2 }, { a: 9, b: 14, order: 1 }],
-    note: "An aryl ester rather than an alkyl one, which stiffens the side chain and lifts the glass transition to about 110 C while raising the refractive index well above PMMA's. Aromatic methacrylates are how an acrylic is given the index needed for optical adhesives and high-index lenses without leaving the family."
+    note: "An aryl ester rather than an alkyl one, which stiffens the side chain and lifts the glass transition to about 110 °C while raising the refractive index well above PMMA's. Aromatic methacrylates are how an acrylic is given the index needed for optical adhesives and high-index lenses without leaving the family."
   },
   {
     name: "Poly(hydroxypropyl methacrylate)", aka: ["PHPMA", "poly(2-hydroxypropyl methacrylate)"],
@@ -2872,7 +2872,7 @@ window.POLYMER_DB = [
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: "S1", el: "*" }, { id: 5, el: "C" }, { id: 6, el: "O" }, { id: 7, el: "O" }, { id: 8, el: "C" }, { id: 9, el: "C" }, { id: 10, el: "C" }, { id: 11, el: "C" }, { id: 12, el: "C" }, { id: 13, el: "C" }, { id: 14, el: "C" }, { id: 15, el: "C" }, { id: 16, el: "C" }, { id: 17, el: "C" }, { id: 18, el: "C" }, { id: 19, el: "C" }, { id: 20, el: "C" }, { id: 21, el: "C" }, { id: 22, el: "C" }, { id: 23, el: "C" }, { id: 24, el: "C" }, { id: 25, el: "C" }],
     bonds: [{ a: "S0", b: 2, order: 1 }, { a: 2, b: 3, order: 1 }, { a: 3, b: "S1", order: 1 }, { a: 3, b: 5, order: 1 }, { a: 5, b: 6, order: 2 }, { a: 5, b: 7, order: 1 }, { a: 7, b: 8, order: 1 }, { a: 8, b: 9, order: 1 }, { a: 9, b: 10, order: 1 }, { a: 10, b: 11, order: 1 }, { a: 11, b: 12, order: 1 }, { a: 12, b: 13, order: 1 }, { a: 13, b: 14, order: 1 }, { a: 14, b: 15, order: 1 }, { a: 15, b: 16, order: 1 }, { a: 16, b: 17, order: 1 }, { a: 17, b: 18, order: 1 }, { a: 18, b: 19, order: 1 }, { a: 19, b: 20, order: 1 }, { a: 20, b: 21, order: 1 }, { a: 21, b: 22, order: 1 }, { a: 22, b: 23, order: 1 }, { a: 23, b: 24, order: 1 }, { a: 24, b: 25, order: 1 }],
-    note: "The acrylate counterpart to stearyl methacrylate, and softer for the usual reason - no alpha-methyl on the backbone. The side chains still crystallise and melt near 50 C, so the material is a shape-memory polymer in its own right: deform it warm, cool to set the side-chain crystals, and it holds the shape until reheated."
+    note: "The acrylate counterpart to stearyl methacrylate, and softer for the usual reason - no alpha-methyl on the backbone. The side chains still crystallise and melt near 50 °C, so the material is a shape-memory polymer in its own right: deform it warm, cool to set the side-chain crystals, and it holds the shape until reheated."
   },
   {
     name: "Poly(cyclohexyl acrylate)", aka: ["PCHA", "poly(cyclohexyl acrylate)"],
@@ -3059,7 +3059,7 @@ window.POLYMER_DB = [
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "O" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "C" }, { id: 7, el: "C" }, { id: 11, el: "C" }, { id: 12, el: "C" }, { id: 8, el: "C" }, { id: 9, el: "O" }, { id: 13, el: "C" }, { id: 14, el: "O" }, { id: 15, el: "C" }, { id: 16, el: "C" }, { id: 17, el: "C" }, { id: 18, el: "C" }, { id: 19, el: "C" }, { id: 20, el: "C" }, { id: 21, el: "C" }, { id: 22, el: "O" }, { id: "S1", el: "*" }],
     bonds: [{ a: "S0", b: 2, order: 1 }, { a: 2, b: 3, order: 1 }, { a: 3, b: 4, order: 1 }, { a: 4, b: 5, order: 1 }, { a: 5, b: 6, order: 1 }, { a: 6, b: 7, order: 1 }, { a: 7, b: 11, order: 1 }, { a: 11, b: 12, order: 1 }, { a: 12, b: 4, order: 1 }, { a: 7, b: 8, order: 1 }, { a: 8, b: 9, order: 1 }, { a: 9, b: 13, order: 1 }, { a: 13, b: 14, order: 2 }, { a: 13, b: 15, order: 1 }, { a: 15, b: 16, order: 2 }, { a: 16, b: 17, order: 1 }, { a: 17, b: 18, order: 2 }, { a: 18, b: 19, order: 1 }, { a: 19, b: 20, order: 2 }, { a: 20, b: 15, order: 1 }, { a: 18, b: 21, order: 1 }, { a: 21, b: 22, order: 2 }, { a: 21, b: "S1", order: 1 }],
-    note: "PET with a cycloaliphatic diol instead of ethylene glycol, which pushes the melting point to about 290 C - high enough for a polyester to survive lead-free solder reflow, which PET and PBT do not."
+    note: "PET with a cycloaliphatic diol instead of ethylene glycol, which pushes the melting point to about 290 °C - high enough for a polyester to survive lead-free solder reflow, which PET and PBT do not."
   },
   {
     name: "Poly(ethylene terephthalate-co-cyclohexylenedimethylene terephthalate)", aka: ["PETG", "glycol-modified PET", "PET-G"],
@@ -3124,7 +3124,7 @@ window.POLYMER_DB = [
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: "S1", el: "*" }, { id: 5, el: "C" }, { id: 6, el: "C" }],
     bonds: [{ a: "S0", b: 2, order: 1 }, { a: 2, b: 3, order: 1 }, { a: 3, b: "S1", order: 1 }, { a: 3, b: 5, order: 1 }, { a: 5, b: 6, order: 2 }],
-    note: "Butadiene polymerised through only one of its double bonds, leaving the other hanging as a pendant vinyl instead of sitting in the backbone. That changes the polymer completely: where 1,4-polybutadiene is a rubber with a glass transition near -100 C, this is a crystallisable plastic, and the pendant vinyls are convenient handles for grafting and crosslinking."
+    note: "Butadiene polymerised through only one of its double bonds, leaving the other hanging as a pendant vinyl instead of sitting in the backbone. That changes the polymer completely: where 1,4-polybutadiene is a rubber with a glass transition near -100 °C, this is a crystallisable plastic, and the pendant vinyls are convenient handles for grafting and crosslinking."
   },
   {
     conditions: {
@@ -3178,7 +3178,7 @@ window.POLYMER_DB = [
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "O" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "O" }, { id: 6, el: "C" }, { id: 7, el: "C" }, { id: 8, el: "O" }, { id: 9, el: "O" }, { id: 10, el: "C" }, { id: "S1", el: "*" }, { id: 12, el: "C" }, { id: 13, el: "O" }],
     bonds: [{ a: "S0", b: 2, order: 1 }, { a: 2, b: 3, order: 1 }, { a: 3, b: 4, order: 1 }, { a: 4, b: 5, order: 1 }, { a: 4, b: 6, order: 1 }, { a: 6, b: 7, order: 1 }, { a: 7, b: 8, order: 1 }, { a: 6, b: 9, order: 1 }, { a: 9, b: 10, order: 1 }, { a: 10, b: "S1", order: 1 }, { a: 10, b: 12, order: 1 }, { a: 3, b: 12, order: 1 }, { a: 12, b: 13, order: 1 }],
-    note: "A bacterial glucan linked beta-1,3 instead of beta-1,4, which coils it into a triple helix rather than laying it flat. Heating a suspension gives two different gels depending on temperature - a reversible one below 60 C, an irreversible one above it - so the same material sets soft or firm according to how it was cooked. The drawn ring is the glucose unit; the 1,3 linkage geometry is not captured by a flat structure."
+    note: "A bacterial glucan linked beta-1,3 instead of beta-1,4, which coils it into a triple helix rather than laying it flat. Heating a suspension gives two different gels depending on temperature - a reversible one below 60 °C, an irreversible one above it - so the same material sets soft or firm according to how it was cooked. The drawn ring is the glucose unit; the 1,3 linkage geometry is not captured by a flat structure."
   },
   {
     name: "Xanthan gum", aka: ["xanthan", "E415"],
@@ -3206,7 +3206,7 @@ window.POLYMER_DB = [
     verified: false,
     atoms: [], bonds: [],
     needsStructure: true,
-    note: "The gel every molecular biology lab runs DNA through. Its disaccharide repeat contains a bridged anhydro sugar that forces a helical twist, and on cooling the helices bundle into fibres that trap water into a gel with pores of a controllable few hundred nanometres - which is exactly the size range that sieves DNA by length. It melts near 85 C and sets near 35 C, a hysteresis wide enough to pour a gel that then stays solid. Not drawn: the repeat is a bridged bicyclic disaccharide whose geometry is the point."
+    note: "The gel every molecular biology lab runs DNA through. Its disaccharide repeat contains a bridged anhydro sugar that forces a helical twist, and on cooling the helices bundle into fibres that trap water into a gel with pores of a controllable few hundred nanometres - which is exactly the size range that sieves DNA by length. It melts near 85 °C and sets near 35 °C, a hysteresis wide enough to pour a gel that then stays solid. Not drawn: the repeat is a bridged bicyclic disaccharide whose geometry is the point."
   },
   {
     name: "Carrageenan", aka: ["carrageenan", "kappa-carrageenan", "E407"],
@@ -3378,7 +3378,7 @@ window.POLYMER_DB = [
     verified: false,
     atoms: [], bonds: [],
     needsStructure: true,
-    note: "The standard way to move PNIPAM's transition where it is wanted. Adding a few percent of acrylic acid raises the cloud point above 37 C and makes it pH-dependent, so a gel can be built that collapses only when both warm and acidic - the combination found in a tumour but not in healthy tissue. The comonomer fraction is the tuning knob. Not drawn: the ratio is the design."
+    note: "The standard way to move PNIPAM's transition where it is wanted. Adding a few percent of acrylic acid raises the cloud point above 37 °C and makes it pH-dependent, so a gel can be built that collapses only when both warm and acidic - the combination found in a tumour but not in healthy tissue. The comonomer fraction is the tuning knob. Not drawn: the ratio is the design."
   },
   {
     name: "Poly(vinyl alcohol-co-vinyl acetate)", aka: ["partially hydrolysed PVA", "PVOH-co-PVAc", "partially hydrolyzed poly(vinyl alcohol)"],
@@ -3839,7 +3839,7 @@ window.POLYMER_DB = [
     verified: false,
     atoms: [], bonds: [],
     needsStructure: true,
-    note: "The elastomer used where everything else fails: fuels, hot oils, aggressive chemicals, and continuous service near 200 C. Enough fluorine to be inert, enough comonomer disorder to stay amorphous and rubbery rather than crystallising into a plastic. Its weakness is specific and well known - hot amines and steam attack the vinylidene fluoride units. Not drawn: a random copolymer whose fluorine content is the grade."
+    note: "The elastomer used where everything else fails: fuels, hot oils, aggressive chemicals, and continuous service near 200 °C. Enough fluorine to be inert, enough comonomer disorder to stay amorphous and rubbery rather than crystallising into a plastic. Its weakness is specific and well known - hot amines and steam attack the vinylidene fluoride units. Not drawn: a random copolymer whose fluorine content is the grade."
   },
   {
     name: "Perfluoroelastomer", aka: ["FFKM", "Kalrez", "perfluoro elastomer"],
@@ -3857,7 +3857,7 @@ window.POLYMER_DB = [
     verified: false,
     atoms: [], bonds: [],
     needsStructure: true,
-    note: "A polyether elastomer whose chloromethyl groups provide both cure sites and polarity. The ether backbone stays flexible to about -40 C while the chlorine gives fuel resistance and, unusually for a rubber, very low permeability to hydrocarbon vapour - which is why it is used in fuel hose where emissions regulations bite. Copolymerising ethylene oxide in trades some of that barrier for better cold flexibility. Not drawn: the ratio is the grade."
+    note: "A polyether elastomer whose chloromethyl groups provide both cure sites and polarity. The ether backbone stays flexible to about -40 °C while the chlorine gives fuel resistance and, unusually for a rubber, very low permeability to hydrocarbon vapour - which is why it is used in fuel hose where emissions regulations bite. Copolymerising ethylene oxide in trades some of that barrier for better cold flexibility. Not drawn: the ratio is the grade."
   },
   {
     name: "Aliphatic polyketone", aka: ["POK", "Carilon", "poly(ethylene-alt-carbon monoxide)"],
@@ -3867,7 +3867,7 @@ window.POLYMER_DB = [
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "O" }, { id: "S1", el: "*" }],
     bonds: [{ a: "S0", b: 2, order: 1 }, { a: 2, b: 3, order: 1 }, { a: 3, b: 4, order: 1 }, { a: 4, b: 5, order: 2 }, { a: 4, b: "S1", order: 1 }],
-    note: "Carbon monoxide and ethylene alternating perfectly under a palladium catalyst - one of the few commercial polymers made from CO, which is otherwise a poison rather than a feedstock. The regular carbonyls give strong dipole interactions and a melting point near 220 C, with wear resistance and barrier properties better than nylon and no moisture sensitivity. Its ketones are also photoreactive, so it degrades in sunlight, which is either a defect or a design feature."
+    note: "Carbon monoxide and ethylene alternating perfectly under a palladium catalyst - one of the few commercial polymers made from CO, which is otherwise a poison rather than a feedstock. The regular carbonyls give strong dipole interactions and a melting point near 220 °C, with wear resistance and barrier properties better than nylon and no moisture sensitivity. Its ketones are also photoreactive, so it degrades in sunlight, which is either a defect or a design feature."
   },
   {
     name: "Polyarylate", aka: ["PAR", "poly(bisphenol A terephthalate-co-isophthalate)", "Ardel"],
@@ -3876,7 +3876,7 @@ window.POLYMER_DB = [
     verified: false,
     atoms: [], bonds: [],
     needsStructure: true,
-    note: "An aromatic polyester from bisphenol A, sitting between polycarbonate and the high-temperature aromatics: transparent like polycarbonate, with a glass transition some 40 C higher and far better ultraviolet stability, because it undergoes a photo-rearrangement that forms a self-protecting surface layer. The mixed iso/terephthalate ratio is what keeps it amorphous and processable. Not drawn: the isomer ratio is the specification."
+    note: "An aromatic polyester from bisphenol A, sitting between polycarbonate and the high-temperature aromatics: transparent like polycarbonate, with a glass transition some 40 °C higher and far better ultraviolet stability, because it undergoes a photo-rearrangement that forms a self-protecting surface layer. The mixed iso/terephthalate ratio is what keeps it amorphous and processable. Not drawn: the isomer ratio is the specification."
   },
   {
     name: "Thermotropic liquid crystal polyester", aka: ["LCP", "Vectra", "poly(hydroxybenzoate-co-hydroxynaphthoate)"],
@@ -3894,7 +3894,7 @@ window.POLYMER_DB = [
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "N" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "C" }, { id: 7, el: "C" }, { id: 8, el: "C" }, { id: 9, el: "C" }, { id: 10, el: "N" }, { id: 11, el: "C" }, { id: 12, el: "O" }, { id: 13, el: "C" }, { id: 14, el: "C" }, { id: 15, el: "C" }, { id: 16, el: "C" }, { id: 17, el: "C" }, { id: 18, el: "O" }, { id: "S1", el: "*" }, { id: 20, el: "C" }],
     bonds: [{ a: "S0", b: 2, order: 1 }, { a: 2, b: 3, order: 1 }, { a: 3, b: 4, order: 1 }, { a: 4, b: 5, order: 2 }, { a: 5, b: 6, order: 1 }, { a: 6, b: 7, order: 2 }, { a: 7, b: 8, order: 1 }, { a: 8, b: 9, order: 1 }, { a: 9, b: 10, order: 1 }, { a: 10, b: 11, order: 1 }, { a: 11, b: 12, order: 2 }, { a: 11, b: 13, order: 1 }, { a: 13, b: 14, order: 1 }, { a: 14, b: 15, order: 1 }, { a: 15, b: 16, order: 1 }, { a: 16, b: 17, order: 1 }, { a: 17, b: 18, order: 2 }, { a: 17, b: "S1", order: 1 }, { a: 8, b: 20, order: 2 }, { a: 4, b: 20, order: 1 }],
-    note: "A nylon with an aromatic ring in the diamine, which raises the glass transition to about 85 C and drops the oxygen permeability roughly an order of magnitude below nylon 6's. It is blended or co-injected into PET bottles as a barrier layer for beer and juice, where the ring's stiffness restricts the segmental motion an oxygen molecule needs to diffuse."
+    note: "A nylon with an aromatic ring in the diamine, which raises the glass transition to about 85 °C and drops the oxygen permeability roughly an order of magnitude below nylon 6's. It is blended or co-injected into PET bottles as a barrier layer for beer and juice, where the ring's stiffness restricts the segmental motion an oxygen molecule needs to diffuse."
   },
   {
     name: "Nylon 5", aka: ["PA 5", "polyamide 5", "poly(2-piperidinone)"],
@@ -3930,7 +3930,7 @@ window.POLYMER_DB = [
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "N" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "C" }, { id: 7, el: "C" }, { id: 8, el: "C" }, { id: 9, el: "C" }, { id: 10, el: "C" }, { id: 11, el: "C" }, { id: 12, el: "C" }, { id: 13, el: "C" }, { id: 14, el: "C" }, { id: 15, el: "N" }, { id: 16, el: "C" }, { id: 17, el: "O" }, { id: 18, el: "C" }, { id: 19, el: "C" }, { id: 20, el: "C" }, { id: 21, el: "C" }, { id: 22, el: "C" }, { id: 23, el: "C" }, { id: 24, el: "C" }, { id: 25, el: "C" }, { id: 26, el: "C" }, { id: 27, el: "C" }, { id: 28, el: "C" }, { id: 29, el: "O" }, { id: "S1", el: "*" }],
     bonds: [{ a: "S0", b: 2, order: 1 }, { a: 2, b: 3, order: 1 }, { a: 3, b: 4, order: 1 }, { a: 4, b: 5, order: 1 }, { a: 5, b: 6, order: 1 }, { a: 6, b: 7, order: 1 }, { a: 7, b: 8, order: 1 }, { a: 8, b: 9, order: 1 }, { a: 9, b: 10, order: 1 }, { a: 10, b: 11, order: 1 }, { a: 11, b: 12, order: 1 }, { a: 12, b: 13, order: 1 }, { a: 13, b: 14, order: 1 }, { a: 14, b: 15, order: 1 }, { a: 15, b: 16, order: 1 }, { a: 16, b: 17, order: 2 }, { a: 16, b: 18, order: 1 }, { a: 18, b: 19, order: 1 }, { a: 19, b: 20, order: 1 }, { a: 20, b: 21, order: 1 }, { a: 21, b: 22, order: 1 }, { a: 22, b: 23, order: 1 }, { a: 23, b: 24, order: 1 }, { a: 24, b: 25, order: 1 }, { a: 25, b: 26, order: 1 }, { a: 26, b: 27, order: 1 }, { a: 27, b: 28, order: 1 }, { a: 28, b: 29, order: 2 }, { a: 28, b: "S1", order: 1 }],
-    note: "The most dilute common nylon, with twelve carbons on both sides of every amide. Amide density is low enough that it behaves nearly like polyethylene - very low water uptake, good impact strength when cold, and a melting point around 185 C - which is the point when a part must hold its dimensions in wet or cold service."
+    note: "The most dilute common nylon, with twelve carbons on both sides of every amide. Amide density is low enough that it behaves nearly like polyethylene - very low water uptake, good impact strength when cold, and a melting point around 185 °C - which is the point when a part must hold its dimensions in wet or cold service."
   },
   {
     name: "Poly(ethylene isophthalate)", aka: ["PEI (isophthalate)", "poly(ethylene isophthalate)"],
@@ -3957,7 +3957,7 @@ window.POLYMER_DB = [
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "O" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "C" }, { id: 7, el: "C" }, { id: 8, el: "C" }, { id: 9, el: "O" }, { id: 10, el: "C" }, { id: 11, el: "O" }, { id: 12, el: "C" }, { id: 13, el: "C" }, { id: 14, el: "C" }, { id: 15, el: "C" }, { id: 16, el: "C" }, { id: 17, el: "C" }, { id: 18, el: "C" }, { id: 19, el: "C" }, { id: 20, el: "C" }, { id: 21, el: "O" }, { id: "S1", el: "*" }],
     bonds: [{ a: "S0", b: 2, order: 1 }, { a: 2, b: 3, order: 1 }, { a: 3, b: 4, order: 1 }, { a: 4, b: 5, order: 1 }, { a: 5, b: 6, order: 1 }, { a: 6, b: 7, order: 1 }, { a: 7, b: 8, order: 1 }, { a: 8, b: 9, order: 1 }, { a: 9, b: 10, order: 1 }, { a: 10, b: 11, order: 2 }, { a: 10, b: 12, order: 1 }, { a: 12, b: 13, order: 1 }, { a: 13, b: 14, order: 1 }, { a: 14, b: 15, order: 1 }, { a: 15, b: 16, order: 1 }, { a: 16, b: 17, order: 1 }, { a: 17, b: 18, order: 1 }, { a: 18, b: 19, order: 1 }, { a: 19, b: 20, order: 1 }, { a: 20, b: 21, order: 2 }, { a: 20, b: "S1", order: 1 }],
-    note: "A long-chain aliphatic polyester from two bio-derived monomers, sebacic acid coming from castor oil. Sixteen backbone atoms per repeat with only two esters puts it close to polyethylene in behaviour - waxy, crystalline, melting near 70 C - while remaining hydrolysable and enzymatically degradable. It serves as a soft segment where a polyester polyol needs to be less polar than adipate."
+    note: "A long-chain aliphatic polyester from two bio-derived monomers, sebacic acid coming from castor oil. Sixteen backbone atoms per repeat with only two esters puts it close to polyethylene in behaviour - waxy, crystalline, melting near 70 °C - while remaining hydrolysable and enzymatically degradable. It serves as a soft segment where a polyester polyol needs to be less polar than adipate."
   },
   {
     name: "Poly(decamethylene terephthalate)", aka: ["PDMT", "poly(decamethylene terephthalate)"],
@@ -4011,7 +4011,7 @@ window.POLYMER_DB = [
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "N" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "C" }, { id: 7, el: "C" }, { id: 8, el: "C" }, { id: 9, el: "N" }, { id: 10, el: "C" }, { id: 11, el: "O" }, { id: 12, el: "C" }, { id: 13, el: "C" }, { id: 14, el: "C" }, { id: 15, el: "C" }, { id: 16, el: "C" }, { id: 17, el: "C" }, { id: 18, el: "C" }, { id: 19, el: "O" }, { id: "S1", el: "*" }],
     bonds: [{ a: "S0", b: 2, order: 1 }, { a: 2, b: 3, order: 1 }, { a: 3, b: 4, order: 1 }, { a: 4, b: 5, order: 1 }, { a: 5, b: 6, order: 1 }, { a: 6, b: 7, order: 1 }, { a: 7, b: 8, order: 1 }, { a: 8, b: 9, order: 1 }, { a: 9, b: 10, order: 1 }, { a: 10, b: 11, order: 2 }, { a: 10, b: 12, order: 1 }, { a: 12, b: 13, order: 2 }, { a: 13, b: 14, order: 1 }, { a: 14, b: 15, order: 2 }, { a: 15, b: 16, order: 1 }, { a: 16, b: 17, order: 2 }, { a: 12, b: 17, order: 1 }, { a: 15, b: 18, order: 1 }, { a: 18, b: 19, order: 2 }, { a: 18, b: "S1", order: 1 }],
-    note: "The fully aromatic-diacid nylon, and one that illustrates a hard limit: its melting point is around 370 C, above the temperature at which polyamides begin to decompose, so it cannot be melt-processed at all in pure form. Every commercial semi-aromatic nylon is therefore a copolymer of this with something that lowers the melting point into a workable window."
+    note: "The fully aromatic-diacid nylon, and one that illustrates a hard limit: its melting point is around 370 °C, above the temperature at which polyamides begin to decompose, so it cannot be melt-processed at all in pure form. Every commercial semi-aromatic nylon is therefore a copolymer of this with something that lowers the melting point into a workable window."
   },
   {
     name: "Poly(phenylene ether)-polystyrene blend", aka: ["modified PPE", "Noryl", "PPO/PS blend"],
@@ -4020,7 +4020,7 @@ window.POLYMER_DB = [
     verified: false,
     atoms: [], bonds: [],
     needsStructure: true,
-    note: "One of the very few genuinely miscible polymer pairs, and the commercial answer to a polymer nobody could process: poly(phenylene ether) has a glass transition near 210 C and degrades before it flows properly. Blending polystyrene in - which mixes at the molecular level, not as domains - drops the glass transition to wherever the ratio puts it, giving a family of engineering plastics from one pair. Not drawn: a miscible blend, not a copolymer."
+    note: "One of the very few genuinely miscible polymer pairs, and the commercial answer to a polymer nobody could process: poly(phenylene ether) has a glass transition near 210 °C and degrades before it flows properly. Blending polystyrene in - which mixes at the molecular level, not as domains - drops the glass transition to wherever the ratio puts it, giving a family of engineering plastics from one pair. Not drawn: a miscible blend, not a copolymer."
   },
   {
     name: "Styrene-ethylene-butylene-styrene", aka: ["SEBS", "hydrogenated SBS", "Kraton G"],
@@ -4167,7 +4167,7 @@ window.POLYMER_DB = [
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: "S1", el: "*" }, { id: 5, el: "O" }, { id: 6, el: "C" }, { id: 7, el: "C" }, { id: 8, el: "C" }, { id: 9, el: "C" }],
     bonds: [{ a: "S0", b: 2, order: 1 }, { a: 2, b: 3, order: 1 }, { a: 3, b: "S1", order: 1 }, { a: 3, b: 5, order: 1 }, { a: 5, b: 6, order: 1 }, { a: 6, b: 7, order: 1 }, { a: 7, b: 8, order: 1 }, { a: 8, b: 9, order: 1 }],
-    note: "A member of the poly(alkyl vinyl ether) series, all of which are made cationically because the electron-rich alkene will not polymerise by radicals. Its glass transition sits around -55 C, and the series from methyl through butyl to octadecyl is a clean demonstration of side-chain length lowering the transition until the chains become long enough to crystallise."
+    note: "A member of the poly(alkyl vinyl ether) series, all of which are made cationically because the electron-rich alkene will not polymerise by radicals. Its glass transition sits around -55 °C, and the series from methyl through butyl to octadecyl is a clean demonstration of side-chain length lowering the transition until the chains become long enough to crystallise."
   },
   {
     name: "Poly(isobutyl vinyl ether)", aka: ["PIBVE", "poly(isobutyl vinyl ether)"],
@@ -4176,7 +4176,7 @@ window.POLYMER_DB = [
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: "S1", el: "*" }, { id: 5, el: "O" }, { id: 6, el: "C" }, { id: 7, el: "C" }, { id: 8, el: "C" }, { id: 9, el: "C" }],
     bonds: [{ a: "S0", b: 2, order: 1 }, { a: 2, b: 3, order: 1 }, { a: 3, b: "S1", order: 1 }, { a: 3, b: 5, order: 1 }, { a: 5, b: 6, order: 1 }, { a: 6, b: 7, order: 1 }, { a: 7, b: 8, order: 1 }, { a: 7, b: 9, order: 1 }],
-    note: "The branched isomer of the butyl ether, some 30 C higher in glass transition for the same atoms - the branch resisting the rotation the straight chain allows. It was also one of the first polymers shown to be made stereoregular by cationic polymerisation at low temperature, which made it a historically important test case for tacticity control."
+    note: "The branched isomer of the butyl ether, some 30 °C higher in glass transition for the same atoms - the branch resisting the rotation the straight chain allows. It was also one of the first polymers shown to be made stereoregular by cationic polymerisation at low temperature, which made it a historically important test case for tacticity control."
   },
   {
     name: "Poly(octadecyl vinyl ether)", aka: ["PODVE", "poly(stearyl vinyl ether)"],
@@ -4186,7 +4186,7 @@ window.POLYMER_DB = [
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: "S1", el: "*" }, { id: 5, el: "O" }, { id: 6, el: "C" }, { id: 7, el: "C" }, { id: 8, el: "C" }, { id: 9, el: "C" }, { id: 10, el: "C" }, { id: 11, el: "C" }, { id: 12, el: "C" }, { id: 13, el: "C" }, { id: 14, el: "C" }, { id: 15, el: "C" }, { id: 16, el: "C" }, { id: 17, el: "C" }, { id: 18, el: "C" }, { id: 19, el: "C" }, { id: 20, el: "C" }, { id: 21, el: "C" }, { id: 22, el: "C" }, { id: 23, el: "C" }],
     bonds: [{ a: "S0", b: 2, order: 1 }, { a: 2, b: 3, order: 1 }, { a: 3, b: "S1", order: 1 }, { a: 3, b: 5, order: 1 }, { a: 5, b: 6, order: 1 }, { a: 6, b: 7, order: 1 }, { a: 7, b: 8, order: 1 }, { a: 8, b: 9, order: 1 }, { a: 9, b: 10, order: 1 }, { a: 10, b: 11, order: 1 }, { a: 11, b: 12, order: 1 }, { a: 12, b: 13, order: 1 }, { a: 13, b: 14, order: 1 }, { a: 14, b: 15, order: 1 }, { a: 15, b: 16, order: 1 }, { a: 16, b: 17, order: 1 }, { a: 17, b: 18, order: 1 }, { a: 18, b: 19, order: 1 }, { a: 19, b: 20, order: 1 }, { a: 20, b: 21, order: 1 }, { a: 21, b: 22, order: 1 }, { a: 22, b: 23, order: 1 }],
-    note: "The far end of the vinyl ether series, where the eighteen-carbon side chains crystallise independently of the backbone and the polymer melts near 50 C. It behaves as a wax rather than a rubber, and the transition it shows is the side chains melting - the backbone plays almost no part, which is the general behaviour of comb polymers past about twelve carbons."
+    note: "The far end of the vinyl ether series, where the eighteen-carbon side chains crystallise independently of the backbone and the polymer melts near 50 °C. It behaves as a wax rather than a rubber, and the transition it shows is the side chains melting - the backbone plays almost no part, which is the general behaviour of comb polymers past about twelve carbons."
   },
   {
     name: "Poly(propyl acrylate)", aka: ["PPA (acrylate)", "poly(n-propyl acrylate)"],
@@ -4195,7 +4195,7 @@ window.POLYMER_DB = [
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: "S1", el: "*" }, { id: 5, el: "C" }, { id: 6, el: "O" }, { id: 7, el: "O" }, { id: 8, el: "C" }, { id: 9, el: "C" }, { id: 10, el: "C" }],
     bonds: [{ a: "S0", b: 2, order: 1 }, { a: 2, b: 3, order: 1 }, { a: 3, b: "S1", order: 1 }, { a: 3, b: 5, order: 1 }, { a: 5, b: 6, order: 2 }, { a: 5, b: 7, order: 1 }, { a: 7, b: 8, order: 1 }, { a: 8, b: 9, order: 1 }, { a: 9, b: 10, order: 1 }],
-    note: "A term between the ethyl and butyl acrylates, filling in the series whose glass transitions fall steadily with ester length - about -37 C here. The n-alkyl acrylates are the cleanest available demonstration of internal plasticisation, because nothing changes between members except the number of methylenes."
+    note: "A term between the ethyl and butyl acrylates, filling in the series whose glass transitions fall steadily with ester length - about -37 °C here. The n-alkyl acrylates are the cleanest available demonstration of internal plasticisation, because nothing changes between members except the number of methylenes."
   },
   {
     name: "Poly(decyl methacrylate)", aka: ["PDMA (decyl)", "poly(n-decyl methacrylate)"],
@@ -4213,7 +4213,7 @@ window.POLYMER_DB = [
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: "S1", el: "*" }, { id: 6, el: "C" }, { id: 7, el: "O" }, { id: 8, el: "O" }, { id: 9, el: "C" }, { id: 10, el: "C" }, { id: 11, el: "C" }, { id: 12, el: "C" }, { id: 13, el: "C" }, { id: 14, el: "C" }, { id: 15, el: "C" }, { id: 16, el: "C" }, { id: 17, el: "C" }, { id: 18, el: "C" }, { id: 19, el: "C" }, { id: 20, el: "C" }, { id: 21, el: "C" }, { id: 22, el: "C" }, { id: 23, el: "C" }, { id: 24, el: "C" }, { id: 25, el: "C" }, { id: 26, el: "C" }, { id: 27, el: "C" }, { id: 28, el: "C" }, { id: 29, el: "C" }, { id: 30, el: "C" }],
     bonds: [{ a: "S0", b: 2, order: 1 }, { a: 2, b: 3, order: 1 }, { a: 3, b: 4, order: 1 }, { a: 3, b: "S1", order: 1 }, { a: 3, b: 6, order: 1 }, { a: 6, b: 7, order: 2 }, { a: 6, b: 8, order: 1 }, { a: 8, b: 9, order: 1 }, { a: 9, b: 10, order: 1 }, { a: 10, b: 11, order: 1 }, { a: 11, b: 12, order: 1 }, { a: 12, b: 13, order: 1 }, { a: 13, b: 14, order: 1 }, { a: 14, b: 15, order: 1 }, { a: 15, b: 16, order: 1 }, { a: 16, b: 17, order: 1 }, { a: 17, b: 18, order: 1 }, { a: 18, b: 19, order: 1 }, { a: 19, b: 20, order: 1 }, { a: 20, b: 21, order: 1 }, { a: 21, b: 22, order: 1 }, { a: 22, b: 23, order: 1 }, { a: 23, b: 24, order: 1 }, { a: 24, b: 25, order: 1 }, { a: 25, b: 26, order: 1 }, { a: 26, b: 27, order: 1 }, { a: 27, b: 28, order: 1 }, { a: 28, b: 29, order: 1 }, { a: 29, b: 30, order: 1 }],
-    note: "A twenty-two carbon side chain, long enough that side-chain crystallinity dominates entirely and the melting point reaches about 55 C. Polymers like this are used as wax crystal modifiers in diesel: the side chains co-crystallise with the paraffins that would otherwise form a gel, keeping the fuel flowing in cold weather."
+    note: "A twenty-two carbon side chain, long enough that side-chain crystallinity dominates entirely and the melting point reaches about 55 °C. Polymers like this are used as wax crystal modifiers in diesel: the side chains co-crystallise with the paraffins that would otherwise form a gel, keeping the fuel flowing in cold weather."
   },
   {
     name: "Poly(vinyl benzoate)", aka: ["PVBz", "poly(vinyl benzoate)"],
@@ -4222,7 +4222,7 @@ window.POLYMER_DB = [
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: "S1", el: "*" }, { id: 5, el: "O" }, { id: 6, el: "C" }, { id: 7, el: "O" }, { id: 8, el: "C" }, { id: 9, el: "C" }, { id: 10, el: "C" }, { id: 11, el: "C" }, { id: 12, el: "C" }, { id: 13, el: "C" }],
     bonds: [{ a: "S0", b: 2, order: 1 }, { a: 2, b: 3, order: 1 }, { a: 3, b: "S1", order: 1 }, { a: 3, b: 5, order: 1 }, { a: 5, b: 6, order: 1 }, { a: 6, b: 7, order: 2 }, { a: 6, b: 8, order: 1 }, { a: 8, b: 9, order: 2 }, { a: 9, b: 10, order: 1 }, { a: 10, b: 11, order: 2 }, { a: 11, b: 12, order: 1 }, { a: 12, b: 13, order: 2 }, { a: 8, b: 13, order: 1 }],
-    note: "The aromatic member of the vinyl ester family, and far stiffer than the aliphatic ones - the glass transition rises to about 70 C where poly(vinyl acetate) sits near 30. It also serves as an alternative protected precursor to poly(vinyl alcohol) when the acetate route's transesterification chemistry is inconvenient."
+    note: "The aromatic member of the vinyl ester family, and far stiffer than the aliphatic ones - the glass transition rises to about 70 °C where poly(vinyl acetate) sits near 30. It also serves as an alternative protected precursor to poly(vinyl alcohol) when the acetate route's transesterification chemistry is inconvenient."
   },
   {
     name: "Poly(vinyl cinnamate)", aka: ["PVCn", "poly(vinyl cinnamate)"],
@@ -4451,8 +4451,8 @@ window.POLYMER_DB = [
     bonds: [{ a: "S0", b: 1, order: 1 }, { a: 1, b: 2, order: 1 }, { a: 2, b: 3, order: 1 }, { a: 2, b: "S1", order: 1 }],
     tacticity: "isotactic",
     tm: "165 °C",
-    tmSource: "Odian, Principles of Polymerization, 4th ed., Sec. 8-2a-1 (\"a high-melting (165 C), strong, crystalline polymer\"). Independently carried at 165 °C in this site's thermal library, where the commercial peak range is 160-168 °C against an equilibrium 176-186 °C for perfect isotactic crystals.",
-    note: "Every methyl group on the same side of the chain, which lets the polymer wind into a helix and crystallise - the form that made polypropylene a commodity rather than a curiosity, and the discovery that earned Natta a Nobel Prize. Melting near 165 C with high stiffness. The repeat unit is identical to any other polypropylene; what differs is the arrangement of successive units, which no single repeat unit can show. Searching this structure returns all four polypropylene entries together."
+    tmSource: "Odian, Principles of Polymerization, 4th ed., Sec. 8-2a-1 (\"a high-melting (165 °C), strong, crystalline polymer\"). Independently carried at 165 °C in this site's thermal library, where the commercial peak range is 160-168 °C against an equilibrium 176-186 °C for perfect isotactic crystals.",
+    note: "Every methyl group on the same side of the chain, which lets the polymer wind into a helix and crystallise - the form that made polypropylene a commodity rather than a curiosity, and the discovery that earned Natta a Nobel Prize. Melting near 165 °C with high stiffness. The repeat unit is identical to any other polypropylene; what differs is the arrangement of successive units, which no single repeat unit can show. Searching this structure returns all four polypropylene entries together."
   },
   {
     name: "Syndiotactic polypropylene", aka: ["sPP", "syndiotactic PP"],
@@ -4555,7 +4555,7 @@ window.POLYMER_DB = [
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "C" }, { id: 7, el: "C" }, { id: 8, el: "C" }, { id: 9, el: "C" }, { id: "S1", el: "*" }],
     bonds: [{ a: "S0", b: 2, order: 1 }, { a: 2, b: 3, order: 2 }, { a: 3, b: 4, order: 1 }, { a: 4, b: 5, order: 1 }, { a: 5, b: 6, order: 1 }, { a: 6, b: 7, order: 1 }, { a: 7, b: 8, order: 1 }, { a: 8, b: 9, order: 1 }, { a: 9, b: "S1", order: 1 }],
-    note: "Made by ring-opening cyclooctene, giving a long run of methylenes between backbone double bonds. Its distinguishing behaviour is that it is partly crystalline and low in molar mass, so it melts to a thin liquid at about 55 C and then recrystallises - which makes it a processing aid that liquefies a rubber compound during mixing and stiffens it again afterwards, and a compatibiliser for recycled rubber crumb."
+    note: "Made by ring-opening cyclooctene, giving a long run of methylenes between backbone double bonds. Its distinguishing behaviour is that it is partly crystalline and low in molar mass, so it melts to a thin liquid at about 55 °C and then recrystallises - which makes it a processing aid that liquefies a rubber compound during mixing and stiffens it again afterwards, and a compatibiliser for recycled rubber crumb."
   },
   {
     name: "Poly(phenylacetylene)", aka: ["PPA (acetylene)", "poly(phenylacetylene)"],
@@ -4573,7 +4573,7 @@ window.POLYMER_DB = [
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: "S1", el: "*" }, { id: 5, el: "C" }, { id: 6, el: "C" }, { id: 7, el: "C" }, { id: 8, el: "C" }, { id: 9, el: "C" }, { id: 10, el: "C" }, { id: 11, el: "C" }, { id: 12, el: "C" }, { id: 13, el: "C" }, { id: 14, el: "C" }, { id: 15, el: "C" }, { id: 16, el: "C" }],
     bonds: [{ a: "S0", b: 2, order: 1 }, { a: 2, b: 3, order: 2 }, { a: 3, b: "S1", order: 1 }, { a: 3, b: 5, order: 1 }, { a: 5, b: 6, order: 2 }, { a: 6, b: 7, order: 1 }, { a: 7, b: 8, order: 2 }, { a: 8, b: 9, order: 1 }, { a: 9, b: 10, order: 2 }, { a: 5, b: 10, order: 1 }, { a: 2, b: 11, order: 1 }, { a: 11, b: 12, order: 2 }, { a: 12, b: 13, order: 1 }, { a: 13, b: 14, order: 2 }, { a: 14, b: 15, order: 1 }, { a: 15, b: 16, order: 2 }, { a: 11, b: 16, order: 1 }],
-    note: "Two phenyls per backbone carbon, which crowds the chain into a stiff twisted conformation and makes it one of the most thermally stable substituted polyacetylenes - stable above 400 C, where the parent degrades in air within minutes. The same crowding gives an unusually high free volume, so films of it are studied as gas separation membranes."
+    note: "Two phenyls per backbone carbon, which crowds the chain into a stiff twisted conformation and makes it one of the most thermally stable substituted polyacetylenes - stable above 400 °C, where the parent degrades in air within minutes. The same crowding gives an unusually high free volume, so films of it are studied as gas separation membranes."
   },
   {
     name: "Polyazulene", aka: ["poly(azulene)", "PAz"],
@@ -4656,7 +4656,7 @@ window.POLYMER_DB = [
     verified: false,
     atoms: [], bonds: [],
     needsStructure: true,
-    note: "Alternating styrene-maleic anhydride with the anhydride converted to an imide, which raises the glass transition well above 200 C while keeping the polymer melt-processable. It is blended into ABS and polycarbonate to raise their heat distortion temperature - a heat-resistance additive that happens to be a polymer. Not drawn: imidisation is partial and the amine varies."
+    note: "Alternating styrene-maleic anhydride with the anhydride converted to an imide, which raises the glass transition well above 200 °C while keeping the polymer melt-processable. It is blended into ABS and polycarbonate to raise their heat distortion temperature - a heat-resistance additive that happens to be a polymer. Not drawn: imidisation is partial and the amine varies."
   },
   {
     name: "Acrylonitrile styrene acrylate", aka: ["ASA", "acrylic styrene acrylonitrile"],
@@ -4773,7 +4773,7 @@ window.POLYMER_DB = [
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "N" }, { id: 3, el: "C" }, { id: 4, el: "O" }, { id: 5, el: "C" }, { id: 6, el: "C" }, { id: 7, el: "C" }, { id: 8, el: "C" }, { id: 9, el: "C" }, { id: 10, el: "C" }, { id: 11, el: "C" }, { id: 12, el: "C" }, { id: "S1", el: "*" }],
     bonds: [{ a: "S0", b: 2, order: 1 }, { a: 2, b: 3, order: 1 }, { a: 3, b: 4, order: 2 }, { a: 3, b: 5, order: 1 }, { a: 5, b: 6, order: 2 }, { a: 6, b: 7, order: 1 }, { a: 7, b: 8, order: 2 }, { a: 8, b: 9, order: 1 }, { a: 9, b: 10, order: 2 }, { a: 5, b: 10, order: 1 }, { a: 2, b: 11, order: 1 }, { a: 11, b: 12, order: 1 }, { a: 12, b: "S1", order: 1 }],
-    note: "An aromatic polyoxazoline, glassy and water-insoluble, with a glass transition near 100 C where the alkyl versions sit far below room temperature. Because oxazoline polymerisation is living, it can be block-copolymerised with the water-soluble members to give amphiphiles in which every block comes from the same chemistry and the same reactor."
+    note: "An aromatic polyoxazoline, glassy and water-insoluble, with a glass transition near 100 °C where the alkyl versions sit far below room temperature. Because oxazoline polymerisation is living, it can be block-copolymerised with the water-soluble members to give amphiphiles in which every block comes from the same chemistry and the same reactor."
   },
   {
     name: "Poly(2-nonyl-2-oxazoline)", aka: ["PNonOx", "poly(2-nonyl-2-oxazoline)"],
@@ -4981,7 +4981,7 @@ window.POLYMER_DB = [
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "O" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "O" }, { id: 6, el: "C" }, { id: 7, el: "O" }, { id: "S1", el: "*" }],
     bonds: [{ a: "S0", b: 2, order: 1 }, { a: 2, b: 3, order: 1 }, { a: 3, b: 4, order: 1 }, { a: 4, b: 5, order: 1 }, { a: 5, b: 6, order: 1 }, { a: 6, b: 7, order: 2 }, { a: 6, b: "S1", order: 1 }],
-    note: "Half its mass is carbon dioxide, taken straight from a cylinder and copolymerised with ethylene oxide. It is the cleanest-burning of the sacrificial binders: heated above 200 C the backbone unzips entirely to CO2 and ethylene carbonate, leaving no carbon residue, which is why it is used to hold ceramic powders in shape until firing removes it."
+    note: "Half its mass is carbon dioxide, taken straight from a cylinder and copolymerised with ethylene oxide. It is the cleanest-burning of the sacrificial binders: heated above 200 °C the backbone unzips entirely to CO2 and ethylene carbonate, leaving no carbon residue, which is why it is used to hold ceramic powders in shape until firing removes it."
   },
   {
     name: "Poly(propylene imine)", aka: ["PPI", "poly(propylenimine)", "poly(trimethylene imine)"],
@@ -5055,7 +5055,7 @@ window.POLYMER_DB = [
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "O" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "C" }, { id: 7, el: "C" }, { id: 8, el: "C" }, { id: 9, el: "C" }, { id: 10, el: "C" }, { id: 11, el: "C" }, { id: 12, el: "C" }, { id: 13, el: "O" }, { id: 14, el: "C" }, { id: 15, el: "O" }, { id: "S1", el: "*" }],
     bonds: [{ a: "S0", b: 2, order: 1 }, { a: 2, b: 3, order: 1 }, { a: 3, b: 4, order: 1 }, { a: 3, b: 5, order: 1 }, { a: 5, b: 6, order: 1 }, { a: 6, b: 7, order: 1 }, { a: 7, b: 8, order: 1 }, { a: 8, b: 9, order: 2 }, { a: 8, b: 10, order: 1 }, { a: 7, b: 11, order: 1 }, { a: 11, b: 12, order: 1 }, { a: 3, b: 12, order: 1 }, { a: 12, b: 13, order: 1 }, { a: 13, b: 14, order: 1 }, { a: 14, b: 15, order: 2 }, { a: 14, b: "S1", order: 1 }],
-    note: "Built entirely from orange-peel limonene and carbon dioxide, with no petrochemical carbon in the backbone at all. It is glassy and optically clear with a glass transition near 130 C, above polycarbonate's service temperature, and the isopropenyl group left dangling on each ring is a handle for thiol-ene modification after the chain is made."
+    note: "Built entirely from orange-peel limonene and carbon dioxide, with no petrochemical carbon in the backbone at all. It is glassy and optically clear with a glass transition near 130 °C, above polycarbonate's service temperature, and the isopropenyl group left dangling on each ring is a handle for thiol-ene modification after the chain is made."
   },
   {
     name: "Poly(myrcene)", aka: ["polymyrcene", "poly(beta-myrcene)"],
@@ -5073,7 +5073,7 @@ window.POLYMER_DB = [
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "C" }, { id: 7, el: "C" }, { id: 8, el: "C" }, { id: 9, el: "C" }, { id: 10, el: "C" }, { id: 11, el: "C" }, { id: 12, el: "C" }, { id: 13, el: "C" }, { id: 14, el: "C" }, { id: 15, el: "C" }, { id: 16, el: "C" }, { id: "S1", el: "*" }],
     bonds: [{ a: "S0", b: 2, order: 1 }, { a: 2, b: 3, order: 1 }, { a: 3, b: 4, order: 2 }, { a: 4, b: 5, order: 1 }, { a: 5, b: 6, order: 1 }, { a: 6, b: 7, order: 1 }, { a: 7, b: 8, order: 2 }, { a: 8, b: 9, order: 1 }, { a: 8, b: 10, order: 1 }, { a: 10, b: 11, order: 1 }, { a: 11, b: 12, order: 1 }, { a: 12, b: 13, order: 2 }, { a: 13, b: 14, order: 1 }, { a: 13, b: 15, order: 1 }, { a: 4, b: 16, order: 1 }, { a: 16, b: "S1", order: 1 }],
-    note: "A sesquiterpene rubber produced at scale by engineered yeast fed sugarcane, and the first bio-based diene elastomer to reach commercial tyre compounds. The long branched side chain acts as a built-in plasticiser, dropping the glass transition to about -70 C and giving grip at low temperature without any added oil."
+    note: "A sesquiterpene rubber produced at scale by engineered yeast fed sugarcane, and the first bio-based diene elastomer to reach commercial tyre compounds. The long branched side chain acts as a built-in plasticiser, dropping the glass transition to about -70 °C and giving grip at low temperature without any added oil."
   },
   {
     name: "Poly(furfuryl alcohol)", aka: ["PFA resin", "polyfurfuryl alcohol", "furan resin"],
@@ -5149,7 +5149,7 @@ window.POLYMER_DB = [
     verified: false,
     atoms: [], bonds: [],
     needsStructure: true,
-    note: "Better than 80 percent elemental sulfur by mass, made by dissolving a vinyl crosslinker directly into molten sulfur above 159 C where the S8 ring opens to a diradical chain. It uses a waste product of petroleum refining that accumulates in open blocks by the million tonnes, and the resulting material binds mercury from water and works as a cathode in lithium-sulfur cells. Undrawn because the sulfur rank between crosslinks is a distribution, not a number."
+    note: "Better than 80 percent elemental sulfur by mass, made by dissolving a vinyl crosslinker directly into molten sulfur above 159 °C where the S8 ring opens to a diradical chain. It uses a waste product of petroleum refining that accumulates in open blocks by the million tonnes, and the resulting material binds mercury from water and works as a cathode in lithium-sulfur cells. Undrawn because the sulfur rank between crosslinks is a distribution, not a number."
   },
   {
     name: "Poly(alpha-pinene) resin", aka: ["polyterpene resin", "poly(alpha-pinene)", "terpene tackifier"],
@@ -5293,7 +5293,7 @@ window.POLYMER_DB = [
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: "S1", el: "*" }, { id: 6, el: "C" }, { id: 7, el: "O" }, { id: 8, el: "O" }, { id: 9, el: "C" }, { id: 10, el: "C" }, { id: 11, el: "C" }, { id: 12, el: "C" }, { id: 13, el: "C" }, { id: 14, el: "C" }, { id: 15, el: "C" }, { id: 16, el: "C" }, { id: 17, el: "C" }, { id: 18, el: "C" }],
     bonds: [{ a: "S0", b: 2, order: 1 }, { a: 2, b: 3, order: 1 }, { a: 3, b: 4, order: 1 }, { a: 3, b: "S1", order: 1 }, { a: 3, b: 6, order: 1 }, { a: 6, b: 7, order: 2 }, { a: 6, b: 8, order: 1 }, { a: 8, b: 9, order: 1 }, { a: 9, b: 10, order: 1 }, { a: 10, b: 11, order: 1 }, { a: 11, b: 12, order: 1 }, { a: 12, b: 13, order: 1 }, { a: 13, b: 14, order: 1 }, { a: 9, b: 14, order: 1 }, { a: 14, b: 15, order: 1 }, { a: 14, b: 16, order: 1 }, { a: 11, b: 16, order: 1 }, { a: 16, b: 17, order: 1 }, { a: 16, b: 18, order: 1 }],
-    note: "A methacrylate with a rigid bicyclic cage where the ester alkyl usually is, which pushes the glass transition to about 180 C - some 70 degrees above PMMA - without any aromatic ring. The camphene it comes from is a turpentine derivative, so it is the rare case of a bio-based monomer that raises rather than lowers the service temperature."
+    note: "A methacrylate with a rigid bicyclic cage where the ester alkyl usually is, which pushes the glass transition to about 180 °C - some 70 degrees above PMMA - without any aromatic ring. The camphene it comes from is a turpentine derivative, so it is the rare case of a bio-based monomer that raises rather than lowers the service temperature."
   },
   {
     name: "Poly(isobornyl acrylate)", aka: ["PIBOA", "poly(isobornyl acrylate)", "IBOA"],
@@ -5302,7 +5302,7 @@ window.POLYMER_DB = [
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: "S1", el: "*" }, { id: 5, el: "C" }, { id: 6, el: "O" }, { id: 7, el: "O" }, { id: 8, el: "C" }, { id: 9, el: "C" }, { id: 10, el: "C" }, { id: 11, el: "C" }, { id: 12, el: "C" }, { id: 13, el: "C" }, { id: 14, el: "C" }, { id: 15, el: "C" }, { id: 16, el: "C" }, { id: 17, el: "C" }],
     bonds: [{ a: "S0", b: 2, order: 1 }, { a: 2, b: 3, order: 1 }, { a: 3, b: "S1", order: 1 }, { a: 3, b: 5, order: 1 }, { a: 5, b: 6, order: 2 }, { a: 5, b: 7, order: 1 }, { a: 7, b: 8, order: 1 }, { a: 8, b: 9, order: 1 }, { a: 9, b: 10, order: 1 }, { a: 10, b: 11, order: 1 }, { a: 11, b: 12, order: 1 }, { a: 12, b: 13, order: 1 }, { a: 8, b: 13, order: 1 }, { a: 13, b: 14, order: 1 }, { a: 13, b: 15, order: 1 }, { a: 10, b: 15, order: 1 }, { a: 15, b: 16, order: 1 }, { a: 15, b: 17, order: 1 }],
-    note: "The acrylate version of the same terpene cage, glassy near 90 C where an ordinary acrylate would be a rubber at room temperature. It is the standard hardening monomer in UV-curable coatings and inks, where its low volatility and low shrinkage matter as much as the temperature it buys."
+    note: "The acrylate version of the same terpene cage, glassy near 90 °C where an ordinary acrylate would be a rubber at room temperature. It is the standard hardening monomer in UV-curable coatings and inks, where its low volatility and low shrinkage matter as much as the temperature it buys."
   },
   {
     name: "Poly(hexafluoroisopropyl methacrylate)", aka: ["PHFIPMA", "poly(1,1,1,3,3,3-hexafluoroisopropyl methacrylate)"],
@@ -5329,7 +5329,7 @@ window.POLYMER_DB = [
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: "S1", el: "*" }, { id: 6, el: "C" }, { id: 7, el: "O" }, { id: 8, el: "O" }, { id: 9, el: "C" }, { id: 10, el: "C" }, { id: 11, el: "C" }, { id: 12, el: "C" }, { id: 13, el: "C" }, { id: 14, el: "C" }, { id: 15, el: "C" }, { id: 16, el: "C" }, { id: 17, el: "C" }, { id: 18, el: "C" }],
     bonds: [{ a: "S0", b: 2, order: 1 }, { a: 2, b: 3, order: 1 }, { a: 3, b: 4, order: 1 }, { a: 3, b: "S1", order: 1 }, { a: 3, b: 6, order: 1 }, { a: 6, b: 7, order: 2 }, { a: 6, b: 8, order: 1 }, { a: 8, b: 9, order: 1 }, { a: 9, b: 10, order: 1 }, { a: 10, b: 11, order: 1 }, { a: 11, b: 12, order: 1 }, { a: 12, b: 13, order: 1 }, { a: 13, b: 14, order: 1 }, { a: 14, b: 15, order: 1 }, { a: 15, b: 16, order: 1 }, { a: 16, b: 17, order: 1 }, { a: 16, b: 18, order: 1 }],
-    note: "A long-tail methacrylate whose side chain is branched enough not to crystallise, so it stays a soft rubber down to about -60 C. Comb polymers of this kind are the backbone of viscosity index improvers in motor oil: the side chains stay collapsed in cold oil and extend as it warms, offsetting the thinning that would otherwise occur."
+    note: "A long-tail methacrylate whose side chain is branched enough not to crystallise, so it stays a soft rubber down to about -60 °C. Comb polymers of this kind are the backbone of viscosity index improvers in motor oil: the side chains stay collapsed in cold oil and extend as it warms, offsetting the thinning that would otherwise occur."
   },
   {
     name: "Poly(3-sulfopropyl methacrylate)", aka: ["PSPMA", "poly(3-sulfopropyl methacrylate potassium salt)", "SPMA"],
@@ -5392,7 +5392,7 @@ window.POLYMER_DB = [
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: "S1", el: "*" }, { id: 5, el: "C" }, { id: 6, el: "O" }, { id: 7, el: "N" }, { id: 8, el: "C" }, { id: 9, el: "C" }, { id: 10, el: "C" }, { id: 11, el: "C" }],
     bonds: [{ a: "S0", b: 2, order: 1 }, { a: 2, b: 3, order: 1 }, { a: 3, b: "S1", order: 1 }, { a: 3, b: 5, order: 1 }, { a: 5, b: 6, order: 2 }, { a: 5, b: 7, order: 1 }, { a: 7, b: 8, order: 1 }, { a: 8, b: 9, order: 1 }, { a: 8, b: 10, order: 1 }, { a: 8, b: 11, order: 1 }],
-    note: "The hydrophobic member of the acrylamide family, insoluble in water where the isopropyl version dissolves below 32 C. Copolymerised with N-isopropylacrylamide it pulls the cloud point down in a nearly linear way, which is the standard method for tuning a thermoresponsive gel to body temperature rather than to 32 C."
+    note: "The hydrophobic member of the acrylamide family, insoluble in water where the isopropyl version dissolves below 32 °C. Copolymerised with N-isopropylacrylamide it pulls the cloud point down in a nearly linear way, which is the standard method for tuning a thermoresponsive gel to body temperature rather than to 32 °C."
   },
   {
     name: "Poly(vinyl laurate)", aka: ["PVLa", "poly(vinyl laurate)", "poly(vinyl dodecanoate)"],
@@ -5446,7 +5446,7 @@ window.POLYMER_DB = [
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: "S1", el: "*" }, { id: 5, el: "C" }, { id: 6, el: "C" }, { id: 7, el: "C" }, { id: 8, el: "C" }, { id: 9, el: "C" }, { id: 10, el: "C" }, { id: 11, el: "C" }, { id: 12, el: "C" }, { id: 13, el: "C" }, { id: 14, el: "C" }, { id: 15, el: "C" }, { id: 16, el: "C" }],
     bonds: [{ a: "S0", b: 2, order: 1 }, { a: 2, b: 3, order: 1 }, { a: 3, b: "S1", order: 1 }, { a: 3, b: 5, order: 1 }, { a: 5, b: 6, order: 2 }, { a: 6, b: 7, order: 1 }, { a: 7, b: 8, order: 2 }, { a: 8, b: 9, order: 1 }, { a: 9, b: 10, order: 2 }, { a: 5, b: 10, order: 1 }, { a: 8, b: 11, order: 1 }, { a: 11, b: 12, order: 2 }, { a: 12, b: 13, order: 1 }, { a: 13, b: 14, order: 2 }, { a: 14, b: 15, order: 1 }, { a: 15, b: 16, order: 2 }, { a: 11, b: 16, order: 1 }],
-    note: "Two rings in a row rather than fused, so the pendant group is long and can rotate about the bond between them. That gives a glass transition near 145 C and a very high refractive index, and the twist between rings makes the polymer a useful host for phosphorescent emitters, where a rigid but non-planar spacer keeps the triplet energy high."
+    note: "Two rings in a row rather than fused, so the pendant group is long and can rotate about the bond between them. That gives a glass transition near 145 °C and a very high refractive index, and the twist between rings makes the polymer a useful host for phosphorescent emitters, where a rigid but non-planar spacer keeps the triplet energy high."
   },
   {
     name: "Poly(1-decene)", aka: ["PDec", "poly(1-decene)", "PAO base stock"],
@@ -5455,7 +5455,7 @@ window.POLYMER_DB = [
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: "S1", el: "*" }, { id: 5, el: "C" }, { id: 6, el: "C" }, { id: 7, el: "C" }, { id: 8, el: "C" }, { id: 9, el: "C" }, { id: 10, el: "C" }, { id: 11, el: "C" }, { id: 12, el: "C" }],
     bonds: [{ a: "S0", b: 2, order: 1 }, { a: 2, b: 3, order: 1 }, { a: 3, b: "S1", order: 1 }, { a: 3, b: 5, order: 1 }, { a: 5, b: 6, order: 1 }, { a: 6, b: 7, order: 1 }, { a: 7, b: 8, order: 1 }, { a: 8, b: 9, order: 1 }, { a: 9, b: 10, order: 1 }, { a: 10, b: 11, order: 1 }, { a: 11, b: 12, order: 1 }],
-    note: "Oligomers of this are the polyalphaolefins that make up most fully synthetic motor oil - a hydrocarbon of uniform, branched structure with none of the waxy linear chains or reactive aromatics that a distilled mineral oil carries. The result pours at -50 C and oxidises far more slowly, which is the whole reason synthetic oil exists."
+    note: "Oligomers of this are the polyalphaolefins that make up most fully synthetic motor oil - a hydrocarbon of uniform, branched structure with none of the waxy linear chains or reactive aromatics that a distilled mineral oil carries. The result pours at -50 °C and oxidises far more slowly, which is the whole reason synthetic oil exists."
   },
   {
     name: "Poly(3-methyl-1-butene)", aka: ["P3MB", "poly(3-methyl-1-butene)"],
@@ -5464,7 +5464,7 @@ window.POLYMER_DB = [
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: "S1", el: "*" }, { id: 5, el: "C" }, { id: 6, el: "C" }, { id: 7, el: "C" }],
     bonds: [{ a: "S0", b: 2, order: 1 }, { a: 2, b: 3, order: 1 }, { a: 3, b: "S1", order: 1 }, { a: 3, b: 5, order: 1 }, { a: 5, b: 6, order: 1 }, { a: 5, b: 7, order: 1 }],
-    note: "Branching on the carbon immediately next to the backbone forces the chain into a rigid helix, and the isotactic polymer melts near 300 C - far above polypropylene, from a monomer only two carbons larger. It is the clearest demonstration that a melting point is set by chain stiffness rather than by molecular size, and it is useless in practice because it will not melt-process below its decomposition temperature."
+    note: "Branching on the carbon immediately next to the backbone forces the chain into a rigid helix, and the isotactic polymer melts near 300 °C - far above polypropylene, from a monomer only two carbons larger. It is the clearest demonstration that a melting point is set by chain stiffness rather than by molecular size, and it is useless in practice because it will not melt-process below its decomposition temperature."
   },
   {
     name: "Poly(butylene carbonate)", aka: ["PBC", "poly(butylene carbonate)", "poly(tetramethylene carbonate)"],
@@ -5522,7 +5522,7 @@ window.POLYMER_DB = [
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "O" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "C" }, { id: 7, el: "C" }, { id: 8, el: "C" }, { id: 9, el: "C" }, { id: 10, el: "O" }, { id: 11, el: "C" }, { id: 12, el: "C" }, { id: 13, el: "C" }, { id: 14, el: "C" }, { id: 15, el: "C" }, { id: 16, el: "C" }, { id: 17, el: "C" }, { id: 18, el: "O" }, { id: 19, el: "C" }, { id: 20, el: "C" }, { id: 21, el: "C" }, { id: 22, el: "C" }, { id: 23, el: "C" }, { id: 24, el: "C" }, { id: 25, el: "O" }, { id: 26, el: "C" }, { id: 27, el: "C" }, { id: 28, el: "C" }, { id: 29, el: "C" }, { id: 30, el: "C" }, { id: 31, el: "C" }, { id: "S1", el: "*" }],
     bonds: [{ a: "S0", b: 2, order: 1 }, { a: 2, b: 3, order: 1 }, { a: 3, b: 4, order: 2 }, { a: 4, b: 5, order: 1 }, { a: 5, b: 6, order: 2 }, { a: 6, b: 7, order: 1 }, { a: 7, b: 8, order: 2 }, { a: 3, b: 8, order: 1 }, { a: 6, b: 9, order: 1 }, { a: 9, b: 10, order: 2 }, { a: 9, b: 11, order: 1 }, { a: 11, b: 12, order: 2 }, { a: 12, b: 13, order: 1 }, { a: 13, b: 14, order: 2 }, { a: 14, b: 15, order: 1 }, { a: 15, b: 16, order: 2 }, { a: 11, b: 16, order: 1 }, { a: 14, b: 17, order: 1 }, { a: 17, b: 18, order: 2 }, { a: 17, b: 19, order: 1 }, { a: 19, b: 20, order: 2 }, { a: 20, b: 21, order: 1 }, { a: 21, b: 22, order: 2 }, { a: 22, b: 23, order: 1 }, { a: 23, b: 24, order: 2 }, { a: 19, b: 24, order: 1 }, { a: 22, b: 25, order: 1 }, { a: 25, b: 26, order: 1 }, { a: 26, b: 27, order: 2 }, { a: 27, b: 28, order: 1 }, { a: 28, b: 29, order: 2 }, { a: 29, b: 30, order: 1 }, { a: 30, b: 31, order: 2 }, { a: 26, b: 31, order: 1 }, { a: 29, b: "S1", order: 1 }],
-    note: "One more ketone per repeat than PEEK, which stiffens the chain and lifts the melting point above 360 C. The whole polyaryletherketone family is a single design variable played out: ethers are the flexible joints and ketones the rigid ones, and the ratio between them sets the melt and glass transitions almost linearly. More ketone also means a narrower processing window."
+    note: "One more ketone per repeat than PEEK, which stiffens the chain and lifts the melting point above 360 °C. The whole polyaryletherketone family is a single design variable played out: ethers are the flexible joints and ketones the rigid ones, and the ratio between them sets the melt and glass transitions almost linearly. More ketone also means a narrower processing window."
   },
   {
     name: "Poly(phenylene sulfide ketone)", aka: ["PPSK", "poly(phenylene sulfide ketone)"],
@@ -5532,7 +5532,7 @@ window.POLYMER_DB = [
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "S" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "C" }, { id: 7, el: "C" }, { id: 8, el: "C" }, { id: 9, el: "C" }, { id: 10, el: "O" }, { id: 11, el: "C" }, { id: 12, el: "C" }, { id: 13, el: "C" }, { id: 14, el: "C" }, { id: 15, el: "C" }, { id: 16, el: "C" }, { id: "S1", el: "*" }],
     bonds: [{ a: "S0", b: 2, order: 1 }, { a: 2, b: 3, order: 1 }, { a: 3, b: 4, order: 2 }, { a: 4, b: 5, order: 1 }, { a: 5, b: 6, order: 2 }, { a: 6, b: 7, order: 1 }, { a: 7, b: 8, order: 2 }, { a: 3, b: 8, order: 1 }, { a: 6, b: 9, order: 1 }, { a: 9, b: 10, order: 2 }, { a: 9, b: 11, order: 1 }, { a: 11, b: 12, order: 2 }, { a: 12, b: 13, order: 1 }, { a: 13, b: 14, order: 2 }, { a: 14, b: 15, order: 1 }, { a: 15, b: 16, order: 2 }, { a: 11, b: 16, order: 1 }, { a: 14, b: "S1", order: 1 }],
-    note: "PPS with a ketone inserted between phenylenes, giving a melting point near 350 C against PPS's 280 C. It sits in the gap between commodity PPS and the far more expensive PEEK, and the sulfur retains PPS's near-total resistance to solvents - there is no known solvent for it below 200 C."
+    note: "PPS with a ketone inserted between phenylenes, giving a melting point near 350 °C against PPS's 280 °C. It sits in the gap between commodity PPS and the far more expensive PEEK, and the sulfur retains PPS's near-total resistance to solvents - there is no known solvent for it below 200 °C."
   },
   {
     name: "Poly(thioether ketone)", aka: ["PTK", "poly(thioether ketone)", "PEKS"],
@@ -5569,7 +5569,7 @@ window.POLYMER_DB = [
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "C" }, { id: 7, el: "C" }, { id: 8, el: "C" }, { id: 9, el: "C" }, { id: 10, el: "C" }, { id: 11, el: "C" }, { id: 12, el: "C" }, { id: 13, el: "C" }, { id: 14, el: "C" }, { id: 15, el: "C" }, { id: 16, el: "C" }, { id: 17, el: "C" }, { id: 18, el: "C" }, { id: 19, el: "C" }, { id: 20, el: "C" }, { id: 21, el: "C" }, { id: 22, el: "C" }, { id: 23, el: "C" }, { id: 24, el: "C" }, { id: "S1", el: "*" }, { id: 26, el: "C" }, { id: 27, el: "C" }],
     bonds: [{ a: "S0", b: 2, order: 1 }, { a: 2, b: 3, order: 2 }, { a: 3, b: 4, order: 1 }, { a: 4, b: 5, order: 2 }, { a: 5, b: 6, order: 1 }, { a: 6, b: 7, order: 2 }, { a: 7, b: 8, order: 1 }, { a: 8, b: 9, order: 2 }, { a: 9, b: 10, order: 1 }, { a: 10, b: 11, order: 2 }, { a: 6, b: 11, order: 1 }, { a: 11, b: 12, order: 1 }, { a: 12, b: 13, order: 1 }, { a: 13, b: 14, order: 2 }, { a: 14, b: 15, order: 1 }, { a: 15, b: 16, order: 2 }, { a: 16, b: 17, order: 1 }, { a: 17, b: 18, order: 2 }, { a: 13, b: 18, order: 1 }, { a: 18, b: 19, order: 1 }, { a: 19, b: 20, order: 2 }, { a: 20, b: 21, order: 1 }, { a: 21, b: 22, order: 2 }, { a: 22, b: 23, order: 1 }, { a: 23, b: 24, order: 2 }, { a: 12, b: 24, order: 1 }, { a: 19, b: 24, order: 1 }, { a: 9, b: "S1", order: 1 }, { a: 12, b: 26, order: 1 }, { a: 5, b: 26, order: 1 }, { a: 26, b: 27, order: 2 }, { a: 2, b: 27, order: 1 }],
-    note: "Two fluorenes sharing one tetrahedral carbon, so the two halves sit at right angles. That single geometric fact solves polyfluorene's worst problem: the chains cannot stack into the aggregates that turn blue emission green over a device's lifetime. The glass transition also rises above 200 C, so the film does not reorganise in service."
+    note: "Two fluorenes sharing one tetrahedral carbon, so the two halves sit at right angles. That single geometric fact solves polyfluorene's worst problem: the chains cannot stack into the aggregates that turn blue emission green over a device's lifetime. The glass transition also rises above 200 °C, so the film does not reorganise in service."
   },
   {
     name: "Poly(indenofluorene)", aka: ["PIF", "poly(indenofluorene)", "ladder-type poly(p-phenylene)"],
@@ -5681,7 +5681,7 @@ window.POLYMER_DB = [
     verified: false,
     atoms: [], bonds: [],
     needsStructure: true,
-    note: "A true ladder polymer - two parallel strands of bonds all the way along, so no single bond breaking can sever the chain. It is one of the few n-type organic semiconductors stable in air indefinitely, and it survives 500 C. Not drawn: the fused ladder repeat is large and its ring fusion pattern is easy to draw wrongly in a way no mass check would catch."
+    note: "A true ladder polymer - two parallel strands of bonds all the way along, so no single bond breaking can sever the chain. It is one of the few n-type organic semiconductors stable in air indefinitely, and it survives 500 °C. Not drawn: the fused ladder repeat is large and its ring fusion pattern is easy to draw wrongly in a way no mass check would catch."
   },
   {
     name: "Poly(naphthalene diimide)", aka: ["PNDI", "poly(naphthalimide)", "naphthalene diimide polyimide"],
@@ -5920,7 +5920,7 @@ window.POLYMER_DB = [
     verified: false,
     atoms: [], bonds: [],
     needsStructure: true,
-    note: "The twisted, non-coplanar phthalazinone unit prevents the chain packing, so this polyaryletherketone is amorphous and soluble in ordinary solvents while still having a glass transition above 260 C - higher than PEEK's. Solubility at that temperature rating is rare enough to be the point. Undrawn pending a repeat unit I can check rather than infer."
+    note: "The twisted, non-coplanar phthalazinone unit prevents the chain packing, so this polyaryletherketone is amorphous and soluble in ordinary solvents while still having a glass transition above 260 °C - higher than PEEK's. Solubility at that temperature rating is rare enough to be the point. Undrawn pending a repeat unit I can check rather than infer."
   },
   {
     name: "Poly(carborane siloxane)", aka: ["Dexsil", "carborane siloxane", "poly(m-carboranylenesiloxane)"],
@@ -5929,7 +5929,7 @@ window.POLYMER_DB = [
     verified: false,
     atoms: [], bonds: [],
     needsStructure: true,
-    note: "An icosahedral boron cage spliced into a silicone chain, giving a rubber that survives above 400 C in air where ordinary silicone unzips at 300. The cage is aromatic in three dimensions and essentially inert, and it blocks the backbiting depolymerisation that normally destroys a siloxane. Undrawn: the twelve-vertex closo cage is not a structure a flat bond list represents honestly."
+    note: "An icosahedral boron cage spliced into a silicone chain, giving a rubber that survives above 400 °C in air where ordinary silicone unzips at 300. The cage is aromatic in three dimensions and essentially inert, and it blocks the backbiting depolymerisation that normally destroys a siloxane. Undrawn: the twelve-vertex closo cage is not a structure a flat bond list represents honestly."
   },
   {
     name: "Poly(pyrrone)", aka: ["pyrrone", "polyimidazopyrrolone", "BBB polymer"],
@@ -5938,7 +5938,7 @@ window.POLYMER_DB = [
     verified: false,
     atoms: [], bonds: [],
     needsStructure: true,
-    note: "A ladder polymer from the 1960s aerospace programmes, formed by condensing a dianhydride with a tetraamine so each junction closes two fused rings rather than one. It loses almost no mass below 600 C. It also proved impossible to process, which is the standard fate of ladder polymers and the reason polyimides won. Undrawn as a fused ladder."
+    note: "A ladder polymer from the 1960s aerospace programmes, formed by condensing a dianhydride with a tetraamine so each junction closes two fused rings rather than one. It loses almost no mass below 600 °C. It also proved impossible to process, which is the standard fate of ladder polymers and the reason polyimides won. Undrawn as a fused ladder."
   },
   {
     name: "Poly(benzoxazinone)", aka: ["polybenzoxazinone", "poly(benzoxazine-2,4-dione)"],
@@ -6118,7 +6118,7 @@ window.POLYMER_DB = [
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: 4, el: "Cl" }, { id: "S1", el: "*" }, { id: 6, el: "C" }, { id: 7, el: "O" }, { id: 8, el: "O" }, { id: 9, el: "C" }],
     bonds: [{ a: "S0", b: 2, order: 1 }, { a: 2, b: 3, order: 1 }, { a: 3, b: 4, order: 1 }, { a: 3, b: "S1", order: 1 }, { a: 3, b: 6, order: 1 }, { a: 6, b: 7, order: 2 }, { a: 6, b: 8, order: 1 }, { a: 8, b: 9, order: 1 }],
-    note: "PMMA with chlorine in place of the alpha-methyl, which raises the glass transition to about 145 C and the refractive index with it. It was used as an electron-beam resist because the C-Cl bond breaks cleanly under the beam and the chain scission is more efficient than PMMA's - a faster resist at the same resolution."
+    note: "PMMA with chlorine in place of the alpha-methyl, which raises the glass transition to about 145 °C and the refractive index with it. It was used as an electron-beam resist because the C-Cl bond breaks cleanly under the beam and the chain scission is more efficient than PMMA's - a faster resist at the same resolution."
   },
   {
     name: "Poly(dimethylaminopropyl methacrylamide)", aka: ["PDMAPMA", "poly(N-(3-dimethylaminopropyl)methacrylamide)", "DMAPMA"],
@@ -6136,7 +6136,7 @@ window.POLYMER_DB = [
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: "S1", el: "*" }, { id: 5, el: "C" }, { id: 6, el: "C" }, { id: 7, el: "O" }, { id: 8, el: "O" }, { id: 9, el: "C" }, { id: 10, el: "C" }, { id: 11, el: "O" }, { id: 12, el: "O" }, { id: 13, el: "C" }],
     bonds: [{ a: "S0", b: 2, order: 1 }, { a: 2, b: 3, order: 1 }, { a: 3, b: "S1", order: 1 }, { a: 3, b: 5, order: 1 }, { a: 5, b: 6, order: 1 }, { a: 6, b: 7, order: 2 }, { a: 6, b: 8, order: 1 }, { a: 8, b: 9, order: 1 }, { a: 3, b: 10, order: 1 }, { a: 10, b: 11, order: 2 }, { a: 10, b: 12, order: 1 }, { a: 12, b: 13, order: 1 }],
-    note: "Itaconic acid comes from fermenting sugar with Aspergillus, so this is a bio-based route to a methacrylate-like polymer with no petrochemical monomer. The extra methylene between backbone and second ester makes the chain unusually stiff for an acrylic, with a glass transition near 90 C, and itaconate esters are the leading candidate to displace methyl methacrylate on renewable grounds."
+    note: "Itaconic acid comes from fermenting sugar with Aspergillus, so this is a bio-based route to a methacrylate-like polymer with no petrochemical monomer. The extra methylene between backbone and second ester makes the chain unusually stiff for an acrylic, with a glass transition near 90 °C, and itaconate esters are the leading candidate to displace methyl methacrylate on renewable grounds."
   },
   {
     name: "Poly(dibutyl fumarate)", aka: ["PDBF", "poly(dibutyl fumarate)"],
@@ -6154,7 +6154,7 @@ window.POLYMER_DB = [
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: 4, el: "O" }, { id: 5, el: "O" }, { id: 6, el: "C" }, { id: 7, el: "C" }, { id: 8, el: "C" }, { id: "S1", el: "*" }, { id: 10, el: "C" }, { id: 11, el: "O" }, { id: 12, el: "O" }, { id: 13, el: "C" }, { id: 14, el: "C" }],
     bonds: [{ a: "S0", b: 2, order: 1 }, { a: 2, b: 3, order: 1 }, { a: 3, b: 4, order: 2 }, { a: 3, b: 5, order: 1 }, { a: 5, b: 6, order: 1 }, { a: 6, b: 7, order: 1 }, { a: 2, b: 8, order: 1 }, { a: 8, b: "S1", order: 1 }, { a: 8, b: 10, order: 1 }, { a: 10, b: 11, order: 2 }, { a: 10, b: 12, order: 1 }, { a: 12, b: 13, order: 1 }, { a: 13, b: 14, order: 1 }],
-    note: "The shorter ester of the same family, and stiffer still - substituents on every backbone carbon leave the chain almost no rotational freedom, so the glass transition sits above 130 C. The trans geometry is what allows it to polymerise where the cis maleate barely can, which is one of the cleanest demonstrations that monomer geometry rather than electronics can decide whether a polymer forms."
+    note: "The shorter ester of the same family, and stiffer still - substituents on every backbone carbon leave the chain almost no rotational freedom, so the glass transition sits above 130 °C. The trans geometry is what allows it to polymerise where the cis maleate barely can, which is one of the cleanest demonstrations that monomer geometry rather than electronics can decide whether a polymer forms."
   },
   {
     name: "Poly(2,6-diphenyl-1,4-phenylene oxide)", aka: ["Tenax TA", "PPPO", "poly(2,6-diphenylphenylene oxide)"],
@@ -6164,7 +6164,7 @@ window.POLYMER_DB = [
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "O" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "C" }, { id: 7, el: "C" }, { id: 8, el: "C" }, { id: 9, el: "C" }, { id: 10, el: "C" }, { id: 11, el: "C" }, { id: 12, el: "C" }, { id: 13, el: "C" }, { id: 14, el: "C" }, { id: 15, el: "C" }, { id: 16, el: "C" }, { id: 17, el: "C" }, { id: 18, el: "C" }, { id: 19, el: "C" }, { id: 20, el: "C" }, { id: "S1", el: "*" }],
     bonds: [{ a: "S0", b: 2, order: 1 }, { a: 2, b: 3, order: 1 }, { a: 3, b: 4, order: 2 }, { a: 4, b: 5, order: 1 }, { a: 5, b: 6, order: 2 }, { a: 6, b: 7, order: 1 }, { a: 7, b: 8, order: 2 }, { a: 8, b: 9, order: 1 }, { a: 9, b: 10, order: 2 }, { a: 5, b: 10, order: 1 }, { a: 4, b: 11, order: 1 }, { a: 11, b: 12, order: 2 }, { a: 12, b: 13, order: 1 }, { a: 13, b: 14, order: 2 }, { a: 3, b: 14, order: 1 }, { a: 14, b: 15, order: 1 }, { a: 15, b: 16, order: 2 }, { a: 16, b: 17, order: 1 }, { a: 17, b: 18, order: 2 }, { a: 18, b: 19, order: 1 }, { a: 19, b: 20, order: 2 }, { a: 15, b: 20, order: 1 }, { a: 12, b: "S1", order: 1 }],
-    note: "The phenyl version of the polymer in Noryl, and the standard adsorbent for trapping volatile organics from air: it is stable to 350 C, so a trapped sample can be driven off thermally straight into a chromatograph without any solvent. Its low affinity for water is what makes it work on humid samples where charcoal fails."
+    note: "The phenyl version of the polymer in Noryl, and the standard adsorbent for trapping volatile organics from air: it is stable to 350 °C, so a trapped sample can be driven off thermally straight into a chromatograph without any solvent. Its low affinity for water is what makes it work on humid samples where charcoal fails."
   },
   {
     name: "Poly(cyclohexyl vinyl ether)", aka: ["PCHVE", "poly(cyclohexyl vinyl ether)"],
@@ -6209,7 +6209,7 @@ window.POLYMER_DB = [
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "O" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "F" }, { id: 7, el: "F" }, { id: 8, el: "F" }, { id: "S1", el: "*" }],
     bonds: [{ a: "S0", b: 2, order: 1 }, { a: 2, b: 3, order: 1 }, { a: 3, b: 4, order: 1 }, { a: 4, b: 5, order: 1 }, { a: 5, b: 6, order: 1 }, { a: 5, b: 7, order: 1 }, { a: 5, b: 8, order: 1 }, { a: 4, b: "S1", order: 1 }],
-    note: "A polyether with a trifluoromethyl on every repeat, so it keeps the low glass transition of poly(propylene oxide) while gaining fuel and solvent resistance the hydrocarbon version has none of. It stays flexible below -50 C, which is the combination a low-temperature fuel-system seal needs and which fluorosilicones only partly deliver."
+    note: "A polyether with a trifluoromethyl on every repeat, so it keeps the low glass transition of poly(propylene oxide) while gaining fuel and solvent resistance the hydrocarbon version has none of. It stays flexible below -50 °C, which is the combination a low-temperature fuel-system seal needs and which fluorosilicones only partly deliver."
   },
   {
     name: "Poly(tert-butyl vinyl ether)", aka: ["PTBVE", "poly(tert-butyl vinyl ether)"],
@@ -6218,7 +6218,7 @@ window.POLYMER_DB = [
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: "S1", el: "*" }, { id: 5, el: "O" }, { id: 6, el: "C" }, { id: 7, el: "C" }, { id: 8, el: "C" }, { id: 9, el: "C" }],
     bonds: [{ a: "S0", b: 2, order: 1 }, { a: 2, b: 3, order: 1 }, { a: 3, b: "S1", order: 1 }, { a: 3, b: 5, order: 1 }, { a: 5, b: 6, order: 1 }, { a: 6, b: 7, order: 1 }, { a: 6, b: 8, order: 1 }, { a: 6, b: 9, order: 1 }],
-    note: "The most hindered of the common vinyl ethers, and glassy near 90 C where the methyl version is a rubber below room temperature - the whole difference is how freely the pendant group can rotate. Acid cleaves the tert-butyl ether cleanly to poly(vinyl alcohol), so it also serves as a protected precursor that dissolves in hydrocarbons."
+    note: "The most hindered of the common vinyl ethers, and glassy near 90 °C where the methyl version is a rubber below room temperature - the whole difference is how freely the pendant group can rotate. Acid cleaves the tert-butyl ether cleanly to poly(vinyl alcohol), so it also serves as a protected precursor that dissolves in hydrocarbons."
   },
   {
     name: "Poly(hexafluoroisopropylidene oxide)", aka: ["hexafluoroisopropylidene polyether"],
@@ -7221,7 +7221,7 @@ window.POLYMER_DB = [
     name: "Poly(2-(2-methoxyethoxy)ethyl methacrylate)", aka: ["PMEO2MA"], monomer: "2-(2-methoxyethoxy)ethyl methacrylate",
     cls: "Addition (methacrylate)", cas: null,
     tags: ["acrylic","methacrylate","thermoresponsive","specialty"],
-    note: "The two-unit oligoethylene glycol methacrylate. Its aqueous LCST sits near 26 C, and copolymerising it with longer OEG methacrylates tunes the cloud point continuously - the non-acrylamide alternative to poly(N-isopropylacrylamide).",
+    note: "The two-unit oligoethylene glycol methacrylate. Its aqueous LCST sits near 26 °C, and copolymerising it with longer OEG methacrylates tunes the cloud point continuously - the non-acrylamide alternative to poly(N-isopropylacrylamide).",
     verified: false,
     atoms: [{ id: 1, el: "C" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "O" }, { id: 6, el: "O" }, { id: 7, el: "C" }, { id: 8, el: "C" }, { id: 9, el: "O" }, { id: 10, el: "C" }, { id: 11, el: "C" }, { id: 12, el: "O" }, { id: 13, el: "C" }, { id: "S0", el: "*" }, { id: "S1", el: "*" }],
     bonds: [{ a: "S0", b: 1, order: 1 }, { a: 1, b: 2, order: 1 }, { a: 2, b: 3, order: 1 }, { a: 2, b: 4, order: 1 }, { a: 4, b: 5, order: 2 }, { a: 4, b: 6, order: 1 }, { a: 2, b: "S1", order: 1 }, { a: 6, b: 7, order: 1 }, { a: 7, b: 8, order: 1 }, { a: 8, b: 9, order: 1 }, { a: 9, b: 10, order: 1 }, { a: 10, b: 11, order: 1 }, { a: 11, b: 12, order: 1 }, { a: 12, b: 13, order: 1 }]
@@ -7541,7 +7541,7 @@ window.POLYMER_DB = [
     name: "Poly(N-ethylacrylamide)", aka: [], monomer: "N-ethylacrylamide",
     cls: "Addition (vinyl)", cas: null,
     tags: ["acrylic","water-soluble","specialty"],
-    note: "One methylene short of the thermoresponsive window; it stays soluble in water where poly(N-isopropylacrylamide) phase-separates at 32 C.",
+    note: "One methylene short of the thermoresponsive window; it stays soluble in water where poly(N-isopropylacrylamide) phase-separates at 32 °C.",
     verified: false,
     atoms: [{ id: 1, el: "C" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: 4, el: "O" }, { id: 5, el: "N" }, { id: 6, el: "C" }, { id: 7, el: "C" }, { id: "S0", el: "*" }, { id: "S1", el: "*" }],
     bonds: [{ a: "S0", b: 1, order: 1 }, { a: 1, b: 2, order: 1 }, { a: 2, b: 3, order: 1 }, { a: 3, b: 4, order: 2 }, { a: 3, b: 5, order: 1 }, { a: 2, b: "S1", order: 1 }, { a: 5, b: 6, order: 1 }, { a: 6, b: 7, order: 1 }]
@@ -7551,7 +7551,7 @@ window.POLYMER_DB = [
     name: "Poly(N-propylacrylamide)", aka: ["PNPAM"], monomer: "N-propylacrylamide",
     cls: "Addition (vinyl)", cas: null,
     tags: ["acrylic","thermoresponsive","specialty"],
-    note: "The linear C3 isomer of poly(N-isopropylacrylamide), with an LCST near 22 C - about ten degrees below the branched isomer, showing that the transition responds to side-chain shape as well as size.",
+    note: "The linear C3 isomer of poly(N-isopropylacrylamide), with an LCST near 22 °C - about ten degrees below the branched isomer, showing that the transition responds to side-chain shape as well as size.",
     verified: false,
     atoms: [{ id: 1, el: "C" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: 4, el: "O" }, { id: 5, el: "N" }, { id: 6, el: "C" }, { id: 7, el: "C" }, { id: 8, el: "C" }, { id: "S0", el: "*" }, { id: "S1", el: "*" }],
     bonds: [{ a: "S0", b: 1, order: 1 }, { a: 1, b: 2, order: 1 }, { a: 2, b: 3, order: 1 }, { a: 3, b: 4, order: 2 }, { a: 3, b: 5, order: 1 }, { a: 2, b: "S1", order: 1 }, { a: 5, b: 6, order: 1 }, { a: 6, b: 7, order: 1 }, { a: 7, b: 8, order: 1 }]
@@ -7591,7 +7591,7 @@ window.POLYMER_DB = [
     name: "Poly(N-cyclopropylacrylamide)", aka: ["PNCPAM"], monomer: "N-cyclopropylacrylamide",
     cls: "Addition (vinyl)", cas: null,
     tags: ["acrylic","thermoresponsive","specialty"],
-    note: "The cyclopropyl ring is close in volume to an isopropyl group but far more rigid, and the polymer's LCST sits near 45 C - well above that of poly(N-isopropylacrylamide).",
+    note: "The cyclopropyl ring is close in volume to an isopropyl group but far more rigid, and the polymer's LCST sits near 45 °C - well above that of poly(N-isopropylacrylamide).",
     verified: false,
     atoms: [{ id: 1, el: "C" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: 4, el: "O" }, { id: 5, el: "N" }, { id: 6, el: "C" }, { id: 7, el: "C" }, { id: 8, el: "C" }, { id: "S0", el: "*" }, { id: "S1", el: "*" }],
     bonds: [{ a: "S0", b: 1, order: 1 }, { a: 1, b: 2, order: 1 }, { a: 2, b: 3, order: 1 }, { a: 3, b: 4, order: 2 }, { a: 3, b: 5, order: 1 }, { a: 2, b: "S1", order: 1 }, { a: 6, b: 7, order: 1 }, { a: 7, b: 8, order: 1 }, { a: 8, b: 6, order: 1 }, { a: 5, b: 6, order: 1 }]
@@ -7661,7 +7661,7 @@ window.POLYMER_DB = [
     name: "Poly(N,N-dipropylacrylamide)", aka: [], monomer: "N,N-dipropylacrylamide",
     cls: "Addition (vinyl)", cas: null,
     tags: ["acrylic","thermoresponsive","specialty"],
-    note: "A disubstituted acrylamide with no N-H at all, so it cannot hydrogen-bond to itself. Its LCST near 20 C comes purely from the hydrophobicity of the two propyl groups.",
+    note: "A disubstituted acrylamide with no N-H at all, so it cannot hydrogen-bond to itself. Its LCST near 20 °C comes purely from the hydrophobicity of the two propyl groups.",
     verified: false,
     atoms: [{ id: 1, el: "C" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: 4, el: "O" }, { id: 5, el: "N" }, { id: 6, el: "C" }, { id: 7, el: "C" }, { id: 8, el: "C" }, { id: 9, el: "C" }, { id: 10, el: "C" }, { id: 11, el: "C" }, { id: "S0", el: "*" }, { id: "S1", el: "*" }],
     bonds: [{ a: "S0", b: 1, order: 1 }, { a: 1, b: 2, order: 1 }, { a: 2, b: 3, order: 1 }, { a: 3, b: 4, order: 2 }, { a: 3, b: 5, order: 1 }, { a: 2, b: "S1", order: 1 }, { a: 5, b: 6, order: 1 }, { a: 6, b: 7, order: 1 }, { a: 7, b: 8, order: 1 }, { a: 5, b: 9, order: 1 }, { a: 9, b: 10, order: 1 }, { a: 10, b: 11, order: 1 }]
@@ -7671,7 +7671,7 @@ window.POLYMER_DB = [
     name: "Poly(N-acryloylpiperidine)", aka: [], monomer: "N-acryloylpiperidine",
     cls: "Addition (vinyl)", cas: null,
     tags: ["acrylic","thermoresponsive","specialty"],
-    note: "The all-carbon relative of poly(N-acryloylmorpholine). Removing the ring oxygen removes the hydration that keeps that polymer soluble, and this one phase-separates near 5 C.",
+    note: "The all-carbon relative of poly(N-acryloylmorpholine). Removing the ring oxygen removes the hydration that keeps that polymer soluble, and this one phase-separates near 5 °C.",
     verified: false,
     atoms: [{ id: 1, el: "C" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: 4, el: "O" }, { id: 5, el: "N" }, { id: 6, el: "C" }, { id: 7, el: "C" }, { id: 8, el: "C" }, { id: 9, el: "C" }, { id: 10, el: "C" }, { id: "S0", el: "*" }, { id: "S1", el: "*" }],
     bonds: [{ a: "S0", b: 1, order: 1 }, { a: 1, b: 2, order: 1 }, { a: 2, b: 3, order: 1 }, { a: 3, b: 4, order: 2 }, { a: 3, b: 5, order: 1 }, { a: 2, b: "S1", order: 1 }, { a: 5, b: 6, order: 1 }, { a: 6, b: 7, order: 1 }, { a: 7, b: 8, order: 1 }, { a: 8, b: 9, order: 1 }, { a: 9, b: 10, order: 1 }, { a: 10, b: 5, order: 1 }]
@@ -7681,7 +7681,7 @@ window.POLYMER_DB = [
     name: "Poly(N-acryloylpyrrolidine)", aka: [], monomer: "N-acryloylpyrrolidine",
     cls: "Addition (vinyl)", cas: null,
     tags: ["acrylic","thermoresponsive","specialty"],
-    note: "A cyclic tertiary acrylamide with an LCST near 56 C, at the top of the useful range for this family.",
+    note: "A cyclic tertiary acrylamide with an LCST near 56 °C, at the top of the useful range for this family.",
     verified: false,
     atoms: [{ id: 1, el: "C" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: 4, el: "O" }, { id: 5, el: "N" }, { id: 6, el: "C" }, { id: 7, el: "C" }, { id: 8, el: "C" }, { id: 9, el: "C" }, { id: "S0", el: "*" }, { id: "S1", el: "*" }],
     bonds: [{ a: "S0", b: 1, order: 1 }, { a: 1, b: 2, order: 1 }, { a: 2, b: 3, order: 1 }, { a: 3, b: 4, order: 2 }, { a: 3, b: 5, order: 1 }, { a: 2, b: "S1", order: 1 }, { a: 5, b: 6, order: 1 }, { a: 6, b: 7, order: 1 }, { a: 7, b: 8, order: 1 }, { a: 8, b: 9, order: 1 }, { a: 9, b: 5, order: 1 }]
@@ -7711,7 +7711,7 @@ window.POLYMER_DB = [
     name: "Poly(N-isopropylmethacrylamide)", aka: ["PNIPMAM"], monomer: "N-isopropylmethacrylamide",
     cls: "Addition (vinyl)", cas: null,
     tags: ["acrylic","thermoresponsive","specialty"],
-    note: "The alpha-methyl raises the LCST to about 44 C, roughly twelve degrees above poly(N-isopropylacrylamide) - the cleanest illustration that backbone hydrophilicity, not just the side group, sets the transition.",
+    note: "The alpha-methyl raises the LCST to about 44 °C, roughly twelve degrees above poly(N-isopropylacrylamide) - the cleanest illustration that backbone hydrophilicity, not just the side group, sets the transition.",
     verified: false,
     atoms: [{ id: 1, el: "C" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: 4, el: "O" }, { id: 5, el: "N" }, { id: 6, el: "C" }, { id: 7, el: "C" }, { id: 8, el: "C" }, { id: 9, el: "C" }, { id: "S0", el: "*" }, { id: "S1", el: "*" }],
     bonds: [{ a: "S0", b: 1, order: 1 }, { a: 1, b: 2, order: 1 }, { a: 2, b: 3, order: 1 }, { a: 3, b: 4, order: 2 }, { a: 3, b: 5, order: 1 }, { a: 2, b: "S1", order: 1 }, { a: 5, b: 6, order: 1 }, { a: 6, b: 7, order: 1 }, { a: 6, b: 8, order: 1 }, { a: 2, b: 9, order: 1 }]
@@ -7731,7 +7731,7 @@ window.POLYMER_DB = [
     name: "Poly(N,N-diethylmethacrylamide)", aka: [], monomer: "N,N-diethylmethacrylamide",
     cls: "Addition (vinyl)", cas: null,
     tags: ["acrylic","thermoresponsive","specialty"],
-    note: "The methacrylamide counterpart of poly(N,N-diethylacrylamide), whose LCST sits near 32 C. Adding the alpha-methyl stiffens the backbone rather than making it more hydrophobic, which is why the methacrylamides of this family generally cloud at higher temperatures than their acrylamides.",
+    note: "The methacrylamide counterpart of poly(N,N-diethylacrylamide), whose LCST sits near 32 °C. Adding the alpha-methyl stiffens the backbone rather than making it more hydrophobic, which is why the methacrylamides of this family generally cloud at higher temperatures than their acrylamides.",
     verified: false,
     atoms: [{ id: 1, el: "C" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: 4, el: "O" }, { id: 5, el: "N" }, { id: 6, el: "C" }, { id: 7, el: "C" }, { id: 8, el: "C" }, { id: 9, el: "C" }, { id: 10, el: "C" }, { id: "S0", el: "*" }, { id: "S1", el: "*" }],
     bonds: [{ a: "S0", b: 1, order: 1 }, { a: 1, b: 2, order: 1 }, { a: 2, b: 3, order: 1 }, { a: 3, b: 4, order: 2 }, { a: 3, b: 5, order: 1 }, { a: 2, b: "S1", order: 1 }, { a: 5, b: 6, order: 1 }, { a: 6, b: 7, order: 1 }, { a: 5, b: 8, order: 1 }, { a: 8, b: 9, order: 1 }, { a: 2, b: 10, order: 1 }]
@@ -7815,7 +7815,7 @@ window.POLYMER_DB = [
     noScheme: "the monomer is a cyclic siloxane - D4, D3 or a substituted ring - and one repeat unit is only a quarter or a third of it, so closing this unit would draw a two-membered ring that does not exist rather than the cyclotetrasiloxane that was actually charged",
     cls: "Ring-opening (silicone)", cas: null,
     tags: ["silicone","elastomer","specialty"],
-    note: "One methylene beyond PDMS. The asymmetric substitution frustrates the crystallisation that gives PDMS its -40 C melting transition, so this stays amorphous to lower temperatures.",
+    note: "One methylene beyond PDMS. The asymmetric substitution frustrates the crystallisation that gives PDMS its -40 °C melting transition, so this stays amorphous to lower temperatures.",
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "O" }, { id: 3, el: "Si" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "C" }, { id: "S1", el: "*" }],
     bonds: [{ a: "S0", b: 2, order: 1 }, { a: 2, b: 3, order: 1 }, { a: 3, b: "S1", order: 1 }, { a: 3, b: 4, order: 1 }, { a: 3, b: 5, order: 1 }, { a: 5, b: 6, order: 1 }]
