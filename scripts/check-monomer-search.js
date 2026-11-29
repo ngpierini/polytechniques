@@ -1,0 +1,115 @@
+// Checks what the structure search answers when someone draws monomers.
+//
+// Why this exists. Drawing a monomer, two step-growth partners, or two or
+// three chain-growth comonomers side by side runs a chain of lookups in
+// polymer-search.js (monomer index, diacid stand-ins, precursor records,
+// cyclosiloxane rings, copolymer components). None of it was covered by any
+// check: a change to one lookup could silently stop styrene + butadiene from
+// finding SBR, or start offering ABS for it, and every other check would pass.
+//
+// The functions are lifted out of the shipped source and run unchanged, as
+// check-ring-geometry.js does, so a copy here cannot drift from the page.
+// Molecules are written as SMILES and converted by the vendored RDKit, the
+// same way scripts/build-monomer-library.js converts its precursors.
+"use strict";
+
+const fs = require("fs");
+const path = require("path");
+const vm = require("vm");
+
+const ROOT = path.join(__dirname, "..");
+const SRC = fs.readFileSync(path.join(ROOT, "polymer-search.js"), "utf8");
+
+// A top-level `function name(` inside the page's IIFE, through its closing brace.
+function grab(name) {
+  const start = SRC.indexOf("\n    function " + name + "(");
+  if (start < 0) throw new Error("polymer-search.js has no function " + name);
+  let i = SRC.indexOf("{", start), depth = 0;
+  for (; i < SRC.length; i++) {
+    const ch = SRC[i];
+    if (ch === "'" || ch === '"') { const q = ch; for (i++; SRC[i] !== q; i++) if (SRC[i] === "\\") i++; continue; }
+    if (ch === "/" && SRC[i + 1] === "/") { i = SRC.indexOf("\n", i); continue; }
+    if (ch === "{") depth++;
+    else if (ch === "}" && --depth === 0) return SRC.slice(start, i + 1);
+  }
+  throw new Error("unbalanced braces in " + name);
+}
+
+const FUNCS = ["midSentence", "stripStars", "ringEnds", "ringOf", "schemeCandidate", "monomerRecordFor",
+  "monomerIndex", "cyclosiloxaneIndex", "asDiacid", "monomerHits", "withRecordHits", "monomerLabel",
+  "partHits", "coversComponents", "searchAsMonomerPair", "searchAsMonomer"];
+
+const window = {};
+new Function("window", fs.readFileSync(path.join(ROOT, "polymer-data.js"), "utf8"))(window);
+new Function("window", fs.readFileSync(path.join(ROOT, "monomer-data.js"), "utf8"))(window);
+const PG = require(path.join(ROOT, "polymer-graph.js"));
+
+const ctx = {
+  window, PG, wlHash: PG.wlHash, atoms: [], bonds: [], rendered: null,
+  renderResults(list) { ctx.rendered = list.map((p) => p.name); },
+  renderPublications() {},
+  expandSuperatoms(a, b) { return { atoms: a, bonds: b }; }
+};
+vm.createContext(ctx);
+vm.runInContext(
+  "var monomerByHash = null, monomerIdx = null, cyclosiloxaneIdx = null, polymerByName = null;\n" +
+  "var RING_SIZE = ['tri', 'tetra', 'penta', 'hexa'];\n" +
+  FUNCS.map(grab).join("\n"), ctx);
+
+const Z = { 5: "B", 6: "C", 7: "N", 8: "O", 9: "F", 14: "Si", 15: "P", 16: "S", 17: "Cl", 35: "Br", 53: "I" };
+
+// [SMILES, expected]: expected is null when the drawing should not read as a
+// monomer at all, else { has: [...], not: [...], says: /status text/ }.
+const CASES = [
+  ["C=Cc1ccccc1", { has: ["Polystyrene"] }],
+  ["OCCO.OC(=O)c1ccc(cc1)C(=O)O", { has: ["Poly(ethylene terephthalate)"], says: /Together they give Poly\(ethylene terephthalate\)/ }],
+  ["ClC(=O)c1ccc(cc1)C(=O)Cl", { has: ["Poly(ethylene terephthalate)"], says: /drawn as its acid chloride/ }],
+  ["C=Cc1ccccc1.C=CC=C", { has: ["Styrene-butadiene copolymer"], not: ["Acrylonitrile-butadiene-styrene"] }],
+  ["C=Cc1ccccc1.C=CC=C.C=CC#N", { has: ["Acrylonitrile-butadiene-styrene"], not: ["Styrene-butadiene copolymer"] }],
+  ["C[Si]1(C)O[Si](C)(C)O[Si](C)(C)O1", { has: ["Poly(dimethylsiloxane)"], says: /cyclotrisiloxane/ }],
+  ["C=Cc1ccccc1.C[Si]1(C)O[Si](C)(C)O[Si](C)(C)O1", { has: ["Polystyrene-b-poly(dimethylsiloxane)"] }],
+  ["C=Cc1ccccc1.OC(=O)CCCCC(=O)O", { has: ["Polystyrene", "Nylon 6,6"], says: /made from both/ }],
+  ["O=C1OC(=O)c2cc3C(=O)OC(=O)c3cc12.Nc1ccc(Oc2ccc(N)cc2)cc1", { has: ["Polyimide (PMDA-ODA)"] }],
+  ["NC(CC(=O)O)C(=O)O.NC(=N)NCCCC(N)C(=O)O", { has: ["Cyanophycin"] }],
+  ["CC1COC(=O)O1", null],                // cyclic propylene carbonate: a by-product, not PPC's monomer
+  ["C=Cc1ccccc1.C1CCCCC1", null]         // a monomer next to a solvent is not a pair
+];
+
+function toGraph(R, smi) {
+  const mol = R.get_mol(smi);
+  if (!mol || !mol.is_valid()) throw new Error("SMILES does not parse: " + smi);
+  const J = JSON.parse(mol.get_json()).molecules[0];
+  mol.delete();
+  return {
+    atoms: J.atoms.map((x, i) => Object.assign({ id: i + 1, el: Z[x.z == null ? 6 : x.z] }, x.chg ? { charge: x.chg } : {})),
+    bonds: (J.bonds || []).map((b) => ({ a: b.atoms[0] + 1, b: b.atoms[1] + 1, order: b.bo == null ? 1 : b.bo }))
+  };
+}
+
+function run(R) {
+  const errors = [];
+  for (const [smi, want] of CASES) {
+    const g = toGraph(R, smi);
+    ctx.atoms = g.atoms; ctx.bonds = g.bonds; ctx.rendered = null;
+    const status = { textContent: "" };
+    const found = ctx.searchAsMonomer(status);
+    const got = ctx.rendered || [];
+    if (!want) {
+      if (found) errors.push(smi + ": should not read as a monomer, but said \"" + status.textContent + "\"");
+      continue;
+    }
+    if (!found) { errors.push(smi + ": not recognised as a monomer"); continue; }
+    (want.has || []).forEach((n) => { if (got.indexOf(n) < 0) errors.push(smi + ": missing " + n + " (got " + got.join("; ") + ")"); });
+    (want.not || []).forEach((n) => { if (got.indexOf(n) >= 0) errors.push(smi + ": should not offer " + n); });
+    if (want.says && !want.says.test(status.textContent)) errors.push(smi + ": status \"" + status.textContent + "\" does not match " + want.says);
+  }
+  if (errors.length) {
+    console.error("check-monomer-search: " + errors.length + " failure(s)\n  " + errors.join("\n  "));
+    process.exit(1);
+  }
+  console.log("check-monomer-search: " + CASES.length + " drawings answered as expected.");
+}
+
+require(path.join(ROOT, "vendor", "RDKit_minimal.js"))({ locateFile: () => path.join(ROOT, "vendor", "RDKit_minimal.wasm") })
+  .then(run)
+  .catch((e) => { console.error("check-monomer-search: " + (e && e.stack || e)); process.exit(1); });
