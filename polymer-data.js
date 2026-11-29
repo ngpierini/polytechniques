@@ -2542,7 +2542,7 @@ window.POLYMER_DB = [
     note: "The membrane in essentially every proton-exchange fuel cell and chlor-alkali cell. A PTFE backbone carries perfluoroether side chains ending in sulfonic acid; the fluorocarbon and the acid cannot mix, so the sulfonates cluster into water-filled channels a few nanometres across that conduct protons while the backbone keeps the film mechanically and chemically intact. Not drawn: a random copolymer whose equivalent weight is the specification."
   },
   {
-    name: "Poly(hexafluoropropylene oxide)", aka: ["PFPE", "Krytox", "perfluoropolyether"],
+    name: "Poly(hexafluoropropylene oxide)", aka: ["PFPE", "Krytox", "perfluoropolyether", "PHFPO"],
     monomer: "hexafluoropropylene oxide", cls: "Ring-opening", cas: null,
     tags: ["fluoropolymer", "specialty"],
     verified: false,
@@ -6223,8 +6223,8 @@ window.POLYMER_DB = [
     note: "The most hindered of the common vinyl ethers, and glassy near 90 C where the methyl version is a rubber below room temperature - the whole difference is how freely the pendant group can rotate. Acid cleaves the tert-butyl ether cleanly to poly(vinyl alcohol), so it also serves as a protected precursor that dissolves in hydrocarbons."
   },
   {
-    name: "Poly(hexafluoroisopropylidene oxide)", aka: ["PHFPO", "hexafluoroisopropylidene polyether"],
-    monomer: "hexafluoroacetone-derived epoxide", cls: "Ring-opening", cas: null,
+    name: "Poly(hexafluoroisopropylidene oxide)", aka: ["hexafluoroisopropylidene polyether"],
+    monomer: "2,2-bis(trifluoromethyl)oxetane", cls: "Ring-opening", cas: null,
     tags: ["fluoropolymer", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "O" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "F" }, { id: 6, el: "F" }, { id: 7, el: "F" }, { id: 8, el: "C" }, { id: 9, el: "F" }, { id: 10, el: "F" }, { id: 11, el: "F" }, { id: 12, el: "C" }, { id: 13, el: "C" }, { id: "S1", el: "*" }],
