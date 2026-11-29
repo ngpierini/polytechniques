@@ -703,6 +703,9 @@ details.assumptions ul { margin: 6px 0; padding-left: 20px; }
   font-size: var(--fs-sm);
   color: var(--text-dim);
 }
+/* The search's status line is its answer ("Exact match found", "Those are
+   styrene and butadiene..."), so it reads as lead text, not a dim aside. */
+#mol-status { font-size: var(--fs-base); color: var(--text); line-height: 1.55; max-width: 75ch; }
 /* The equations are the most distinctive content on these pages and were set
    as flat tinted boxes indistinguishable from a callout. Giving them a little
    more air, a heavier leading rule and slightly larger figures makes a page
@@ -2236,7 +2239,11 @@ body.mol-immersive .mol-toolbar-row {
 body.mol-immersive .mol-toolbar-row > .mol-tool-cluster { flex: 0 0 auto; }
 body.mol-immersive .mol-fs-btn { background: var(--primary-dim); border-color: var(--primary); color: var(--primary); }
 
-.mol-search-btn { border-color: var(--primary); color: var(--primary); font-weight: 700; margin-left: 6px; display: inline-flex; align-items: center; }
+/* The one action the editor exists for, so the one filled button. It was
+   written as a bare class, which `button.copy-btn` outranks, so it never
+   applied and Search looked exactly like the two secondary actions. */
+button.mol-search-btn { background: var(--primary); border-color: var(--primary); color: var(--card-bg); font-weight: 700; margin-left: 6px; display: inline-flex; align-items: center; }
+button.mol-search-btn:hover { color: var(--card-bg); border-color: var(--primary); filter: brightness(1.08); }
 .mol-export-wrap { position: relative; margin-left: auto; }
 .mol-export-menu {
   position: absolute;
@@ -2649,7 +2656,7 @@ body.mol-immersive .mol-fs-btn { background: var(--primary-dim); border-color: v
 }
 
 @media (max-width: 640px) {
-  .mol-search-btn { margin-left: 0; width: 100%; }
+  button.mol-search-btn { margin-left: 0; width: 100%; justify-content: center; }
 }
 
 .mol-modal-overlay {
