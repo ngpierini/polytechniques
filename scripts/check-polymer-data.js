@@ -210,7 +210,6 @@ const THERMAL_NO_SOURCE_LEGACY = new Set([
   "Poly(N,N-dimethylacrylamide)",
   "Poly(N-isopropylacrylamide)",
   "Poly(N-vinylpyrrolidone)",
-  "Poly(acrylic acid)",
   "Poly(butylene succinate)",
   "Poly(butylene terephthalate)",
   "Poly(chlorotrifluoroethylene)",

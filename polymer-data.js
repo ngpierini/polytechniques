@@ -224,7 +224,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(acrylic acid)", aka: ["PAA"], monomer: "Acrylic acid", cls: "Addition (vinyl)",
-    cas: "9003-01-4", tg: "106 °C", tags: ["acrylic", "water-soluble", "biomedical"],
+    cas: "9003-01-4", tg: "106 °C", tgSource: "Van Krevelen, Properties of Polymers, 379 K, as tabulated in Yang et al., ACS Omega 5, 29538 (2020), doi:10.1021/acsomega.0c04499, Table 1, where Katritzky's high-molecular-weight value is also 379 K. The spread is wide: the 57 PoLyInfo measurements listed there run from 321 to 443 K, because Tg rises with molar mass and falls sharply with absorbed water.", tags: ["acrylic", "water-soluble", "biomedical"],
     atoms: [{ id: 1, el: "C" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: 4, el: "O" }, { id: 5, el: "O" }, { id: "S0", el: "*" }, { id: "S1", el: "*" }],
     bonds: [{ a: "S0", b: 1, order: 1 }, { a: 1, b: 2, order: 1 }, { a: 2, b: 3, order: 1 }, { a: 3, b: 4, order: 2 }, { a: 3, b: 5, order: 1 }, { a: 2, b: "S1", order: 1 }]
   },
