@@ -6514,46 +6514,69 @@
       return hits;
     }
     function monomerLabel(r) {
+      if (r.label) return r.label;
       var known = monomerRecordFor(r.atoms, r.bonds);
       var name = known && known.name ? midSentence(known.name) : (r.via ? 'a diacid' : 'a monomer');
       return name + (r.via ? ', drawn as its ' + r.via : '');
     }
+    var RING_SIZE = ['tri', 'tetra', 'penta', 'hexa'];
+    // One drawn piece as a monomer: the monomer index first, then a
+    // cyclosiloxane ring (D3 + styrene is how PS-b-PDMS is made).
+    function partHits(al, bl) {
+      var r = monomerHits(al, bl);
+      if (r) return r;
+      var cyc = cyclosiloxaneIndex()[PG.aromaticBlindHash(al, bl)];
+      return cyc ? {
+        hits: cyc.polymers.map(function (p) { return { p: p, m: { kind: 'ring' }, ofPair: false }; }),
+        atoms: al, bonds: bl, via: '', label: 'a cyclo' + RING_SIZE[cyc.n - 3] + 'siloxane'
+      } : null;
+    }
+    // True when each drawn monomer makes a different one of the copolymer's
+    // components and together they make all of them.
+    function coversComponents(c, made) {
+      if (!c.every(function (a) { return made.some(function (m) { return m.indexOf(a) >= 0; }); })) return false;
+      return (function assign(i, used) {
+        if (i === made.length) return true;
+        return c.some(function (a, k) {
+          if (used[k] || made[i].indexOf(a) < 0) return false;
+          var u = used.slice(); u[k] = 1;
+          return assign(i + 1, u);
+        });
+      })(0, []);
+    }
     // A diol and a diacid side by side is how a step-growth polymer is drawn
-    // on paper. Name the pair and the polymer(s) both parts make together.
+    // on paper; styrene, butadiene and acrylonitrile side by side is ABS. Name
+    // the parts and the polymer(s) they make together.
     function searchAsMonomerPair(ex, statusEl) {
       var comp = {}, ids = [];
       ex.atoms.forEach(function (a) { comp[a.id] = a.id; });
       function root(x) { while (comp[x] !== x) x = comp[x] = comp[comp[x]]; return x; }
       ex.bonds.forEach(function (b) { if (comp[b.a] != null && comp[b.b] != null) comp[root(b.a)] = root(b.b); });
       ex.atoms.forEach(function (a) { var r = root(a.id); if (ids.indexOf(r) < 0) ids.push(r); });
-      if (ids.length !== 2) return false;
+      if (ids.length !== 2 && ids.length !== 3) return false;
       var parts = ids.map(function (r) {
         var al = ex.atoms.filter(function (a) { return root(a.id) === r; });
         var bl = ex.bonds.filter(function (b) { return root(b.a) === r; });
-        return monomerHits(al, bl);
+        return partHits(al, bl);
       });
-      if (!parts[0] || !parts[1]) return false;
-      var both = parts[0].hits.filter(function (x) {
+      if (parts.some(function (r) { return !r; })) return false;
+      var both = parts.length !== 2 ? [] : parts[0].hits.filter(function (x) {
         return x.ofPair && parts[1].hits.some(function (y) { return y.p === x.p; });
       }).map(function (x) { return x.p; });
-      // Chain-growth pairs: styrene + butadiene is SBR. A copolymer entry names
-      // its homopolymers in `components`, so it counts when each drawn monomer
-      // makes a different one of them and nothing else is needed (ABS is not
-      // made from styrene and butadiene alone).
+      // Chain-growth copolymers: styrene + butadiene is SBR. A copolymer entry
+      // names its homopolymers in `components`; it counts only when nothing
+      // else is needed (ABS is not made from styrene and butadiene alone).
       var made = parts.map(function (r) { return r.hits.map(function (x) { return x.p.name; }); });
       (window.POLYMER_DB || []).forEach(function (p) {
-        var c = p.components;
-        if (!Array.isArray(c) || both.indexOf(p) >= 0) return;
-        if (c.every(function (a) { return made[0].indexOf(a) >= 0 || made[1].indexOf(a) >= 0; }) && c.some(function (a, k) {
-          return made[0].indexOf(a) >= 0 && c.some(function (b, l) { return l !== k && made[1].indexOf(b) >= 0; });
-        })) both.push(p);
+        if (Array.isArray(p.components) && both.indexOf(p) < 0 && coversComponents(p.components, made)) both.push(p);
       });
-      var names = 'Those are ' + monomerLabel(parts[0]) + ' and ' + monomerLabel(parts[1]) + '. ';
+      var labels = parts.map(monomerLabel);
+      var names = 'Those are ' + labels.slice(0, -1).join(', ') + ' and ' + labels[labels.length - 1] + '. ';
       if (!both.length) {
-        // Two real monomers that share no polymer here are still two answers.
+        // Real monomers that share no polymer here are still answers each.
         var each = [];
         parts.forEach(function (r) { r.hits.forEach(function (x) { if (each.indexOf(x.p) < 0) each.push(x.p); }); });
-        statusEl.textContent = names + 'No polymer in this library is made from both; on their own they give:';
+        statusEl.textContent = names + 'No polymer in this library is made from ' + (parts.length === 2 ? 'both' : 'all three') + '; on their own they give:';
         renderResults(each, null);
         renderPublications(null);
         return true;
@@ -6577,7 +6600,7 @@
         if (searchAsMonomerPair(ex, statusEl)) return true;
         var cyc = cyclosiloxaneIndex()[PG.aromaticBlindHash(ex.atoms, ex.bonds)];
         if (!cyc) return false;
-        statusEl.textContent = 'That is a cyclo' + ['tri', 'tetra', 'penta', 'hexa'][cyc.n - 3] + 'siloxane, a ring of ' + cyc.n +
+        statusEl.textContent = 'That is a cyclo' + RING_SIZE[cyc.n - 3] + 'siloxane, a ring of ' + cyc.n +
           ' Si–O units. Ring-opening polymerisation gives ' +
           (cyc.polymers.length === 1 ? cyc.polymers[0].name + ':' : cyc.polymers.length + ' polymers in this library:');
         renderResults(cyc.polymers, null);
