@@ -389,6 +389,7 @@ const PRECURSORS = [
   ["2,5-dibromo-3-octylthiophene", "CCCCCCCCc1cc(Br)sc1Br", ["Poly(3-octylthiophene)"]],
   ["2,5-dibromo-3-dodecylthiophene", "CCCCCCCCCCCCc1cc(Br)sc1Br", ["Poly(3-dodecylthiophene)"]],
   ["1,4-dibromobenzene", "Brc1ccc(Br)cc1", ["Poly(p-phenylene)"]],
+  ["2,5-dibromothiazole", "Brc1cnc(Br)s1", ["Poly(thiazole)"]],
   ["2,7-dibromo-9,9-dioctylfluorene", "CCCCCCCCC1(CCCCCCCC)c2cc(Br)ccc2-c2ccc(Br)cc21", ["Poly(9,9-dioctylfluorene)"]],
   ["2,7-dibromo-9,9-dihexylfluorene", "CCCCCCC1(CCCCCC)c2cc(Br)ccc2-c2ccc(Br)cc21", ["Poly(9,9-dihexylfluorene)"]],
   ["2,7-dibromo-9,9'-spirobifluorene", "Brc1ccc2-c3ccc(Br)cc3C3(c2c1)c1ccccc1-c1ccccc13", ["Poly(spirobifluorene)"]],

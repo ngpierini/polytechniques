@@ -1255,6 +1255,13 @@ window.MONOMER_DB = [
     bonds: [{"a":1,"b":2,"order":1},{"a":2,"b":3,"order":1},{"a":3,"b":4,"order":1},{"a":4,"b":5,"order":1},{"a":5,"b":6,"order":1},{"a":6,"b":7,"order":1},{"a":7,"b":8,"order":1},{"a":8,"b":9,"order":1},{"a":9,"b":10,"order":1},{"a":10,"b":11,"order":2},{"a":11,"b":12,"order":1},{"a":11,"b":13,"order":1},{"a":13,"b":14,"order":1},{"a":14,"b":15,"order":1},{"a":14,"b":9,"order":2}]
   },
   {
+    name: "2,5-dibromothiazole", aka: [],
+    formula: "C3HBr2NS", mass: 242.92, role: "alkene", kind: "precursor",
+    polymers: ["Poly(thiazole)"],
+    atoms: [{"id":1,"el":"Br"},{"id":2,"el":"C"},{"id":3,"el":"C"},{"id":4,"el":"N"},{"id":5,"el":"C"},{"id":6,"el":"Br"},{"id":7,"el":"S"}],
+    bonds: [{"a":1,"b":2,"order":1},{"a":2,"b":3,"order":2},{"a":3,"b":4,"order":1},{"a":4,"b":5,"order":2},{"a":5,"b":6,"order":1},{"a":5,"b":7,"order":1},{"a":7,"b":2,"order":1}]
+  },
+  {
     name: "2,5-dibromothiophene", aka: [],
     formula: "C4H2Br2S", mass: 241.93, role: "alkene", kind: "precursor",
     polymers: ["Polythiophene"],
@@ -3579,8 +3586,8 @@ window.MONOMER_DB = [
     name: "thiazole", aka: [],
     formula: "C3H3NS", mass: 85.12, role: "alkene", kind: "coupling",
     polymers: ["Poly(thiazole)"],
-    atoms: [{"id":2,"el":"C"},{"id":3,"el":"C"},{"id":4,"el":"S"},{"id":5,"el":"C"},{"id":6,"el":"N"}],
-    bonds: [{"a":2,"b":3,"order":2},{"a":3,"b":4,"order":1},{"a":4,"b":5,"order":1},{"a":5,"b":6,"order":2},{"a":2,"b":6,"order":1}]
+    atoms: [{"id":3,"el":"C"},{"id":4,"el":"N"},{"id":5,"el":"C"},{"id":6,"el":"C"},{"id":8,"el":"S"}],
+    bonds: [{"a":3,"b":4,"order":2},{"a":4,"b":5,"order":1},{"a":5,"b":6,"order":2},{"a":6,"b":8,"order":1},{"a":8,"b":3,"order":1}]
   },
   {
     name: "thienyl diketopyrrolopyrrole", aka: [],
