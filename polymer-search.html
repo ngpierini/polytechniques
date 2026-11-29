@@ -39,7 +39,7 @@
 <meta name="theme-color" content="#f5f6f8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#16151a" media="(prefers-color-scheme: dark)">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="stylesheet" href="style.css?v=135">
+<link rel="stylesheet" href="style.css?v=136">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9553775926809206" crossorigin="anonymous"></script>
 </head>
 <body>
@@ -211,90 +211,6 @@
       </div>
     </div>
 
-    <details class="mol-details">
-      <summary>How structure search works, and its limits</summary>
-      <p class="guide-note">
-        This search is built around the repeat unit itself. The big registries (SciFinder, PubChem, Reaxys) are indexed for discrete small molecules, so a polymer usually lives there as a registry entry filed under its monomer, and their structure search struggles to interpret a drawn repeating backbone with open chain ends. Here the open chain ends are part of the query: matching runs on the graph of the repeat unit, drawn the way you'd sketch it in a paper, with near-misses ranked by chemical similarity. The trade-off is scope. This is a small curated library for identifying and exploring common polymers, not an exhaustive registry; once a match gives you the name, the links on each result hand off to those bigger databases.
-      </p>
-      <p class="guide-note">
-        Draw a little more than one repeat unit, the way you'd sketch a few units of a chain in a paper: a stub of the neighboring unit on each side, then your actual repeat unit in the middle, then drag the bracket tool over just the middle part. The bracket tool needs a real bond crossing each edge to know where the chain keeps going, so it won't work if the whole drawing is inside the bracket. Try the load example buttons below to see the pattern before drawing your own.
-      </p>
-      <p class="guide-note">
-        Matching is graph based: your drawing is compared by its atoms and bonds, not by how it is laid out on the canvas, so the same repeat unit drawn at a different angle or size still matches. When nothing in the library is identical, the search falls back to ranking the closest structures by chemical similarity (Morgan fingerprints, the same idea behind similarity search in the big chemistry databases) with a percentage on each suggestion. The matching engine (RDKit, about 7 MB) loads the first time you run a structure search and stays cached after that.
-      </p>
-      <p class="guide-note">
-        This is a small, hand curated reference set, not an exhaustive registry like SciFinder or PubChem: it covers about a thousand polymers &ndash; addition, step-growth and ring-opening homopolymers, plus copolymers, bottlebrushes and biopolymers &ndash; of which around 800 carry a drawn repeat unit that structure search can match; the rest are found by name, or as copolymers through their components. Branched and crosslinked repeat units aren't matched yet. Copolymers are, two ways: bracket each block of a drawn copolymer, or draw its monomers side by side. Tg and Tm values shown are typical literature figures for reference only.
-      </p>
-      <p class="guide-note">
-        <strong>Asking a generic question.</strong> "Contains fragment" matches exactly what you drew &mdash; those elements, those bond orders. Some questions can't be drawn at all: <em>any</em> halogen, <em>any</em> aromatic ring, an ester however it happens to be substituted. Type a <strong>SMARTS</strong> pattern for those, or press one of the examples under the box to see the notation next to its answer. <code>[F,Cl,Br,I]</code> finds every halogenated polymer in the library; <code>[CX3](=O)[OX2H0]</code> finds every ester, including formates, because SMARTS counts implicit hydrogens.
-      </p>
-      <p class="guide-note">
-        <strong>How it is made.</strong> Where a match's monomer can be recovered from its repeat unit, the result shows the polymerisation as a scheme: monomer, arrow, repeat unit. Addition and ring-opening are isomerisations &ndash; the repeat unit is the monomer with one bond moved &ndash; so the move can be reversed, and every derived monomer is checked by rebuilding the polymer from it before it is drawn. Over 500 entries qualify. Step-growth is the harder case, because a polyester repeat unit came from a diol <em>and</em> a diacid: the unit is cut at its ester or amide links into the pair, and the scheme is drawn only where that pair rebuilds the polymer &ndash; about 120 of them, PET from ethylene glycol and terephthalic acid among them. Where a repeat unit cannot be reversed at all &ndash; an oxazoline that rearranges as it opens, an NCA that loses CO<sub>2</sub>, an imide closed in a second step &ndash; the card says why instead of drawing a guess. <strong>Conditions are recorded for a few dozen polymers only</strong>, each with the section of Odian it was read from printed beside it &ndash; the commodity plastics, the main rubbers and a handful of engineering polymers. Where a source gives only the process and no numbers, that is all the entry says. For every other polymer the arrow names the mechanism and nothing more, because nothing more is known to this library. Conditions without a citation are rejected by the data check, so the set can only grow by someone reading a reference. <a href="mechanisms.html">Mechanisms</a> is where the actual chemistry of running these polymerisations lives.
-      </p>
-      <p class="guide-note">
-        <strong>Draw a monomer instead.</strong> The search runs both ways. Draw a repeat unit and it names the polymer; draw a <em>monomer</em> &ndash; styrene, caprolactam, methyl methacrylate &ndash; and it names what that monomer polymerises to, because the same verified derivation that draws the scheme is indexed in reverse. Butadiene returns both 1,4-polybutadienes, since one monomer gives either geometry and the catalyst decides. Draw two or three monomers side by side and it names what they make together: ethylene glycol and terephthalic acid give PET, styrene and butadiene give SBR. An acid chloride or dimethyl ester is read as its diacid, a salt in its neutral parent form, and an initiator or solvent drawn alongside is left out. A vinyl monomer the library does not list is opened at its C=C, and a lactone, lactam or small cyclic ether at its ring, and that repeat unit searched instead, so its nearest polymers come back. Cyclic carbonates are not opened: the five-membered ones are by-products that do not ring-open back to a polycarbonate. The bonds that actually change are shaded in the scheme, on both sides of the arrow: the alkene that opens, or the ring bond that breaks.
-      </p>
-      <p class="guide-note">
-        <strong>Stereochemistry.</strong> The geometry of a backbone double bond is part of the match, because it is part of the polymer: cis-1,4-polyisoprene is natural rubber and the trans isomer is gutta-percha, a hard resin, from the same atoms joined the same way. Use the cis/trans tool on a double bond to state it &mdash; "cis" meaning the chain continues on the same side, which is what a polymer name means by it, not the CIP priority rule. Leave it unset and the search matches every isomer of that skeleton and says which ones they are. <strong>Tacticity is different</strong>: it describes how one repeat unit follows the next, so no single repeat unit can carry it. The four polypropylenes are one drawing, and a structure search returns all four together and says why.
-      </p>
-    </details>
-    <details class="mol-details">
-      <summary>Tips &amp; keyboard shortcuts</summary>
-      <div class="mol-tips">
-        <div class="mol-tip-group">
-          <h5>Draw</h5>
-          <dl>
-            <div class="mol-tip"><dt>Bond</dt><dd>Click empty space to place an atom, then click any atom to add a bond off it at the correct angle automatically, no aiming needed. Click a bond to cycle single/double/triple.</dd></div>
-            <div class="mol-tip"><dt>Drag from an atom</dt><dd>For a custom angle, or drop onto another atom to connect them directly (e.g. to close a ring).</dd></div>
-            <div class="mol-tip"><dt>Wedge / Hash</dt><dd>Same chain-building, drawn as stereo bonds. Cosmetic only, not used for structure search.</dd></div>
-            <div class="mol-tip"><dt>Chain</dt><dd>Click and drag to lay down several atoms at once.</dd></div>
-          </dl>
-        </div>
-        <div class="mol-tip-group">
-          <h5>Edit</h5>
-          <dl>
-            <div class="mol-tip"><dt>Select</dt><dd>Click an atom or drag a box to select, then drag a selected atom to move the whole group, or press an element letter (N, O, C&hellip;) to relabel the selection.</dd></div>
-            <div class="mol-tip"><dt>Rotate</dt><dd>Drag to spin the current selection around its center.</dd></div>
-            <div class="mol-tip"><dt>Relabel</dt><dd>Pick an element, then click an atom to change it.</dd></div>
-            <div class="mol-tip"><dt>Erase</dt><dd>Click an atom or bond to remove it.</dd></div>
-            <div class="mol-tip"><dt>Bracket</dt><dd>Drag a box around the repeat unit.</dd></div>
-          </dl>
-        </div>
-        <div class="mol-tip-group">
-          <h5>Rings &amp; charge</h5>
-          <dl>
-            <div class="mol-tip"><dt>Ring size / Benzene</dt><dd>Click an atom to spiro-fuse the ring there, click a bond to edge-fuse it (e.g. naphthalene), or click empty space for a free-standing ring.</dd></div>
-            <div class="mol-tip"><dt>Scroll while placing a ring</dt><dd>Rotates the preview (or flips it to the other side of a bond) before you click to commit it.</dd></div>
-            <div class="mol-tip"><dt>Charge +/&minus;</dt><dd>Click an atom to add positive or negative formal charge.</dd></div>
-          </dl>
-        </div>
-        <div class="mol-tip-group">
-          <h5>Shortcuts</h5>
-          <dl>
-            <div class="mol-tip"><dt>Ctrl+Z / Ctrl+Shift+Z</dt><dd>Undo and redo. Ctrl+Y redoes as well. Both buttons grey out when there is nothing left in that direction.</dd></div>
-            <div class="mol-tip"><dt>Delete / Backspace</dt><dd>Removes the selection, or the atom under the cursor. Faster than switching to Erase and clicking each one.</dd></div>
-            <div class="mol-tip"><dt>Ctrl+D</dt><dd>Duplicates the selection just clear of the original, ready to drag into place &ndash; useful when a repeat unit is nearly symmetric. Bonds to atoms outside the selection are not copied.</dd></div>
-            <div class="mol-tip"><dt>Zoom &amp; pan</dt><dd>The scroll wheel zooms about the cursor, or use the magnifier buttons. Zooming out is how you make room: the sheet you are drawing on is unbounded, so a big scheme does not have to fit the box you started with. Pan with the middle mouse button, or hold Space and drag. The framed button resets both. Zooming changes nothing about the structure &ndash; the search and every export see the same drawing either way. With the ring tool armed the wheel rotates the pending ring instead; hold Ctrl to zoom there.</dd></div>
-            <div class="mol-tip"><dt>Show 3 units</dt><dd>Draws three of your repeat unit joined end to end. The quickest way to catch a bracket that cuts the wrong bond, or that holds two units where you meant one.</dd></div>
-            <div class="mol-tip"><dt>Reaction arrow</dt><dd>Drag to draw one, or click for a default horizontal arrow; near-horizontal drags snap flat. Drag either end dot to re-aim or resize it, or the shaft to move it. The three shape buttons give a plain arrow, an equilibrium (RAFT, ATRP and ROMP are all equilibria) or a fishhook for one-electron radical steps &ndash; and set the shape for the next arrow you draw.</dd></div>
-            <div class="mol-tip"><dt>Curly arrows</dt><dd>Two of the five arrow shapes are curved electron pushes &ndash; a full head for a two-electron move, a single barb for one. Drag the middle handle to bend one. They carry no reagent text, because a curly arrow says where electrons go, not what was added.</dd></div>
-            <div class="mol-tip"><dt>Subscripts</dt><dd>Digits after a letter subscript themselves, so typing H2O renders H<sub>2</sub>O and Mn renders as written. Force one anywhere with an underscore. The row of buttons inserts &deg;, &Delta;, &middot;, &rarr;, &hArr;, &alpha;, &beta; and &bull; into whichever field you were last typing in.</dd></div>
-            <div class="mol-tip"><dt>Edit as a drawing</dt><dd>A matched polymer&rsquo;s scheme has an <strong>Edit as a drawing</strong> button that drops the derived monomer, the arrow and the repeat unit onto the canvas, ready for your own reagents and conditions &ndash; the ones the library deliberately does not record. <strong>Copy image</strong> puts either the scheme or your drawing straight on the clipboard.</dd></div>
-            <div class="mol-tip"><dt>Text and +</dt><dd>The text tool drops a label anywhere &ndash; a species name, an "n", a note. The <strong>+</strong> button places a plus in one click, which is what a step-growth scheme needs, since a polyester comes from a diol <em>and</em> a diacid. Both are annotation: they render into every export and are never part of a search.</dd></div>
-            <div class="mol-tip"><dt>Red rings</dt><dd>An atom circled in red has more bonds than the element allows. The bar under the canvas says how many and which elements. It is the same limit the reference library itself is checked against.</dd></div>
-            <div class="mol-tip"><dt>Escape</dt><dd>Release the current chain without adding another atom.</dd></div>
-            <div class="mol-tip"><dt>Select + letter key</dt><dd>Select an atom (or several) with the Select tool, then press a letter to relabel it. N, O, F apply right away; C, S, B briefly wait in case a second letter completes Cl, Si, or Br. Hovering an atom works too when nothing is selected.</dd></div>
-            <div class="mol-tip"><dt>Shift+N</dt><dd>Turn the selected or hovered atom into a condensed nitro group, shown as one NO<sub>2</sub> label with the structure and charges implicit.</dd></div>
-            <div class="mol-tip"><dt>Shift+click</dt><dd>Relabel an atom to the selected element without adding a bond.</dd></div>
-            <div class="mol-tip"><dt>Molecular weight</dt><dd>The bar under the canvas shows the formula, molar mass, exact mass, degree of unsaturation, and elemental analysis of whatever you draw, implicit hydrogens included. Highlight atoms with the Select tool to weigh just that fragment.</dd></div>
-            <div class="mol-tip"><dt>SMILES</dt><dd>Paste a SMILES below the canvas and Load draws it with clean geometry. Copy SMILES / Copy InChI turn your drawing into a string ready for PubChem, SciFinder, or a manuscript.</dd></div>
-            <div class="mol-tip"><dt>BigSMILES</dt><dd>The same box reads BigSMILES. One repeat unit, or a step-growth pair joined &lt; to &gt;, loads onto the canvas; a copolymer of several units, or blocks written one after another, is searched straight away for the library copolymers made of those units. Copy BigSMILES and Copy PSMILES write the drawn repeat unit back out.</dd></div>
-            <div class="mol-tip"><dt>Clean up</dt><dd>The &#10024; button redraws your sketch with ideal bond lengths and angles, keeping atoms, bonds, and charges exactly as you placed them.</dd></div>
-            <div class="mol-tip"><dt>Grid icon</dt><dd>Pick any element from the periodic table.</dd></div>
-          </dl>
-        </div>
-      </div>
-    </details>
 
     <div class="game-stage mol-canvas-box">
       <canvas id="mol-canvas" width="640" height="360" role="img" aria-label="Structure drawing area. Draw with a mouse or finger, or paste a SMILES or BigSMILES under the canvas; the formula of the drawing is read out below it." aria-describedby="mol-mass-readout"></canvas>
@@ -405,6 +321,90 @@
         </div>
       </div>
       <div id="mol-smiles-status" class="guide-note" style="margin:6px 0 0;font-size:var(--fs-xs);"></div>
+    </details>
+    <details class="mol-details">
+      <summary>How structure search works, and its limits</summary>
+      <p class="guide-note">
+        This search is built around the repeat unit itself. The big registries (SciFinder, PubChem, Reaxys) are indexed for discrete small molecules, so a polymer usually lives there as a registry entry filed under its monomer, and their structure search struggles to interpret a drawn repeating backbone with open chain ends. Here the open chain ends are part of the query: matching runs on the graph of the repeat unit, drawn the way you'd sketch it in a paper, with near-misses ranked by chemical similarity. The trade-off is scope. This is a small curated library for identifying and exploring common polymers, not an exhaustive registry; once a match gives you the name, the links on each result hand off to those bigger databases.
+      </p>
+      <p class="guide-note">
+        Draw a little more than one repeat unit, the way you'd sketch a few units of a chain in a paper: a stub of the neighboring unit on each side, then your actual repeat unit in the middle, then drag the bracket tool over just the middle part. The bracket tool needs a real bond crossing each edge to know where the chain keeps going, so it won't work if the whole drawing is inside the bracket. Try the load example buttons below to see the pattern before drawing your own.
+      </p>
+      <p class="guide-note">
+        Matching is graph based: your drawing is compared by its atoms and bonds, not by how it is laid out on the canvas, so the same repeat unit drawn at a different angle or size still matches. When nothing in the library is identical, the search falls back to ranking the closest structures by chemical similarity (Morgan fingerprints, the same idea behind similarity search in the big chemistry databases) with a percentage on each suggestion. The matching engine (RDKit, about 7 MB) loads the first time you run a structure search and stays cached after that.
+      </p>
+      <p class="guide-note">
+        This is a small, hand curated reference set, not an exhaustive registry like SciFinder or PubChem: it covers about a thousand polymers &ndash; addition, step-growth and ring-opening homopolymers, plus copolymers, bottlebrushes and biopolymers &ndash; of which around 800 carry a drawn repeat unit that structure search can match; the rest are found by name, or as copolymers through their components. Branched and crosslinked repeat units aren't matched yet. Copolymers are, two ways: bracket each block of a drawn copolymer, or draw its monomers side by side. Tg and Tm values shown are typical literature figures for reference only.
+      </p>
+      <p class="guide-note">
+        <strong>Asking a generic question.</strong> "Contains fragment" matches exactly what you drew &mdash; those elements, those bond orders. Some questions can't be drawn at all: <em>any</em> halogen, <em>any</em> aromatic ring, an ester however it happens to be substituted. Type a <strong>SMARTS</strong> pattern for those, or press one of the examples under the box to see the notation next to its answer. <code>[F,Cl,Br,I]</code> finds every halogenated polymer in the library; <code>[CX3](=O)[OX2H0]</code> finds every ester, including formates, because SMARTS counts implicit hydrogens.
+      </p>
+      <p class="guide-note">
+        <strong>How it is made.</strong> Where a match's monomer can be recovered from its repeat unit, the result shows the polymerisation as a scheme: monomer, arrow, repeat unit. Addition and ring-opening are isomerisations &ndash; the repeat unit is the monomer with one bond moved &ndash; so the move can be reversed, and every derived monomer is checked by rebuilding the polymer from it before it is drawn. Over 500 entries qualify. Step-growth is the harder case, because a polyester repeat unit came from a diol <em>and</em> a diacid: the unit is cut at its ester or amide links into the pair, and the scheme is drawn only where that pair rebuilds the polymer &ndash; about 120 of them, PET from ethylene glycol and terephthalic acid among them. Where a repeat unit cannot be reversed at all &ndash; an oxazoline that rearranges as it opens, an NCA that loses CO<sub>2</sub>, an imide closed in a second step &ndash; the card says why instead of drawing a guess. <strong>Conditions are recorded for a few dozen polymers only</strong>, each with the section of Odian it was read from printed beside it &ndash; the commodity plastics, the main rubbers and a handful of engineering polymers. Where a source gives only the process and no numbers, that is all the entry says. For every other polymer the arrow names the mechanism and nothing more, because nothing more is known to this library. Conditions without a citation are rejected by the data check, so the set can only grow by someone reading a reference. <a href="mechanisms.html">Mechanisms</a> is where the actual chemistry of running these polymerisations lives.
+      </p>
+      <p class="guide-note">
+        <strong>Draw a monomer instead.</strong> The search runs both ways. Draw a repeat unit and it names the polymer; draw a <em>monomer</em> &ndash; styrene, caprolactam, methyl methacrylate &ndash; and it names what that monomer polymerises to, because the same verified derivation that draws the scheme is indexed in reverse. Butadiene returns both 1,4-polybutadienes, since one monomer gives either geometry and the catalyst decides. Draw two or three monomers side by side and it names what they make together: ethylene glycol and terephthalic acid give PET, styrene and butadiene give SBR. An acid chloride or dimethyl ester is read as its diacid, a salt in its neutral parent form, and an initiator or solvent drawn alongside is left out. A vinyl monomer the library does not list is opened at its C=C, and a lactone, lactam or small cyclic ether at its ring, and that repeat unit searched instead, so its nearest polymers come back. Cyclic carbonates are not opened: the five-membered ones are by-products that do not ring-open back to a polycarbonate. The bonds that actually change are shaded in the scheme, on both sides of the arrow: the alkene that opens, or the ring bond that breaks.
+      </p>
+      <p class="guide-note">
+        <strong>Stereochemistry.</strong> The geometry of a backbone double bond is part of the match, because it is part of the polymer: cis-1,4-polyisoprene is natural rubber and the trans isomer is gutta-percha, a hard resin, from the same atoms joined the same way. Use the cis/trans tool on a double bond to state it &mdash; "cis" meaning the chain continues on the same side, which is what a polymer name means by it, not the CIP priority rule. Leave it unset and the search matches every isomer of that skeleton and says which ones they are. <strong>Tacticity is different</strong>: it describes how one repeat unit follows the next, so no single repeat unit can carry it. The four polypropylenes are one drawing, and a structure search returns all four together and says why.
+      </p>
+    </details>
+    <details class="mol-details">
+      <summary>Tips &amp; keyboard shortcuts</summary>
+      <div class="mol-tips">
+        <div class="mol-tip-group">
+          <h5>Draw</h5>
+          <dl>
+            <div class="mol-tip"><dt>Bond</dt><dd>Click empty space to place an atom, then click any atom to add a bond off it at the correct angle automatically, no aiming needed. Click a bond to cycle single/double/triple.</dd></div>
+            <div class="mol-tip"><dt>Drag from an atom</dt><dd>For a custom angle, or drop onto another atom to connect them directly (e.g. to close a ring).</dd></div>
+            <div class="mol-tip"><dt>Wedge / Hash</dt><dd>Same chain-building, drawn as stereo bonds. Cosmetic only, not used for structure search.</dd></div>
+            <div class="mol-tip"><dt>Chain</dt><dd>Click and drag to lay down several atoms at once.</dd></div>
+          </dl>
+        </div>
+        <div class="mol-tip-group">
+          <h5>Edit</h5>
+          <dl>
+            <div class="mol-tip"><dt>Select</dt><dd>Click an atom or drag a box to select, then drag a selected atom to move the whole group, or press an element letter (N, O, C&hellip;) to relabel the selection.</dd></div>
+            <div class="mol-tip"><dt>Rotate</dt><dd>Drag to spin the current selection around its center.</dd></div>
+            <div class="mol-tip"><dt>Relabel</dt><dd>Pick an element, then click an atom to change it.</dd></div>
+            <div class="mol-tip"><dt>Erase</dt><dd>Click an atom or bond to remove it.</dd></div>
+            <div class="mol-tip"><dt>Bracket</dt><dd>Drag a box around the repeat unit.</dd></div>
+          </dl>
+        </div>
+        <div class="mol-tip-group">
+          <h5>Rings &amp; charge</h5>
+          <dl>
+            <div class="mol-tip"><dt>Ring size / Benzene</dt><dd>Click an atom to spiro-fuse the ring there, click a bond to edge-fuse it (e.g. naphthalene), or click empty space for a free-standing ring.</dd></div>
+            <div class="mol-tip"><dt>Scroll while placing a ring</dt><dd>Rotates the preview (or flips it to the other side of a bond) before you click to commit it.</dd></div>
+            <div class="mol-tip"><dt>Charge +/&minus;</dt><dd>Click an atom to add positive or negative formal charge.</dd></div>
+          </dl>
+        </div>
+        <div class="mol-tip-group">
+          <h5>Shortcuts</h5>
+          <dl>
+            <div class="mol-tip"><dt>Ctrl+Z / Ctrl+Shift+Z</dt><dd>Undo and redo. Ctrl+Y redoes as well. Both buttons grey out when there is nothing left in that direction.</dd></div>
+            <div class="mol-tip"><dt>Delete / Backspace</dt><dd>Removes the selection, or the atom under the cursor. Faster than switching to Erase and clicking each one.</dd></div>
+            <div class="mol-tip"><dt>Ctrl+D</dt><dd>Duplicates the selection just clear of the original, ready to drag into place &ndash; useful when a repeat unit is nearly symmetric. Bonds to atoms outside the selection are not copied.</dd></div>
+            <div class="mol-tip"><dt>Zoom &amp; pan</dt><dd>The scroll wheel zooms about the cursor, or use the magnifier buttons. Zooming out is how you make room: the sheet you are drawing on is unbounded, so a big scheme does not have to fit the box you started with. Pan with the middle mouse button, or hold Space and drag. The framed button resets both. Zooming changes nothing about the structure &ndash; the search and every export see the same drawing either way. With the ring tool armed the wheel rotates the pending ring instead; hold Ctrl to zoom there.</dd></div>
+            <div class="mol-tip"><dt>Show 3 units</dt><dd>Draws three of your repeat unit joined end to end. The quickest way to catch a bracket that cuts the wrong bond, or that holds two units where you meant one.</dd></div>
+            <div class="mol-tip"><dt>Reaction arrow</dt><dd>Drag to draw one, or click for a default horizontal arrow; near-horizontal drags snap flat. Drag either end dot to re-aim or resize it, or the shaft to move it. The three shape buttons give a plain arrow, an equilibrium (RAFT, ATRP and ROMP are all equilibria) or a fishhook for one-electron radical steps &ndash; and set the shape for the next arrow you draw.</dd></div>
+            <div class="mol-tip"><dt>Curly arrows</dt><dd>Two of the five arrow shapes are curved electron pushes &ndash; a full head for a two-electron move, a single barb for one. Drag the middle handle to bend one. They carry no reagent text, because a curly arrow says where electrons go, not what was added.</dd></div>
+            <div class="mol-tip"><dt>Subscripts</dt><dd>Digits after a letter subscript themselves, so typing H2O renders H<sub>2</sub>O and Mn renders as written. Force one anywhere with an underscore. The row of buttons inserts &deg;, &Delta;, &middot;, &rarr;, &hArr;, &alpha;, &beta; and &bull; into whichever field you were last typing in.</dd></div>
+            <div class="mol-tip"><dt>Edit as a drawing</dt><dd>A matched polymer&rsquo;s scheme has an <strong>Edit as a drawing</strong> button that drops the derived monomer, the arrow and the repeat unit onto the canvas, ready for your own reagents and conditions &ndash; the ones the library deliberately does not record. <strong>Copy image</strong> puts either the scheme or your drawing straight on the clipboard.</dd></div>
+            <div class="mol-tip"><dt>Text and +</dt><dd>The text tool drops a label anywhere &ndash; a species name, an "n", a note. The <strong>+</strong> button places a plus in one click, which is what a step-growth scheme needs, since a polyester comes from a diol <em>and</em> a diacid. Both are annotation: they render into every export and are never part of a search.</dd></div>
+            <div class="mol-tip"><dt>Red rings</dt><dd>An atom circled in red has more bonds than the element allows. The bar under the canvas says how many and which elements. It is the same limit the reference library itself is checked against.</dd></div>
+            <div class="mol-tip"><dt>Escape</dt><dd>Release the current chain without adding another atom.</dd></div>
+            <div class="mol-tip"><dt>Select + letter key</dt><dd>Select an atom (or several) with the Select tool, then press a letter to relabel it. N, O, F apply right away; C, S, B briefly wait in case a second letter completes Cl, Si, or Br. Hovering an atom works too when nothing is selected.</dd></div>
+            <div class="mol-tip"><dt>Shift+N</dt><dd>Turn the selected or hovered atom into a condensed nitro group, shown as one NO<sub>2</sub> label with the structure and charges implicit.</dd></div>
+            <div class="mol-tip"><dt>Shift+click</dt><dd>Relabel an atom to the selected element without adding a bond.</dd></div>
+            <div class="mol-tip"><dt>Molecular weight</dt><dd>The bar under the canvas shows the formula, molar mass, exact mass, degree of unsaturation, and elemental analysis of whatever you draw, implicit hydrogens included. Highlight atoms with the Select tool to weigh just that fragment.</dd></div>
+            <div class="mol-tip"><dt>SMILES</dt><dd>Paste a SMILES below the canvas and Load draws it with clean geometry. Copy SMILES / Copy InChI turn your drawing into a string ready for PubChem, SciFinder, or a manuscript.</dd></div>
+            <div class="mol-tip"><dt>BigSMILES</dt><dd>The same box reads BigSMILES. One repeat unit, or a step-growth pair joined &lt; to &gt;, loads onto the canvas; a copolymer of several units, or blocks written one after another, is searched straight away for the library copolymers made of those units. Copy BigSMILES and Copy PSMILES write the drawn repeat unit back out.</dd></div>
+            <div class="mol-tip"><dt>Clean up</dt><dd>The &#10024; button redraws your sketch with ideal bond lengths and angles, keeping atoms, bonds, and charges exactly as you placed them.</dd></div>
+            <div class="mol-tip"><dt>Grid icon</dt><dd>Pick any element from the periodic table.</dd></div>
+          </dl>
+        </div>
+      </div>
     </details>
     <div id="mol-periodic-overlay" class="mol-modal-overlay" hidden>
       <div class="mol-modal-card">

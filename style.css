@@ -2864,16 +2864,18 @@ input.input-invalid {
 }
 
 /* ---------- Structure editor first-visit onboarding hint ---------- */
+/* A first-visit hint should sit behind the canvas, not compete with it: a
+   soft tint and no outline, where it had a full primary border. */
 .mol-onboarding {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
   gap: 12px;
-  border: 1px solid var(--primary);
+  border: 0;
   background: var(--primary-dim);
-  border-radius: var(--radius);
-  padding: 10px 14px;
-  margin-bottom: 12px;
+  border-radius: 12px;
+  padding: 12px 16px;
+  margin-bottom: 14px;
 }
 .mol-onboarding-steps {
   display: flex;
