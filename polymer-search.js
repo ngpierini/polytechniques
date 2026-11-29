@@ -6943,7 +6943,7 @@
       statusEl.textContent = hits.length === 1
         ? lead + names[0] + (allPaired && !hits[0].p.noScheme ? ' — the scheme below shows the pair:' : ':')
         : lead + hits.length + ' polymers in this library' +
-          (isDiene ? ' — same monomer, and the catalyst decides which geometry you get' : '') +
+          (isDiene ? ' — same monomer, and the catalyst decides how it adds: cis-1,4, trans-1,4 or through one double bond' : '') +
           (allPaired ? ', each with a different partner:' : ':');
       // Several hits from one monomer usually means one polymer with declared
       // variants (polystyrene and its foam) or the diene pair, and those share a

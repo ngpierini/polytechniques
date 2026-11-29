@@ -393,6 +393,13 @@ const PRECURSORS = [
   ["2,5-dibromo-3-dodecylthiophene", "CCCCCCCCCCCCc1cc(Br)sc1Br", ["Poly(3-dodecylthiophene)"]],
   ["1,4-dibromobenzene", "Brc1ccc(Br)cc1", ["Poly(p-phenylene)"]],
   ["2,5-dibromothiazole", "Brc1cnc(Br)s1", ["Poly(thiazole)"]],
+  ["1,3-butadiene", "C=CC=C", ["Poly(butadiene) (1,2-vinyl)"]],
+  ["cyclopentene", "C1=CCCC1", ["Polypentenamer"]],
+  ["N-methyl-5-norbornene-2,3-dicarboximide", "CN1C(=O)C2C3CC(C=C3)C2C1=O", ["Poly(norbornene dicarboximide)"]],
+  // Gilch route: the bis(chloromethyl)arene, base-eliminated through a precursor polymer.
+  ["alpha,alpha'-dichloro-p-xylene", "ClCc1ccc(CCl)cc1", ["Poly(p-phenylene vinylene)"]],
+  ["2,5-bis(chloromethyl)-1-methoxy-4-(2-ethylhexyloxy)benzene", "CCCCC(CC)COc1cc(CCl)c(OC)cc1CCl", ["Poly(2-methoxy-5-(2-ethylhexyloxy)-p-phenylene vinylene)"]],
+  ["dibutyltin dihydride", "CCCC[SnH2]CCCC", ["Polystannane"]],
   ["2,7-dibromo-9,9-dioctylfluorene", "CCCCCCCCC1(CCCCCCCC)c2cc(Br)ccc2-c2ccc(Br)cc21", ["Poly(9,9-dioctylfluorene)"]],
   ["2,7-dibromo-9,9-dihexylfluorene", "CCCCCCC1(CCCCCC)c2cc(Br)ccc2-c2ccc(Br)cc21", ["Poly(9,9-dihexylfluorene)"]],
   ["2,7-dibromo-9,9'-spirobifluorene", "Brc1ccc2-c3ccc(Br)cc3C3(c2c1)c1ccccc1-c1ccccc13", ["Poly(spirobifluorene)"]],

@@ -4262,13 +4262,12 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(vinylene fluoride)", aka: ["poly(1,2-difluoroethylene)", "PVneF"],
-    noScheme: "reversing this repeat unit calls for an alkyne, because the backbone carries a double bond in every unit - which does not match the 1,2-difluoroethylene named as its monomer, so no scheme is drawn until that is resolved",
     monomer: "1,2-difluoroethylene", cls: "Addition (vinyl)", cas: null,
     tags: ["fluoropolymer", "specialty"],
     verified: false,
-    atoms: [{ id: "S0", el: "*" }, { id: 2, el: "C" }, { id: 3, el: "F" }, { id: 4, el: "C" }, { id: 5, el: "F" }, { id: "S1", el: "*" }],
-    bonds: [{ a: "S0", b: 2, order: 1 }, { a: 2, b: 3, order: 1 }, { a: 2, b: 4, order: 2 }, { a: 4, b: 5, order: 1 }, { a: 4, b: "S1", order: 1 }],
-    note: "A conjugation-free fluorinated backbone with a double bond in every repeat, which makes it unlike the saturated fluoropolymers: the alkene is a site for addition chemistry and for crosslinking that PTFE and PVDF simply do not offer. It is a research material rather than a commercial one, studied for how backbone unsaturation changes a fluoropolymer's dielectric behaviour."
+    atoms: [{ id: "S0", el: "*" }, { id: 3, el: "C" }, { id: 4, el: "F" }, { id: 5, el: "C" }, { id: 7, el: "F" }, { id: "S1", el: "*" }],
+    bonds: [{ a: "S0", b: 3, order: 1 }, { a: 3, b: 4, order: 1 }, { a: 3, b: 5, order: 1 }, { a: 5, b: "S1", order: 1 }, { a: 5, b: 7, order: 1 }],
+    note: "Every backbone carbon carries one fluorine, -CHF-CHF-, where PVDF puts two fluorines on alternate carbons. It is the addition polymer of 1,2-difluoroethylene and a research material rather than a commercial one."
   },
   {
     name: "Poly(tetrahydropyran)", aka: ["poly(oxane)", "poly(tetrahydropyran)"],
@@ -5746,11 +5745,11 @@ window.POLYMER_DB = [
   {
     name: "Poly(norbornene dicarboximide)", aka: ["PNDI (imide)", "poly(N-methylnorbornene dicarboximide)", "ROMP polyimide"],
     noScheme: "made by ring-opening metathesis, where the catalyst cuts the alkene and re-forms it in the chain - so the bond that opened is still a double bond in the polymer, and there is no saturated linkage to reverse",
-    monomer: "N-methyl norbornene dicarboximide", cls: "Addition (diene)", cas: null,
+    monomer: "N-methyl norbornene dicarboximide", cls: "Ring-opening", cas: null,
     tags: ["specialty"],
     verified: false,
-    atoms: [{ id: "S0", el: "*" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "C" }, { id: "S1", el: "*" }, { id: 8, el: "C" }, { id: 9, el: "C" }, { id: 10, el: "O" }, { id: 11, el: "N" }, { id: 12, el: "C" }, { id: 13, el: "C" }, { id: 14, el: "O" }, { id: 15, el: "C" }],
-    bonds: [{ a: "S0", b: 2, order: 1 }, { a: 2, b: 3, order: 1 }, { a: 3, b: 4, order: 1 }, { a: 4, b: 5, order: 1 }, { a: 5, b: 6, order: 1 }, { a: 2, b: 6, order: 1 }, { a: 6, b: "S1", order: 1 }, { a: 5, b: 8, order: 1 }, { a: 8, b: 9, order: 1 }, { a: 9, b: 10, order: 2 }, { a: 9, b: 11, order: 1 }, { a: 11, b: 12, order: 1 }, { a: 11, b: 13, order: 1 }, { a: 13, b: 14, order: 2 }, { a: 13, b: 15, order: 1 }, { a: 3, b: 15, order: 1 }, { a: 8, b: 15, order: 1 }],
+    atoms: [{ id: "S0", el: "*" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "C" }, { id: 7, el: "C" }, { id: 9, el: "C" }, { id: 10, el: "C" }, { id: 11, el: "O" }, { id: 12, el: "N" }, { id: 13, el: "C" }, { id: 14, el: "C" }, { id: 15, el: "O" }, { id: 16, el: "C" }, { id: "S1", el: "*" }],
+    bonds: [{ a: "S0", b: 3, order: 1 }, { a: 3, b: 4, order: 2 }, { a: 4, b: 5, order: 1 }, { a: 5, b: 6, order: 1 }, { a: 6, b: 7, order: 1 }, { a: 7, b: "S1", order: 1 }, { a: 7, b: 9, order: 1 }, { a: 9, b: 10, order: 1 }, { a: 10, b: 11, order: 2 }, { a: 10, b: 12, order: 1 }, { a: 12, b: 13, order: 1 }, { a: 12, b: 14, order: 1 }, { a: 14, b: 15, order: 2 }, { a: 14, b: 16, order: 1 }, { a: 16, b: 5, order: 1 }, { a: 16, b: 9, order: 1 }],
     note: "The standard ROMP monomer for making bottlebrushes and precise block copolymers: the imide nitrogen carries whatever is to be grafted, and the strained norbornene opens fast and cleanly under a ruthenium catalyst without touching the imide. Almost every grafting-through bottlebrush in the literature is built on this unit or a close relative."
   },
   {
