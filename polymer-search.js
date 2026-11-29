@@ -6023,6 +6023,55 @@
       return { atoms: subAtoms, bonds: subBonds, boundaryCount: 2, atomCount: atoms.length };
     }
 
+    // The drawing as a ring-opening monomer's repeat unit: a lactone or lactam
+    // opened at its acyl-heteroatom ring bond, or a 3- to 5-membered cyclic
+    // ether (epoxide, oxetane, THF) at a ring C-O bond. Cyclic carbonates are
+    // left out on purpose: the five-membered ones are by-products that do not
+    // ring-open back to the polymer, and saying otherwise was a fixed error.
+    function openedRing() {
+      if (!atoms.length || atoms.some(function (a) { return a.el === '*' || a.charge; }) || fragmentCount() !== 1) return null;
+      var byId = {}, adj = {};
+      atoms.forEach(function (a) { byId[a.id] = a; adj[a.id] = []; });
+      bonds.forEach(function (b) { adj[b.a].push(b); adj[b.b].push(b); });
+      var other = function (b, id) { return b.a === id ? b.b : b.a; };
+      var ringSize = function (bond) {   // shortest path between its ends, avoiding it
+        var dist = {}, q = [bond.a]; dist[bond.a] = 0;
+        while (q.length) {
+          var x = q.shift();
+          if (x === bond.b) return dist[x] + 1;
+          adj[x].forEach(function (e) { var y = other(e, x); if (e !== bond && dist[y] == null) { dist[y] = dist[x] + 1; q.push(y); } });
+        }
+        return null;
+      };
+      var carbonylC = function (id) {
+        return byId[id].el === 'C' && adj[id].some(function (e) { return e.order === 2 && byId[other(e, id)].el === 'O'; });
+      };
+      var acyl = [], ether = [];
+      bonds.forEach(function (b) {
+        if (b.order !== 1) return;
+        var n = ringSize(b);
+        if (!n || n > 8) return;
+        var c = carbonylC(b.a) ? b.a : carbonylC(b.b) ? b.b : null, h = c && other(b, c);
+        if (c && (byId[h].el === 'O' || byId[h].el === 'N')) {
+          // O-C(=O)-O in the ring is a carbonate, not a lactone.
+          var carbonate = adj[c].some(function (e) { var y = other(e, c); return y !== h && e.order === 1 && byId[y].el === 'O'; });
+          if (!carbonate) acyl.push(b);
+          return;
+        }
+        var o = byId[b.a].el === 'O' ? b.a : byId[b.b].el === 'O' ? b.b : null;
+        if (o && n <= 5 && byId[other(b, o)].el === 'C' && !carbonylC(other(b, o)) &&
+            adj[o].length === 2 && adj[o].every(function (e) { var y = other(e, o); return byId[y].el === 'C' && !carbonylC(y); })) ether.push(b);
+      });
+      var cut = acyl.length === 1 ? acyl[0] : (!acyl.length && ether.length && ether.length <= 2 ? ether[0] : null);
+      if (!cut) return null;
+      var subAtoms = atoms.map(function (a) { return { id: a.id, el: a.el, charge: a.charge }; })
+        .concat([{ id: 'S0', el: '*' }, { id: 'S1', el: '*' }]);
+      var subBonds = bonds.filter(function (b) { return b !== cut; })
+        .map(function (b) { return { a: b.a, b: b.b, order: b.order, stereo: b.geom || undefined }; })
+        .concat([{ a: 'S0', b: cut.a, order: 1 }, { a: 'S1', b: cut.b, order: 1 }]);
+      return { atoms: subAtoms, bonds: subBonds, boundaryCount: 2, atomCount: atoms.length };
+    }
+
     function runStructureSearch() {
       var statusEl = document.getElementById('mol-status');
       if (!statusEl) return;
@@ -6064,6 +6113,11 @@
         var opened = openedVinyl();
         if (opened) {
           searchSub(opened, 'That is not a listed monomer, so the search used the repeat unit its C=C opens to. ');
+          return;
+        }
+        var ring = openedRing();
+        if (ring) {
+          searchSub(ring, 'That is not a listed monomer, so the search used the repeat unit its ring opens to. ');
           return;
         }
         if (atoms.some(function (a) { return a.el !== '*'; })) {
