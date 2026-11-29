@@ -74,6 +74,8 @@ const CASES = [
   // Phenylacetylene is the hydrogen-capped PPE unit but polymerises to something else.
   ["C#Cc1ccccc1", { has: ["Poly(phenylacetylene)"], not: ["Poly(phenylene ethynylene)"] }],
   ["C#Cc1ccc(cc1)C#C.Ic1ccc(I)cc1", { has: ["Poly(phenylene ethynylene)"] }],
+  ["CCCCCCc1cc(Br)sc1Br", { has: ["Poly(3-hexylthiophene)"] }],
+  ["CCCCCCCCC1(CCCCCCCC)c2cc(Br)ccc2-c2ccc(Br)cc21", { has: ["Poly(9,9-dioctylfluorene)"] }],
   ["CC1COC(=O)O1", null],                // cyclic propylene carbonate: a by-product, not PPC's monomer
   // A monomer beside an initiator or solvent is answered for the monomer.
   ["C=Cc1ccccc1.CC(C)(C#N)N=NC(C)(C)C#N", { has: ["Polystyrene"], says: /^That is styrene\. The other molecule is not a monomer/ }],

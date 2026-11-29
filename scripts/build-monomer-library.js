@@ -380,6 +380,18 @@ const PRECURSORS = [
   ["1,4-diiodobenzene", "Ic1ccc(I)cc1", ["Poly(phenylene ethynylene)"]],
   ["4,7-dibromo-2,1,3-benzothiadiazole", "Brc1ccc(Br)c2nsnc12", ["Poly(benzothiadiazole-alt-thiophene)"]],
   ["2,5-bis(trimethylstannyl)thiophene", "C[Sn](C)(C)c1ccc(s1)[Sn](C)(C)C", ["Poly(benzothiadiazole-alt-thiophene)"]],
+  // Dihalides that polymerise on their own by Grignard metathesis or Ni(0)
+  // (Yamamoto) coupling, beside the hydrogen-capped cores derived above.
+  // Each checked: the repeat unit with Br on both open ends is this molecule.
+  ["2,5-dibromothiophene", "Brc1ccc(Br)s1", ["Polythiophene"]],
+  ["2,5-dibromo-3-butylthiophene", "CCCCc1cc(Br)sc1Br", ["Poly(3-butylthiophene)"]],
+  ["2,5-dibromo-3-hexylthiophene", "CCCCCCc1cc(Br)sc1Br", ["Poly(3-hexylthiophene)"]],
+  ["2,5-dibromo-3-octylthiophene", "CCCCCCCCc1cc(Br)sc1Br", ["Poly(3-octylthiophene)"]],
+  ["2,5-dibromo-3-dodecylthiophene", "CCCCCCCCCCCCc1cc(Br)sc1Br", ["Poly(3-dodecylthiophene)"]],
+  ["1,4-dibromobenzene", "Brc1ccc(Br)cc1", ["Poly(p-phenylene)"]],
+  ["2,7-dibromo-9,9-dioctylfluorene", "CCCCCCCCC1(CCCCCCCC)c2cc(Br)ccc2-c2ccc(Br)cc21", ["Poly(9,9-dioctylfluorene)"]],
+  ["2,7-dibromo-9,9-dihexylfluorene", "CCCCCCC1(CCCCCC)c2cc(Br)ccc2-c2ccc(Br)cc21", ["Poly(9,9-dihexylfluorene)"]],
+  ["2,7-dibromo-9,9'-spirobifluorene", "Brc1ccc2-c3ccc(Br)cc3C3(c2c1)c1ccccc1-c1ccccc13", ["Poly(spirobifluorene)"]],
   // The library draws the N-alkyl group as methyl.
   ["2,7-dibromo-9-methylcarbazole", "Cn1c2cc(Br)ccc2c2ccc(Br)cc21", ["Poly(2,7-carbazole)"]],
   ["1,2-dichloroethane", "ClCCCl", ["Poly(ethylene disulfide)"]],
