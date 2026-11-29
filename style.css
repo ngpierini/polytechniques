@@ -3602,18 +3602,18 @@ tr.sg-current { background: color-mix(in srgb, var(--primary) 12%, transparent);
 #guide .fam-meta { display: flex; flex-wrap: wrap; column-gap: 1.4em; row-gap: 2px; margin-bottom: 8px; }
 /* The A-Z jump strip. A family can run to two hundred entries, so landing
    part-way down the page matters more here than on any other page. */
-.fam-index { margin: 10px 0 0; display: flex; flex-wrap: wrap; gap: 6px; }
-.fam-index a {
-  display: inline-block;
-  min-width: 26px;
-  padding: 3px 7px;
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  text-align: center;
-  font-size: var(--fs-sm);
-  text-decoration: none;
+/* A thumb index in the heading serif, matching the large initial each letter
+   card opens on, rather than a row of boxed buttons. "#guide p." outranks the
+   generic "#guide p a" link rule, which would otherwise underline them blue. */
+.fam-index { margin: 12px 0 0; display: flex; flex-wrap: wrap; gap: 2px 4px; }
+#guide p.fam-index a {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 30px; min-height: 32px; padding: 0 4px; border-radius: 6px;
+  font-family: "Iowan Old Style", "Palatino Linotype", Cambria, Charter, Georgia, serif;
+  font-size: 1.15rem; color: var(--text-dim); text-decoration: none;
 }
-.fam-index a:hover { border-color: var(--primary); }
+#guide p.fam-index a:hover { color: var(--primary); background: var(--primary-dim); }
+@media (pointer: coarse) { #guide p.fam-index a { min-width: 44px; min-height: 44px; } }
 /* Anchored headings must clear the sticky topbar when jumped to. */
 .fam-entry, #guide .card[id^="letter-"] { scroll-margin-top: 80px; }
 /* Landing on an anchor needs to say which row you landed on. The scroll-margin
