@@ -374,6 +374,7 @@ const PRECURSORS = [
   ["dichloromethylsilane", "C[SiH](Cl)Cl", ["Poly(methylhydrosiloxane)"]],
   ["trichlorophenylsilane", "Cl[Si](Cl)(Cl)c1ccccc1", ["Poly(phenylsilsesquioxane)"]],
   ["methyltriethoxysilane", "CCO[Si](C)(OCC)OCC", ["Poly(methylethoxysiloxane)"]],
+  ["benzene", "c1ccccc1", ["Poly(p-phenylene)"]],
   ["1,2-dichloroethane", "ClCCCl", ["Poly(ethylene disulfide)"]],
   ["bis(2-chloroethyl) formal", "ClCCOCOCCCl", ["Polysulfide rubber"]],
   ["L-leucine N-carboxyanhydride", "CC(C)CC1NC(=O)OC1=O", ["Poly(L-leucine)"]],
