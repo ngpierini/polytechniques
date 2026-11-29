@@ -6536,11 +6536,33 @@
       var both = parts[0].hits.filter(function (x) {
         return x.ofPair && parts[1].hits.some(function (y) { return y.p === x.p; });
       }).map(function (x) { return x.p; });
-      if (!both.length) return false;
-      statusEl.textContent = 'Those are ' + monomerLabel(parts[0]) + ' and ' + monomerLabel(parts[1]) + '. Together they give ' +
-        (both.length === 1 ? both[0].name + (both[0].noScheme ? ':' : ' — the scheme below shows the pair:')
+      // Chain-growth pairs: styrene + butadiene is SBR. A copolymer entry names
+      // its homopolymers in `components`, so it counts when each drawn monomer
+      // makes a different one of them and nothing else is needed (ABS is not
+      // made from styrene and butadiene alone).
+      var made = parts.map(function (r) { return r.hits.map(function (x) { return x.p.name; }); });
+      (window.POLYMER_DB || []).forEach(function (p) {
+        var c = p.components;
+        if (!Array.isArray(c) || both.indexOf(p) >= 0) return;
+        if (c.every(function (a) { return made[0].indexOf(a) >= 0 || made[1].indexOf(a) >= 0; }) && c.some(function (a, k) {
+          return made[0].indexOf(a) >= 0 && c.some(function (b, l) { return l !== k && made[1].indexOf(b) >= 0; });
+        })) both.push(p);
+      });
+      var names = 'Those are ' + monomerLabel(parts[0]) + ' and ' + monomerLabel(parts[1]) + '. ';
+      if (!both.length) {
+        // Two real monomers that share no polymer here are still two answers.
+        var each = [];
+        parts.forEach(function (r) { r.hits.forEach(function (x) { if (each.indexOf(x.p) < 0) each.push(x.p); }); });
+        statusEl.textContent = names + 'No polymer in this library is made from both; on their own they give:';
+        renderResults(each, null);
+        renderPublications(null);
+        return true;
+      }
+      var drawn = both.length === 1 && Array.isArray(both[0].atoms) && both[0].atoms.length && !both[0].noScheme;
+      statusEl.textContent = names + 'Together they give ' +
+        (both.length === 1 ? both[0].name + (drawn ? ' — the scheme below shows the pair:' : ':')
                            : both.length + ' polymers in this library:');
-      renderResults(both, both.length === 1 ? schemeCandidate(both) : null);
+      renderResults(both, drawn ? schemeCandidate(both) : null);
       renderPublications(both[0]);
       return true;
     }
