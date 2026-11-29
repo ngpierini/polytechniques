@@ -8,11 +8,13 @@
 // A monomer with name: null is one no polymer named unambiguously.
 // The exception is kind: "precursor" - the real monomer of a polymer whose
 // repeat unit cannot be reversed into it, typed as SMILES in the builder.
+// `paired` lists the polymers this monomer makes only with a partner.
 window.MONOMER_DB = [
   {
     name: "adipic acid", aka: ["divinyl adipate"],
     formula: "C6H10O4", mass: 146.14, role: "diacid", kind: "condensation",
     polymers: ["Nylon 10,6","Nylon 12,6","Nylon 4,6","Nylon 5,6","Nylon 6,6","Nylon 8,6","Nylon 9,6","Poly(1,2-propylene adipate)","Poly(1,3-butylene adipate)","Poly(1,4-cyclohexylenedimethylene adipate)","Poly(3-methylpentylene adipate)","Poly(butylene adipate)","Poly(decamethylene adipate)","Poly(ethylene adipate)","Poly(glycerol adipate)","Poly(hexamethylene adipate)","Poly(m-xylylene adipamide)","Poly(neopentylene adipate)","Poly(pentamethylene adipate)","Poly(propylene adipate)"],
+    paired: ["Nylon 10,6","Nylon 12,6","Nylon 4,6","Nylon 5,6","Nylon 6,6","Nylon 8,6","Nylon 9,6","Poly(1,2-propylene adipate)","Poly(1,3-butylene adipate)","Poly(1,4-cyclohexylenedimethylene adipate)","Poly(3-methylpentylene adipate)","Poly(butylene adipate)","Poly(decamethylene adipate)","Poly(ethylene adipate)","Poly(glycerol adipate)","Poly(hexamethylene adipate)","Poly(m-xylylene adipamide)","Poly(neopentylene adipate)","Poly(pentamethylene adipate)","Poly(propylene adipate)"],
     atoms: [{"id":9,"el":"C"},{"id":10,"el":"O"},{"id":11,"el":"C"},{"id":12,"el":"C"},{"id":13,"el":"C"},{"id":14,"el":"C"},{"id":15,"el":"C"},{"id":16,"el":"O"},{"id":"__cap0","el":"O"},{"id":"__cap1","el":"O"}],
     bonds: [{"a":9,"b":10,"order":2},{"a":9,"b":11,"order":1},{"a":11,"b":12,"order":1},{"a":12,"b":13,"order":1},{"a":13,"b":14,"order":1},{"a":14,"b":15,"order":1},{"a":15,"b":16,"order":2},{"a":9,"b":"__cap0","order":1},{"a":15,"b":"__cap1","order":1}]
   },
@@ -20,6 +22,7 @@ window.MONOMER_DB = [
     name: "terephthalic acid", aka: ["terephthaloyl chloride"],
     formula: "C8H6O4", mass: 166.13, role: "diacid", kind: "condensation",
     polymers: ["Nylon 10T","Nylon 9T","Poly(1,3,4-oxadiazole)","Poly(3-methylpentylene terephthalate)","Poly(benzoxazole)","Poly(butylene terephthalate)","Poly(cyclohexylenedimethylene terephthalate)","Poly(decamethylene terephthalate)","Poly(ether ketone ketone)","Poly(ethylene terephthalate)","Poly(heptamethylene terephthalate)","Poly(hexamethylene terephthalamide)","Poly(hexamethylene terephthalate)","Poly(hydrazide)","Poly(neopentylene terephthalate)","Poly(p-phenylene terephthalamide)","Poly(pentamethylene terephthalate)","Poly(trimethylene terephthalate)"],
+    paired: ["Nylon 10T","Nylon 9T","Poly(1,3,4-oxadiazole)","Poly(3-methylpentylene terephthalate)","Poly(benzoxazole)","Poly(butylene terephthalate)","Poly(cyclohexylenedimethylene terephthalate)","Poly(decamethylene terephthalate)","Poly(ether ketone ketone)","Poly(ethylene terephthalate)","Poly(heptamethylene terephthalate)","Poly(hexamethylene terephthalamide)","Poly(hexamethylene terephthalate)","Poly(hydrazide)","Poly(neopentylene terephthalate)","Poly(p-phenylene terephthalamide)","Poly(pentamethylene terephthalate)","Poly(trimethylene terephthalate)"],
     atoms: [{"id":5,"el":"C"},{"id":6,"el":"O"},{"id":7,"el":"C"},{"id":8,"el":"C"},{"id":9,"el":"C"},{"id":10,"el":"C"},{"id":11,"el":"C"},{"id":12,"el":"C"},{"id":13,"el":"C"},{"id":14,"el":"O"},{"id":"__cap0","el":"O"},{"id":"__cap1","el":"O"}],
     bonds: [{"a":5,"b":6,"order":2},{"a":5,"b":7,"order":1},{"a":7,"b":8,"order":2},{"a":8,"b":9,"order":1},{"a":9,"b":10,"order":2},{"a":10,"b":11,"order":1},{"a":11,"b":12,"order":2},{"a":12,"b":7,"order":1},{"a":10,"b":13,"order":1},{"a":13,"b":14,"order":2},{"a":5,"b":"__cap0","order":1},{"a":13,"b":"__cap1","order":1}]
   },
@@ -27,6 +30,7 @@ window.MONOMER_DB = [
     name: "1,4-butanediol", aka: ["1,4-Butanediol"],
     formula: "C4H10O2", mass: 90.12, role: "diol", kind: "condensation",
     polymers: ["Poly(butylene adipate)","Poly(butylene azelate)","Poly(butylene furanoate)","Poly(butylene glutarate)","Poly(butylene isophthalate)","Poly(butylene naphthalate)","Poly(butylene phthalate)","Poly(butylene sebacate)","Poly(butylene suberate)","Poly(butylene succinate)","Poly(butylene terephthalate)","Poly(hexamethylene butylene urethane)","Poly(isophoronylene butylene urethane)","Poly(methylenedicyclohexylene butylene urethane)","Poly(phenylene butylene urethane)","Poly(tolylene butylene urethane)","Polyurethane (MDI-butanediol)"],
+    paired: ["Poly(butylene adipate)","Poly(butylene azelate)","Poly(butylene furanoate)","Poly(butylene glutarate)","Poly(butylene isophthalate)","Poly(butylene naphthalate)","Poly(butylene phthalate)","Poly(butylene sebacate)","Poly(butylene suberate)","Poly(butylene succinate)","Poly(butylene terephthalate)","Poly(hexamethylene butylene urethane)","Poly(isophoronylene butylene urethane)","Poly(methylenedicyclohexylene butylene urethane)","Poly(phenylene butylene urethane)","Poly(tolylene butylene urethane)","Polyurethane (MDI-butanediol)"],
     atoms: [{"id":1,"el":"O"},{"id":2,"el":"C"},{"id":3,"el":"C"},{"id":4,"el":"C"},{"id":5,"el":"C"},{"id":6,"el":"O"}],
     bonds: [{"a":1,"b":2,"order":1},{"a":2,"b":3,"order":1},{"a":3,"b":4,"order":1},{"a":4,"b":5,"order":1},{"a":5,"b":6,"order":1}]
   },
@@ -34,6 +38,7 @@ window.MONOMER_DB = [
     name: "ethylene glycol", aka: [],
     formula: "C2H6O2", mass: 62.07, role: "diol", kind: "condensation",
     polymers: ["Poly(ethylene adipate)","Poly(ethylene azelate)","Poly(ethylene brassylate)","Poly(ethylene dodecanedioate)","Poly(ethylene furanoate)","Poly(ethylene glutarate)","Poly(ethylene isophthalate)","Poly(ethylene naphthalate)","Poly(ethylene oxalate)","Poly(ethylene phthalate)","Poly(ethylene sebacate)","Poly(ethylene suberate)","Poly(ethylene succinate)","Poly(ethylene terephthalate)","Poly(hexamethylene ethylene urethane)","Poly(methylenediphenylene ethylene urethane)","Poly(tolylene ethylene urethane)"],
+    paired: ["Poly(ethylene adipate)","Poly(ethylene azelate)","Poly(ethylene brassylate)","Poly(ethylene dodecanedioate)","Poly(ethylene furanoate)","Poly(ethylene glutarate)","Poly(ethylene isophthalate)","Poly(ethylene naphthalate)","Poly(ethylene oxalate)","Poly(ethylene phthalate)","Poly(ethylene sebacate)","Poly(ethylene suberate)","Poly(ethylene succinate)","Poly(ethylene terephthalate)","Poly(hexamethylene ethylene urethane)","Poly(methylenediphenylene ethylene urethane)","Poly(tolylene ethylene urethane)"],
     atoms: [{"id":1,"el":"O"},{"id":2,"el":"C"},{"id":3,"el":"C"},{"id":4,"el":"O"}],
     bonds: [{"a":1,"b":2,"order":1},{"a":2,"b":3,"order":1},{"a":3,"b":4,"order":1}]
   },
@@ -41,6 +46,7 @@ window.MONOMER_DB = [
     name: "sebacic acid", aka: [],
     formula: "C10H18O4", mass: 202.25, role: "diacid", kind: "condensation",
     polymers: ["Nylon 10,10","Nylon 11,10","Nylon 4,10","Nylon 5,10","Nylon 6,10","Poly(1,2-propylene sebacate)","Poly(1,3-butylene sebacate)","Poly(butylene sebacate)","Poly(decamethylene sebacate)","Poly(ethylene sebacate)","Poly(hexamethylene sebacate)","Poly(neopentylene sebacate)","Poly(pentamethylene sebacate)","Poly(propylene sebacate)","Poly(sebacic anhydride)","Salicylate polyanhydride"],
+    paired: ["Nylon 10,10","Nylon 11,10","Nylon 4,10","Nylon 5,10","Nylon 6,10","Poly(1,2-propylene sebacate)","Poly(1,3-butylene sebacate)","Poly(butylene sebacate)","Poly(decamethylene sebacate)","Poly(ethylene sebacate)","Poly(hexamethylene sebacate)","Poly(neopentylene sebacate)","Poly(pentamethylene sebacate)","Poly(propylene sebacate)","Salicylate polyanhydride"],
     atoms: [{"id":9,"el":"C"},{"id":10,"el":"O"},{"id":11,"el":"C"},{"id":12,"el":"C"},{"id":13,"el":"C"},{"id":14,"el":"C"},{"id":15,"el":"C"},{"id":16,"el":"C"},{"id":17,"el":"C"},{"id":18,"el":"C"},{"id":19,"el":"C"},{"id":20,"el":"O"},{"id":"__cap0","el":"O"},{"id":"__cap1","el":"O"}],
     bonds: [{"a":9,"b":10,"order":2},{"a":9,"b":11,"order":1},{"a":11,"b":12,"order":1},{"a":12,"b":13,"order":1},{"a":13,"b":14,"order":1},{"a":14,"b":15,"order":1},{"a":15,"b":16,"order":1},{"a":16,"b":17,"order":1},{"a":17,"b":18,"order":1},{"a":18,"b":19,"order":1},{"a":19,"b":20,"order":2},{"a":9,"b":"__cap0","order":1},{"a":19,"b":"__cap1","order":1}]
   },
@@ -48,6 +54,7 @@ window.MONOMER_DB = [
     name: "1,6-hexanediol", aka: [],
     formula: "C6H14O2", mass: 118.18, role: "diol", kind: "condensation",
     polymers: ["Poly(hexamethylene 2,6-naphthalate)","Poly(hexamethylene adipate)","Poly(hexamethylene azelate)","Poly(hexamethylene dodecanedioate)","Poly(hexamethylene furanoate)","Poly(hexamethylene glutarate)","Poly(hexamethylene hexamethylene urethane)","Poly(hexamethylene isophthalate)","Poly(hexamethylene phthalate)","Poly(hexamethylene sebacate)","Poly(hexamethylene suberate)","Poly(hexamethylene succinate)","Poly(hexamethylene terephthalate)","Poly(methylenediphenylene hexamethylene urethane)"],
+    paired: ["Poly(hexamethylene 2,6-naphthalate)","Poly(hexamethylene adipate)","Poly(hexamethylene azelate)","Poly(hexamethylene dodecanedioate)","Poly(hexamethylene furanoate)","Poly(hexamethylene glutarate)","Poly(hexamethylene hexamethylene urethane)","Poly(hexamethylene isophthalate)","Poly(hexamethylene phthalate)","Poly(hexamethylene sebacate)","Poly(hexamethylene suberate)","Poly(hexamethylene succinate)","Poly(hexamethylene terephthalate)","Poly(methylenediphenylene hexamethylene urethane)"],
     atoms: [{"id":2,"el":"O"},{"id":3,"el":"C"},{"id":4,"el":"C"},{"id":5,"el":"C"},{"id":6,"el":"C"},{"id":7,"el":"C"},{"id":8,"el":"C"},{"id":9,"el":"O"}],
     bonds: [{"a":2,"b":3,"order":1},{"a":3,"b":4,"order":1},{"a":4,"b":5,"order":1},{"a":5,"b":6,"order":1},{"a":6,"b":7,"order":1},{"a":7,"b":8,"order":1},{"a":8,"b":9,"order":1}]
   },
@@ -55,6 +62,7 @@ window.MONOMER_DB = [
     name: "hexamethylenediamine", aka: [],
     formula: "C6H16N2", mass: 116.21, role: "diamine", kind: "condensation",
     polymers: ["Nylon 6,10","Nylon 6,12","Nylon 6,14","Nylon 6,16","Nylon 6,18","Nylon 6,36","Nylon 6,6","Nylon 6,9","Nylon 6I","Poly(hexamethylene terephthalamide)","Poly(naphthalene diimide)","Poly(oxamide)"],
+    paired: ["Nylon 6,10","Nylon 6,12","Nylon 6,14","Nylon 6,16","Nylon 6,18","Nylon 6,36","Nylon 6,6","Nylon 6,9","Nylon 6I","Poly(hexamethylene terephthalamide)","Poly(naphthalene diimide)","Poly(oxamide)"],
     atoms: [{"id":1,"el":"N"},{"id":2,"el":"C"},{"id":3,"el":"C"},{"id":4,"el":"C"},{"id":5,"el":"C"},{"id":6,"el":"C"},{"id":7,"el":"C"},{"id":8,"el":"N"}],
     bonds: [{"a":1,"b":2,"order":1},{"a":2,"b":3,"order":1},{"a":3,"b":4,"order":1},{"a":4,"b":5,"order":1},{"a":5,"b":6,"order":1},{"a":6,"b":7,"order":1},{"a":7,"b":8,"order":1}]
   },
@@ -62,6 +70,7 @@ window.MONOMER_DB = [
     name: "isophthalic acid", aka: ["isophthaloyl chloride"],
     formula: "C8H6O4", mass: 166.13, role: "diacid", kind: "condensation",
     polymers: ["Nylon 6I","Poly(1,2-propylene isophthalate)","Poly(3-methylpentylene isophthalate)","Poly(butylene isophthalate)","Poly(ethylene isophthalate)","Poly(hexamethylene isophthalate)","Poly(m-phenylene isophthalamide)","Poly(neopentylene isophthalate)","Polybenzimidazole"],
+    paired: ["Nylon 6I","Poly(1,2-propylene isophthalate)","Poly(3-methylpentylene isophthalate)","Poly(butylene isophthalate)","Poly(ethylene isophthalate)","Poly(hexamethylene isophthalate)","Poly(m-phenylene isophthalamide)","Poly(neopentylene isophthalate)","Polybenzimidazole"],
     atoms: [{"id":9,"el":"C"},{"id":10,"el":"O"},{"id":11,"el":"C"},{"id":12,"el":"C"},{"id":13,"el":"C"},{"id":14,"el":"C"},{"id":15,"el":"C"},{"id":16,"el":"C"},{"id":17,"el":"C"},{"id":18,"el":"O"},{"id":"__cap0","el":"O"},{"id":"__cap1","el":"O"}],
     bonds: [{"a":9,"b":10,"order":2},{"a":9,"b":11,"order":1},{"a":11,"b":12,"order":2},{"a":12,"b":13,"order":1},{"a":13,"b":14,"order":2},{"a":14,"b":15,"order":1},{"a":15,"b":16,"order":2},{"a":16,"b":11,"order":1},{"a":13,"b":17,"order":1},{"a":17,"b":18,"order":2},{"a":9,"b":"__cap0","order":1},{"a":17,"b":"__cap1","order":1}]
   },
@@ -69,6 +78,7 @@ window.MONOMER_DB = [
     name: "ethylene", aka: ["polyethylene"],
     formula: "C2H4", mass: 28.05, role: "alkene", kind: "vinyl",
     polymers: ["Aliphatic polyketone","Crosslinked polyethylene","High-density polyethylene","Low-density polyethylene","Poly(ethylene-alt-chlorotrifluoroethylene)","Poly(ethylene-alt-tetrafluoroethylene)","Polyethylene","Ultra-high-molecular-weight polyethylene"],
+    paired: ["Aliphatic polyketone","Poly(ethylene-alt-chlorotrifluoroethylene)","Poly(ethylene-alt-tetrafluoroethylene)"],
     atoms: [{"id":1,"el":"C"},{"id":2,"el":"C"}],
     bonds: [{"a":1,"b":2,"order":2}]
   },
@@ -76,6 +86,7 @@ window.MONOMER_DB = [
     name: "neopentyl glycol", aka: [],
     formula: "C5H12O2", mass: 104.15, role: "diol", kind: "condensation",
     polymers: ["Poly(neopentylene 3,3'-thiodipropionate)","Poly(neopentylene adipate)","Poly(neopentylene azelate)","Poly(neopentylene dodecanedioate)","Poly(neopentylene isophthalate)","Poly(neopentylene sebacate)","Poly(neopentylene succinate)","Poly(neopentylene terephthalate)"],
+    paired: ["Poly(neopentylene 3,3'-thiodipropionate)","Poly(neopentylene adipate)","Poly(neopentylene azelate)","Poly(neopentylene dodecanedioate)","Poly(neopentylene isophthalate)","Poly(neopentylene sebacate)","Poly(neopentylene succinate)","Poly(neopentylene terephthalate)"],
     atoms: [{"id":1,"el":"O"},{"id":2,"el":"C"},{"id":3,"el":"C"},{"id":4,"el":"C"},{"id":5,"el":"C"},{"id":6,"el":"C"},{"id":7,"el":"O"}],
     bonds: [{"a":2,"b":3,"order":1},{"a":3,"b":4,"order":1},{"a":3,"b":5,"order":1},{"a":3,"b":6,"order":1},{"a":1,"b":2,"order":1},{"a":4,"b":7,"order":1}]
   },
@@ -83,6 +94,7 @@ window.MONOMER_DB = [
     name: "succinic acid", aka: [],
     formula: "C4H6O4", mass: 118.09, role: "diacid", kind: "condensation",
     polymers: ["Poly(1,4-cyclohexylenedimethylene succinate)","Poly(butylene succinate)","Poly(ethylene succinate)","Poly(hexamethylene succinate)","Poly(neopentylene succinate)","Poly(octamethylene succinate)","Poly(pentamethylene succinate)","Poly(propylene succinate)"],
+    paired: ["Poly(1,4-cyclohexylenedimethylene succinate)","Poly(butylene succinate)","Poly(ethylene succinate)","Poly(hexamethylene succinate)","Poly(neopentylene succinate)","Poly(octamethylene succinate)","Poly(pentamethylene succinate)","Poly(propylene succinate)"],
     atoms: [{"id":7,"el":"C"},{"id":8,"el":"O"},{"id":9,"el":"C"},{"id":10,"el":"C"},{"id":11,"el":"C"},{"id":12,"el":"O"},{"id":"__cap0","el":"O"},{"id":"__cap1","el":"O"}],
     bonds: [{"a":7,"b":8,"order":2},{"a":7,"b":9,"order":1},{"a":9,"b":10,"order":1},{"a":10,"b":11,"order":1},{"a":11,"b":12,"order":2},{"a":7,"b":"__cap0","order":1},{"a":11,"b":"__cap1","order":1}]
   },
@@ -90,6 +102,7 @@ window.MONOMER_DB = [
     name: "dodecanedioic acid", aka: [],
     formula: "C12H22O4", mass: 230.3, role: "diacid", kind: "condensation",
     polymers: ["Nylon 10,12","Nylon 12,12","Nylon 4,12","Nylon 6,12","Poly(ethylene dodecanedioate)","Poly(hexamethylene dodecanedioate)","Poly(neopentylene dodecanedioate)"],
+    paired: ["Nylon 10,12","Nylon 12,12","Nylon 4,12","Nylon 6,12","Poly(ethylene dodecanedioate)","Poly(hexamethylene dodecanedioate)","Poly(neopentylene dodecanedioate)"],
     atoms: [{"id":10,"el":"C"},{"id":11,"el":"O"},{"id":12,"el":"C"},{"id":13,"el":"C"},{"id":14,"el":"C"},{"id":15,"el":"C"},{"id":16,"el":"C"},{"id":17,"el":"C"},{"id":18,"el":"C"},{"id":19,"el":"C"},{"id":20,"el":"C"},{"id":21,"el":"C"},{"id":22,"el":"C"},{"id":23,"el":"O"},{"id":"__cap0","el":"O"},{"id":"__cap1","el":"O"}],
     bonds: [{"a":10,"b":11,"order":2},{"a":10,"b":12,"order":1},{"a":12,"b":13,"order":1},{"a":13,"b":14,"order":1},{"a":14,"b":15,"order":1},{"a":15,"b":16,"order":1},{"a":16,"b":17,"order":1},{"a":17,"b":18,"order":1},{"a":18,"b":19,"order":1},{"a":19,"b":20,"order":1},{"a":20,"b":21,"order":1},{"a":21,"b":22,"order":1},{"a":22,"b":23,"order":2},{"a":10,"b":"__cap0","order":1},{"a":22,"b":"__cap1","order":1}]
   },
@@ -97,6 +110,7 @@ window.MONOMER_DB = [
     name: "1,3-propanediol", aka: ["1,3-Propanediol"],
     formula: "C3H8O2", mass: 76.1, role: "diol", kind: "condensation",
     polymers: ["Poly(propylene adipate)","Poly(propylene furanoate)","Poly(propylene sebacate)","Poly(propylene succinate)","Poly(trimethylene glutarate)","Poly(trimethylene terephthalate)"],
+    paired: ["Poly(propylene adipate)","Poly(propylene furanoate)","Poly(propylene sebacate)","Poly(propylene succinate)","Poly(trimethylene glutarate)","Poly(trimethylene terephthalate)"],
     atoms: [{"id":1,"el":"O"},{"id":2,"el":"C"},{"id":3,"el":"C"},{"id":4,"el":"C"},{"id":5,"el":"O"}],
     bonds: [{"a":1,"b":2,"order":1},{"a":2,"b":3,"order":1},{"a":3,"b":4,"order":1},{"a":4,"b":5,"order":1}]
   },
@@ -104,6 +118,7 @@ window.MONOMER_DB = [
     name: "azelaic acid", aka: [],
     formula: "C9H16O4", mass: 188.22, role: "diacid", kind: "condensation",
     polymers: ["Nylon 6,9","Poly(1,2-propylene azelate)","Poly(butylene azelate)","Poly(ethylene azelate)","Poly(hexamethylene azelate)","Poly(neopentylene azelate)"],
+    paired: ["Nylon 6,9","Poly(1,2-propylene azelate)","Poly(butylene azelate)","Poly(ethylene azelate)","Poly(hexamethylene azelate)","Poly(neopentylene azelate)"],
     atoms: [{"id":10,"el":"C"},{"id":11,"el":"O"},{"id":12,"el":"C"},{"id":13,"el":"C"},{"id":14,"el":"C"},{"id":15,"el":"C"},{"id":16,"el":"C"},{"id":17,"el":"C"},{"id":18,"el":"C"},{"id":19,"el":"C"},{"id":20,"el":"O"},{"id":"__cap0","el":"O"},{"id":"__cap1","el":"O"}],
     bonds: [{"a":10,"b":11,"order":2},{"a":10,"b":12,"order":1},{"a":12,"b":13,"order":1},{"a":13,"b":14,"order":1},{"a":14,"b":15,"order":1},{"a":15,"b":16,"order":1},{"a":16,"b":17,"order":1},{"a":17,"b":18,"order":1},{"a":18,"b":19,"order":1},{"a":19,"b":20,"order":2},{"a":10,"b":"__cap0","order":1},{"a":19,"b":"__cap1","order":1}]
   },
@@ -111,6 +126,7 @@ window.MONOMER_DB = [
     name: "ethylene oxide", aka: [],
     formula: "C2H4O", mass: 44.05, role: "epoxide", kind: "ring",
     polymers: ["4-arm PEG-OH, 10 kDa","8-arm PEG-OH, 20 kDa (hexaglycerol core)","8-arm PEG-OH, 20 kDa (tripentaerythritol core)","Poly(ethylene carbonate)","Poly(ethylene glycol) dimethyl ether","Poly(ethylene oxide)"],
+    paired: ["Poly(ethylene carbonate)"],
     atoms: [{"id":1,"el":"C"},{"id":2,"el":"C"},{"id":3,"el":"O"}],
     bonds: [{"a":1,"b":2,"order":1},{"a":2,"b":3,"order":1},{"a":1,"b":3,"order":1}]
   },
@@ -118,6 +134,7 @@ window.MONOMER_DB = [
     name: "1,10-diaminodecane", aka: [],
     formula: "C10H24N2", mass: 172.32, role: "diamine", kind: "condensation",
     polymers: ["Nylon 10,10","Nylon 10,12","Nylon 10,14","Nylon 10,6","Nylon 10T"],
+    paired: ["Nylon 10,10","Nylon 10,12","Nylon 10,14","Nylon 10,6","Nylon 10T"],
     atoms: [{"id":2,"el":"N"},{"id":3,"el":"C"},{"id":4,"el":"C"},{"id":5,"el":"C"},{"id":6,"el":"C"},{"id":7,"el":"C"},{"id":8,"el":"C"},{"id":9,"el":"C"},{"id":10,"el":"C"},{"id":11,"el":"C"},{"id":12,"el":"C"},{"id":13,"el":"N"}],
     bonds: [{"a":2,"b":3,"order":1},{"a":3,"b":4,"order":1},{"a":4,"b":5,"order":1},{"a":5,"b":6,"order":1},{"a":6,"b":7,"order":1},{"a":7,"b":8,"order":1},{"a":8,"b":9,"order":1},{"a":9,"b":10,"order":1},{"a":10,"b":11,"order":1},{"a":11,"b":12,"order":1},{"a":12,"b":13,"order":1}]
   },
@@ -125,6 +142,7 @@ window.MONOMER_DB = [
     name: "1,2-propanediol", aka: ["propylene glycol"],
     formula: "C3H8O2", mass: 76.1, role: "diol", kind: "condensation",
     polymers: ["Poly(1,2-propylene adipate)","Poly(1,2-propylene azelate)","Poly(1,2-propylene isophthalate)","Poly(1,2-propylene sebacate)","Poly(propylene fumarate)"],
+    paired: ["Poly(1,2-propylene adipate)","Poly(1,2-propylene azelate)","Poly(1,2-propylene isophthalate)","Poly(1,2-propylene sebacate)","Poly(propylene fumarate)"],
     atoms: [{"id":2,"el":"O"},{"id":3,"el":"C"},{"id":4,"el":"C"},{"id":5,"el":"C"},{"id":6,"el":"O"}],
     bonds: [{"a":2,"b":3,"order":1},{"a":3,"b":4,"order":1},{"a":3,"b":5,"order":1},{"a":5,"b":6,"order":1}]
   },
@@ -132,6 +150,7 @@ window.MONOMER_DB = [
     name: "1,5-pentanediol", aka: [],
     formula: "C5H12O2", mass: 104.15, role: "diol", kind: "condensation",
     polymers: ["Poly(pentamethylene adipate)","Poly(pentamethylene pimelate)","Poly(pentamethylene sebacate)","Poly(pentamethylene succinate)","Poly(pentamethylene terephthalate)"],
+    paired: ["Poly(pentamethylene adipate)","Poly(pentamethylene pimelate)","Poly(pentamethylene sebacate)","Poly(pentamethylene succinate)","Poly(pentamethylene terephthalate)"],
     atoms: [{"id":1,"el":"O"},{"id":2,"el":"C"},{"id":3,"el":"C"},{"id":4,"el":"C"},{"id":5,"el":"C"},{"id":6,"el":"C"},{"id":7,"el":"O"}],
     bonds: [{"a":2,"b":3,"order":1},{"a":3,"b":4,"order":1},{"a":4,"b":5,"order":1},{"a":5,"b":6,"order":1},{"a":1,"b":2,"order":1},{"a":6,"b":7,"order":1}]
   },
@@ -139,6 +158,7 @@ window.MONOMER_DB = [
     name: "lactide", aka: ["L-lactide","D,L-lactide (racemic)"],
     formula: "C6H8O4", mass: 144.13, role: "other", kind: "ring",
     polymers: ["Poly(D,L-lactide)","Poly(L-lactide)","Poly(lactide)","Poly(lactide) stereocomplex","Poly(sarcosine-b-lactide)"],
+    paired: ["Poly(sarcosine-b-lactide)"],
     atoms: [{"id":1,"el":"C"},{"id":2,"el":"C"},{"id":3,"el":"C"},{"id":4,"el":"O"},{"id":5,"el":"O"},{"id":6,"el":"C"},{"id":7,"el":"C"},{"id":8,"el":"O"},{"id":9,"el":"O"},{"id":10,"el":"C"}],
     bonds: [{"a":1,"b":2,"order":1},{"a":2,"b":3,"order":1},{"a":3,"b":4,"order":2},{"a":5,"b":6,"order":1},{"a":6,"b":7,"order":1},{"a":7,"b":8,"order":2},{"a":7,"b":9,"order":1},{"a":2,"b":9,"order":1},{"a":6,"b":10,"order":1},{"a":3,"b":5,"order":1}]
   },
@@ -146,6 +166,7 @@ window.MONOMER_DB = [
     name: "propylene", aka: [],
     formula: "C3H6", mass: 42.08, role: "alkene", kind: "vinyl",
     polymers: ["Atactic polypropylene","Isotactic polypropylene","Poly(tetrafluoroethylene-alt-propylene)","Polypropylene","Syndiotactic polypropylene"],
+    paired: ["Poly(tetrafluoroethylene-alt-propylene)"],
     atoms: [{"id":1,"el":"C"},{"id":2,"el":"C"},{"id":3,"el":"C"}],
     bonds: [{"a":1,"b":2,"order":2},{"a":2,"b":3,"order":1}]
   },
@@ -153,6 +174,7 @@ window.MONOMER_DB = [
     name: "1,4-diaminobutane", aka: [],
     formula: "C4H12N2", mass: 88.15, role: "diamine", kind: "condensation",
     polymers: ["Nylon 4,10","Nylon 4,12","Nylon 4,6","Nylon 4,8"],
+    paired: ["Nylon 4,10","Nylon 4,12","Nylon 4,6","Nylon 4,8"],
     atoms: [{"id":2,"el":"N"},{"id":3,"el":"C"},{"id":4,"el":"C"},{"id":5,"el":"C"},{"id":6,"el":"C"},{"id":7,"el":"N"}],
     bonds: [{"a":2,"b":3,"order":1},{"a":3,"b":4,"order":1},{"a":4,"b":5,"order":1},{"a":5,"b":6,"order":1},{"a":6,"b":7,"order":1}]
   },
@@ -160,6 +182,7 @@ window.MONOMER_DB = [
     name: "2,5-furandicarboxylic acid", aka: [],
     formula: "C6H4O5", mass: 156.09, role: "diacid", kind: "condensation",
     polymers: ["Poly(butylene furanoate)","Poly(ethylene furanoate)","Poly(hexamethylene furanoate)","Poly(propylene furanoate)"],
+    paired: ["Poly(butylene furanoate)","Poly(ethylene furanoate)","Poly(hexamethylene furanoate)","Poly(propylene furanoate)"],
     atoms: [{"id":6,"el":"C"},{"id":7,"el":"O"},{"id":8,"el":"C"},{"id":9,"el":"C"},{"id":10,"el":"C"},{"id":11,"el":"C"},{"id":12,"el":"O"},{"id":13,"el":"C"},{"id":14,"el":"O"},{"id":"__cap0","el":"O"},{"id":"__cap1","el":"O"}],
     bonds: [{"a":6,"b":7,"order":2},{"a":6,"b":8,"order":1},{"a":8,"b":9,"order":2},{"a":9,"b":10,"order":1},{"a":10,"b":11,"order":2},{"a":11,"b":12,"order":1},{"a":8,"b":12,"order":1},{"a":11,"b":13,"order":1},{"a":13,"b":14,"order":2},{"a":6,"b":"__cap0","order":1},{"a":13,"b":"__cap1","order":1}]
   },
@@ -167,6 +190,7 @@ window.MONOMER_DB = [
     name: "4,4'-dichlorodiphenyl sulfone", aka: [],
     formula: "C12H8Cl2O2S", mass: 287.15, role: "alkene", kind: "precursor",
     polymers: ["Poly(ether sulfone)","Poly(phenylene sulfide sulfone)","Polyphenylsulfone","Polysulfone"],
+    paired: ["Poly(ether sulfone)","Poly(phenylene sulfide sulfone)","Polyphenylsulfone","Polysulfone"],
     atoms: [{"id":1,"el":"O"},{"id":2,"el":"S"},{"id":3,"el":"O"},{"id":4,"el":"C"},{"id":5,"el":"C"},{"id":6,"el":"C"},{"id":7,"el":"C"},{"id":8,"el":"Cl"},{"id":9,"el":"C"},{"id":10,"el":"C"},{"id":11,"el":"C"},{"id":12,"el":"C"},{"id":13,"el":"C"},{"id":14,"el":"C"},{"id":15,"el":"Cl"},{"id":16,"el":"C"},{"id":17,"el":"C"}],
     bonds: [{"a":1,"b":2,"order":2},{"a":2,"b":3,"order":2},{"a":2,"b":4,"order":1},{"a":4,"b":5,"order":2},{"a":5,"b":6,"order":1},{"a":6,"b":7,"order":2},{"a":7,"b":8,"order":1},{"a":7,"b":9,"order":1},{"a":9,"b":10,"order":2},{"a":2,"b":11,"order":1},{"a":11,"b":12,"order":2},{"a":12,"b":13,"order":1},{"a":13,"b":14,"order":2},{"a":14,"b":15,"order":1},{"a":14,"b":16,"order":1},{"a":16,"b":17,"order":2},{"a":10,"b":4,"order":1},{"a":17,"b":11,"order":1}]
   },
@@ -174,6 +198,7 @@ window.MONOMER_DB = [
     name: "glutaric acid", aka: [],
     formula: "C5H8O4", mass: 132.11, role: "diacid", kind: "condensation",
     polymers: ["Poly(butylene glutarate)","Poly(ethylene glutarate)","Poly(hexamethylene glutarate)","Poly(trimethylene glutarate)"],
+    paired: ["Poly(butylene glutarate)","Poly(ethylene glutarate)","Poly(hexamethylene glutarate)","Poly(trimethylene glutarate)"],
     atoms: [{"id":5,"el":"C"},{"id":6,"el":"O"},{"id":7,"el":"C"},{"id":8,"el":"C"},{"id":9,"el":"C"},{"id":10,"el":"C"},{"id":11,"el":"O"},{"id":"__cap0","el":"O"},{"id":"__cap1","el":"O"}],
     bonds: [{"a":5,"b":6,"order":2},{"a":5,"b":7,"order":1},{"a":7,"b":8,"order":1},{"a":8,"b":9,"order":1},{"a":9,"b":10,"order":1},{"a":10,"b":11,"order":2},{"a":5,"b":"__cap0","order":1},{"a":10,"b":"__cap1","order":1}]
   },
@@ -181,6 +206,7 @@ window.MONOMER_DB = [
     name: "hexamethylene diisocyanate", aka: [],
     formula: "C8H12N2O2", mass: 168.2, role: "diisocyanate", kind: "condensation",
     polymers: ["Poly(hexamethylene butylene urethane)","Poly(hexamethylene ethylene urethane)","Poly(hexamethylene hexamethylene urethane)","Poly(thiourethane)"],
+    paired: ["Poly(hexamethylene butylene urethane)","Poly(hexamethylene ethylene urethane)","Poly(hexamethylene hexamethylene urethane)","Poly(thiourethane)"],
     atoms: [{"id":7,"el":"C"},{"id":8,"el":"O"},{"id":9,"el":"N"},{"id":10,"el":"C"},{"id":11,"el":"C"},{"id":12,"el":"C"},{"id":13,"el":"C"},{"id":14,"el":"C"},{"id":15,"el":"C"},{"id":16,"el":"N"},{"id":17,"el":"C"},{"id":18,"el":"O"}],
     bonds: [{"a":7,"b":8,"order":2},{"a":7,"b":9,"order":2},{"a":9,"b":10,"order":1},{"a":10,"b":11,"order":1},{"a":11,"b":12,"order":1},{"a":12,"b":13,"order":1},{"a":13,"b":14,"order":1},{"a":14,"b":15,"order":1},{"a":15,"b":16,"order":1},{"a":16,"b":17,"order":2},{"a":17,"b":18,"order":2}]
   },
@@ -188,6 +214,7 @@ window.MONOMER_DB = [
     name: "propylene oxide", aka: ["propylene oxide on glycerine"],
     formula: "C3H6O", mass: 58.08, role: "epoxide", kind: "ring",
     polymers: ["Glycerine-initiated polyether triol 3000","Poly(propylene carbonate)","Poly(propylene glycol) 2000 diol","Poly(propylene oxide)"],
+    paired: ["Poly(propylene carbonate)"],
     atoms: [{"id":1,"el":"C"},{"id":2,"el":"C"},{"id":3,"el":"C"},{"id":4,"el":"O"}],
     bonds: [{"a":1,"b":2,"order":1},{"a":2,"b":3,"order":1},{"a":2,"b":4,"order":1},{"a":1,"b":4,"order":1}]
   },
@@ -202,6 +229,7 @@ window.MONOMER_DB = [
     name: "suberic acid", aka: [],
     formula: "C8H14O4", mass: 174.2, role: "diacid", kind: "condensation",
     polymers: ["Nylon 4,8","Poly(butylene suberate)","Poly(ethylene suberate)","Poly(hexamethylene suberate)"],
+    paired: ["Nylon 4,8","Poly(butylene suberate)","Poly(ethylene suberate)","Poly(hexamethylene suberate)"],
     atoms: [{"id":7,"el":"C"},{"id":8,"el":"O"},{"id":9,"el":"C"},{"id":10,"el":"C"},{"id":11,"el":"C"},{"id":12,"el":"C"},{"id":13,"el":"C"},{"id":14,"el":"C"},{"id":15,"el":"C"},{"id":16,"el":"O"},{"id":"__cap0","el":"O"},{"id":"__cap1","el":"O"}],
     bonds: [{"a":7,"b":8,"order":2},{"a":7,"b":9,"order":1},{"a":9,"b":10,"order":1},{"a":10,"b":11,"order":1},{"a":11,"b":12,"order":1},{"a":12,"b":13,"order":1},{"a":13,"b":14,"order":1},{"a":14,"b":15,"order":1},{"a":15,"b":16,"order":2},{"a":7,"b":"__cap0","order":1},{"a":15,"b":"__cap1","order":1}]
   },
@@ -209,6 +237,7 @@ window.MONOMER_DB = [
     name: "tetrafluoroethylene", aka: [],
     formula: "C2F4", mass: 100.01, role: "alkene", kind: "vinyl",
     polymers: ["Perfluoroalkoxy alkane","Poly(ethylene-alt-tetrafluoroethylene)","Poly(tetrafluoroethylene-alt-propylene)","Polytetrafluoroethylene"],
+    paired: ["Perfluoroalkoxy alkane","Poly(ethylene-alt-tetrafluoroethylene)","Poly(tetrafluoroethylene-alt-propylene)"],
     atoms: [{"id":1,"el":"C"},{"id":2,"el":"C"},{"id":3,"el":"F"},{"id":4,"el":"F"},{"id":5,"el":"F"},{"id":6,"el":"F"}],
     bonds: [{"a":1,"b":2,"order":2},{"a":1,"b":3,"order":1},{"a":1,"b":4,"order":1},{"a":2,"b":5,"order":1},{"a":2,"b":6,"order":1}]
   },
@@ -216,6 +245,7 @@ window.MONOMER_DB = [
     name: "1,10-decanediol", aka: [],
     formula: "C10H22O2", mass: 174.28, role: "diol", kind: "condensation",
     polymers: ["Poly(decamethylene adipate)","Poly(decamethylene sebacate)","Poly(decamethylene terephthalate)"],
+    paired: ["Poly(decamethylene adipate)","Poly(decamethylene sebacate)","Poly(decamethylene terephthalate)"],
     atoms: [{"id":2,"el":"O"},{"id":3,"el":"C"},{"id":4,"el":"C"},{"id":5,"el":"C"},{"id":6,"el":"C"},{"id":7,"el":"C"},{"id":8,"el":"C"},{"id":9,"el":"C"},{"id":10,"el":"C"},{"id":11,"el":"C"},{"id":12,"el":"C"},{"id":13,"el":"O"}],
     bonds: [{"a":2,"b":3,"order":1},{"a":3,"b":4,"order":1},{"a":4,"b":5,"order":1},{"a":5,"b":6,"order":1},{"a":6,"b":7,"order":1},{"a":7,"b":8,"order":1},{"a":8,"b":9,"order":1},{"a":9,"b":10,"order":1},{"a":10,"b":11,"order":1},{"a":11,"b":12,"order":1},{"a":12,"b":13,"order":1}]
   },
@@ -223,6 +253,7 @@ window.MONOMER_DB = [
     name: "1,4-cyclohexanedimethanol", aka: [],
     formula: "C8H16O2", mass: 144.21, role: "diol", kind: "condensation",
     polymers: ["Poly(1,4-cyclohexylenedimethylene adipate)","Poly(1,4-cyclohexylenedimethylene succinate)","Poly(cyclohexylenedimethylene terephthalate)"],
+    paired: ["Poly(1,4-cyclohexylenedimethylene adipate)","Poly(1,4-cyclohexylenedimethylene succinate)","Poly(cyclohexylenedimethylene terephthalate)"],
     atoms: [{"id":2,"el":"O"},{"id":3,"el":"C"},{"id":4,"el":"C"},{"id":5,"el":"C"},{"id":6,"el":"C"},{"id":7,"el":"C"},{"id":11,"el":"C"},{"id":12,"el":"C"},{"id":8,"el":"C"},{"id":9,"el":"O"}],
     bonds: [{"a":2,"b":3,"order":1},{"a":3,"b":4,"order":1},{"a":4,"b":5,"order":1},{"a":5,"b":6,"order":1},{"a":6,"b":7,"order":1},{"a":7,"b":11,"order":1},{"a":11,"b":12,"order":1},{"a":12,"b":4,"order":1},{"a":7,"b":8,"order":1},{"a":8,"b":9,"order":1}]
   },
@@ -230,6 +261,7 @@ window.MONOMER_DB = [
     name: "2,6-naphthalenedicarboxylic acid", aka: [],
     formula: "C12H8O4", mass: 216.19, role: "diacid", kind: "condensation",
     polymers: ["Poly(butylene naphthalate)","Poly(ethylene naphthalate)","Poly(hexamethylene 2,6-naphthalate)"],
+    paired: ["Poly(butylene naphthalate)","Poly(ethylene naphthalate)","Poly(hexamethylene 2,6-naphthalate)"],
     atoms: [{"id":5,"el":"C"},{"id":6,"el":"O"},{"id":7,"el":"C"},{"id":8,"el":"C"},{"id":9,"el":"C"},{"id":10,"el":"C"},{"id":11,"el":"C"},{"id":12,"el":"C"},{"id":13,"el":"C"},{"id":14,"el":"C"},{"id":15,"el":"C"},{"id":16,"el":"C"},{"id":17,"el":"C"},{"id":18,"el":"O"},{"id":"__cap0","el":"O"},{"id":"__cap1","el":"O"}],
     bonds: [{"a":5,"b":6,"order":2},{"a":5,"b":7,"order":1},{"a":7,"b":8,"order":2},{"a":8,"b":9,"order":1},{"a":9,"b":14,"order":2},{"a":14,"b":15,"order":1},{"a":15,"b":16,"order":2},{"a":16,"b":7,"order":1},{"a":9,"b":10,"order":1},{"a":10,"b":11,"order":2},{"a":11,"b":12,"order":1},{"a":12,"b":13,"order":2},{"a":13,"b":14,"order":1},{"a":12,"b":17,"order":1},{"a":17,"b":18,"order":2},{"a":5,"b":"__cap0","order":1},{"a":17,"b":"__cap1","order":1}]
   },
@@ -237,6 +269,7 @@ window.MONOMER_DB = [
     name: "3-methyl-1,5-pentanediol", aka: [],
     formula: "C6H14O2", mass: 118.18, role: "diol", kind: "condensation",
     polymers: ["Poly(3-methylpentylene adipate)","Poly(3-methylpentylene isophthalate)","Poly(3-methylpentylene terephthalate)"],
+    paired: ["Poly(3-methylpentylene adipate)","Poly(3-methylpentylene isophthalate)","Poly(3-methylpentylene terephthalate)"],
     atoms: [{"id":1,"el":"O"},{"id":2,"el":"C"},{"id":3,"el":"C"},{"id":4,"el":"C"},{"id":5,"el":"C"},{"id":6,"el":"C"},{"id":7,"el":"C"},{"id":8,"el":"O"}],
     bonds: [{"a":2,"b":3,"order":1},{"a":3,"b":4,"order":1},{"a":4,"b":5,"order":1},{"a":5,"b":6,"order":1},{"a":4,"b":7,"order":1},{"a":1,"b":2,"order":1},{"a":6,"b":8,"order":1}]
   },
@@ -244,6 +277,7 @@ window.MONOMER_DB = [
     name: "4,4'-methylenediphenyl diisocyanate", aka: [],
     formula: "C15H10N2O2", mass: 250.26, role: "diisocyanate", kind: "condensation",
     polymers: ["Poly(methylenediphenylene ethylene urethane)","Poly(methylenediphenylene hexamethylene urethane)","Polyurethane (MDI-butanediol)"],
+    paired: ["Poly(methylenediphenylene ethylene urethane)","Poly(methylenediphenylene hexamethylene urethane)","Polyurethane (MDI-butanediol)"],
     atoms: [{"id":8,"el":"C"},{"id":9,"el":"O"},{"id":10,"el":"N"},{"id":11,"el":"C"},{"id":12,"el":"C"},{"id":13,"el":"C"},{"id":14,"el":"C"},{"id":15,"el":"C"},{"id":16,"el":"C"},{"id":17,"el":"C"},{"id":18,"el":"C"},{"id":19,"el":"C"},{"id":20,"el":"C"},{"id":21,"el":"C"},{"id":22,"el":"C"},{"id":23,"el":"C"},{"id":24,"el":"N"},{"id":25,"el":"C"},{"id":26,"el":"O"}],
     bonds: [{"a":8,"b":9,"order":2},{"a":8,"b":10,"order":2},{"a":10,"b":11,"order":1},{"a":11,"b":12,"order":2},{"a":12,"b":13,"order":1},{"a":13,"b":14,"order":2},{"a":14,"b":15,"order":1},{"a":15,"b":16,"order":2},{"a":11,"b":16,"order":1},{"a":14,"b":17,"order":1},{"a":17,"b":18,"order":1},{"a":18,"b":19,"order":2},{"a":19,"b":20,"order":1},{"a":20,"b":21,"order":2},{"a":21,"b":22,"order":1},{"a":22,"b":23,"order":2},{"a":18,"b":23,"order":1},{"a":21,"b":24,"order":1},{"a":24,"b":25,"order":2},{"a":25,"b":26,"order":2}]
   },
@@ -251,6 +285,7 @@ window.MONOMER_DB = [
     name: "carbon dioxide", aka: [],
     formula: "CO2", mass: 44.01, role: "other", kind: "precursor",
     polymers: ["Poly(ethylene carbonate)","Poly(limonene carbonate)","Poly(propylene carbonate)"],
+    paired: ["Poly(ethylene carbonate)","Poly(limonene carbonate)","Poly(propylene carbonate)"],
     atoms: [{"id":1,"el":"O"},{"id":2,"el":"C"},{"id":3,"el":"O"}],
     bonds: [{"a":1,"b":2,"order":2},{"a":2,"b":3,"order":2}]
   },
@@ -258,6 +293,7 @@ window.MONOMER_DB = [
     name: "hydroquinone", aka: [],
     formula: "C6H6O2", mass: 110.11, role: "diol", kind: "precursor",
     polymers: ["Poly(ether ether ketone)","Poly(ether sulfone)","Poly(phenylene ether ketone)"],
+    paired: ["Poly(ether ether ketone)","Poly(ether sulfone)","Poly(phenylene ether ketone)"],
     atoms: [{"id":1,"el":"O"},{"id":2,"el":"C"},{"id":3,"el":"C"},{"id":4,"el":"C"},{"id":5,"el":"C"},{"id":6,"el":"O"},{"id":7,"el":"C"},{"id":8,"el":"C"}],
     bonds: [{"a":1,"b":2,"order":1},{"a":2,"b":3,"order":2},{"a":3,"b":4,"order":1},{"a":4,"b":5,"order":2},{"a":5,"b":6,"order":1},{"a":5,"b":7,"order":1},{"a":7,"b":8,"order":2},{"a":8,"b":2,"order":1}]
   },
@@ -272,6 +308,7 @@ window.MONOMER_DB = [
     name: "maleic anhydride", aka: [],
     formula: "C4H2O3", mass: 98.06, role: "alkene", kind: "precursor",
     polymers: ["Poly(maleic anhydride)","Poly(styrene-alt-maleic anhydride)","Poly(vinyl methyl ether-alt-maleic anhydride)"],
+    paired: ["Poly(styrene-alt-maleic anhydride)","Poly(vinyl methyl ether-alt-maleic anhydride)"],
     atoms: [{"id":1,"el":"O"},{"id":2,"el":"C"},{"id":3,"el":"C"},{"id":4,"el":"C"},{"id":5,"el":"C"},{"id":6,"el":"O"},{"id":7,"el":"O"}],
     bonds: [{"a":1,"b":2,"order":2},{"a":2,"b":3,"order":1},{"a":3,"b":4,"order":2},{"a":4,"b":5,"order":1},{"a":5,"b":6,"order":2},{"a":5,"b":7,"order":1},{"a":7,"b":2,"order":1}]
   },
@@ -279,6 +316,7 @@ window.MONOMER_DB = [
     name: "phthalic acid", aka: [],
     formula: "C8H6O4", mass: 166.13, role: "diacid", kind: "condensation",
     polymers: ["Poly(butylene phthalate)","Poly(ethylene phthalate)","Poly(hexamethylene phthalate)"],
+    paired: ["Poly(butylene phthalate)","Poly(ethylene phthalate)","Poly(hexamethylene phthalate)"],
     atoms: [{"id":7,"el":"C"},{"id":8,"el":"O"},{"id":9,"el":"C"},{"id":10,"el":"C"},{"id":11,"el":"C"},{"id":12,"el":"C"},{"id":13,"el":"C"},{"id":14,"el":"C"},{"id":15,"el":"C"},{"id":16,"el":"O"},{"id":"__cap0","el":"O"},{"id":"__cap1","el":"O"}],
     bonds: [{"a":7,"b":8,"order":2},{"a":9,"b":10,"order":2},{"a":10,"b":11,"order":1},{"a":11,"b":12,"order":2},{"a":12,"b":13,"order":1},{"a":13,"b":14,"order":2},{"a":14,"b":9,"order":1},{"a":7,"b":9,"order":1},{"a":10,"b":15,"order":1},{"a":15,"b":16,"order":2},{"a":7,"b":"__cap0","order":1},{"a":15,"b":"__cap1","order":1}]
   },
@@ -286,6 +324,7 @@ window.MONOMER_DB = [
     name: "1,12-diaminododecane", aka: [],
     formula: "C12H28N2", mass: 200.37, role: "diamine", kind: "condensation",
     polymers: ["Nylon 12,12","Nylon 12,6"],
+    paired: ["Nylon 12,12","Nylon 12,6"],
     atoms: [{"id":2,"el":"N"},{"id":3,"el":"C"},{"id":4,"el":"C"},{"id":5,"el":"C"},{"id":6,"el":"C"},{"id":7,"el":"C"},{"id":8,"el":"C"},{"id":9,"el":"C"},{"id":10,"el":"C"},{"id":11,"el":"C"},{"id":12,"el":"C"},{"id":13,"el":"C"},{"id":14,"el":"C"},{"id":15,"el":"N"}],
     bonds: [{"a":2,"b":3,"order":1},{"a":3,"b":4,"order":1},{"a":4,"b":5,"order":1},{"a":5,"b":6,"order":1},{"a":6,"b":7,"order":1},{"a":7,"b":8,"order":1},{"a":8,"b":9,"order":1},{"a":9,"b":10,"order":1},{"a":10,"b":11,"order":1},{"a":11,"b":12,"order":1},{"a":12,"b":13,"order":1},{"a":13,"b":14,"order":1},{"a":14,"b":15,"order":1}]
   },
@@ -300,6 +339,7 @@ window.MONOMER_DB = [
     name: "1,3-butanediol", aka: [],
     formula: "C4H10O2", mass: 90.12, role: "diol", kind: "condensation",
     polymers: ["Poly(1,3-butylene adipate)","Poly(1,3-butylene sebacate)"],
+    paired: ["Poly(1,3-butylene adipate)","Poly(1,3-butylene sebacate)"],
     atoms: [{"id":1,"el":"O"},{"id":2,"el":"C"},{"id":3,"el":"C"},{"id":4,"el":"C"},{"id":5,"el":"C"},{"id":6,"el":"O"}],
     bonds: [{"a":2,"b":3,"order":1},{"a":3,"b":4,"order":1},{"a":2,"b":5,"order":1},{"a":1,"b":2,"order":1},{"a":4,"b":6,"order":1}]
   },
@@ -307,6 +347,7 @@ window.MONOMER_DB = [
     name: "1,5-diaminopentane", aka: [],
     formula: "C5H14N2", mass: 102.18, role: "diamine", kind: "condensation",
     polymers: ["Nylon 5,10","Nylon 5,6"],
+    paired: ["Nylon 5,10","Nylon 5,6"],
     atoms: [{"id":1,"el":"N"},{"id":2,"el":"C"},{"id":3,"el":"C"},{"id":4,"el":"C"},{"id":5,"el":"C"},{"id":6,"el":"C"},{"id":7,"el":"N"}],
     bonds: [{"a":1,"b":2,"order":1},{"a":2,"b":3,"order":1},{"a":3,"b":4,"order":1},{"a":4,"b":5,"order":1},{"a":5,"b":6,"order":1},{"a":6,"b":7,"order":1}]
   },
@@ -314,6 +355,7 @@ window.MONOMER_DB = [
     name: "1,9-diaminononane", aka: [],
     formula: "C9H22N2", mass: 158.29, role: "diamine", kind: "condensation",
     polymers: ["Nylon 9,6","Nylon 9T"],
+    paired: ["Nylon 9,6","Nylon 9T"],
     atoms: [{"id":1,"el":"N"},{"id":2,"el":"C"},{"id":3,"el":"C"},{"id":4,"el":"C"},{"id":5,"el":"C"},{"id":6,"el":"C"},{"id":7,"el":"C"},{"id":8,"el":"C"},{"id":9,"el":"C"},{"id":10,"el":"C"},{"id":11,"el":"N"}],
     bonds: [{"a":1,"b":2,"order":1},{"a":2,"b":3,"order":1},{"a":3,"b":4,"order":1},{"a":4,"b":5,"order":1},{"a":5,"b":6,"order":1},{"a":6,"b":7,"order":1},{"a":7,"b":8,"order":1},{"a":8,"b":9,"order":1},{"a":9,"b":10,"order":1},{"a":10,"b":11,"order":1}]
   },
@@ -328,6 +370,7 @@ window.MONOMER_DB = [
     name: "4,4'-difluorobenzophenone", aka: [],
     formula: "C13H8F2O", mass: 218.2, role: "alkene", kind: "precursor",
     polymers: ["Poly(ether ether ketone)","Poly(phenylene ether ketone)"],
+    paired: ["Poly(ether ether ketone)","Poly(phenylene ether ketone)"],
     atoms: [{"id":1,"el":"O"},{"id":2,"el":"C"},{"id":3,"el":"C"},{"id":4,"el":"C"},{"id":5,"el":"C"},{"id":6,"el":"C"},{"id":7,"el":"F"},{"id":8,"el":"C"},{"id":9,"el":"C"},{"id":10,"el":"C"},{"id":11,"el":"C"},{"id":12,"el":"C"},{"id":13,"el":"C"},{"id":14,"el":"F"},{"id":15,"el":"C"},{"id":16,"el":"C"}],
     bonds: [{"a":1,"b":2,"order":2},{"a":2,"b":3,"order":1},{"a":3,"b":4,"order":2},{"a":4,"b":5,"order":1},{"a":5,"b":6,"order":2},{"a":6,"b":7,"order":1},{"a":6,"b":8,"order":1},{"a":8,"b":9,"order":2},{"a":2,"b":10,"order":1},{"a":10,"b":11,"order":2},{"a":11,"b":12,"order":1},{"a":12,"b":13,"order":2},{"a":13,"b":14,"order":1},{"a":13,"b":15,"order":1},{"a":15,"b":16,"order":2},{"a":9,"b":3,"order":1},{"a":16,"b":10,"order":1}]
   },
@@ -342,6 +385,7 @@ window.MONOMER_DB = [
     name: "aspartic acid", aka: [],
     formula: "C4H7NO4", mass: 133.1, role: "amino acid", kind: "condensation",
     polymers: ["Cyanophycin","Poly(aspartic acid)"],
+    paired: ["Cyanophycin"],
     atoms: [{"id":2,"el":"N"},{"id":3,"el":"C"},{"id":4,"el":"C"},{"id":5,"el":"C"},{"id":6,"el":"O"},{"id":7,"el":"O"},{"id":8,"el":"C"},{"id":9,"el":"O"},{"id":"__cap0","el":"O"}],
     bonds: [{"a":2,"b":3,"order":1},{"a":3,"b":4,"order":1},{"a":4,"b":5,"order":1},{"a":5,"b":6,"order":2},{"a":5,"b":7,"order":1},{"a":3,"b":8,"order":1},{"a":8,"b":9,"order":2},{"a":8,"b":"__cap0","order":1}]
   },
@@ -349,6 +393,7 @@ window.MONOMER_DB = [
     name: "bisphenol A", aka: [],
     formula: "C15H16O2", mass: 228.29, role: "diol", kind: "precursor",
     polymers: ["Polycarbonate (bisphenol A)","Polysulfone"],
+    paired: ["Polycarbonate (bisphenol A)","Polysulfone"],
     atoms: [{"id":1,"el":"C"},{"id":2,"el":"C"},{"id":3,"el":"C"},{"id":4,"el":"C"},{"id":5,"el":"C"},{"id":6,"el":"C"},{"id":7,"el":"C"},{"id":8,"el":"O"},{"id":9,"el":"C"},{"id":10,"el":"C"},{"id":11,"el":"C"},{"id":12,"el":"C"},{"id":13,"el":"C"},{"id":14,"el":"C"},{"id":15,"el":"O"},{"id":16,"el":"C"},{"id":17,"el":"C"}],
     bonds: [{"a":1,"b":2,"order":1},{"a":2,"b":3,"order":1},{"a":2,"b":4,"order":1},{"a":4,"b":5,"order":2},{"a":5,"b":6,"order":1},{"a":6,"b":7,"order":2},{"a":7,"b":8,"order":1},{"a":7,"b":9,"order":1},{"a":9,"b":10,"order":2},{"a":2,"b":11,"order":1},{"a":11,"b":12,"order":2},{"a":12,"b":13,"order":1},{"a":13,"b":14,"order":2},{"a":14,"b":15,"order":1},{"a":14,"b":16,"order":1},{"a":16,"b":17,"order":2},{"a":10,"b":4,"order":1},{"a":17,"b":11,"order":1}]
   },
@@ -356,6 +401,7 @@ window.MONOMER_DB = [
     name: "chlorotrifluoroethylene", aka: [],
     formula: "C2ClF3", mass: 116.47, role: "alkene", kind: "vinyl",
     polymers: ["Poly(chlorotrifluoroethylene)","Poly(ethylene-alt-chlorotrifluoroethylene)"],
+    paired: ["Poly(ethylene-alt-chlorotrifluoroethylene)"],
     atoms: [{"id":1,"el":"C"},{"id":2,"el":"C"},{"id":3,"el":"F"},{"id":4,"el":"Cl"},{"id":5,"el":"F"},{"id":6,"el":"F"}],
     bonds: [{"a":1,"b":2,"order":2},{"a":2,"b":3,"order":1},{"a":2,"b":4,"order":1},{"a":1,"b":5,"order":1},{"a":1,"b":6,"order":1}]
   },
@@ -370,6 +416,7 @@ window.MONOMER_DB = [
     name: "dimethyl carbonate", aka: [],
     formula: "C3H6O3", mass: 90.08, role: "other", kind: "precursor",
     polymers: ["Poly(butylene carbonate)","Poly(hexamethylene carbonate)"],
+    paired: ["Poly(butylene carbonate)","Poly(hexamethylene carbonate)"],
     atoms: [{"id":1,"el":"C"},{"id":2,"el":"O"},{"id":3,"el":"C"},{"id":4,"el":"O"},{"id":5,"el":"O"},{"id":6,"el":"C"}],
     bonds: [{"a":1,"b":2,"order":1},{"a":2,"b":3,"order":1},{"a":3,"b":4,"order":2},{"a":3,"b":5,"order":1},{"a":5,"b":6,"order":1}]
   },
@@ -377,6 +424,7 @@ window.MONOMER_DB = [
     name: "hydrazine", aka: [],
     formula: "H4N2", mass: 32.05, role: "diamine", kind: "condensation",
     polymers: ["Poly(1,3,4-oxadiazole)","Poly(hydrazide)"],
+    paired: ["Poly(1,3,4-oxadiazole)","Poly(hydrazide)"],
     atoms: [{"id":2,"el":"N"},{"id":3,"el":"N"}],
     bonds: [{"a":2,"b":3,"order":1}]
   },
@@ -384,6 +432,7 @@ window.MONOMER_DB = [
     name: "m-Phenylenediamine", aka: [],
     formula: "C6H8N2", mass: 108.14, role: "diamine", kind: "condensation",
     polymers: ["Poly(m-phenylene isophthalamide)","Polyetherimide"],
+    paired: ["Poly(m-phenylene isophthalamide)","Polyetherimide"],
     atoms: [{"id":1,"el":"N"},{"id":2,"el":"C"},{"id":3,"el":"C"},{"id":4,"el":"C"},{"id":5,"el":"C"},{"id":6,"el":"C"},{"id":7,"el":"C"},{"id":8,"el":"N"}],
     bonds: [{"a":1,"b":2,"order":1},{"a":2,"b":3,"order":2},{"a":3,"b":4,"order":1},{"a":4,"b":5,"order":2},{"a":5,"b":6,"order":1},{"a":6,"b":7,"order":2},{"a":7,"b":2,"order":1},{"a":4,"b":8,"order":1}]
   },
@@ -398,6 +447,7 @@ window.MONOMER_DB = [
     name: "oxalic acid", aka: ["oxalate ester"],
     formula: "C2H2O4", mass: 90.03, role: "diacid", kind: "condensation",
     polymers: ["Poly(ethylene oxalate)","Poly(oxamide)"],
+    paired: ["Poly(ethylene oxalate)","Poly(oxamide)"],
     atoms: [{"id":6,"el":"C"},{"id":7,"el":"O"},{"id":8,"el":"C"},{"id":9,"el":"O"},{"id":"__cap0","el":"O"},{"id":"__cap1","el":"O"}],
     bonds: [{"a":6,"b":7,"order":2},{"a":6,"b":8,"order":1},{"a":8,"b":9,"order":2},{"a":6,"b":"__cap0","order":1},{"a":8,"b":"__cap1","order":1}]
   },
@@ -419,6 +469,7 @@ window.MONOMER_DB = [
     name: "sarcosine N-carboxyanhydride", aka: [],
     formula: "C4H5NO3", mass: 115.09, role: "other", kind: "precursor",
     polymers: ["Poly(sarcosine)","Poly(sarcosine-b-lactide)"],
+    paired: ["Poly(sarcosine-b-lactide)"],
     atoms: [{"id":1,"el":"C"},{"id":2,"el":"N"},{"id":3,"el":"C"},{"id":4,"el":"C"},{"id":5,"el":"O"},{"id":6,"el":"O"},{"id":7,"el":"C"},{"id":8,"el":"O"}],
     bonds: [{"a":1,"b":2,"order":1},{"a":2,"b":3,"order":1},{"a":3,"b":4,"order":1},{"a":4,"b":5,"order":2},{"a":4,"b":6,"order":1},{"a":6,"b":7,"order":1},{"a":7,"b":8,"order":2},{"a":7,"b":2,"order":1}]
   },
@@ -426,6 +477,7 @@ window.MONOMER_DB = [
     name: "tetradecanedioic acid", aka: [],
     formula: "C14H26O4", mass: 258.36, role: "diacid", kind: "condensation",
     polymers: ["Nylon 10,14","Nylon 6,14"],
+    paired: ["Nylon 10,14","Nylon 6,14"],
     atoms: [{"id":9,"el":"C"},{"id":10,"el":"O"},{"id":11,"el":"C"},{"id":12,"el":"C"},{"id":13,"el":"C"},{"id":14,"el":"C"},{"id":15,"el":"C"},{"id":16,"el":"C"},{"id":17,"el":"C"},{"id":18,"el":"C"},{"id":19,"el":"C"},{"id":20,"el":"C"},{"id":21,"el":"C"},{"id":22,"el":"C"},{"id":23,"el":"C"},{"id":24,"el":"O"},{"id":"__cap0","el":"O"},{"id":"__cap1","el":"O"}],
     bonds: [{"a":9,"b":10,"order":2},{"a":9,"b":11,"order":1},{"a":11,"b":12,"order":1},{"a":12,"b":13,"order":1},{"a":13,"b":14,"order":1},{"a":14,"b":15,"order":1},{"a":15,"b":16,"order":1},{"a":16,"b":17,"order":1},{"a":17,"b":18,"order":1},{"a":18,"b":19,"order":1},{"a":19,"b":20,"order":1},{"a":20,"b":21,"order":1},{"a":21,"b":22,"order":1},{"a":22,"b":23,"order":1},{"a":23,"b":24,"order":2},{"a":9,"b":"__cap0","order":1},{"a":23,"b":"__cap1","order":1}]
   },
@@ -440,6 +492,7 @@ window.MONOMER_DB = [
     name: "toluene diisocyanate", aka: [],
     formula: "C9H6N2O2", mass: 174.16, role: "diisocyanate", kind: "condensation",
     polymers: ["Poly(tolylene butylene urethane)","Poly(tolylene ethylene urethane)"],
+    paired: ["Poly(tolylene butylene urethane)","Poly(tolylene ethylene urethane)"],
     atoms: [{"id":7,"el":"C"},{"id":8,"el":"O"},{"id":9,"el":"N"},{"id":10,"el":"C"},{"id":11,"el":"C"},{"id":12,"el":"C"},{"id":13,"el":"C"},{"id":14,"el":"C"},{"id":15,"el":"C"},{"id":16,"el":"C"},{"id":17,"el":"N"},{"id":18,"el":"C"},{"id":19,"el":"O"}],
     bonds: [{"a":7,"b":8,"order":2},{"a":7,"b":9,"order":2},{"a":9,"b":10,"order":1},{"a":10,"b":11,"order":2},{"a":11,"b":12,"order":1},{"a":12,"b":13,"order":2},{"a":13,"b":14,"order":1},{"a":14,"b":15,"order":2},{"a":15,"b":10,"order":1},{"a":11,"b":16,"order":1},{"a":13,"b":17,"order":1},{"a":17,"b":18,"order":2},{"a":18,"b":19,"order":2}]
   },
@@ -573,6 +626,7 @@ window.MONOMER_DB = [
     name: "1,11-diaminoundecane", aka: [],
     formula: "C11H26N2", mass: 186.34, role: "diamine", kind: "condensation",
     polymers: ["Nylon 11,10"],
+    paired: ["Nylon 11,10"],
     atoms: [{"id":1,"el":"N"},{"id":2,"el":"C"},{"id":3,"el":"C"},{"id":4,"el":"C"},{"id":5,"el":"C"},{"id":6,"el":"C"},{"id":7,"el":"C"},{"id":8,"el":"C"},{"id":9,"el":"C"},{"id":10,"el":"C"},{"id":11,"el":"C"},{"id":12,"el":"C"},{"id":13,"el":"N"}],
     bonds: [{"a":1,"b":2,"order":1},{"a":2,"b":3,"order":1},{"a":3,"b":4,"order":1},{"a":4,"b":5,"order":1},{"a":5,"b":6,"order":1},{"a":6,"b":7,"order":1},{"a":7,"b":8,"order":1},{"a":8,"b":9,"order":1},{"a":9,"b":10,"order":1},{"a":10,"b":11,"order":1},{"a":11,"b":12,"order":1},{"a":12,"b":13,"order":1}]
   },
@@ -587,6 +641,7 @@ window.MONOMER_DB = [
     name: "1,2-dichloroethane", aka: [],
     formula: "C2H4Cl2", mass: 98.95, role: "other", kind: "precursor",
     polymers: ["Poly(ethylene disulfide)"],
+    paired: ["Poly(ethylene disulfide)"],
     atoms: [{"id":1,"el":"Cl"},{"id":2,"el":"C"},{"id":3,"el":"C"},{"id":4,"el":"Cl"}],
     bonds: [{"a":1,"b":2,"order":1},{"a":2,"b":3,"order":1},{"a":3,"b":4,"order":1}]
   },
@@ -594,6 +649,7 @@ window.MONOMER_DB = [
     name: "1,2-ethanedithiol", aka: [],
     formula: "C2H6S2", mass: 94.19, role: "dithiol", kind: "precursor",
     polymers: ["Poly(thiourethane)"],
+    paired: ["Poly(thiourethane)"],
     atoms: [{"id":1,"el":"S"},{"id":2,"el":"C"},{"id":3,"el":"C"},{"id":4,"el":"S"}],
     bonds: [{"a":1,"b":2,"order":1},{"a":2,"b":3,"order":1},{"a":3,"b":4,"order":1}]
   },
@@ -608,6 +664,7 @@ window.MONOMER_DB = [
     name: "1,7-heptanediol", aka: [],
     formula: "C7H16O2", mass: 132.2, role: "diol", kind: "condensation",
     polymers: ["Poly(heptamethylene terephthalate)"],
+    paired: ["Poly(heptamethylene terephthalate)"],
     atoms: [{"id":1,"el":"O"},{"id":2,"el":"C"},{"id":3,"el":"C"},{"id":4,"el":"C"},{"id":5,"el":"C"},{"id":6,"el":"C"},{"id":7,"el":"C"},{"id":8,"el":"C"},{"id":9,"el":"O"}],
     bonds: [{"a":2,"b":3,"order":1},{"a":3,"b":4,"order":1},{"a":4,"b":5,"order":1},{"a":5,"b":6,"order":1},{"a":6,"b":7,"order":1},{"a":7,"b":8,"order":1},{"a":1,"b":2,"order":1},{"a":8,"b":9,"order":1}]
   },
@@ -615,6 +672,7 @@ window.MONOMER_DB = [
     name: "1,8-diaminooctane", aka: [],
     formula: "C8H20N2", mass: 144.26, role: "diamine", kind: "condensation",
     polymers: ["Nylon 8,6"],
+    paired: ["Nylon 8,6"],
     atoms: [{"id":1,"el":"N"},{"id":2,"el":"C"},{"id":3,"el":"C"},{"id":4,"el":"C"},{"id":5,"el":"C"},{"id":6,"el":"C"},{"id":7,"el":"C"},{"id":8,"el":"C"},{"id":9,"el":"C"},{"id":10,"el":"N"}],
     bonds: [{"a":1,"b":2,"order":1},{"a":2,"b":3,"order":1},{"a":3,"b":4,"order":1},{"a":4,"b":5,"order":1},{"a":5,"b":6,"order":1},{"a":6,"b":7,"order":1},{"a":7,"b":8,"order":1},{"a":8,"b":9,"order":1},{"a":9,"b":10,"order":1}]
   },
@@ -622,6 +680,7 @@ window.MONOMER_DB = [
     name: "1,8-octanediol", aka: [],
     formula: "C8H18O2", mass: 146.23, role: "diol", kind: "condensation",
     polymers: ["Poly(octamethylene succinate)"],
+    paired: ["Poly(octamethylene succinate)"],
     atoms: [{"id":1,"el":"O"},{"id":2,"el":"C"},{"id":3,"el":"C"},{"id":4,"el":"C"},{"id":5,"el":"C"},{"id":6,"el":"C"},{"id":7,"el":"C"},{"id":8,"el":"C"},{"id":9,"el":"C"},{"id":10,"el":"O"}],
     bonds: [{"a":2,"b":3,"order":1},{"a":3,"b":4,"order":1},{"a":4,"b":5,"order":1},{"a":5,"b":6,"order":1},{"a":6,"b":7,"order":1},{"a":7,"b":8,"order":1},{"a":8,"b":9,"order":1},{"a":1,"b":2,"order":1},{"a":9,"b":10,"order":1}]
   },
@@ -1329,6 +1388,7 @@ window.MONOMER_DB = [
     name: "3,3'-diaminobenzidine", aka: [],
     formula: "C12H14N4", mass: 214.27, role: "diamine", kind: "precursor",
     polymers: ["Polybenzimidazole"],
+    paired: ["Polybenzimidazole"],
     atoms: [{"id":1,"el":"N"},{"id":2,"el":"C"},{"id":3,"el":"C"},{"id":4,"el":"C"},{"id":5,"el":"C"},{"id":6,"el":"C"},{"id":7,"el":"C"},{"id":8,"el":"N"},{"id":9,"el":"C"},{"id":10,"el":"C"},{"id":11,"el":"C"},{"id":12,"el":"C"},{"id":13,"el":"N"},{"id":14,"el":"C"},{"id":15,"el":"N"},{"id":16,"el":"C"}],
     bonds: [{"a":1,"b":2,"order":1},{"a":2,"b":3,"order":2},{"a":3,"b":4,"order":1},{"a":4,"b":5,"order":2},{"a":5,"b":6,"order":1},{"a":6,"b":7,"order":2},{"a":7,"b":8,"order":1},{"a":5,"b":9,"order":1},{"a":9,"b":10,"order":2},{"a":10,"b":11,"order":1},{"a":11,"b":12,"order":2},{"a":12,"b":13,"order":1},{"a":12,"b":14,"order":1},{"a":14,"b":15,"order":1},{"a":14,"b":16,"order":2},{"a":7,"b":2,"order":1},{"a":16,"b":9,"order":1}]
   },
@@ -1336,6 +1396,7 @@ window.MONOMER_DB = [
     name: "3,3'-thiodipropionic acid", aka: [],
     formula: "C6H10O4S", mass: 178.2, role: "diacid", kind: "condensation",
     polymers: ["Poly(neopentylene 3,3'-thiodipropionate)"],
+    paired: ["Poly(neopentylene 3,3'-thiodipropionate)"],
     atoms: [{"id":8,"el":"C"},{"id":9,"el":"O"},{"id":10,"el":"C"},{"id":11,"el":"C"},{"id":12,"el":"S"},{"id":13,"el":"C"},{"id":14,"el":"C"},{"id":15,"el":"C"},{"id":16,"el":"O"},{"id":"__cap0","el":"O"},{"id":"__cap1","el":"O"}],
     bonds: [{"a":8,"b":9,"order":2},{"a":10,"b":11,"order":1},{"a":11,"b":12,"order":1},{"a":12,"b":13,"order":1},{"a":13,"b":14,"order":1},{"a":8,"b":10,"order":1},{"a":14,"b":15,"order":1},{"a":15,"b":16,"order":2},{"a":8,"b":"__cap0","order":1},{"a":15,"b":"__cap1","order":1}]
   },
@@ -1574,6 +1635,7 @@ window.MONOMER_DB = [
     name: "4,4'-biphenol", aka: [],
     formula: "C12H10O2", mass: 186.21, role: "diol", kind: "precursor",
     polymers: ["Polyphenylsulfone"],
+    paired: ["Polyphenylsulfone"],
     atoms: [{"id":1,"el":"O"},{"id":2,"el":"C"},{"id":3,"el":"C"},{"id":4,"el":"C"},{"id":5,"el":"C"},{"id":6,"el":"C"},{"id":7,"el":"C"},{"id":8,"el":"C"},{"id":9,"el":"C"},{"id":10,"el":"C"},{"id":11,"el":"C"},{"id":12,"el":"O"},{"id":13,"el":"C"},{"id":14,"el":"C"}],
     bonds: [{"a":1,"b":2,"order":1},{"a":2,"b":3,"order":2},{"a":3,"b":4,"order":1},{"a":4,"b":5,"order":2},{"a":5,"b":6,"order":1},{"a":6,"b":7,"order":2},{"a":5,"b":8,"order":1},{"a":8,"b":9,"order":2},{"a":9,"b":10,"order":1},{"a":10,"b":11,"order":2},{"a":11,"b":12,"order":1},{"a":11,"b":13,"order":1},{"a":13,"b":14,"order":2},{"a":7,"b":2,"order":1},{"a":14,"b":8,"order":1}]
   },
@@ -1581,6 +1643,7 @@ window.MONOMER_DB = [
     name: "4,4'-dichlorobenzophenone", aka: [],
     formula: "C13H8Cl2O", mass: 251.11, role: "alkene", kind: "precursor",
     polymers: ["Poly(phenylene sulfide ketone)"],
+    paired: ["Poly(phenylene sulfide ketone)"],
     atoms: [{"id":1,"el":"O"},{"id":2,"el":"C"},{"id":3,"el":"C"},{"id":4,"el":"C"},{"id":5,"el":"C"},{"id":6,"el":"C"},{"id":7,"el":"Cl"},{"id":8,"el":"C"},{"id":9,"el":"C"},{"id":10,"el":"C"},{"id":11,"el":"C"},{"id":12,"el":"C"},{"id":13,"el":"C"},{"id":14,"el":"Cl"},{"id":15,"el":"C"},{"id":16,"el":"C"}],
     bonds: [{"a":1,"b":2,"order":2},{"a":2,"b":3,"order":1},{"a":3,"b":4,"order":2},{"a":4,"b":5,"order":1},{"a":5,"b":6,"order":2},{"a":6,"b":7,"order":1},{"a":6,"b":8,"order":1},{"a":8,"b":9,"order":2},{"a":2,"b":10,"order":1},{"a":10,"b":11,"order":2},{"a":11,"b":12,"order":1},{"a":12,"b":13,"order":2},{"a":13,"b":14,"order":1},{"a":13,"b":15,"order":1},{"a":15,"b":16,"order":2},{"a":9,"b":3,"order":1},{"a":16,"b":10,"order":1}]
   },
@@ -1588,6 +1651,7 @@ window.MONOMER_DB = [
     name: "4,4'-methylenebis(cyclohexyl isocyanate)", aka: [],
     formula: "C15H22N2O2", mass: 262.35, role: "diisocyanate", kind: "condensation",
     polymers: ["Poly(methylenedicyclohexylene butylene urethane)"],
+    paired: ["Poly(methylenedicyclohexylene butylene urethane)"],
     atoms: [{"id":7,"el":"C"},{"id":8,"el":"O"},{"id":9,"el":"N"},{"id":10,"el":"C"},{"id":11,"el":"C"},{"id":12,"el":"C"},{"id":13,"el":"C"},{"id":14,"el":"C"},{"id":15,"el":"C"},{"id":16,"el":"C"},{"id":17,"el":"C"},{"id":18,"el":"C"},{"id":19,"el":"C"},{"id":20,"el":"C"},{"id":21,"el":"C"},{"id":22,"el":"C"},{"id":23,"el":"N"},{"id":24,"el":"C"},{"id":25,"el":"O"}],
     bonds: [{"a":7,"b":8,"order":2},{"a":7,"b":9,"order":2},{"a":9,"b":10,"order":1},{"a":10,"b":11,"order":1},{"a":11,"b":12,"order":1},{"a":12,"b":13,"order":1},{"a":13,"b":14,"order":1},{"a":14,"b":15,"order":1},{"a":15,"b":10,"order":1},{"a":17,"b":18,"order":1},{"a":18,"b":19,"order":1},{"a":19,"b":20,"order":1},{"a":20,"b":21,"order":1},{"a":21,"b":22,"order":1},{"a":22,"b":17,"order":1},{"a":13,"b":16,"order":1},{"a":16,"b":17,"order":1},{"a":20,"b":23,"order":1},{"a":23,"b":24,"order":2},{"a":24,"b":25,"order":2}]
   },
@@ -1595,6 +1659,7 @@ window.MONOMER_DB = [
     name: "4,4'-oxydianiline", aka: [],
     formula: "C12H12N2O", mass: 200.24, role: "diamine", kind: "precursor",
     polymers: ["Polyimide (PMDA-ODA)"],
+    paired: ["Polyimide (PMDA-ODA)"],
     atoms: [{"id":1,"el":"N"},{"id":2,"el":"C"},{"id":3,"el":"C"},{"id":4,"el":"C"},{"id":5,"el":"C"},{"id":6,"el":"O"},{"id":7,"el":"C"},{"id":8,"el":"C"},{"id":9,"el":"C"},{"id":10,"el":"C"},{"id":11,"el":"N"},{"id":12,"el":"C"},{"id":13,"el":"C"},{"id":14,"el":"C"},{"id":15,"el":"C"}],
     bonds: [{"a":1,"b":2,"order":1},{"a":2,"b":3,"order":2},{"a":3,"b":4,"order":1},{"a":4,"b":5,"order":2},{"a":5,"b":6,"order":1},{"a":6,"b":7,"order":1},{"a":7,"b":8,"order":2},{"a":8,"b":9,"order":1},{"a":9,"b":10,"order":2},{"a":10,"b":11,"order":1},{"a":10,"b":12,"order":1},{"a":12,"b":13,"order":2},{"a":5,"b":14,"order":1},{"a":14,"b":15,"order":2},{"a":15,"b":2,"order":1},{"a":13,"b":7,"order":1}]
   },
@@ -1602,6 +1667,7 @@ window.MONOMER_DB = [
     name: "4,6-diaminoresorcinol", aka: [],
     formula: "C6H8N2O2", mass: 140.14, role: "diamine", kind: "precursor",
     polymers: ["Poly(benzoxazole)"],
+    paired: ["Poly(benzoxazole)"],
     atoms: [{"id":1,"el":"N"},{"id":2,"el":"C"},{"id":3,"el":"C"},{"id":4,"el":"C"},{"id":5,"el":"N"},{"id":6,"el":"C"},{"id":7,"el":"O"},{"id":8,"el":"C"},{"id":9,"el":"C"},{"id":10,"el":"O"}],
     bonds: [{"a":1,"b":2,"order":1},{"a":2,"b":3,"order":2},{"a":3,"b":4,"order":1},{"a":4,"b":5,"order":1},{"a":4,"b":6,"order":2},{"a":6,"b":7,"order":1},{"a":6,"b":8,"order":1},{"a":8,"b":9,"order":2},{"a":9,"b":10,"order":1},{"a":9,"b":2,"order":1}]
   },
@@ -1791,6 +1857,7 @@ window.MONOMER_DB = [
     name: "bis(2-chloroethyl) formal", aka: [],
     formula: "C5H10Cl2O2", mass: 173.03, role: "other", kind: "precursor",
     polymers: ["Polysulfide rubber"],
+    paired: ["Polysulfide rubber"],
     atoms: [{"id":1,"el":"Cl"},{"id":2,"el":"C"},{"id":3,"el":"C"},{"id":4,"el":"O"},{"id":5,"el":"C"},{"id":6,"el":"O"},{"id":7,"el":"C"},{"id":8,"el":"C"},{"id":9,"el":"Cl"}],
     bonds: [{"a":1,"b":2,"order":1},{"a":2,"b":3,"order":1},{"a":3,"b":4,"order":1},{"a":4,"b":5,"order":1},{"a":5,"b":6,"order":1},{"a":6,"b":7,"order":1},{"a":7,"b":8,"order":1},{"a":8,"b":9,"order":1}]
   },
@@ -1798,6 +1865,7 @@ window.MONOMER_DB = [
     name: "bisphenol A dianhydride", aka: [],
     formula: "C31H20O8", mass: 520.49, role: "alkene", kind: "precursor",
     polymers: ["Polyetherimide"],
+    paired: ["Polyetherimide"],
     atoms: [{"id":1,"el":"C"},{"id":2,"el":"C"},{"id":3,"el":"C"},{"id":4,"el":"C"},{"id":5,"el":"C"},{"id":6,"el":"C"},{"id":7,"el":"C"},{"id":8,"el":"O"},{"id":9,"el":"C"},{"id":10,"el":"C"},{"id":11,"el":"C"},{"id":12,"el":"C"},{"id":13,"el":"C"},{"id":14,"el":"O"},{"id":15,"el":"O"},{"id":16,"el":"C"},{"id":17,"el":"O"},{"id":18,"el":"C"},{"id":19,"el":"C"},{"id":20,"el":"C"},{"id":21,"el":"C"},{"id":22,"el":"C"},{"id":23,"el":"C"},{"id":24,"el":"C"},{"id":25,"el":"C"},{"id":26,"el":"O"},{"id":27,"el":"C"},{"id":28,"el":"C"},{"id":29,"el":"C"},{"id":30,"el":"C"},{"id":31,"el":"C"},{"id":32,"el":"O"},{"id":33,"el":"O"},{"id":34,"el":"C"},{"id":35,"el":"O"},{"id":36,"el":"C"},{"id":37,"el":"C"},{"id":38,"el":"C"},{"id":39,"el":"C"}],
     bonds: [{"a":1,"b":2,"order":1},{"a":2,"b":3,"order":1},{"a":2,"b":4,"order":1},{"a":4,"b":5,"order":2},{"a":5,"b":6,"order":1},{"a":6,"b":7,"order":2},{"a":7,"b":8,"order":1},{"a":8,"b":9,"order":1},{"a":9,"b":10,"order":2},{"a":10,"b":11,"order":1},{"a":11,"b":12,"order":2},{"a":12,"b":13,"order":1},{"a":13,"b":14,"order":2},{"a":13,"b":15,"order":1},{"a":15,"b":16,"order":1},{"a":16,"b":17,"order":2},{"a":16,"b":18,"order":1},{"a":18,"b":19,"order":2},{"a":7,"b":20,"order":1},{"a":20,"b":21,"order":2},{"a":2,"b":22,"order":1},{"a":22,"b":23,"order":2},{"a":23,"b":24,"order":1},{"a":24,"b":25,"order":2},{"a":25,"b":26,"order":1},{"a":26,"b":27,"order":1},{"a":27,"b":28,"order":2},{"a":28,"b":29,"order":1},{"a":29,"b":30,"order":2},{"a":30,"b":31,"order":1},{"a":31,"b":32,"order":2},{"a":31,"b":33,"order":1},{"a":33,"b":34,"order":1},{"a":34,"b":35,"order":2},{"a":34,"b":36,"order":1},{"a":36,"b":37,"order":2},{"a":25,"b":38,"order":1},{"a":38,"b":39,"order":2},{"a":21,"b":4,"order":1},{"a":39,"b":22,"order":1},{"a":19,"b":9,"order":1},{"a":37,"b":27,"order":1},{"a":18,"b":12,"order":1},{"a":36,"b":30,"order":1}]
   },
@@ -1805,6 +1873,7 @@ window.MONOMER_DB = [
     name: "brassylic acid", aka: [],
     formula: "C13H24O4", mass: 244.33, role: "diacid", kind: "condensation",
     polymers: ["Poly(ethylene brassylate)"],
+    paired: ["Poly(ethylene brassylate)"],
     atoms: [{"id":5,"el":"C"},{"id":6,"el":"O"},{"id":7,"el":"C"},{"id":8,"el":"C"},{"id":9,"el":"C"},{"id":10,"el":"C"},{"id":11,"el":"C"},{"id":12,"el":"C"},{"id":13,"el":"C"},{"id":14,"el":"C"},{"id":15,"el":"C"},{"id":16,"el":"C"},{"id":17,"el":"C"},{"id":18,"el":"C"},{"id":19,"el":"O"},{"id":"__cap0","el":"O"},{"id":"__cap1","el":"O"}],
     bonds: [{"a":5,"b":6,"order":2},{"a":7,"b":8,"order":1},{"a":8,"b":9,"order":1},{"a":9,"b":10,"order":1},{"a":10,"b":11,"order":1},{"a":11,"b":12,"order":1},{"a":12,"b":13,"order":1},{"a":13,"b":14,"order":1},{"a":14,"b":15,"order":1},{"a":15,"b":16,"order":1},{"a":16,"b":17,"order":1},{"a":5,"b":7,"order":1},{"a":17,"b":18,"order":1},{"a":18,"b":19,"order":2},{"a":5,"b":"__cap0","order":1},{"a":18,"b":"__cap1","order":1}]
   },
@@ -1840,6 +1909,7 @@ window.MONOMER_DB = [
     name: "carbon monoxide", aka: [],
     formula: "CO", mass: 28.01, role: "other", kind: "precursor",
     polymers: ["Aliphatic polyketone"],
+    paired: ["Aliphatic polyketone"],
     atoms: [{"id":1,"el":"C","charge":-1},{"id":2,"el":"O","charge":1}],
     bonds: [{"a":1,"b":2,"order":3}]
   },
@@ -2022,6 +2092,7 @@ window.MONOMER_DB = [
     name: "dimer fatty acid", aka: [],
     formula: "C36H70O4", mass: 566.95, role: "diacid", kind: "condensation",
     polymers: ["Nylon 6,36"],
+    paired: ["Nylon 6,36"],
     atoms: [{"id":9,"el":"C"},{"id":10,"el":"O"},{"id":11,"el":"C"},{"id":12,"el":"C"},{"id":13,"el":"C"},{"id":14,"el":"C"},{"id":15,"el":"C"},{"id":16,"el":"C"},{"id":17,"el":"C"},{"id":18,"el":"C"},{"id":19,"el":"C"},{"id":20,"el":"C"},{"id":21,"el":"C"},{"id":22,"el":"C"},{"id":23,"el":"C"},{"id":24,"el":"C"},{"id":25,"el":"C"},{"id":26,"el":"C"},{"id":27,"el":"C"},{"id":28,"el":"C"},{"id":29,"el":"C"},{"id":30,"el":"C"},{"id":31,"el":"C"},{"id":32,"el":"C"},{"id":33,"el":"C"},{"id":34,"el":"C"},{"id":35,"el":"C"},{"id":36,"el":"C"},{"id":37,"el":"C"},{"id":38,"el":"C"},{"id":39,"el":"C"},{"id":40,"el":"C"},{"id":41,"el":"C"},{"id":42,"el":"C"},{"id":43,"el":"C"},{"id":44,"el":"C"},{"id":45,"el":"C"},{"id":46,"el":"O"},{"id":"__cap0","el":"O"},{"id":"__cap1","el":"O"}],
     bonds: [{"a":9,"b":10,"order":2},{"a":9,"b":11,"order":1},{"a":11,"b":12,"order":1},{"a":12,"b":13,"order":1},{"a":13,"b":14,"order":1},{"a":14,"b":15,"order":1},{"a":15,"b":16,"order":1},{"a":16,"b":17,"order":1},{"a":17,"b":18,"order":1},{"a":18,"b":19,"order":1},{"a":19,"b":20,"order":1},{"a":20,"b":21,"order":1},{"a":21,"b":22,"order":1},{"a":22,"b":23,"order":1},{"a":23,"b":24,"order":1},{"a":24,"b":25,"order":1},{"a":25,"b":26,"order":1},{"a":26,"b":27,"order":1},{"a":27,"b":28,"order":1},{"a":28,"b":29,"order":1},{"a":29,"b":30,"order":1},{"a":30,"b":31,"order":1},{"a":31,"b":32,"order":1},{"a":32,"b":33,"order":1},{"a":33,"b":34,"order":1},{"a":34,"b":35,"order":1},{"a":35,"b":36,"order":1},{"a":36,"b":37,"order":1},{"a":37,"b":38,"order":1},{"a":38,"b":39,"order":1},{"a":39,"b":40,"order":1},{"a":40,"b":41,"order":1},{"a":41,"b":42,"order":1},{"a":42,"b":43,"order":1},{"a":43,"b":44,"order":1},{"a":44,"b":45,"order":1},{"a":45,"b":46,"order":2},{"a":9,"b":"__cap0","order":1},{"a":45,"b":"__cap1","order":1}]
   },
@@ -2036,6 +2107,7 @@ window.MONOMER_DB = [
     name: "diphenyl carbonate", aka: [],
     formula: "C13H10O3", mass: 214.22, role: "alkene", kind: "precursor",
     polymers: ["Polycarbonate (bisphenol A)"],
+    paired: ["Polycarbonate (bisphenol A)"],
     atoms: [{"id":1,"el":"O"},{"id":2,"el":"C"},{"id":3,"el":"O"},{"id":4,"el":"C"},{"id":5,"el":"C"},{"id":6,"el":"C"},{"id":7,"el":"C"},{"id":8,"el":"C"},{"id":9,"el":"C"},{"id":10,"el":"O"},{"id":11,"el":"C"},{"id":12,"el":"C"},{"id":13,"el":"C"},{"id":14,"el":"C"},{"id":15,"el":"C"},{"id":16,"el":"C"}],
     bonds: [{"a":1,"b":2,"order":2},{"a":2,"b":3,"order":1},{"a":3,"b":4,"order":1},{"a":4,"b":5,"order":2},{"a":5,"b":6,"order":1},{"a":6,"b":7,"order":2},{"a":7,"b":8,"order":1},{"a":8,"b":9,"order":2},{"a":2,"b":10,"order":1},{"a":10,"b":11,"order":1},{"a":11,"b":12,"order":2},{"a":12,"b":13,"order":1},{"a":13,"b":14,"order":2},{"a":14,"b":15,"order":1},{"a":15,"b":16,"order":2},{"a":9,"b":4,"order":1},{"a":16,"b":11,"order":1}]
   },
@@ -2043,6 +2115,7 @@ window.MONOMER_DB = [
     name: "diphenyl ether", aka: [],
     formula: "C12H10O", mass: 170.21, role: "alkene", kind: "precursor",
     polymers: ["Poly(ether ketone ketone)"],
+    paired: ["Poly(ether ketone ketone)"],
     atoms: [{"id":1,"el":"C"},{"id":2,"el":"C"},{"id":3,"el":"C"},{"id":4,"el":"C"},{"id":5,"el":"O"},{"id":6,"el":"C"},{"id":7,"el":"C"},{"id":8,"el":"C"},{"id":9,"el":"C"},{"id":10,"el":"C"},{"id":11,"el":"C"},{"id":12,"el":"C"},{"id":13,"el":"C"}],
     bonds: [{"a":1,"b":2,"order":2},{"a":2,"b":3,"order":1},{"a":3,"b":4,"order":2},{"a":4,"b":5,"order":1},{"a":5,"b":6,"order":1},{"a":6,"b":7,"order":2},{"a":7,"b":8,"order":1},{"a":8,"b":9,"order":2},{"a":9,"b":10,"order":1},{"a":10,"b":11,"order":2},{"a":4,"b":12,"order":1},{"a":12,"b":13,"order":2},{"a":13,"b":1,"order":1},{"a":11,"b":6,"order":1}]
   },
@@ -2113,6 +2186,7 @@ window.MONOMER_DB = [
     name: "fumaric acid", aka: [],
     formula: "C4H4O4", mass: 116.07, role: "diacid", kind: "condensation",
     polymers: ["Poly(propylene fumarate)"],
+    paired: ["Poly(propylene fumarate)"],
     atoms: [{"id":7,"el":"C"},{"id":8,"el":"O"},{"id":9,"el":"C"},{"id":10,"el":"C"},{"id":11,"el":"C"},{"id":12,"el":"O"},{"id":"__cap0","el":"O"},{"id":"__cap1","el":"O"}],
     bonds: [{"a":7,"b":8,"order":2},{"a":7,"b":9,"order":1},{"a":9,"b":10,"order":2},{"a":10,"b":11,"order":1},{"a":11,"b":12,"order":2},{"a":7,"b":"__cap0","order":1},{"a":11,"b":"__cap1","order":1}]
   },
@@ -2162,6 +2236,7 @@ window.MONOMER_DB = [
     name: "glycerol", aka: [],
     formula: "C3H8O3", mass: 92.09, role: "diol", kind: "condensation",
     polymers: ["Poly(glycerol adipate)"],
+    paired: ["Poly(glycerol adipate)"],
     atoms: [{"id":2,"el":"O"},{"id":3,"el":"C"},{"id":4,"el":"C"},{"id":5,"el":"O"},{"id":6,"el":"C"},{"id":7,"el":"O"}],
     bonds: [{"a":2,"b":3,"order":1},{"a":3,"b":4,"order":1},{"a":4,"b":5,"order":1},{"a":4,"b":6,"order":1},{"a":6,"b":7,"order":1}]
   },
@@ -2232,6 +2307,7 @@ window.MONOMER_DB = [
     name: "hexadecanedioic acid", aka: [],
     formula: "C16H30O4", mass: 286.41, role: "diacid", kind: "condensation",
     polymers: ["Nylon 6,16"],
+    paired: ["Nylon 6,16"],
     atoms: [{"id":9,"el":"C"},{"id":10,"el":"O"},{"id":11,"el":"C"},{"id":12,"el":"C"},{"id":13,"el":"C"},{"id":14,"el":"C"},{"id":15,"el":"C"},{"id":16,"el":"C"},{"id":17,"el":"C"},{"id":18,"el":"C"},{"id":19,"el":"C"},{"id":20,"el":"C"},{"id":21,"el":"C"},{"id":22,"el":"C"},{"id":23,"el":"C"},{"id":24,"el":"C"},{"id":25,"el":"C"},{"id":26,"el":"O"},{"id":"__cap0","el":"O"},{"id":"__cap1","el":"O"}],
     bonds: [{"a":9,"b":10,"order":2},{"a":9,"b":11,"order":1},{"a":11,"b":12,"order":1},{"a":12,"b":13,"order":1},{"a":13,"b":14,"order":1},{"a":14,"b":15,"order":1},{"a":15,"b":16,"order":1},{"a":16,"b":17,"order":1},{"a":17,"b":18,"order":1},{"a":18,"b":19,"order":1},{"a":19,"b":20,"order":1},{"a":20,"b":21,"order":1},{"a":21,"b":22,"order":1},{"a":22,"b":23,"order":1},{"a":23,"b":24,"order":1},{"a":24,"b":25,"order":1},{"a":25,"b":26,"order":2},{"a":9,"b":"__cap0","order":1},{"a":25,"b":"__cap1","order":1}]
   },
@@ -2351,6 +2427,7 @@ window.MONOMER_DB = [
     name: "isophorone diisocyanate", aka: [],
     formula: "C12H18N2O2", mass: 222.29, role: "diisocyanate", kind: "condensation",
     polymers: ["Poly(isophoronylene butylene urethane)"],
+    paired: ["Poly(isophoronylene butylene urethane)"],
     atoms: [{"id":7,"el":"C"},{"id":8,"el":"O"},{"id":9,"el":"N"},{"id":10,"el":"C"},{"id":11,"el":"C"},{"id":12,"el":"C"},{"id":13,"el":"C"},{"id":14,"el":"C"},{"id":15,"el":"C"},{"id":16,"el":"C"},{"id":17,"el":"C"},{"id":18,"el":"C"},{"id":19,"el":"C"},{"id":20,"el":"N"},{"id":21,"el":"C"},{"id":22,"el":"O"}],
     bonds: [{"a":7,"b":8,"order":2},{"a":7,"b":9,"order":2},{"a":9,"b":10,"order":1},{"a":10,"b":11,"order":1},{"a":11,"b":12,"order":1},{"a":12,"b":13,"order":1},{"a":13,"b":14,"order":1},{"a":14,"b":15,"order":1},{"a":15,"b":10,"order":1},{"a":11,"b":16,"order":1},{"a":11,"b":17,"order":1},{"a":15,"b":18,"order":1},{"a":13,"b":19,"order":1},{"a":19,"b":20,"order":1},{"a":20,"b":21,"order":2},{"a":21,"b":22,"order":2}]
   },
@@ -2386,6 +2463,7 @@ window.MONOMER_DB = [
     name: "L-arginine", aka: [],
     formula: "C6H14N4O2", mass: 174.2, role: "amino acid", kind: "precursor",
     polymers: ["Cyanophycin"],
+    paired: ["Cyanophycin"],
     atoms: [{"id":1,"el":"N"},{"id":2,"el":"C"},{"id":3,"el":"N"},{"id":4,"el":"N"},{"id":5,"el":"C"},{"id":6,"el":"C"},{"id":7,"el":"C"},{"id":8,"el":"C"},{"id":9,"el":"N"},{"id":10,"el":"C"},{"id":11,"el":"O"},{"id":12,"el":"O"}],
     bonds: [{"a":1,"b":2,"order":1},{"a":2,"b":3,"order":2},{"a":2,"b":4,"order":1},{"a":4,"b":5,"order":1},{"a":5,"b":6,"order":1},{"a":6,"b":7,"order":1},{"a":7,"b":8,"order":1},{"a":8,"b":9,"order":1},{"a":8,"b":10,"order":1},{"a":10,"b":11,"order":2},{"a":10,"b":12,"order":1}]
   },
@@ -2470,6 +2548,7 @@ window.MONOMER_DB = [
     name: "limonene oxide", aka: [],
     formula: "C10H16O", mass: 152.24, role: "epoxide", kind: "precursor",
     polymers: ["Poly(limonene carbonate)"],
+    paired: ["Poly(limonene carbonate)"],
     atoms: [{"id":1,"el":"C"},{"id":2,"el":"C"},{"id":3,"el":"C"},{"id":4,"el":"C"},{"id":5,"el":"C"},{"id":6,"el":"C"},{"id":7,"el":"C"},{"id":8,"el":"C"},{"id":9,"el":"O"},{"id":10,"el":"C"},{"id":11,"el":"C"}],
     bonds: [{"a":1,"b":2,"order":1},{"a":2,"b":3,"order":2},{"a":2,"b":4,"order":1},{"a":4,"b":5,"order":1},{"a":5,"b":6,"order":1},{"a":6,"b":7,"order":1},{"a":7,"b":8,"order":1},{"a":7,"b":9,"order":1},{"a":9,"b":10,"order":1},{"a":10,"b":11,"order":1},{"a":11,"b":4,"order":1},{"a":10,"b":7,"order":1}]
   },
@@ -2484,6 +2563,7 @@ window.MONOMER_DB = [
     name: "m-xylylenediamine", aka: [],
     formula: "C8H12N2", mass: 136.2, role: "diamine", kind: "condensation",
     polymers: ["Poly(m-xylylene adipamide)"],
+    paired: ["Poly(m-xylylene adipamide)"],
     atoms: [{"id":2,"el":"N"},{"id":3,"el":"C"},{"id":4,"el":"C"},{"id":5,"el":"C"},{"id":6,"el":"C"},{"id":7,"el":"C"},{"id":8,"el":"C"},{"id":9,"el":"C"},{"id":10,"el":"N"},{"id":20,"el":"C"}],
     bonds: [{"a":2,"b":3,"order":1},{"a":3,"b":4,"order":1},{"a":4,"b":5,"order":2},{"a":5,"b":6,"order":1},{"a":6,"b":7,"order":2},{"a":7,"b":8,"order":1},{"a":8,"b":9,"order":1},{"a":9,"b":10,"order":1},{"a":8,"b":20,"order":2},{"a":4,"b":20,"order":1}]
   },
@@ -3009,6 +3089,7 @@ window.MONOMER_DB = [
     name: "naphthalenetetracarboxylic dianhydride", aka: [],
     formula: "C14H4O6", mass: 268.18, role: "alkene", kind: "precursor",
     polymers: ["Poly(naphthalene diimide)"],
+    paired: ["Poly(naphthalene diimide)"],
     atoms: [{"id":1,"el":"O"},{"id":2,"el":"C"},{"id":3,"el":"O"},{"id":4,"el":"C"},{"id":5,"el":"O"},{"id":6,"el":"C"},{"id":7,"el":"C"},{"id":8,"el":"C"},{"id":9,"el":"C"},{"id":10,"el":"C"},{"id":11,"el":"O"},{"id":12,"el":"O"},{"id":13,"el":"C"},{"id":14,"el":"O"},{"id":15,"el":"C"},{"id":16,"el":"C"},{"id":17,"el":"C"},{"id":18,"el":"C"},{"id":19,"el":"C"},{"id":20,"el":"C"}],
     bonds: [{"a":1,"b":2,"order":2},{"a":2,"b":3,"order":1},{"a":3,"b":4,"order":1},{"a":4,"b":5,"order":2},{"a":4,"b":6,"order":1},{"a":6,"b":7,"order":2},{"a":7,"b":8,"order":1},{"a":8,"b":9,"order":2},{"a":9,"b":10,"order":1},{"a":10,"b":11,"order":2},{"a":10,"b":12,"order":1},{"a":12,"b":13,"order":1},{"a":13,"b":14,"order":2},{"a":13,"b":15,"order":1},{"a":15,"b":16,"order":2},{"a":16,"b":17,"order":1},{"a":17,"b":18,"order":2},{"a":18,"b":19,"order":1},{"a":19,"b":20,"order":2},{"a":18,"b":2,"order":1},{"a":19,"b":6,"order":1},{"a":20,"b":9,"order":1},{"a":20,"b":15,"order":1}]
   },
@@ -3093,6 +3174,7 @@ window.MONOMER_DB = [
     name: "octadecanedioic acid", aka: [],
     formula: "C18H34O4", mass: 314.47, role: "diacid", kind: "condensation",
     polymers: ["Nylon 6,18"],
+    paired: ["Nylon 6,18"],
     atoms: [{"id":9,"el":"C"},{"id":10,"el":"O"},{"id":11,"el":"C"},{"id":12,"el":"C"},{"id":13,"el":"C"},{"id":14,"el":"C"},{"id":15,"el":"C"},{"id":16,"el":"C"},{"id":17,"el":"C"},{"id":18,"el":"C"},{"id":19,"el":"C"},{"id":20,"el":"C"},{"id":21,"el":"C"},{"id":22,"el":"C"},{"id":23,"el":"C"},{"id":24,"el":"C"},{"id":25,"el":"C"},{"id":26,"el":"C"},{"id":27,"el":"C"},{"id":28,"el":"O"},{"id":"__cap0","el":"O"},{"id":"__cap1","el":"O"}],
     bonds: [{"a":9,"b":10,"order":2},{"a":9,"b":11,"order":1},{"a":11,"b":12,"order":1},{"a":12,"b":13,"order":1},{"a":13,"b":14,"order":1},{"a":14,"b":15,"order":1},{"a":15,"b":16,"order":1},{"a":16,"b":17,"order":1},{"a":17,"b":18,"order":1},{"a":18,"b":19,"order":1},{"a":19,"b":20,"order":1},{"a":20,"b":21,"order":1},{"a":21,"b":22,"order":1},{"a":22,"b":23,"order":1},{"a":23,"b":24,"order":1},{"a":24,"b":25,"order":1},{"a":25,"b":26,"order":1},{"a":26,"b":27,"order":1},{"a":27,"b":28,"order":2},{"a":9,"b":"__cap0","order":1},{"a":27,"b":"__cap1","order":1}]
   },
@@ -3135,6 +3217,7 @@ window.MONOMER_DB = [
     name: "p-dichlorobenzene", aka: [],
     formula: "C6H4Cl2", mass: 147, role: "alkene", kind: "precursor",
     polymers: ["Poly(p-phenylene sulfide)"],
+    paired: ["Poly(p-phenylene sulfide)"],
     atoms: [{"id":1,"el":"Cl"},{"id":2,"el":"C"},{"id":3,"el":"C"},{"id":4,"el":"C"},{"id":5,"el":"C"},{"id":6,"el":"Cl"},{"id":7,"el":"C"},{"id":8,"el":"C"}],
     bonds: [{"a":1,"b":2,"order":1},{"a":2,"b":3,"order":2},{"a":3,"b":4,"order":1},{"a":4,"b":5,"order":2},{"a":5,"b":6,"order":1},{"a":5,"b":7,"order":1},{"a":7,"b":8,"order":2},{"a":8,"b":2,"order":1}]
   },
@@ -3149,6 +3232,7 @@ window.MONOMER_DB = [
     name: "p-phenylene diisocyanate", aka: [],
     formula: "C8H4N2O2", mass: 160.13, role: "diisocyanate", kind: "condensation",
     polymers: ["Poly(phenylene butylene urethane)"],
+    paired: ["Poly(phenylene butylene urethane)"],
     atoms: [{"id":7,"el":"C"},{"id":8,"el":"O"},{"id":9,"el":"N"},{"id":10,"el":"C"},{"id":11,"el":"C"},{"id":12,"el":"C"},{"id":13,"el":"C"},{"id":14,"el":"C"},{"id":15,"el":"C"},{"id":16,"el":"N"},{"id":17,"el":"C"},{"id":18,"el":"O"}],
     bonds: [{"a":7,"b":8,"order":2},{"a":7,"b":9,"order":2},{"a":9,"b":10,"order":1},{"a":10,"b":11,"order":2},{"a":11,"b":12,"order":1},{"a":12,"b":13,"order":2},{"a":13,"b":14,"order":1},{"a":14,"b":15,"order":2},{"a":15,"b":10,"order":1},{"a":13,"b":16,"order":1},{"a":16,"b":17,"order":2},{"a":17,"b":18,"order":2}]
   },
@@ -3156,6 +3240,7 @@ window.MONOMER_DB = [
     name: "p-Phenylenediamine", aka: [],
     formula: "C6H8N2", mass: 108.14, role: "diamine", kind: "condensation",
     polymers: ["Poly(p-phenylene terephthalamide)"],
+    paired: ["Poly(p-phenylene terephthalamide)"],
     atoms: [{"id":1,"el":"N"},{"id":2,"el":"C"},{"id":3,"el":"C"},{"id":4,"el":"C"},{"id":5,"el":"C"},{"id":6,"el":"C"},{"id":7,"el":"C"},{"id":8,"el":"N"}],
     bonds: [{"a":1,"b":2,"order":1},{"a":2,"b":3,"order":2},{"a":3,"b":4,"order":1},{"a":4,"b":5,"order":2},{"a":5,"b":6,"order":1},{"a":6,"b":7,"order":2},{"a":7,"b":2,"order":1},{"a":5,"b":8,"order":1}]
   },
@@ -3212,6 +3297,7 @@ window.MONOMER_DB = [
     name: "perfluoropropyl vinyl ether", aka: [],
     formula: "C5F10O", mass: 266.03, role: "alkene", kind: "precursor",
     polymers: ["Perfluoroalkoxy alkane"],
+    paired: ["Perfluoroalkoxy alkane"],
     atoms: [{"id":1,"el":"F"},{"id":2,"el":"C"},{"id":3,"el":"F"},{"id":4,"el":"C"},{"id":5,"el":"F"},{"id":6,"el":"O"},{"id":7,"el":"C"},{"id":8,"el":"F"},{"id":9,"el":"F"},{"id":10,"el":"C"},{"id":11,"el":"F"},{"id":12,"el":"F"},{"id":13,"el":"C"},{"id":14,"el":"F"},{"id":15,"el":"F"},{"id":16,"el":"F"}],
     bonds: [{"a":1,"b":2,"order":1},{"a":2,"b":3,"order":1},{"a":2,"b":4,"order":2},{"a":4,"b":5,"order":1},{"a":4,"b":6,"order":1},{"a":6,"b":7,"order":1},{"a":7,"b":8,"order":1},{"a":7,"b":9,"order":1},{"a":7,"b":10,"order":1},{"a":10,"b":11,"order":1},{"a":10,"b":12,"order":1},{"a":10,"b":13,"order":1},{"a":13,"b":14,"order":1},{"a":13,"b":15,"order":1},{"a":13,"b":16,"order":1}]
   },
@@ -3240,6 +3326,7 @@ window.MONOMER_DB = [
     name: "phosgene", aka: [],
     formula: "CCl2O", mass: 98.91, role: "other", kind: "precursor",
     polymers: ["Polycarbonate (bisphenol A)"],
+    paired: ["Polycarbonate (bisphenol A)"],
     atoms: [{"id":1,"el":"O"},{"id":2,"el":"C"},{"id":3,"el":"Cl"},{"id":4,"el":"Cl"}],
     bonds: [{"a":1,"b":2,"order":2},{"a":2,"b":3,"order":1},{"a":2,"b":4,"order":1}]
   },
@@ -3247,6 +3334,7 @@ window.MONOMER_DB = [
     name: "pimelic acid", aka: [],
     formula: "C7H12O4", mass: 160.17, role: "diacid", kind: "condensation",
     polymers: ["Poly(pentamethylene pimelate)"],
+    paired: ["Poly(pentamethylene pimelate)"],
     atoms: [{"id":8,"el":"C"},{"id":9,"el":"O"},{"id":10,"el":"C"},{"id":11,"el":"C"},{"id":12,"el":"C"},{"id":13,"el":"C"},{"id":14,"el":"C"},{"id":15,"el":"C"},{"id":16,"el":"O"},{"id":"__cap0","el":"O"},{"id":"__cap1","el":"O"}],
     bonds: [{"a":8,"b":9,"order":2},{"a":10,"b":11,"order":1},{"a":11,"b":12,"order":1},{"a":12,"b":13,"order":1},{"a":13,"b":14,"order":1},{"a":8,"b":10,"order":1},{"a":14,"b":15,"order":1},{"a":15,"b":16,"order":2},{"a":8,"b":"__cap0","order":1},{"a":15,"b":"__cap1","order":1}]
   },
@@ -3289,6 +3377,7 @@ window.MONOMER_DB = [
     name: "pyromellitic dianhydride", aka: [],
     formula: "C10H2O6", mass: 218.12, role: "alkene", kind: "precursor",
     polymers: ["Polyimide (PMDA-ODA)"],
+    paired: ["Polyimide (PMDA-ODA)"],
     atoms: [{"id":1,"el":"O"},{"id":2,"el":"C"},{"id":3,"el":"O"},{"id":4,"el":"C"},{"id":5,"el":"O"},{"id":6,"el":"C"},{"id":7,"el":"C"},{"id":8,"el":"C"},{"id":9,"el":"C"},{"id":10,"el":"O"},{"id":11,"el":"O"},{"id":12,"el":"C"},{"id":13,"el":"O"},{"id":14,"el":"C"},{"id":15,"el":"C"},{"id":16,"el":"C"}],
     bonds: [{"a":1,"b":2,"order":2},{"a":2,"b":3,"order":1},{"a":3,"b":4,"order":1},{"a":4,"b":5,"order":2},{"a":4,"b":6,"order":1},{"a":6,"b":7,"order":2},{"a":7,"b":8,"order":1},{"a":8,"b":9,"order":1},{"a":9,"b":10,"order":2},{"a":9,"b":11,"order":1},{"a":11,"b":12,"order":1},{"a":12,"b":13,"order":2},{"a":12,"b":14,"order":1},{"a":14,"b":15,"order":1},{"a":15,"b":16,"order":2},{"a":16,"b":2,"order":1},{"a":16,"b":6,"order":1},{"a":14,"b":8,"order":2}]
   },
@@ -3303,6 +3392,7 @@ window.MONOMER_DB = [
     name: "salicylic acid", aka: [],
     formula: "C7H6O3", mass: 138.12, role: "hydroxy acid", kind: "precursor",
     polymers: ["Salicylate polyanhydride"],
+    paired: ["Salicylate polyanhydride"],
     atoms: [{"id":1,"el":"O"},{"id":2,"el":"C"},{"id":3,"el":"O"},{"id":4,"el":"C"},{"id":5,"el":"C"},{"id":6,"el":"C"},{"id":7,"el":"C"},{"id":8,"el":"C"},{"id":9,"el":"C"},{"id":10,"el":"O"}],
     bonds: [{"a":1,"b":2,"order":1},{"a":2,"b":3,"order":2},{"a":2,"b":4,"order":1},{"a":4,"b":5,"order":2},{"a":5,"b":6,"order":1},{"a":6,"b":7,"order":2},{"a":7,"b":8,"order":1},{"a":8,"b":9,"order":2},{"a":9,"b":10,"order":1},{"a":9,"b":4,"order":1}]
   },
@@ -3471,6 +3561,7 @@ window.MONOMER_DB = [
     name: "trimellitic anhydride chloride", aka: [],
     formula: "C9H3ClO4", mass: 210.57, role: "alkene", kind: "precursor",
     polymers: ["Poly(amide-imide)"],
+    paired: ["Poly(amide-imide)"],
     atoms: [{"id":1,"el":"O"},{"id":2,"el":"C"},{"id":3,"el":"Cl"},{"id":4,"el":"C"},{"id":5,"el":"C"},{"id":6,"el":"C"},{"id":7,"el":"C"},{"id":8,"el":"C"},{"id":9,"el":"O"},{"id":10,"el":"O"},{"id":11,"el":"C"},{"id":12,"el":"O"},{"id":13,"el":"C"},{"id":14,"el":"C"}],
     bonds: [{"a":1,"b":2,"order":2},{"a":2,"b":3,"order":1},{"a":2,"b":4,"order":1},{"a":4,"b":5,"order":2},{"a":5,"b":6,"order":1},{"a":6,"b":7,"order":2},{"a":7,"b":8,"order":1},{"a":8,"b":9,"order":2},{"a":8,"b":10,"order":1},{"a":10,"b":11,"order":1},{"a":11,"b":12,"order":2},{"a":11,"b":13,"order":1},{"a":13,"b":14,"order":2},{"a":14,"b":4,"order":1},{"a":13,"b":7,"order":1}]
   },

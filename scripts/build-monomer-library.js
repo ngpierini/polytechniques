@@ -214,12 +214,13 @@ function build() {
           hash: h, atoms: pt.atoms, bonds: pt.bonds,
           formula: f.formula, mass: f.mass,
           role: roleOf(classify(pt.atoms, pt.bonds)),
-          kinds: new Set(), names: new Map(), polymers: []
+          kinds: new Set(), names: new Map(), polymers: [], paired: new Set()
         });
       }
       const rec = uniq.get(h);
       rec.kinds.add(m.kind);
       rec.polymers.push(p.name);
+      if (parts.length > 1) rec.paired.add(p.name);
       const raw = assign[i];
       if (raw) {
         const c = cleanName(raw);
@@ -239,6 +240,7 @@ function build() {
       role: rec.role,
       kind: [...rec.kinds].sort().join("/"),
       polymers: rec.polymers.slice().sort(),
+      paired: [...rec.paired].sort(),
       atoms: rec.atoms, bonds: rec.bonds
     });
   });
@@ -266,6 +268,7 @@ function render(list) {
       "    name: " + q(m.name) + ", aka: " + JSON.stringify(m.aka) + ",\n" +
       "    formula: " + q(m.formula) + ", mass: " + m.mass + ", role: " + q(m.role) + ", kind: " + q(m.kind) + ",\n" +
       "    polymers: " + JSON.stringify(m.polymers) + ",\n" +
+      (m.paired.length ? "    paired: " + JSON.stringify(m.paired) + ",\n" : "") +
       "    atoms: " + JSON.stringify(m.atoms) + ",\n" +
       "    bonds: " + JSON.stringify(m.bonds) + "\n" +
       "  }";
@@ -280,6 +283,7 @@ function render(list) {
     "// A monomer with name: null is one no polymer named unambiguously.\n" +
     "// The exception is kind: \"precursor\" - the real monomer of a polymer whose\n" +
     "// repeat unit cannot be reversed into it, typed as SMILES in the builder.\n" +
+    "// `paired` lists the polymers this monomer makes only with a partner.\n" +
     "window.MONOMER_DB = [\n" + body + "\n];\n";
 }
 
@@ -390,7 +394,9 @@ const PRECURSORS = [
 const Z = { 5: "B", 6: "C", 7: "N", 8: "O", 9: "F", 14: "Si", 15: "P", 16: "S", 17: "Cl", 35: "Br", 53: "I" };
 
 function addPrecursors(list, R) {
-  const names = new Set(loadDb().map(p => p && p.name));
+  const monomerOf = new Map(loadDb().filter(Boolean).map(p => [p.name, p.monomer || ""]));
+  const names = new Set(monomerOf.keys());
+  const withPartner = n => /\+/.test(monomerOf.get(n));
   const byHash = new Map(list.map(m => [PG.aromaticBlindHash(m.atoms, m.bonds), m]));
   PRECURSORS.forEach(([name, smi, polymers]) => {
     polymers.forEach(n => { if (!names.has(n)) throw new Error("precursor " + name + ": no polymer named " + n); });
@@ -411,13 +417,15 @@ function addPrecursors(list, R) {
     if (have) {
       // Already derived from some other polymer (hydroquinone, bisphenol A):
       // add the polymers it is also the monomer of, keep the derived structure.
+      polymers.forEach(n => { if (have.polymers.indexOf(n) < 0 && withPartner(n)) have.paired.push(n); });
+      have.paired.sort();
       have.polymers = [...new Set(have.polymers.concat(polymers))].sort();
       if (!have.name) have.name = name;
       return;
     }
     const f = formulaOf(atoms, bonds);
     const rec = { name, aka: [], formula: f.formula, mass: f.mass, role: roleOf(classify(atoms, bonds)),
-                  kind: "precursor", polymers: polymers.slice().sort(), atoms, bonds };
+                  kind: "precursor", polymers: polymers.slice().sort(), paired: polymers.filter(withPartner).sort(), atoms, bonds };
     list.push(rec);
     byHash.set(h, rec);
   });

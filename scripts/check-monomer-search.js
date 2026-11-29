@@ -36,7 +36,7 @@ function grab(name) {
 }
 
 const FUNCS = ["midSentence", "stripStars", "ringEnds", "ringOf", "schemeCandidate", "monomerRecordFor",
-  "monomerIndex", "cyclosiloxaneIndex", "asDiacid", "monomerHits", "withRecordHits", "monomerLabel",
+  "cyclosiloxaneFor", "asDiacid", "monomerHits", "withRecordHits", "monomerLabel",
   "partHits", "coversComponents", "searchAsMonomerPair", "searchAsMonomer"];
 
 const window = {};
@@ -52,7 +52,7 @@ const ctx = {
 };
 vm.createContext(ctx);
 vm.runInContext(
-  "var monomerByHash = null, monomerIdx = null, cyclosiloxaneIdx = null, polymerByName = null;\n" +
+  "var monomerByHash = null, cyclosiloxaneIdx = {}, polymerByName = null;\n" +
   "var RING_SIZE = ['tri', 'tetra', 'penta', 'hexa'];\n" +
   FUNCS.map(grab).join("\n"), ctx);
 
