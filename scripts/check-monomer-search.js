@@ -158,7 +158,8 @@ function run(R) {
     ["{[][<]OCCO[<],[>]C(=O)c1ccc(cc1)C(=O)[>][]}", "Poly(ethylene terephthalate)"],
     ["C{[$][$]CC[$][$]}C", "Polyethylene"],
     ["{[][$]CC[$],[$]CC(C)[$][]}", 2],     // a copolymer: handed back as its two units
-    ["{[][$]CC([$])C[$][]}", null]         // three descriptors, a branch point: refused
+    ["{[][$]CC([$])C[$][]}", null],        // three descriptors, a branch point: refused
+    ["{[][$]CC([$])c1ccccc1[$]}{[$][$]CC=CC[$][$]}{[$][$]CC([$])c1ccccc1[]}", 2]   // SBS: three blocks, two distinct units
   ];
   for (const [big, name] of BIG) {
     const r = ctx.bigSmilesToPSmiles(big);

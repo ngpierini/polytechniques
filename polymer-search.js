@@ -4878,10 +4878,24 @@
     // pair <-to-> ({[][<]OCCO[<],[>]C(=O)c1ccc(cc1)C(=O)[>][]} is PET). End
     // groups outside the braces are dropped. Returns null for plain SMILES.
     function bigSmilesToPSmiles(text) {
-      var m = /\{\[[^\]]*\]([\s\S]*?)\[[^\]]*\]\}/.exec(text);
-      if (!m) return null;
-      var DESC = /\[[$<>]\d*\]/g, units = m[1].split(';')[0].split(',').map(function (u) { return u.trim(); });
+      var OBJ = /\{\[[^\]]*\]([\s\S]*?)\[[^\]]*\]\}/g, objs = [], mm;
+      while ((mm = OBJ.exec(text))) objs.push(mm[1]);
+      if (!objs.length) return null;
+      var DESC = /\[[$<>]\d*\]/g;
       var count = function (u) { return (u.match(DESC) || []).length; };
+      // Stochastic objects in a row are blocks: one unit each, a block copolymer.
+      if (objs.length > 1) {
+        var blocks = objs.map(function (o) { return o.split(';')[0].trim(); });
+        if (blocks.every(function (u) { return u.indexOf(',') < 0 && count(u) === 2; })) {
+          // SBS repeats its styrene block; components list each homopolymer once.
+          var uniq = blocks.map(function (u) { return u.replace(DESC, '[*]'); })
+            .filter(function (u, i, all) { return all.indexOf(u) === i; });
+          return { units: uniq, blocks: blocks.length };
+        }
+        return { error: 'That BigSMILES has ' + objs.length + ' stochastic objects; only blocks of one repeat unit each can be read here.' };
+      }
+      var m = [null, objs[0]];
+      var units = m[1].split(';')[0].split(',').map(function (u) { return u.trim(); });
       if (units.length === 1 && count(units[0]) === 2) return { smiles: units[0].replace(DESC, '[*]') };
       var ends = /^\[([$<>])\d*\]([\s\S]*)\[([$<>])\d*\]$/;   // with count() === 2, nothing in between
       var a = units.length === 2 && ends.exec(units[0]), b = units.length === 2 && ends.exec(units[1]);
@@ -4903,7 +4917,7 @@
     // A copolymer BigSMILES is answered straight from the box: each unit is
     // matched to its homopolymer, and the copolymers those make up are listed
     // (the same component rule as monomers drawn side by side).
-    function searchBigSmilesCopolymer(units) {
+    function searchBigSmilesCopolymer(units, blocks) {
       var statusEl = document.getElementById('mol-status');
       smilesNote(rdkitPromise ? 'Reading the units…' : 'Loading the chemistry engine (about 7 MB, one time; it stays cached)…');
       ensureRDKit().then(function (RDKit) {
@@ -4936,13 +4950,21 @@
         }
         var made = found.map(function (hits) { return hits.map(function (p) { return p.name; }); });
         var copolymers = db.filter(function (p) { return Array.isArray(p.components) && coversComponents(p.components, made); });
+        // Written as blocks, so block copolymers first, and among them the ones
+        // with as many blocks as were written (SBS for three, SB for two).
+        if (blocks) {
+          var fit = function (p) { return (p.arch === 'block' ? 2 : 0) + ((p.name.match(/-b-/g) || []).length === blocks - 1 ? 1 : 0); };
+          copolymers.sort(function (a, b) { return fit(b) - fit(a); });
+        }
         var names = found.map(function (hits) {   // the plain homopolymer, not a grade of it
           // ... and without a geometry the unit did not state: "Polybutadiene", not "(cis-1,4)".
-          return hits.map(function (p) { return p.name; }).sort(function (a, b) { return a.length - b.length; })[0].replace(/ \([^()]*\)$/, '');
+          // Grades with end groups carry a depiction; the plain entry has none.
+          return hits.slice().sort(function (a, b) { return (!!a.depiction - !!b.depiction) || (a.name.length - b.name.length); })[0]
+            .name.replace(/ \([^()]*\)$/, '');
         });
         var of = names.slice(0, -1).join(', ') + ' and ' + names[names.length - 1];
         if (copolymers.length) {
-          statusEl.textContent = 'That BigSMILES is a copolymer of ' + of + ' units. In this library:';
+          statusEl.textContent = 'That BigSMILES is a ' + (blocks ? 'block ' : '') + 'copolymer of ' + of + ' units. In this library:';
           renderResults(copolymers, null);
           renderPublications(copolymers[0]);
         } else {
@@ -4961,7 +4983,7 @@
       if (!text) { smilesNote('Paste a SMILES string first, e.g. CC(c1ccccc1) for a polystyrene backbone.'); return; }
       var big = bigSmilesToPSmiles(text);
       if (big && big.error) { smilesNote(big.error); return; }
-      if (big && big.units) { searchBigSmilesCopolymer(big.units); return; }
+      if (big && big.units) { searchBigSmilesCopolymer(big.units, big.blocks); return; }
       if (big) text = big.smiles;
       smilesNote(rdkitPromise ? 'Reading structure…' : 'Loading the chemistry engine (about 7 MB, one time; it stays cached)…');
       ensureRDKit().then(function (RDKit) {
