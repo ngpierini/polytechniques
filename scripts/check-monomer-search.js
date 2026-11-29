@@ -37,7 +37,8 @@ function grab(name) {
 
 const FUNCS = ["midSentence", "stripStars", "ringEnds", "ringOf", "schemeCandidate", "monomerRecordFor",
   "cyclosiloxaneFor", "asDiacid", "monomerHits", "withRecordHits", "monomerLabel",
-  "partHits", "coversComponents", "searchAsMonomerPair", "searchAsMonomer", "reportMonomer", "monomerParent"];
+  "partHits", "coversComponents", "searchAsMonomerPair", "searchAsMonomer", "reportMonomer", "monomerParent",
+  "bigSmilesToPSmiles"];
 
 // Top-level `var NAME = ...;` (state and constants the functions use).
 const VARS = ["monomerByHash", "cyclosiloxaneIdx", "polymerByName", "RING_SIZE", "COUNTER_IONS"];
@@ -61,7 +62,7 @@ const ctx = {
 vm.createContext(ctx);
 vm.runInContext(VARS.map(grabVar).join("\n") + "\n" + FUNCS.map(grab).join("\n"), ctx);
 
-const Z = { 5: "B", 6: "C", 7: "N", 8: "O", 9: "F", 14: "Si", 15: "P", 16: "S", 17: "Cl", 35: "Br", 53: "I" };
+const Z = { 0: "*", 5: "B", 6: "C", 7: "N", 8: "O", 9: "F", 14: "Si", 15: "P", 16: "S", 17: "Cl", 35: "Br", 53: "I" };
 
 // [SMILES, expected]: expected is null when the drawing should not read as a
 // monomer at all, else { has: [...], not: [...], says: /status text/ }.
@@ -124,6 +125,21 @@ function run(R) {
     (want.has || []).forEach((n) => { if (got.indexOf(n) < 0) errors.push(smi + ": missing " + n + " (got " + got.join("; ") + ")"); });
     (want.not || []).forEach((n) => { if (got.indexOf(n) >= 0) errors.push(smi + ": should not offer " + n); });
     if (want.says && !want.says.test(status.textContent)) errors.push(smi + ": status \"" + status.textContent + "\" does not match " + want.says);
+  }
+  // BigSMILES typed into the SMILES box becomes the right repeat unit.
+  const BIG = [
+    ["{[][$]CC([$])c1ccccc1[]}", "Polystyrene"],
+    ["{[][<]OCCO[<],[>]C(=O)c1ccc(cc1)C(=O)[>][]}", "Poly(ethylene terephthalate)"],
+    ["C{[$][$]CC[$][$]}C", "Polyethylene"],
+    ["{[][$]CC[$],[$]CC(C)[$][]}", null]   // a random copolymer: refused, not guessed
+  ];
+  for (const [big, name] of BIG) {
+    const r = ctx.bigSmilesToPSmiles(big);
+    if (!name) { if (!r || !r.error) errors.push(big + ": should be refused"); continue; }
+    if (!r || !r.smiles) { errors.push(big + ": not converted (" + (r && r.error) + ")"); continue; }
+    const g = toGraph(R, r.smiles.replace(/\[\*\]/g, "*"));
+    const p = window.POLYMER_DB.find((x) => x.name === name);
+    if (PG.closedHash(g.atoms, g.bonds) !== PG.closedHash(p.atoms, p.bonds)) errors.push(big + " -> " + r.smiles + ": is not " + name);
   }
   if (errors.length) {
     console.error("check-monomer-search: " + errors.length + " failure(s)\n  " + errors.join("\n  "));
