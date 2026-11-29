@@ -1971,7 +1971,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Polybenzimidazole", aka: ["PBI", "poly(2,2'-m-phenylene-5,5'-bibenzimidazole)", "Celazole"],
-    noScheme: "built by nucleophilic aromatic substitution, where a difluoro or dichloro aromatic displaces a bisphenoxide or thiolate, so the two leaving groups are the whole reaction and the repeat unit keeps no trace of them",
+    noScheme: "made by condensing a bis(o-diamine) with a diacid or its diphenyl ester: each amide that forms closes onto the neighbouring amine and loses a second water to become the imidazole ring, so the ring holds atoms of both monomers and no single cut returns them",
     monomer: "3,3'-diaminobenzidine + isophthalic acid", cls: "Step-growth (polyamide)", cas: "32075-68-6",
     tags: ["engineering", "high-temperature", "specialty"],
     verified: false,
@@ -2363,7 +2363,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(ether ketone ketone)", aka: ["PEKK", "poly(ether ketone ketone)"],
-    noScheme: "built by nucleophilic aromatic substitution, where a difluoro or dichloro aromatic displaces a bisphenoxide or thiolate, so the two leaving groups are the whole reaction and the repeat unit keeps no trace of them",
+    noScheme: "made by Friedel-Crafts acylation of diphenyl ether with terephthaloyl and isophthaloyl chloride: each new link is a carbon-carbon bond between a ketone and a ring, which is not a bond this tool reverses",
     monomer: "diphenyl ether + terephthaloyl/isophthaloyl chloride", cls: "Step-growth (polyester)", cas: null,
     tags: ["engineering", "high-temperature", "specialty"],
     verified: false,
@@ -2383,7 +2383,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(benzoxazole)", aka: ["PBO", "Zylon", "poly(p-phenylene benzobisoxazole)"],
-    noScheme: "built by nucleophilic aromatic substitution, where a difluoro or dichloro aromatic displaces a bisphenoxide or thiolate, so the two leaving groups are the whole reaction and the repeat unit keeps no trace of them",
+    noScheme: "made by condensing a bis(o-aminophenol) with a diacid in polyphosphoric acid: each amide closes onto the neighbouring hydroxyl and loses a second water to become the oxazole ring, so the ring holds atoms of both monomers and no single cut returns them",
     monomer: "diaminoresorcinol + terephthalic acid", cls: "Step-growth (polyamide)", cas: null,
     tags: ["engineering", "high-temperature", "specialty"],
     verified: false,
@@ -3004,7 +3004,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(1,3,4-oxadiazole)", aka: ["POD", "polyoxadiazole", "poly(aryl oxadiazole)"],
-    noScheme: "built by nucleophilic aromatic substitution, where a difluoro or dichloro aromatic displaces a bisphenoxide or thiolate, so the two leaving groups are the whole reaction and the repeat unit keeps no trace of them",
+    noScheme: "made from a diacid and hydrazine in oleum or polyphosphoric acid: a polyhydrazide forms first and each hydrazide cyclodehydrates to the oxadiazole ring, so the ring holds atoms of both monomers and no single cut returns them",
     monomer: "terephthalic acid + hydrazine sulfate", cls: "Step-growth (polyamide)", cas: null,
     tags: ["engineering", "high-temperature", "specialty"],
     verified: false,
@@ -5086,7 +5086,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(1,2,3-triazole)", aka: ["click polytriazole", "CuAAC polymer", "polytriazole"],
-    noScheme: "built by nucleophilic aromatic substitution, where a difluoro or dichloro aromatic displaces a bisphenoxide or thiolate, so the two leaving groups are the whole reaction and the repeat unit keeps no trace of them",
+    noScheme: "made by azide-alkyne cycloaddition, which builds each triazole ring from atoms of both monomers and expels nothing, so no single cut returns the diazide and the dialkyne",
     monomer: "diazide + dialkyne", cls: "Step-growth (polyamide)", cas: null,
     tags: ["specialty"],
     verified: false,
@@ -5627,7 +5627,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(azomethine)", aka: ["polyazomethine", "poly(Schiff base)", "polyimine"],
-    noScheme: "built by nucleophilic aromatic substitution, where a difluoro or dichloro aromatic displaces a bisphenoxide or thiolate, so the two leaving groups are the whole reaction and the repeat unit keeps no trace of them",
+    noScheme: "made by condensing a dialdehyde with a diamine, each imine forming as the aldehyde oxygen leaves as water; that C=N double bond is not a link this tool reverses, and the monomer field names no particular pair to draw",
     monomer: "dialdehyde + diamine", cls: "Step-growth (polyamide)", cas: null,
     tags: ["high-temperature", "specialty"],
     verified: false,
@@ -6155,7 +6155,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(2,6-diphenyl-1,4-phenylene oxide)", aka: ["Tenax TA", "PPPO", "poly(2,6-diphenylphenylene oxide)"],
-    noScheme: "built by nucleophilic aromatic substitution, where a difluoro or dichloro aromatic displaces a bisphenoxide or thiolate, so the two leaving groups are the whole reaction and the repeat unit keeps no trace of them",
+    noScheme: "made by oxidative coupling of 2,6-diphenylphenol with a copper-amine catalyst and oxygen: each ether joins a phenol oxygen to the para C-H of the next ring, so the repeat unit is the monomer less two hydrogens and no cut of an ether gives it back",
     monomer: "2,6-diphenylphenol", cls: "Step-growth (polyester)", cas: null,
     tags: ["high-temperature", "specialty"],
     verified: false,
