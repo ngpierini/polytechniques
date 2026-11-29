@@ -6352,7 +6352,7 @@
     // Lay a graph out with RDKit coordinates, fitted to a box. Atom ORDER is
     // preserved end to end, which is what lets a substructure match's atom
     // indices be used against the result.
-    function layoutGraph(RDKit, graph, w, h) {
+    function layoutGraph(RDKit, graph, w, h, textbook) {
       var ex = expandSuperatoms(graph.atoms, graph.bonds);
       var mol = molFrom(RDKit, molblockFrom(ex.atoms, ex.bonds));
       var mb = null;
@@ -6363,6 +6363,9 @@
       }
       var parsed = mb && parseMolblockToEditor(mb);
       if (!parsed || !parsed.atoms.length) return null;
+      // A repeat unit laid out the textbook way - backbone level, pendants
+      // hanging - as the SMILES import does, so its bracket stands upright.
+      if (textbook) layoutBest(parsed);
       var pos = fitParsedCoords(parsed, { width: w, height: h });
       return {
         atoms: parsed.atoms.map(function (ra, i) { return { id: i + 1, el: ra.el || 'C', x: pos[i].x, y: pos[i].y }; }),
@@ -6371,10 +6374,10 @@
     }
 
     function schemeLayout(RDKit, job, boxW, boxH) {
-      function layout(graph, w, h) { return layoutGraph(RDKit, graph, w, h); }
+      function layout(graph, w, h, textbook) { return layoutGraph(RDKit, graph, w, h, textbook); }
       var third = Math.round(boxW * 0.36);
       var left = layout(job.monomer, third, boxH);
-      var right = layout({ atoms: job.polymer.atoms, bonds: job.polymer.bonds }, third, boxH);
+      var right = layout({ atoms: job.polymer.atoms, bonds: job.polymer.bonds }, third, boxH, true);
       if (!left || !right) return null;
       right.atoms.forEach(function (a) { a.x += boxW - third; });
       return { third: third, left: left, right: right };
@@ -6501,8 +6504,14 @@
           highlightCentre(pctx, right, job.monomer.centre, job.polymer.atoms);
           atoms = left.atoms; bonds = left.bonds;
           drawStructure(textColor, bgColor);
+          // The repeat unit in the bracket-and-n a chemist writes, rather than
+          // bare "*" ends: the same cosmetic bracket a loaded unit gets, with
+          // its bars across the two bonds that continue the chain.
           atoms = right.atoms; bonds = right.bonds;
+          var unitBracket = repeatUnitBracket();
+          brackets = unitBracket ? [unitBracket] : [];
           drawStructure(textColor, bgColor);
+          brackets = [];
           plusPositions(left).forEach(function (p) {
             pctx.save();
             pctx.fillStyle = dim;
