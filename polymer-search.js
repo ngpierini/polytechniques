@@ -7635,11 +7635,11 @@
         (named ? '' : ' <span style="color:var(--text-dim);">inferred from your bracketing; set it for random / gradient / graft</span>') +
         '</div>';
 
-      var summary = '<div class="mol-result-card" style="border-left:3px solid var(--primary);">' +
+      var summary = '<div class="mol-result-card">' +
         '<div class="mol-result-name">' + (named ? escapeHtml(named.name) : (names.length ? ai.label + ' of ' + escapeHtml(joinNames(names)) : 'Copolymer')) + '</div>' +
         (named && named.aka && named.aka.length ? '<div class="mol-result-aka">' + escapeHtml(named.aka.join(', ')) + '</div>'
           : (names.length ? '<div class="mol-result-aka">' + escapeHtml(copolyFormalName(names, arch)) + '</div>' : '')) +
-        '<div class="mol-result-meta">' + (named && named.cls ? escapeHtml(named.cls) + ' &middot; ' : '') + 'blocks: ' + blockList + '</div>' +
+        '<div class="mol-result-meta mol-facts">' + (named && named.cls ? '<span>' + escapeHtml(named.cls) + '</span> ' : '') + '<span>Blocks: ' + blockList + '</span></div>' +
         archSelect +
         (named && named.note ? '<div class="mol-result-note">' + escapeHtml(named.note) + '</div>' : '') +
         '<div class="mol-result-note" style="color:var(--text-dim);">A drawing shows which repeat units are present; the architecture is inferred from how the blocks are bracketed (or set above). Random and gradient copolymers have no periodic unit to draw, so state those. Publications below cover this combination.</div>' +
@@ -7648,7 +7648,7 @@
       var blockCards = parts.map(function (p) {
         if (p.entry) return polymerCard(p.entry);
         if (p.name) return '<div class="mol-result-card"><div class="mol-result-name">' + escapeHtml(p.name) + '</div>' +
-          '<div class="mol-result-meta">identified by structure' + (p.cid ? ' &middot; PubChem CID ' + p.cid : '') + '</div>' +
+          '<div class="mol-result-meta mol-facts"><span>Identified by structure</span>' + (p.cid ? ' <span>PubChem CID ' + p.cid + '</span>' : '') + '</div>' +
           publicationLinks({ name: p.name }) + '</div>';
         return '<div class="mol-result-card"><div class="mol-result-name">Unidentified block</div>' +
           '<div class="mol-result-meta">This repeat unit could not be matched or named. Enclose the whole unit, or search it on its own.</div></div>';
