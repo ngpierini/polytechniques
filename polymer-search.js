@@ -49,6 +49,9 @@
     // with dead space beside it, keeping the same 16:9 aspect ratio. This
     // has to happen before anything else reads canvas.width/height (ring
     // stamps, worked examples, etc. all center on it).
+    // 16:9 on a wide screen; on a phone that left a 255 x 144 strip, too
+    // shallow to draw a ring in, so narrow canvases grow toward square.
+    function canvasHeightFor(w) { return Math.max(Math.round(w * 9 / 16), Math.min(320, w)); }
     (function fitCanvasToContainer() {
       var box = canvas.parentElement;
       if (!box) return;
@@ -59,7 +62,7 @@
       var availableWidth = Math.floor(boxRect.width - padLeft - padRight);
       if (availableWidth > 100) {
         canvas.width = availableWidth;
-        canvas.height = Math.round(availableWidth * 9 / 16);
+        canvas.height = canvasHeightFor(availableWidth);
       }
     })();
 
@@ -82,7 +85,7 @@
       var newW = availW;
       var newH = immersive
         ? Math.max(80, Math.floor(boxRect.height - padY))
-        : Math.round(availW * 9 / 16);
+        : canvasHeightFor(availW);
       if (newW === canvas.width && newH === canvas.height) return;
       var dx = (newW - canvas.width) / 2;
       var dy = (newH - canvas.height) / 2;
@@ -653,6 +656,22 @@
     // enough to lay a whole reaction scheme out end to end.
     var VIEW_MIN = 0.15, VIEW_MAX = 6;
     function resetView() { viewScale = 1; viewX = 0; viewY = 0; }
+    // Zoom out and centre so the whole drawing shows. The worked examples are
+    // laid out for a desktop-width canvas and came out cropped on a phone.
+    // A drawing that already fits keeps the 1:1 view.
+    function fitViewToDrawing() {
+      if (!atoms.length) return;
+      var xs = atoms.map(function (a) { return a.x; }), ys = atoms.map(function (a) { return a.y; });
+      brackets.forEach(function (r) { xs.push(r.x1, r.x2); ys.push(r.y1, r.y2); });
+      var m = 24, x0 = Math.min.apply(null, xs) - m, x1 = Math.max.apply(null, xs) + m;
+      var y0 = Math.min.apply(null, ys) - m, y1 = Math.max.apply(null, ys) + m;
+      var s = Math.min(1, canvas.width / (x1 - x0), canvas.height / (y1 - y0));
+      // Small enough and already inside the canvas: leave the 1:1 view alone.
+      if (s >= 1 && x0 >= 0 && y0 >= 0 && x1 <= canvas.width && y1 <= canvas.height) return;
+      viewScale = Math.max(VIEW_MIN, s);
+      viewX = canvas.width / 2 - (x0 + x1) / 2 * viewScale;
+      viewY = canvas.height / 2 - (y0 + y1) / 2 * viewScale;
+    }
     // Bring everything drawn into view, centred, without moving anything that
     // is drawn. resetView() above only returns to 1:1, which is no help to a
     // drawing that has grown past the window - the case the arrow-key panning
@@ -9280,6 +9299,8 @@
     // Whatever loadExample does after drawing - history, redraw, fit - the
     // fragment branches need too, so they call this instead of duplicating it.
     function finishExample() {
+      resetView();
+      fitViewToDrawing();
       draw();
       var statusEl = document.getElementById('mol-status');
       if (statusEl) statusEl.textContent =
@@ -9352,6 +9373,7 @@
           prevB = nb;
         });
         resetView();
+        fitViewToDrawing();
         draw();
         var monoStatus = document.getElementById('mol-status');
         if (monoStatus) monoStatus.textContent = 'Monomers loaded: styrene and 1,3-butadiene. Click "Search this structure" to see what they make together.';
@@ -9450,6 +9472,7 @@
       // so a zoom or pan left from the previous drawing crops it - the same
       // reason the SMILES import resets the view before placing its atoms.
       resetView();
+      fitViewToDrawing();
       draw();
       var statusEl = document.getElementById('mol-status');
       if (statusEl) statusEl.textContent = 'Example loaded. Click "Search this structure" to see it matched.';
