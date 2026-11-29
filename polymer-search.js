@@ -7626,7 +7626,7 @@
       var blockList = parts.map(function (p, i) {
         var s = BLOCK_SUBSCRIPTS[i] || String(i + 1);
         return escapeHtml(p.name || 'unidentified') + ' <span style="color:var(--text-dim);">[' + s + (p.count > 1 ? '] &times;' + p.count : ']') + '</span>';
-      }).join(' &nbsp;&middot;&nbsp; ');
+      }).join('</span> <span>');   // each block its own .mol-facts span (the caller wraps the first and last)
 
       var archSelect = '<div class="mol-result-meta" style="margin-top:6px;">Architecture: ' +
         '<select class="mol-arch-select" style="font:inherit;padding:2px 4px;">' +
