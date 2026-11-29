@@ -17,6 +17,7 @@ on:
     paths:
       - 'polymer-data.js'
       - 'polymer-graph.js'
+      - 'polymer-search.js'
       - 'thermal-library.js'
       - 'chain-data.js'
       - 'thermal-analysis.html'
@@ -33,6 +34,7 @@ on:
     paths:
       - 'polymer-data.js'
       - 'polymer-graph.js'
+      - 'polymer-search.js'
       - 'thermal-library.js'
       - 'chain-data.js'
       - 'thermal-analysis.html'

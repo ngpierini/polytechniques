@@ -3572,6 +3572,16 @@ tr.sg-current { background: color-mix(in srgb, var(--primary) 12%, transparent);
 .fam-grid .fam-entry,
 .fam-grid .fam-entry:first-of-type,
 .fam-grid .fam-entry:last-child { padding: 14px 0; border-bottom: none; border-top: 1px solid var(--border); }
+/* The repeat-unit drawing (scripts/structure-svg.js): under the name on a
+   phone, in its own column to the right of the text where there is room. Drawn
+   in currentColor, so it follows the theme; dimmed a touch so it sits behind
+   the name rather than competing with it. */
+.fam-svg { display: block; max-width: 100%; height: auto; margin: 6px 0 8px; color: var(--text); opacity: 0.88; }
+@media (min-width: 720px) {
+  #guide .fam-entry:has(> .fam-svg) { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 28px; align-items: start; }
+  #guide .fam-entry:has(> .fam-svg) > * { grid-column: 1; }
+  #guide .fam-entry > .fam-svg { grid-column: 2; grid-row: 1 / span 4; width: auto; max-width: min(440px, 45vw); max-height: 200px; margin: 2px 0 0; }
+}
 /* Each fact its own span, spaced apart rather than strung on middle dots. */
 #guide .fam-meta { display: flex; flex-wrap: wrap; column-gap: 1.4em; row-gap: 2px; margin-bottom: 8px; }
 /* The A-Z jump strip. A family can run to two hundred entries, so landing
