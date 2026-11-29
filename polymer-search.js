@@ -5962,8 +5962,8 @@
       if (!smiles) { el.hidden = true; el.innerHTML = ''; renderPublications(null); return; }
       var MECH = {
         vinyl: 'The monomer of this repeat unit is ',
-        diene: 'This repeat unit is consistent with 1,4-polymerization of the diene ',
-        ring: 'This repeat unit is consistent with ring-opening polymerization of ',
+        diene: 'This repeat unit is consistent with 1,4-polymerisation of the diene ',
+        ring: 'This repeat unit is consistent with ring-opening polymerisation of ',
         fragment: 'The closest compound in PubChem is '
       };
       pcLookupSmiles(smiles).then(function (hit) {
