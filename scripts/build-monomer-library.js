@@ -330,7 +330,22 @@ const PRECURSORS = [
   ["N-octylmaleimide", "CCCCCCCCN1C(=O)C=CC1=O", ["Poly(N-octylmaleimide)"]],
   ["N-cyclohexylmaleimide", "O=C1C=CC(=O)N1C1CCCCC1", ["Poly(N-cyclohexylmaleimide)"]],
   ["N-phenylmaleimide", "O=C1C=CC(=O)N1c1ccccc1", ["Poly(N-phenylmaleimide)"]],
-  ["furfuryl alcohol", "OCc1ccco1", ["Poly(furfuryl alcohol)"]]
+  ["furfuryl alcohol", "OCc1ccco1", ["Poly(furfuryl alcohol)"]],
+  ["pyromellitic dianhydride", "O=C1OC(=O)c2cc3C(=O)OC(=O)c3cc12", ["Polyimide (PMDA-ODA)"]],
+  ["4,4'-oxydianiline", "Nc1ccc(Oc2ccc(N)cc2)cc1", ["Polyimide (PMDA-ODA)"]],
+  ["trimellitic anhydride chloride", "O=C(Cl)c1ccc2C(=O)OC(=O)c2c1", ["Poly(amide-imide)"]],
+  ["bisphenol A dianhydride", "CC(C)(c1ccc(Oc2ccc3C(=O)OC(=O)c3c2)cc1)c1ccc(Oc2ccc3C(=O)OC(=O)c3c2)cc1", ["Polyetherimide"]],
+  ["m-phenylenediamine", "Nc1cccc(N)c1", ["Polyetherimide"]],
+  ["naphthalenetetracarboxylic dianhydride", "O=C1OC(=O)c2ccc3C(=O)OC(=O)c4ccc1c2c34", ["Poly(naphthalene diimide)"]],
+  ["hexamethylenediamine", "NCCCCCCN", ["Poly(naphthalene diimide)"]],
+  ["carbon dioxide", "O=C=O", ["Poly(ethylene carbonate)", "Poly(limonene carbonate)", "Poly(propylene carbonate)"]],
+  ["propylene oxide", "CC1CO1", ["Poly(propylene carbonate)"]],
+  ["ethylene oxide", "C1CO1", ["Poly(ethylene carbonate)"]],
+  ["limonene oxide", "CC(=C)C1CCC2(C)OC2C1", ["Poly(limonene carbonate)"]],
+  ["1,2-ethanedithiol", "SCCS", ["Poly(thiourethane)"]],
+  ["hexamethylene diisocyanate", "O=C=NCCCCCCN=C=O", ["Poly(thiourethane)"]],
+  ["aziridine", "C1CN1", ["Polyethylenimine"]],
+  ["2-piperidinone", "O=C1CCCCN1", ["Nylon 5"]]
 ];
 const Z = { 5: "B", 6: "C", 7: "N", 8: "O", 9: "F", 14: "Si", 15: "P", 16: "S", 17: "Cl", 35: "Br", 53: "I" };
 

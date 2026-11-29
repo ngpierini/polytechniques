@@ -1961,6 +1961,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Polyimide (PMDA-ODA)", aka: ["PI", "Kapton", "PMDA-ODA polyimide", "poly(pyromellitimide)", "aromatic polyimide"],
+    noScheme: "an imide is closed in a second step: the dianhydride and diamine first give a poly(amic acid), which is then cyclodehydrated, so reversing this repeat unit cuts inside the imide ring and returns a macrocyclic amic acid nobody makes",
     monomer: "pyromellitic dianhydride + 4,4'-oxydianiline", cls: "Step-growth (polyamide)", cas: null,
     tags: ["engineering", "high-temperature", "specialty"],
     verified: false,
@@ -2030,6 +2031,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(propylene carbonate)", aka: ["PPC", "poly(propylene carbonate)"],
+    noScheme: "made by alternating copolymerisation of an epoxide with carbon dioxide; the five-membered cyclic carbonate this repeat unit closes into is the by-product of that reaction, and it does not ring-open back to this polymer without losing CO2",
     monomer: "propylene oxide + carbon dioxide", cls: "Ring-opening", cas: null,
     tags: ["biodegradable", "specialty"],
     verified: false,
@@ -2371,6 +2373,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(amide-imide)", aka: ["PAI", "Torlon", "poly(amide imide)"],
+    noScheme: "an imide is closed in a second step: the dianhydride and diamine first give a poly(amic acid), which is then cyclodehydrated, so reversing this repeat unit cuts inside the imide ring and returns a macrocyclic amic acid nobody makes",
     monomer: "trimellitic anhydride chloride + aromatic diamine", cls: "Step-growth (polyamide)", cas: null,
     tags: ["engineering", "high-temperature", "specialty"],
     verified: false,
@@ -2972,6 +2975,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Polyetherimide", aka: ["PEI (Ultem)", "Ultem", "poly(ether imide)"],
+    noScheme: "an imide is closed in a second step: the dianhydride and diamine first give a poly(amic acid), which is then cyclodehydrated, so reversing this repeat unit cuts inside the imide ring and returns a macrocyclic amic acid nobody makes",
     monomer: "bisphenol A dianhydride + m-phenylenediamine", cls: "Step-growth (polyamide)", cas: "61128-46-9",
     tags: ["engineering", "high-temperature", "specialty"],
     verified: false,
@@ -4876,6 +4880,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(thiourethane)", aka: ["PTU", "polythiourethane", "thiourethane"],
+    noScheme: "made from a dithiol and a diisocyanate; reversing the thiourethane the way a urethane is reversed puts the carbonyl on the sulfur half, giving a bis(thiocarbonic acid) and a diamine instead of the monomers actually used",
     monomer: "polythiol + diisocyanate", cls: "Step-growth (polyester)", cas: null,
     tags: ["engineering", "optical", "specialty"],
     verified: false,
@@ -4969,6 +4974,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(ethylene carbonate)", aka: ["PEC", "poly(ethylene carbonate)"],
+    noScheme: "made by alternating copolymerisation of an epoxide with carbon dioxide; the five-membered cyclic carbonate this repeat unit closes into is the by-product of that reaction, and it does not ring-open back to this polymer without losing CO2",
     monomer: "ethylene oxide + carbon dioxide", cls: "Ring-opening", cas: null,
     tags: ["biodegradable", "specialty"],
     verified: false,
@@ -5042,6 +5048,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(limonene carbonate)", aka: ["PLimC", "poly(limonene carbonate)"],
+    noScheme: "made by alternating copolymerisation of an epoxide with carbon dioxide; the five-membered cyclic carbonate this repeat unit closes into is the by-product of that reaction, and it does not ring-open back to this polymer without losing CO2",
     monomer: "limonene oxide + carbon dioxide", cls: "Ring-opening", cas: null,
     tags: ["bio-based", "terpene", "transparent", "specialty"],
     verified: false,
@@ -5675,6 +5682,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(naphthalene diimide)", aka: ["PNDI", "poly(naphthalimide)", "naphthalene diimide polyimide"],
+    noScheme: "an imide is closed in a second step: the dianhydride and diamine first give a poly(amic acid), which is then cyclodehydrated, so reversing this repeat unit cuts inside the imide ring and returns a macrocyclic amic acid nobody makes",
     monomer: "naphthalene tetracarboxylic dianhydride + hexamethylenediamine", cls: "Step-growth (polyamide)", cas: null,
     tags: ["conductive", "high-temperature", "specialty"],
     verified: false,
@@ -5781,6 +5789,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(hydroxyurethane)", aka: ["PHU", "non-isocyanate polyurethane", "NIPU"],
+    noScheme: "made by aminolysis of a bis(cyclic carbonate), which opens each ring to a urethane beside a hydroxyl and expels nothing, so no cut of this repeat unit gives back the cyclic carbonate and the amine",
     monomer: "cyclic carbonate + diamine", cls: "Step-growth (polyester)", cas: null,
     tags: ["coating", "specialty"],
     verified: false,
