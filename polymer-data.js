@@ -3354,13 +3354,12 @@ window.POLYMER_DB = [
     note: "The shortest strong polyacid there is - a sulfonate bonded straight to the backbone with no spacer. That gives the highest charge density per gram of any common vinyl polyelectrolyte, though the same crowding makes the monomer polymerise reluctantly to low molar mass. Used where charge density matters more than chain length, in scale control and as a proton conductor. Drawn as the free acid."
   },
   {
-    noScheme: "the drawn repeat unit is one carbon short of carboxybetaine methacrylate, so a derived monomer would contradict the name until the structure is rechecked",
     name: "Poly(carboxybetaine methacrylate)", aka: ["PCBMA", "polycarboxybetaine", "poly(carboxybetaine)"],
     monomer: "carboxybetaine methacrylate", cls: "Addition (methacrylate)", cas: null,
     tags: ["methacrylate", "water-soluble", "zwitterionic", "biomedical", "specialty"],
     verified: false,
-    atoms: [{ id: "S0", el: "*" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: "S1", el: "*" }, { id: 6, el: "C" }, { id: 7, el: "O" }, { id: 8, el: "O" }, { id: 9, el: "C" }, { id: 10, el: "C" }, { id: 11, el: "N", charge: 1 }, { id: 12, el: "C" }, { id: 13, el: "C" }, { id: 14, el: "C" }, { id: 15, el: "C" }, { id: 16, el: "O" }, { id: 17, el: "O", charge: -1 }],
-    bonds: [{ a: "S0", b: 2, order: 1 }, { a: 2, b: 3, order: 1 }, { a: 3, b: 4, order: 1 }, { a: 3, b: "S1", order: 1 }, { a: 3, b: 6, order: 1 }, { a: 6, b: 7, order: 2 }, { a: 6, b: 8, order: 1 }, { a: 8, b: 9, order: 1 }, { a: 9, b: 10, order: 1 }, { a: 10, b: 11, order: 1 }, { a: 11, b: 12, order: 1 }, { a: 11, b: 13, order: 1 }, { a: 11, b: 14, order: 1 }, { a: 14, b: 15, order: 1 }, { a: 15, b: 16, order: 2 }, { a: 15, b: 17, order: 1 }],
+    atoms: [{ id: "S0", el: "*" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: "S1", el: "*" }, { id: 6, el: "C" }, { id: 7, el: "O" }, { id: 8, el: "O" }, { id: 9, el: "C" }, { id: 10, el: "C" }, { id: 11, el: "N", charge: 1 }, { id: 12, el: "C" }, { id: 13, el: "C" }, { id: 14, el: "C" }, { id: 15, el: "C" }, { id: 16, el: "O" }, { id: 17, el: "O", charge: -1 }, { id: 18, el: "C" }],
+    bonds: [{ a: "S0", b: 2, order: 1 }, { a: 2, b: 3, order: 1 }, { a: 3, b: 4, order: 1 }, { a: 3, b: "S1", order: 1 }, { a: 3, b: 6, order: 1 }, { a: 6, b: 7, order: 2 }, { a: 6, b: 8, order: 1 }, { a: 8, b: 9, order: 1 }, { a: 9, b: 10, order: 1 }, { a: 10, b: 11, order: 1 }, { a: 11, b: 12, order: 1 }, { a: 11, b: 13, order: 1 }, { a: 11, b: 14, order: 1 }, { a: 14, b: 18, order: 1 }, { a: 18, b: 15, order: 1 }, { a: 15, b: 16, order: 2 }, { a: 15, b: 17, order: 1 }],
     note: "The other major zwitterionic antifouling polymer, with a carboxylate rather than a sulfonate paired to the quaternary ammonium. The shorter, harder anion binds water more tightly, which gives slightly better resistance to protein adsorption than the sulfobetaine; and unlike it, the carboxylate offers a handle for coupling a ligand, so a surface can be non-fouling and still specific."
   },
   {

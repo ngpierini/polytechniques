@@ -2037,6 +2037,13 @@ window.MONOMER_DB = [
     bonds: [{"a":1,"b":2,"order":3}]
   },
   {
+    name: "carboxybetaine methacrylate", aka: [],
+    formula: "C11H19NO4", mass: 229.28, role: "acid", kind: "vinyl",
+    polymers: ["Poly(carboxybetaine methacrylate)"],
+    atoms: [{"id":2,"el":"C"},{"id":3,"el":"C"},{"id":4,"el":"C"},{"id":6,"el":"C"},{"id":7,"el":"O"},{"id":8,"el":"O"},{"id":9,"el":"C"},{"id":10,"el":"C"},{"id":11,"el":"N","charge":1},{"id":12,"el":"C"},{"id":13,"el":"C"},{"id":14,"el":"C"},{"id":15,"el":"C"},{"id":16,"el":"O"},{"id":17,"el":"O","charge":-1},{"id":18,"el":"C"}],
+    bonds: [{"a":2,"b":3,"order":2},{"a":3,"b":4,"order":1},{"a":3,"b":6,"order":1},{"a":6,"b":7,"order":2},{"a":6,"b":8,"order":1},{"a":8,"b":9,"order":1},{"a":9,"b":10,"order":1},{"a":10,"b":11,"order":1},{"a":11,"b":12,"order":1},{"a":11,"b":13,"order":1},{"a":11,"b":14,"order":1},{"a":14,"b":18,"order":1},{"a":18,"b":15,"order":1},{"a":15,"b":16,"order":2},{"a":15,"b":17,"order":1}]
+  },
+  {
     name: "cetyl methacrylate", aka: [],
     formula: "C20H38O2", mass: 310.52, role: "alkene", kind: "vinyl",
     polymers: ["Poly(cetyl methacrylate)"],
@@ -3497,6 +3504,13 @@ window.MONOMER_DB = [
     polymers: ["Polyselenophene"],
     atoms: [{"id":2,"el":"C"},{"id":3,"el":"C"},{"id":4,"el":"C"},{"id":5,"el":"C"},{"id":6,"el":"Se"}],
     bonds: [{"a":2,"b":3,"order":2},{"a":3,"b":4,"order":1},{"a":4,"b":5,"order":2},{"a":5,"b":6,"order":1},{"a":2,"b":6,"order":1}]
+  },
+  {
+    name: "sodium 4-styrenesulfonate", aka: [],
+    formula: "C8H8O3S", mass: 184.21, role: "alkene", kind: "precursor",
+    polymers: ["Poly(sodium 4-styrenesulfonate)"],
+    atoms: [{"id":1,"el":"C"},{"id":2,"el":"C"},{"id":3,"el":"C"},{"id":4,"el":"C"},{"id":5,"el":"C"},{"id":6,"el":"C"},{"id":7,"el":"C"},{"id":8,"el":"C"},{"id":9,"el":"S"},{"id":10,"el":"O"},{"id":11,"el":"O"},{"id":12,"el":"O"}],
+    bonds: [{"a":1,"b":2,"order":2},{"a":2,"b":3,"order":1},{"a":3,"b":4,"order":2},{"a":4,"b":5,"order":1},{"a":5,"b":6,"order":2},{"a":6,"b":7,"order":1},{"a":7,"b":8,"order":2},{"a":6,"b":9,"order":1},{"a":9,"b":10,"order":2},{"a":9,"b":11,"order":2},{"a":9,"b":12,"order":1},{"a":8,"b":3,"order":1}]
   },
   {
     name: "stearyl methacrylate", aka: [],

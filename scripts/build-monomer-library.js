@@ -375,6 +375,9 @@ const PRECURSORS = [
   ["trichlorophenylsilane", "Cl[Si](Cl)(Cl)c1ccccc1", ["Poly(phenylsilsesquioxane)"]],
   ["methyltriethoxysilane", "CCO[Si](C)(OCC)OCC", ["Poly(methylethoxysiloxane)"]],
   ["benzene", "c1ccccc1", ["Poly(p-phenylene)"]],
+  // Stored in parent form, as the library stores ionic structures; the page
+  // reads a drawn salt the same way.
+  ["sodium 4-styrenesulfonate", "C=Cc1ccc(cc1)S(=O)(=O)O", ["Poly(sodium 4-styrenesulfonate)"]],
   ["3,7-dimethyloctyl methacrylate", "CC(C)CCCC(C)CCOC(=O)C(C)=C", ["Poly(tetrahydrogeranyl methacrylate)"]],
   ["1,4-diethynylbenzene", "C#Cc1ccc(cc1)C#C", ["Poly(phenylene ethynylene)"]],
   ["1,4-diiodobenzene", "Ic1ccc(I)cc1", ["Poly(phenylene ethynylene)"]],
