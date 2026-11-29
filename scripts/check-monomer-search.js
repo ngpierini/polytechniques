@@ -38,10 +38,10 @@ function grab(name) {
 const FUNCS = ["midSentence", "stripStars", "ringEnds", "ringOf", "schemeCandidate", "monomerRecordFor",
   "cyclosiloxaneFor", "asDiacid", "monomerHits", "withRecordHits", "monomerLabel",
   "partHits", "coversComponents", "searchAsMonomerPair", "searchAsMonomer", "reportMonomer", "monomerParent",
-  "bigSmilesToPSmiles", "padCol", "molblockFrom", "molFrom", "chainOf"];
+  "bigSmilesToPSmiles", "padCol", "molblockFrom", "molFrom", "chainOf", "expandSideChain", "sideChainIndex"];
 
 // Top-level `var NAME = ...;` (state and constants the functions use).
-const VARS = ["monomerByHash", "cyclosiloxaneIdx", "polymerByName", "RING_SIZE", "COUNTER_IONS"];
+const VARS = ["monomerByHash", "cyclosiloxaneIdx", "polymerByName", "RING_SIZE", "COUNTER_IONS", "sideChainIdx"];
 function grabVar(name) {
   const m = new RegExp("\\n    var " + name + " = [^\\n]*;").exec(SRC);
   if (!m) throw new Error("polymer-search.js has no one-line var " + name);
@@ -54,7 +54,7 @@ new Function("window", fs.readFileSync(path.join(ROOT, "monomer-data.js"), "utf8
 const PG = require(path.join(ROOT, "polymer-graph.js"));
 
 const ctx = {
-  window, PG, wlHash: PG.wlHash, atoms: [], bonds: [], rendered: null,
+  window, PG, wlHash: PG.wlHash, closedHash: PG.closedHash, atoms: [], bonds: [], rendered: null,
   renderResults(list) { ctx.rendered = list.map((p) => p.name); },
   renderPublications() {},
   expandSuperatoms(a, b) { return { atoms: a, bonds: b }; }
@@ -141,6 +141,16 @@ function run(R) {
     const got = !!mol && Array.isArray(JSON.parse(mol.get_substruct_matches(q)));
     q.delete(); if (mol) mol.delete();
     if (got !== want) errors.push(name + " as " + k + " units " + (want ? "should" : "should not") + " match " + smarts);
+  }
+  // A side chain the library brackets "n" matches when written out in full.
+  const SIDE = [
+    ["*CC(*)(C)C(=O)OCCOCCOCCOCCOC", "Poly(oligo(ethylene glycol) methyl ether methacrylate)", 4],
+    ["*CC(*)(C)C(=O)OCCOCCOCCOCCOCCOCCOCCOCCOC", "Poly(oligo(ethylene glycol) methyl ether methacrylate)", 8]
+  ];
+  for (const [smi, name, n] of SIDE) {
+    const g = toGraph(R, smi);
+    const hit = ctx.sideChainIndex()[PG.closedHash(g.atoms, g.bonds)];
+    if (!hit || hit.p.name !== name || hit.n !== n) errors.push(smi + ": expected " + name + " with n = " + n + ", got " + (hit ? hit.p.name + " n = " + hit.n : "nothing"));
   }
   // BigSMILES typed into the SMILES box becomes the right repeat unit.
   const BIG = [

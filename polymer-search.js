@@ -6796,6 +6796,46 @@
       return null;
     }
 
+    // Closed-graph hashes of every side-chain-repeat entry with its bracketed
+    // tail written out k = 2..12 times, so OEGMA drawn with four ethylene
+    // glycol units finds POEGMA. Twelve entries, built on first use.
+    var sideChainIdx = null;
+    function expandSideChain(p, r, k) {
+      var inUnit = {}, byId = {};
+      r.unit.forEach(function (x) { inUnit[x] = 1; });
+      p.atoms.forEach(function (a) { byId[a.id] = a; });
+      var c0 = r.cuts[0], c1 = r.cuts[1];
+      var aIn = inUnit[c0[0]] ? c0[0] : c0[1], bIn = inUnit[c1[0]] ? c1[0] : c1[1], bOut = inUnit[c1[0]] ? c1[1] : c1[0];
+      var cutB = p.bonds.filter(function (b) { return (b.a === bIn && b.b === bOut) || (b.a === bOut && b.b === bIn); })[0];
+      if (!cutB || !inUnit[aIn] || !inUnit[bIn]) return null;
+      var atoms = p.atoms.slice(), bonds = p.bonds.filter(function (b) { return b !== cutB; }), last = bIn;
+      for (var c = 1; c < k; c++) {
+        var tag = 'x' + c + '_';
+        r.unit.forEach(function (x) { atoms.push({ id: tag + x, el: byId[x].el, charge: byId[x].charge }); });
+        p.bonds.forEach(function (b) { if (inUnit[b.a] && inUnit[b.b]) bonds.push({ a: tag + b.a, b: tag + b.b, order: b.order }); });
+        bonds.push({ a: last, b: tag + aIn, order: cutB.order || 1 });
+        last = tag + bIn;
+      }
+      bonds.push({ a: last, b: bOut, order: cutB.order || 1 });
+      return { atoms: atoms, bonds: bonds };
+    }
+    function sideChainIndex() {
+      if (sideChainIdx) return sideChainIdx;
+      sideChainIdx = {};
+      (window.POLYMER_DB || []).forEach(function (p) {
+        if (!Array.isArray(p.repeats) || !Array.isArray(p.atoms)) return;
+        p.repeats.forEach(function (r) {
+          if (r.role !== 'sidechain' || !Array.isArray(r.unit) || !Array.isArray(r.cuts) || r.cuts.length !== 2) return;
+          for (var k = 2; k <= 12; k++) {
+            var g = expandSideChain(p, r, k), h = null;
+            try { h = g && closedHash(g.atoms, g.bonds); } catch (e) {}
+            if (h != null && !sideChainIdx[h]) sideChainIdx[h] = { p: p, n: k };
+          }
+        });
+      });
+      return sideChainIdx;
+    }
+
     function searchSub(sub) {
       var statusEl = document.getElementById('mol-status');
       if (!statusEl) return;
@@ -6849,8 +6889,26 @@
         return ' Also shown, because one side leaves the backbone double bond’s geometry open rather than because it is the same material: ' +
           named.join(', ') + '.';
       }
+      // An entry that draws a variable side chain once and brackets it "n"
+      // (POEGMA's tail, a bottlebrush's arms) also matches the one-unit
+      // drawing. List plain entries first and say why the other is there; and
+      // when nothing matches, try the tail written out 2 to 12 times.
+      var sideNote = '';
+      var hasSide = function (p) { return Array.isArray(p.repeats) && p.repeats.some(function (r) { return r.role === 'sidechain'; }); };
+      if (exact.length > 1 && exact.some(hasSide) && !exact.every(hasSide)) {
+        exact.sort(function (a, b) { return hasSide(a) - hasSide(b); });
+        sideNote = ' ' + exact.filter(hasSide).map(function (p) { return p.name; }).join(', ') +
+          ' draws its side chain as one unit bracketed n, so a single unit matches it too.';
+      }
+      if (!exact.length && qClosed != null) {
+        var longer = sideChainIndex()[qClosed];
+        if (longer) {
+          exact = [longer.p];
+          sideNote = ' Matched with the side chain written out ' + longer.n + ' times; the library draws it as one unit bracketed n.';
+        }
+      }
       if (exact.length) {
-        statusEl.textContent = 'Exact match found:' + tacticityNote(exact) + compatibilityNote(compatible) + saltNote;
+        statusEl.textContent = 'Exact match found:' + tacticityNote(exact) + compatibilityNote(compatible) + sideNote + saltNote;
         // The scheme stays tied to the exact hits: a merely geometry-compatible
         // entry must not be the one whose reaction gets drawn.
         renderResults(exact.concat(compatible), schemeCandidate(exact));
