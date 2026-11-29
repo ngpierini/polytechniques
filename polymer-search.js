@@ -6259,6 +6259,7 @@
     // whatever order RDKit chose to place the fragments in.
     function plusPositions(part) {
       if (!part || !part.atoms || !part.atoms.length) return [];
+      if (part.plus) return part.plus;   // layoutParts knows where its labels end
       var adj = {}, byId = {};
       part.atoms.forEach(function (a) { adj[a.id] = []; byId[a.id] = a; });
       part.bonds.forEach(function (b) {
@@ -6396,10 +6397,16 @@
         n++;
       });
       if (n < 2) return layoutGraph(RDKit, graph, w, h);
-      // GAP is screen pixels between the outermost atom centres of neighbours,
-      // not scaled with the molecules: the labels and the "+" it has to hold
-      // stay full size however small the structures are drawn.
-      var BIG = 10000, GAP = 56, pieces = [];
+      // The gaps are screen pixels and are not scaled with the molecules: the
+      // labels and the "+" they hold stay full size however small the
+      // structures are drawn. Each is sized from the atoms at the two facing
+      // edges - a label reaches further right than left, because drawStructure
+      // puts the H of NH2 or OH after the element - plus room for the "+".
+      var BIG = 10000, PLUS = 26, pieces = [];
+      function edgePad(laid, edge, side) {
+        var labelled = laid.atoms.some(function (a) { return Math.abs(a.x - edge) < BOND_LEN * 0.5 && a.el !== 'C'; });
+        return labelled ? (side > 0 ? 30 : 12) : 6;
+      }
       for (var k = 0; k < n; k++) {
         var sub = { atoms: graph.atoms.filter(function (a, i) { return comp[i] === k; }) };
         var keep = {}; sub.atoms.forEach(function (a) { keep[a.id] = 1; });
@@ -6407,13 +6414,16 @@
         var laid = layoutGraph(RDKit, sub, BIG, BIG);
         if (!laid || laid.atoms.length !== sub.atoms.length) return layoutGraph(RDKit, graph, w, h);
         var xs = laid.atoms.map(function (a) { return a.x; }), ys = laid.atoms.map(function (a) { return a.y; });
-        pieces.push({ laid: laid, minX: Math.min.apply(null, xs), maxX: Math.max.apply(null, xs),
+        var minX = Math.min.apply(null, xs), maxX = Math.max.apply(null, xs);
+        pieces.push({ laid: laid, minX: minX, maxX: maxX, padL: edgePad(laid, minX, -1), padR: edgePad(laid, maxX, 1),
           cy: (Math.min.apply(null, ys) + Math.max.apply(null, ys)) / 2, hgt: Math.max.apply(null, ys) - Math.min.apply(null, ys) });
       }
+      var gaps = pieces.slice(1).map(function (p, k) { return pieces[k].padR + PLUS + p.padL; });
+      var gapSum = gaps.reduce(function (s, g) { return s + g; }, 0);
       var total = pieces.reduce(function (s, p) { return s + p.maxX - p.minX; }, 0);
       var tall = Math.max.apply(null, pieces.map(function (p) { return p.hgt; }));
-      var s = Math.min(1, (w - 70 - GAP * (n - 1)) / (total || 1), (h - 70) / (tall || 1));
-      var out = { atoms: new Array(graph.atoms.length), bonds: [] }, x = w / 2 - (total * s + GAP * (n - 1)) / 2, seen = 0;
+      var s = Math.min(1, (w - 70 - gapSum) / (total || 1), (h - 70) / (tall || 1));
+      var out = { atoms: new Array(graph.atoms.length), bonds: [], plus: [] }, x = w / 2 - (total * s + gapSum) / 2, seen = 0;
       pieces.forEach(function (p, k) {
         var members = [];
         graph.atoms.forEach(function (a, i) { if (comp[i] === k) members.push(i); });
@@ -6424,7 +6434,9 @@
           var ia = members[b.a - 1], ib = members[b.b - 1];
           out.bonds.push({ id: (ia + 1) * 1000 + ib + 1, a: ia + 1, b: ib + 1, order: b.order });
         });
-        x += (p.maxX - p.minX) * s + GAP;
+        x += (p.maxX - p.minX) * s;
+        if (k < gaps.length) out.plus.push({ x: x + p.padR + PLUS / 2, y: h / 2 });
+        x += gaps[k] || 0;
         seen += members.length;
       });
       return seen === graph.atoms.length ? out : layoutGraph(RDKit, graph, w, h);
