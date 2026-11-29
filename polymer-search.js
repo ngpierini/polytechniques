@@ -5458,8 +5458,13 @@
     // the whole name also lowered what belongs to it: poly(n-isopropyl...),
     // bisphenol a. Only capitalised words are lowered; single capitals
     // (N-, O-, D/L, E/Z, bisphenol A) and acronyms stay.
+    // Sentence-case names ("1,3-Butadiene", "N-Vinylpyrrolidone") read wrong
+    // mid-sentence; lower the words but keep locants and N- prefixes.
+    function midSentence(name) {
+      return String(name).replace(/\b[A-Z][a-z]{2,}/g, function (w) { return w.toLowerCase(); });
+    }
     function polyNameOf(name) {
-      return 'poly(' + String(name).replace(/\b[A-Z][a-z]{2,}/g, function (w) { return w.toLowerCase(); }) + ')';
+      return 'poly(' + midSentence(name) + ')';
     }
     function pcPickCommonName(synonyms, title) {
       var seen = {}, cands = [];
@@ -6426,7 +6431,8 @@
     // 78 silicones are made by ring-opening a cyclosiloxane, and decline a
     // scheme because one unit closed on itself is a two-membered ring that
     // never existed. That left D3 and D4 themselves unrecognised. Index the
-    // real rings instead: three and four -[SiR2-O]- units closed into one.
+    // real rings instead: three to six -[SiR2-O]- units closed into one (D3 is
+    // the anionic living-ROP monomer, D4 the industrial one, D5/D6 also sold).
     var cyclosiloxaneIdx = null;
     function cyclosiloxaneIndex() {
       if (cyclosiloxaneIdx) return cyclosiloxaneIdx;
@@ -6441,7 +6447,7 @@
           return (b.a === ends[0].at && b.b === ends[1].at) || (b.a === ends[1].at && b.b === ends[0].at);
         });
         if (els !== 'OSi' || !linked) return;
-        [3, 4].forEach(function (n) {
+        [3, 4, 5, 6].forEach(function (n) {
           var r = ringOf(p.atoms, p.bonds, n), h = PG.aromaticBlindHash(r.atoms, r.bonds);
           (cyclosiloxaneIdx[h] || (cyclosiloxaneIdx[h] = { n: n, polymers: [] })).polymers.push(p);
         });
@@ -6449,16 +6455,87 @@
       return cyclosiloxaneIdx;
     }
 
+    // Step-growth diacids are drawn as the acid chloride (the nylon rope trick)
+    // or the dimethyl ester (DMT for PET) as often as the diacid the library
+    // derives. Read those as the diacid. Two or more groups only, so methyl
+    // acrylate is never "really" acrylic acid.
+    function asDiacid(al, bl) {
+      var adj = {}, byId = {}, toO = {}, drop = {}, n = 0;
+      al.forEach(function (a) { adj[a.id] = []; byId[a.id] = a; });
+      bl.forEach(function (b) {
+        if (adj[b.a] && adj[b.b]) { adj[b.a].push({ n: b.b, o: b.order || 1 }); adj[b.b].push({ n: b.a, o: b.order || 1 }); }
+      });
+      function carbonyl(id) {
+        return byId[id].el === 'C' && adj[id].some(function (e) { return e.o === 2 && byId[e.n].el === 'O'; });
+      }
+      var kind = '';
+      al.forEach(function (a) {
+        if (adj[a.id].length !== 1 || adj[a.id][0].o !== 1) return;
+        var nb = adj[a.id][0].n;
+        if (a.el === 'Cl' && carbonyl(nb)) { toO[a.id] = 1; n++; kind = 'acid chloride'; }
+        else if (a.el === 'C' && byId[nb].el === 'O' && adj[nb].length === 2 &&
+                 adj[nb].some(function (e) { return e.n !== a.id && carbonyl(e.n); })) { drop[a.id] = 1; n++; kind = 'dimethyl ester'; }
+      });
+      if (n < 2) return null;
+      return {
+        kind: kind,
+        atoms: al.filter(function (a) { return !drop[a.id]; })
+                 .map(function (a) { return toO[a.id] ? { id: a.id, el: 'O', charge: a.charge } : a; }),
+        bonds: bl.filter(function (b) { return !drop[b.a] && !drop[b.b]; })
+      };
+    }
+    // Look a drawn molecule up in the monomer index, as drawn and then as the
+    // diacid it may stand in for. Returns { hits, atoms, bonds, via }.
+    function monomerHits(al, bl) {
+      var plain = function (l) { return l.map(function (b) { return { a: b.a, b: b.b, order: b.order }; }); };
+      var hits = monomerIndex()[wlHash(al, plain(bl))];
+      if (hits && hits.length) return { hits: hits, atoms: al, bonds: bl, via: '' };
+      var acid = asDiacid(al, bl);
+      hits = acid && monomerIndex()[wlHash(acid.atoms, plain(acid.bonds))];
+      return hits && hits.length ? { hits: hits, atoms: acid.atoms, bonds: acid.bonds, via: acid.kind } : null;
+    }
+    function monomerLabel(r) {
+      var known = monomerRecordFor(r.atoms, r.bonds);
+      var name = known && known.name ? midSentence(known.name) : (r.via ? 'a diacid' : 'a monomer');
+      return name + (r.via ? ', drawn as its ' + r.via : '');
+    }
+    // A diol and a diacid side by side is how a step-growth polymer is drawn
+    // on paper. Name the pair and the polymer(s) both parts make together.
+    function searchAsMonomerPair(ex, statusEl) {
+      var comp = {}, ids = [];
+      ex.atoms.forEach(function (a) { comp[a.id] = a.id; });
+      function root(x) { while (comp[x] !== x) x = comp[x] = comp[comp[x]]; return x; }
+      ex.bonds.forEach(function (b) { if (comp[b.a] != null && comp[b.b] != null) comp[root(b.a)] = root(b.b); });
+      ex.atoms.forEach(function (a) { var r = root(a.id); if (ids.indexOf(r) < 0) ids.push(r); });
+      if (ids.length !== 2) return false;
+      var parts = ids.map(function (r) {
+        var al = ex.atoms.filter(function (a) { return root(a.id) === r; });
+        var bl = ex.bonds.filter(function (b) { return root(b.a) === r; });
+        return monomerHits(al, bl);
+      });
+      if (!parts[0] || !parts[1]) return false;
+      var both = parts[0].hits.filter(function (x) {
+        return x.ofPair && parts[1].hits.some(function (y) { return y.p === x.p; });
+      }).map(function (x) { return x.p; });
+      if (!both.length) return false;
+      statusEl.textContent = 'Those are ' + monomerLabel(parts[0]) + ' and ' + monomerLabel(parts[1]) + '. Together they give ' +
+        (both.length === 1 ? both[0].name + ' — the scheme below shows the pair:' : both.length + ' polymers in this library:');
+      renderResults(both, both.length === 1 ? schemeCandidate(both) : null);
+      renderPublications(both[0]);
+      return true;
+    }
+
     function searchAsMonomer(statusEl) {
       if (!atoms.length) return false;
       if (atoms.some(function (a) { return a.el === '*'; })) return false;  // that is a repeat unit
       var ex = expandSuperatoms(atoms, bonds);
-      var h = wlHash(ex.atoms, ex.bonds.map(function (b) { return { a: b.a, b: b.b, order: b.order }; }));
-      var hits = monomerIndex()[h];
-      if (!hits || !hits.length) {
+      var found = monomerHits(ex.atoms, ex.bonds);
+      var hits = found && found.hits;
+      if (!hits) {
+        if (searchAsMonomerPair(ex, statusEl)) return true;
         var cyc = cyclosiloxaneIndex()[PG.aromaticBlindHash(ex.atoms, ex.bonds)];
         if (!cyc) return false;
-        statusEl.textContent = 'That is a cyclo' + (cyc.n === 3 ? 'tri' : 'tetra') + 'siloxane, a ring of ' + cyc.n +
+        statusEl.textContent = 'That is a cyclo' + ['tri', 'tetra', 'penta', 'hexa'][cyc.n - 3] + 'siloxane, a ring of ' + cyc.n +
           ' Si–O units. Ring-opening polymerisation gives ' +
           (cyc.polymers.length === 1 ? cyc.polymers[0].name + ':' : cyc.polymers.length + ' polymers in this library:');
         renderResults(cyc.polymers, null);
@@ -6472,12 +6549,11 @@
       // monomer-data.js knows what this molecule is CALLED. The index above
       // only knows that some polymer derives it, so without this the answer
       // was "that is a monomer" about a compound the library can name.
-      var known = monomerRecordFor(ex.atoms, ex.bonds);
       // A step-growth monomer is only half the story, and saying so matters:
       // terephthalic acid does not polymerise on its own. The scheme drawn
       // below shows the partner, so the message only has to point at it.
       var allPaired = hits.every(function (x) { return x.ofPair; });
-      var what = (known && known.name) ? 'That is ' + known.name + '.' : 'That is a monomer.';
+      var what = 'That is ' + monomerLabel(found) + '.';
       var lead = allPaired ? what + ' With its co-monomer it gives '
                            : what + ' It polymerises to ';
       statusEl.textContent = hits.length === 1
