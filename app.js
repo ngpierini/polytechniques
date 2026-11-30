@@ -3149,13 +3149,17 @@ function wireEmulsionPanel() {
     const type = $("em-mediator-type").value;
     const targetDP = parseFloat($("em-target-dp").value);
     const monomerMw = parseFloat($("em-monomer-mw").value);
-    if (!(targetDP > 0) || !isFinite(monomerMw)) { mediatorStats.innerHTML = '<div class="error-msg">Enter a target DP.</div>'; return null; }
+    // A zero or blank agent MW charged "0 g" or "n/a g"; say which field instead.
+    const medCard = mediatorStats.closest(".card");
+    const medError = (msg, ids) => { markInvalid(medCard, ids.map((i) => [i, false])); mediatorStats.innerHTML = `<div class="error-msg">${msg}</div>`; return null; };
+    if (!(targetDP > 0) || !isFinite(monomerMw)) return medError("Enter a target DP.", ["em-target-dp"]);
 
     const nMonomer = base.mMonomer / monomerMw;
     const nMediator = nMonomer / targetDP;
 
     if (type === "raft") {
       const ctaMw = parseFloat($("em-cta-mw").value);
+      if (!(ctaMw > 0)) return medError("Enter the RAFT agent's molecular weight.", ["em-cta-mw"]);
       const ctaName = RAFT_CTAS[parseInt($("em-cta-select").value, 10)].name.replace(/ \(.*$/, "");
       const mCta = nMediator * ctaMw;
       const mnFull = targetDP * monomerMw + ctaMw;
@@ -3175,6 +3179,8 @@ function wireEmulsionPanel() {
     const ligMw = parseFloat($("em-lig-mw").value);
     const ligName = ATRP_LIGANDS[parseInt($("em-lig-select").value, 10)].name.replace(/ \(.*$/, "");
     const ligEq = parseFloat($("em-lig-eq").value) || 0;
+    const badMw = [["em-atrp-init-mw", initMw], ["em-cu-mw", cuMw], ["em-lig-mw", ligMw]].filter(([, v]) => !(v > 0)).map(([i]) => i);
+    if (badMw.length) return medError("Enter molecular weights above zero for the initiator, copper source and ligand.", badMw);
 
     const mInitiator = nMediator * initMw;
     const mCu = nMediator * cuEq * cuMw;
