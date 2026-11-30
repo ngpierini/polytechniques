@@ -2955,7 +2955,7 @@ function wireEmulsionPanel() {
     document.querySelectorAll(".em-mediator-atrp").forEach((el) => { el.style.display = type === "atrp" ? "" : "none"; });
     $("em-mediator-hint").textContent = type === "raft"
       ? "Ab initio emulsion RAFT: the same KPS above still generates the radicals; a CTA:initiator ratio of roughly 5-10:1 is typical."
-      : "ATRP is normally run as a miniemulsion (pre-homogenized droplets carrying the catalyst), not classical ab initio emulsion. The particle size above assumes micellar nucleation and may not apply; treat it as reflecting the homogenized droplet size instead.";
+      : "ATRP is normally run as a miniemulsion (pre-homogenized droplets carrying the catalyst), not classical ab initio emulsion. The particle size above assumes micellar nucleation and may not apply; treat it as reflecting the homogenized droplet size instead. It also needs a hydrophobic ligand such as BPMODA, since water-soluble PMDETA carries the copper out of the droplets, and a nonionic surfactant such as Brij 98, since anionic SDS binds the copper.";
   }
 
   function recalcEmulsion() {
