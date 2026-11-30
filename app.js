@@ -4337,6 +4337,12 @@ function init() {
     try { lastTab = localStorage.getItem(LAST_TAB_KEY); } catch (e) {}
     if (lastTab && document.getElementById(`panel-${lastTab}`)) switchTab(lastTab);
   }
+  // The sidebar links here as calculator.html#sg; on this page that is only a
+  // hash change, which the load-time check above never sees.
+  window.addEventListener("hashchange", () => {
+    const id = location.hash.slice(1);
+    if (document.getElementById(`panel-${id}`)) switchTab(id);
+  });
   syncWideLayout();
 }
 
@@ -4896,6 +4902,14 @@ function switchTab(targetId) {
   });
   document.querySelectorAll(".panel").forEach((p) => p.classList.toggle("active", p.id === `panel-${targetId}`));
   try { localStorage.setItem(LAST_TAB_KEY, targetId); } catch (e) {}
+  // The address names the open tab, so it can be bookmarked or copied; a #r=
+  // share link is left alone.
+  if (location.hash.indexOf("#r=") !== 0 && location.hash !== "#" + targetId) history.replaceState(null, "", "#" + targetId);
+  // Keep the sidebar's current-page mark on the entry for this tab (Step-growth
+  // has its own), else on the plain Calculator link.
+  const sideLinks = [...document.querySelectorAll('.side-nav a[href^="calculator.html"]')];
+  const mark = sideLinks.find((l) => l.hash === "#" + targetId) || sideLinks.find((l) => !l.hash);
+  sideLinks.forEach((l) => { if (l === mark) l.setAttribute("aria-current", "page"); else l.removeAttribute("aria-current"); });
   syncWideLayout();
   summaryBar.refresh();
   revealActiveTab();
