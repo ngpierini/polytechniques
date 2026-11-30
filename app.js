@@ -1378,7 +1378,7 @@ function wirePanel(cfg) {
 
     // The field an error names is marked invalid, so the eye (and a screen
     // reader) lands on what to fix, not only on the message under Results.
-    const fieldIds = { mwM: "monomer-mw", mwX: macroMode ? "agent-macro-mn" : "agent-mw", targetValue: "target-value", conversionPct: "conversion",
+    const fieldIds = { mwM: "monomer-mw", densityM: "monomer-density", mwX: macroMode ? "agent-macro-mn" : "agent-mw", targetValue: "target-value", conversionPct: "conversion",
       scaleValue: scaleMode === "mass" ? "scale-mass" : "scale-moles", targetConc: "target-conc", totalVolumeML: "scale-volume" };
     markInvalid($(`panel-${id}`), (core.fields || []).map((f) => [`${id}-${fieldIds[f]}`, false]));
     renderResults(cfg, core, { mwM, densityM, mwX, macroMode });
@@ -1821,7 +1821,7 @@ function secondaryInputErrors(prefix, secondary) {
   let need = [];
   if (secondary === "atrp" && on("cat-enable")) need = ["cat-mw", "cat-eq", "lig-mw", "lig-eq"];
   else if (secondary === "raft" && on("pet-toggle")) need = ["pet-mw", "pet-ppm"];
-  else if (secondary === "raft" && on("cat-enable")) need = ["cat-mw"];
+  else if (secondary === "raft" && on("cat-enable")) need = ["cat-mw", "cat-ratio"];
   return need.filter((f) => !(parseFloat($(`${prefix}-${f}`).value) > 0)).map((f) => `${prefix}-${f}`);
 }
 
@@ -3838,6 +3838,7 @@ function computeBcp() {
   for (let i = 0; i < blockEls.length; i++) {
     const b = readBlockInputs(blockEls[i]);
     if (!(b.mw > 0)) return fail(`Block ${i + 1}: monomer MW must be greater than zero.`, blockEls[i].querySelector(".block-monomer-mw"));
+    if (b.density != null && !(b.density > 0)) return fail(`Block ${i + 1}: monomer density must be above zero, or left blank to skip the volumes.`, blockEls[i].querySelector(".block-monomer-density"));
     if (!(b.conversionPct > 0 && b.conversionPct <= 100)) return fail(`Block ${i + 1}: conversion must be above 0 and at most 100%.`, blockEls[i].querySelector(".block-conversion"));
     const DPi = b.targetMode === "mn" ? (b.targetValue - cumulativeMnFull) / b.mw : b.targetValue;
     if (!isFinite(DPi) || DPi <= 0) {
