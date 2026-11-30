@@ -41,6 +41,10 @@
     if (!isFinite(R) || R <= 0) {
       return { error: "Target Mₙ must be greater than the controlling agent's molecular weight (or choose a positive target DP).", fields: ["targetValue"] };
     }
+    // Density is optional (blank skips the volumes), but a negative one gave "-1 mL".
+    if (p.densityM != null && !(p.densityM > 0)) {
+      return { error: "Monomer density must be above zero, or left blank to skip the volumes.", fields: ["densityM"] };
+    }
     if (!(p.conversionPct > 0 && p.conversionPct <= 100)) {
       return { error: "Conversion must be above 0 and at most 100%.", fields: ["conversionPct"] };
     }

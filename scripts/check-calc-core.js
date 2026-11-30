@@ -53,6 +53,11 @@ r = computeCore(Object.assign({}, base, { mwM: 0, mwX: 195.05 }));
 if (!/Molecular weights/.test(r.error || "")) errors.push("monomer MW 0 should report a molecular-weight error, got: " + r.error);
 // Each error names the input at fault, so the page can mark it.
 if (String(r.fields) !== "mwM") errors.push("monomer MW 0 should name mwM, got: " + r.fields);
+// A negative density is rejected (it printed a negative volume); blank (null) is allowed.
+r = computeCore(Object.assign({}, base, { mwM: 104.15, mwX: 195.05, densityM: -1 }));
+if (String(r.fields) !== "densityM") errors.push("density -1 should be rejected naming densityM, got: " + r.error);
+r = computeCore(Object.assign({}, base, { mwM: 104.15, mwX: 195.05, densityM: null }));
+if (r.error) errors.push("a blank density should be allowed, got: " + r.error);
 if (planStockSolution((1 / 49) * 49 * 0.01, prefs) !== null) errors.push("10 mg (with round-off) should be weighed, not stocked");
 if (planStockSolution(0.0099, prefs) === null) errors.push("9.9 mg should get a stock solution");
 
