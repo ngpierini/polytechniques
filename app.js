@@ -1580,7 +1580,12 @@ function wirePanel(cfg) {
   panelRoot._recalc = recalc;
   recalc();
 
-  wirePresetBar(id, () => collectPanelState(id), (state) => applyPanelState(id, state, panelRoot._recalc));
+  // applyPanelState leaves <select> change handlers alone; the agent chooser only redraws its advice, so refire it.
+  wirePresetBar(id, () => collectPanelState(id), (state) => {
+    applyPanelState(id, state, panelRoot._recalc);
+    const chooser = $(`${id}-chooser-monomer`);
+    if (chooser) chooser.dispatchEvent(new Event("change"));
+  });
 }
 
 /* ---------------------------------------------------------------------
