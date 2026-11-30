@@ -5118,7 +5118,7 @@ function wireStepGrowthPanel() {
     stats.innerHTML =
       '<div class="stat stat--primary" data-bar="Xₙ"><div class="label">X<sub>n</sub> at p = ' + p + '</div><div class="value">' +
         (isFinite(xn) ? xn.toFixed(1) : "&infin;") + '</div><div class="sub">' +
-        (mn ? "M<sub>n</sub> &asymp; <span data-mn=\"" + mn + "\" data-mn-unit>" + Math.round(mn).toLocaleString() + " g/mol</span>" :"enter a unit mass for M<sub>n</sub>") + '</div></div>' +
+        (mn ? "M<sub>n</sub> &asymp; <span data-mn=\"" + mn + "\" data-mn-unit>" + fmtNum(Math.round(mn)) + " g/mol</span>" :"enter a unit mass for M<sub>n</sub>") + '</div></div>' +
       '<div class="stat"><div class="label">Stoichiometric ratio r</div><div class="value">' + r.toFixed(4) +
         '</div><div class="sub">' + note + '</div></div>' +
       '<div class="stat"><div class="label">Ceiling at p = 1</div><div class="value">' +
@@ -5132,7 +5132,7 @@ function wireStepGrowthPanel() {
       // an obvious-looking derivation of one is wrong.
       '<div class="stat"><div class="label">Dispersity &#272;</div><div class="value">' +
         (1 + p).toFixed(3) + '</div><div class="sub">' +
-        (mn ? "M<sub>w</sub> &asymp; " + Math.round(mn * (1 + p)).toLocaleString() + " g/mol" : "most probable distribution") +
+        (mn ? "M<sub>w</sub> &asymp; <span data-mn=\"" + mn * (1 + p) + "\" data-mn-unit>" + fmtNum(Math.round(mn * (1 + p))) + " g/mol</span>" : "most probable distribution") +
         '</div></div>';
 
     // The ladder is the point: the last fraction of a percent does the work.
@@ -5145,7 +5145,7 @@ function wireStepGrowthPanel() {
       const cls = Math.abs(pp - p) < 1e-9 ? ' class="sg-current"' : "";
       return "<tr" + cls + "><td class=\"num\">" + pp + "</td><td class=\"num\">" +
         (isFinite(x) ? x.toFixed(1) : "&infin;") + "</td>" +
-        (m0 > 0 && isFinite(x) ? "<td class=\"num\" data-mn=\"" + x * m0 + "\">" + Math.round(x * m0).toLocaleString() : "<td class=\"num\">&mdash;") + "</td></tr>";
+        (m0 > 0 && isFinite(x) ? "<td class=\"num\" data-mn=\"" + x * m0 + "\">" + fmtNum(Math.round(x * m0)) : "<td class=\"num\">&mdash;") + "</td></tr>";
     }).join("");
   }
 
@@ -5394,7 +5394,7 @@ function wireStepGrowthPanel() {
       detail.innerHTML = ""; return;
     }
     if (mode === "mn" && m0 <= 0) {
-      stats.innerHTML = '<div class="error-msg">Targeting M<sub>n</sub> needs a mass per structural unit above.</div>';
+      stats.innerHTML = '<div class="error-msg">Enter the mass per structural unit in the Degree of polymerization card to target M<sub>n</sub>.</div>';
       detail.innerHTML = ""; return;
     }
     const xnTarget = mode === "mn" ? val / m0 : val;
@@ -5419,8 +5419,8 @@ function wireStepGrowthPanel() {
         '% of exact, even at complete conversion</div></div>' +
       '<div class="stat"><div class="label">Target X<sub>n</sub></div><div class="value">' +
         xnTarget.toFixed(1) + '</div><div class="sub">' +
-        (mode === "mn" ? "from M<sub>n</sub> " + Math.round(val).toLocaleString() + " g/mol"
-                       : (m0 > 0 ? "M<sub>n</sub> " + Math.round(xnTarget * m0).toLocaleString() + " g/mol" : "as entered")) +
+        (mode === "mn" ? "from M<sub>n</sub> <span data-mn=\"" + val + "\" data-mn-unit>" + fmtNum(Math.round(val)) + " g/mol</span>"
+                       : (m0 > 0 ? "M<sub>n</sub> <span data-mn=\"" + xnTarget * m0 + "\" data-mn-unit>" + fmtNum(Math.round(xnTarget * m0)) + " g/mol</span>" : "as entered")) +
         '</div></div>';
 
     const lines = [];
