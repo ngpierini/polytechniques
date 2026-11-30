@@ -52,6 +52,9 @@
   window.__calcErrs = [];
   window.addEventListener("error", function (e) {
     try {
+      // Another origin's script failing (the ad script, loaded crossorigin, so its
+      // errors arrive in full) says nothing about whether the calculator works.
+      if (e && e.filename && e.filename.indexOf(location.origin) !== 0) return;
       var m = (e && (e.message || (e.error && e.error.message))) || "script error";
       var f = (e && e.filename) ? (" [" + e.filename.split("/").pop() + ":" + (e.lineno || "?") + ":" + (e.colno || "?") + "]") : "";
       window.__calcErrs.push(m + f);
@@ -178,7 +181,9 @@
 <script src="app.js?v=56" defer></script>
 <script>
 if ("serviceWorker" in navigator) {
-  window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }); });
+  // A failed registration only costs offline caching. Unhandled, it reached the
+  // error reporter above and put "The calculator hit an error" over a working page.
+  window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).catch(function () {}); });
 }
 </script>
 </body>
