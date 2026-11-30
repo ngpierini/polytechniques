@@ -258,7 +258,7 @@ function raftChooserAdvice(monoKey, blockKey) {
 // where no supplier t10 was checked.
 const RADICAL_INITIATORS = [
   { name: "AIBN", mw: 164.21, t10: 65, ea: 132.4 },
-  { name: "4,4'-Azobis(4-cyanovaleric acid) (V-501 / ACVA)", mw: 280.28, t10: 69, ea: 134.0 },
+  { name: "ACVA (V-501, 4,4'-azobis(4-cyanovaleric acid))", mw: 280.28, t10: 69, ea: 134.0 },
   { name: "Benzoyl peroxide (BPO)", mw: 242.23, t10: 71, ea: 122.35 },
   { name: "V-70", mw: 308.42, t10: 30, ea: 109.2 },
   { name: "Potassium persulfate (KPS)", mw: 270.32, temp: "60&ndash;80&nbsp;&deg;C in water" },
