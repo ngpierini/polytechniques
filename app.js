@@ -196,15 +196,26 @@ function raftChooserAdvice(monoKey, blockKey) {
   return html;
 }
 
+// t10: 10-hour half-life temperature, deg C (FUJIFILM Wako catalog: AIBN and
+// V-70 in toluene, V-501 and V-50 in water). temp: a typical working range
+// where no supplier t10 was checked.
 const RADICAL_INITIATORS = [
-  { name: "AIBN", mw: 164.21 },
-  { name: "4,4'-Azobis(4-cyanovaleric acid) (V-501 / ACVA)", mw: 280.28 },
-  { name: "Benzoyl peroxide (BPO)", mw: 242.23 },
-  { name: "V-70", mw: 308.42 },
-  { name: "Potassium persulfate (KPS)", mw: 270.32 },
-  { name: "Ammonium persulfate (APS)", mw: 228.20 },
-  { name: "V-50", mw: 271.19 },
+  { name: "AIBN", mw: 164.21, t10: 65 },
+  { name: "4,4'-Azobis(4-cyanovaleric acid) (V-501 / ACVA)", mw: 280.28, t10: 69 },
+  { name: "Benzoyl peroxide (BPO)", mw: 242.23, temp: "70&ndash;85&nbsp;&deg;C" },
+  { name: "V-70", mw: 308.42, t10: 30 },
+  { name: "Potassium persulfate (KPS)", mw: 270.32, temp: "60&ndash;80&nbsp;&deg;C in water" },
+  { name: "Ammonium persulfate (APS)", mw: 228.20, temp: "60&ndash;80&nbsp;&deg;C in water" },
+  { name: "V-50", mw: 271.19, t10: 56 },
 ];
+
+// The heating instruction for the initiator actually chosen. V-70 at AIBN's
+// 60-70 deg C would be spent in minutes; a custom initiator gets the general rule.
+function initiatorTempPhrase(ini) {
+  if (ini && ini.t10 != null) return `about ${ini.t10}&ndash;${ini.t10 + 10}&nbsp;&deg;C (its 10-hour half-life temperature is ${ini.t10}&nbsp;&deg;C)`;
+  if (ini && ini.temp) return `${ini.temp}, a typical range`;
+  return "a temperature where your initiator's half-life is several hours";
+}
 
 /* PET-RAFT photocatalysts. Loadings are in ppm (molar) versus monomer;
    organic dyes typically run 10 to 100 ppm, Ir/Ru complexes 1 to 5 ppm
@@ -1927,7 +1938,7 @@ function techniqueProcedureSteps(cfg, core, ctx, names, sec) {
       `Add ${monomerAmt} (inhibitor removal recommended). Avoid primary amines anywhere in the system (monomer functionality, solvent, additives): they cleave the CTA chain end by aminolysis.`,
       solventStep,
       `Degas: sparge with nitrogen or argon for 20&ndash;30 min, or freeze-pump-thaw for more rigor (see the <a href="air-free-technique.html">air-free guide</a>).`,
-      `Place in a bath preheated to the initiator's working temperature (60&nbsp;&ndash;&nbsp;70&nbsp;&deg;C is typical for AIBN) and stir.`,
+      `Place in a bath preheated for the initiator, ${initiatorTempPhrase(RADICAL_INITIATORS[Number(($("raft-cat-select") || {}).value)])}, and stir.`,
       monitorStep,
       `Stop by cooling and exposing to air. Don't leave the reaction hot long after conversion plateaus; continued radical generation with no monomer left degrades the thiocarbonylthio end groups and accumulates dead chains.`,
       workupStep + ` A retained thiocarbonylthio end group usually leaves the polymer pale yellow to pink, which is normal.`,
@@ -1950,7 +1961,7 @@ function techniqueProcedureSteps(cfg, core, ctx, names, sec) {
     `Charge a flask with a stir bar, ${monomerAmt} (inhibitor removed), and ${agentAmt}.`,
     solventStep,
     `Degas by sparging with nitrogen or argon for 15&ndash;30 min (freeze-pump-thaw for more rigor).`,
-    `Heat to the initiator's decomposition temperature (60&ndash;70&nbsp;&deg;C for AIBN, 70&ndash;85&nbsp;&deg;C for BPO) with stirring.`,
+    `Heat with stirring to ${initiatorTempPhrase(ctx.macroMode ? null : RADICAL_INITIATORS[Number(($("frp-agent-select") || {}).value)])}.`,
     monitorStep + ` Watch the exotherm in bulk or concentrated runs, since conventional FRP can autoaccelerate (Trommsdorff effect).`,
     `Stop by cooling and exposing to air.`,
     workupStep,
