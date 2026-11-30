@@ -614,7 +614,7 @@ table.recipe th { color: var(--text-dim); font-weight: 600; font-size: var(--fs-
 .stock-conc { display: block; color: var(--text-dim); font-size: var(--fs-xs); }
 /* Unseen, but kept in copied text and read aloud: "50 mg in 0.5 mL, 100 mg/mL". */
 .stock-conc .sep { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-/* Units are tied to their numbers, so a tight column breaks only around "in". */
+/* Units are tied to their numbers and "in" to the volume, so a tight column breaks as "50 mg | in 0.5 mL". */
 table.recipe.recipe-data td.stock-make:not(:first-child) { white-space: normal; }
 table.recipe tr:last-child td { border-bottom: none; }
 /* Right-aligned tabular figures put decimal points in a line, which is the
