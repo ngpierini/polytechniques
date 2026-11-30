@@ -431,6 +431,25 @@ function predictDispersityFloor(id, R, conv) {
 const panelAdvice = (panelId) => [...document.querySelectorAll(`#panel-${panelId} .calc-advice`)]
   .filter((n) => n.getClientRects().length > 0).map((n) => n.outerHTML).join("");
 
+// Copy a recipe and say whether it worked. The Clipboard API is missing on
+// older browsers and can refuse the write; a hidden textarea and execCommand
+// still copy there (as nav.js does for "Copy results").
+function copyWithFeedback(btn, text) {
+  const label = btn.textContent;
+  const flash = (msg) => { btn.textContent = msg; setTimeout(() => { btn.textContent = label; }, 1400); };
+  const legacy = () => {
+    const ta = document.createElement("textarea");
+    ta.value = text; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    let ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) { /* unsupported */ }
+    ta.remove();
+    flash(ok ? "Copied!" : "Copy failed");
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(() => flash("Copied!"), legacy);
+  else legacy();
+}
+
 function adviceText(notesHTML) {
   if (!notesHTML) return "";
   const box = document.createElement("div");
@@ -1904,12 +1923,7 @@ function renderResults(cfg, core, ctx) {
   });
 
   const copyBtn = $(`${id}-copy-btn`);
-  copyBtn.addEventListener("click", () => {
-    navigator.clipboard.writeText(recipeText + adviceText(panelAdvice(id))).then(() => {
-      copyBtn.textContent = "Copied!";
-      setTimeout(() => (copyBtn.textContent = "Copy recipe as text"), 1400);
-    });
-  });
+  copyBtn.addEventListener("click", () => copyWithFeedback(copyBtn, recipeText + adviceText(panelAdvice(id))));
 
   summaryBar.refresh();
 }
@@ -3862,11 +3876,7 @@ function renderBcpResults(res) {
 
   const copyBtn = $("bcp-copy-btn");
   copyBtn.addEventListener("click", () => {
-    const text = buildBcpRecipeText(res, secondary) + adviceText(panelAdvice("bcp"));
-    navigator.clipboard.writeText(text).then(() => {
-      copyBtn.textContent = "Copied!";
-      setTimeout(() => (copyBtn.textContent = "Copy recipe as text"), 1400);
-    });
+    copyWithFeedback(copyBtn, buildBcpRecipeText(res, secondary) + adviceText(panelAdvice("bcp")));
   });
 }
 
