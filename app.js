@@ -3711,12 +3711,12 @@ function renderBcpResults(res) {
 
   const blockRows = res.blockResults.map((b) => `
     <tr>
-      <td>Block ${b.index + 1}: ${b.name}</td>
+      <td>Block ${b.index + 1}: ${nameBreaks(b.name)}</td>
       <td class="num">${fmtNum(b.DP)}</td>
       <td class="num">${fmtNum(b.mnAfterFull)}</td>
       <td class="num">${fmtNum(b.mnPredicted)}</td>
-      <td class="num">${fmtNum(b.molPct)}%</td>
-      <td class="num">${fmtNum(b.wtPct)}%</td>
+      <td class="num">${fmtNum(b.molPct)}</td>
+      <td class="num">${fmtNum(b.wtPct)}</td>
     </tr>`).join("");
 
   const secondary = computeBcpSecondary(res);
@@ -3766,7 +3766,7 @@ function renderBcpResults(res) {
     ${blockOrderNotes(res)}
     ${bcpMonomerNotes(res)}
     <div class="table-scroll">
-    <table class="recipe recipe-data">
+    <table class="recipe recipe-data bcp-blocks">
       <thead><tr><th>Block</th><th>DP added</th><th>Cumulative Mₙ, full conv. (g/mol)</th><th>Predicted Mₙ (g/mol)</th><th>mol%</th><th>wt%</th></tr></thead>
       <tbody>${blockRows}</tbody>
     </table>

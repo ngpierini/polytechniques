@@ -554,6 +554,16 @@ table.recipe th { color: var(--text-dim); font-weight: 600; font-size: var(--fs-
 .calc-output table.recipe.recipe-data th:not(:first-child) { white-space: normal; }
 /* "4-Cyano-4-(phenylcarbonothioylthio)pentanoic acid" has no break point narrow enough otherwise. */
 .calc-output table.recipe.recipe-data td:first-child { overflow-wrap: anywhere; }
+/* The block table has six columns in the ~380px results column; with 10px
+   cell padding and the break-anywhere rule above, "Block 1: Styrene" was
+   squeezed to 32px and split "Bloc|k 1:|Styre|ne". Tighter padding (and the %
+   left to the mol%/wt% heads) gives the name its words back and still fits a
+   DMAEMA block in 380px. Desktop only: the stacked phone layout has its own. */
+@media (min-width: 601px) {
+  .calc-output table.recipe.bcp-blocks th,
+  .calc-output table.recipe.bcp-blocks td { padding-left: 6px; padding-right: 6px; }
+  .calc-output table.recipe.bcp-blocks td:first-child { overflow-wrap: break-word; }
+}
 /* Stock table: the concentration to write on the vial, under the mass and volume that make it. */
 .stock-conc { display: block; color: var(--text-dim); font-size: var(--fs-xs); }
 /* Unseen, but kept in copied text and read aloud: "50 mg in 0.5 mL, 100 mg/mL". */
