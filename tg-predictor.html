@@ -170,16 +170,18 @@
 (function () {
   function $(id) { return document.getElementById(id); }
 
+  // Names and values are the library's (polymer-data.js), where each Tg carries its source;
+  // scripts/check-calculator-math.js fails if this list drifts from it.
   var REF = [
     { name: "Polystyrene", tg: 100 },
     { name: "Poly(methyl methacrylate)", tg: 105 },
     { name: "Poly(methyl acrylate)", tg: 10 },
-    { name: "Poly(ethyl acrylate)", tg: -22 },
-    { name: "Poly(n-butyl acrylate)", tg: -54 },
+    { name: "Poly(ethyl acrylate)", tg: -24 },
+    { name: "Poly(butyl acrylate)", tg: -54 },
     { name: "Poly(2-ethylhexyl acrylate)", tg: -50 },
-    { name: "Poly(vinyl acetate)", tg: 32 },
-    { name: "Polyisoprene (cis 1,4)", tg: -70 },
-    { name: "Polybutadiene (high cis)", tg: -95 },
+    { name: "Poly(vinyl acetate)", tg: 30 },
+    { name: "Polyisoprene (cis-1,4)", tg: -70 },
+    { name: "Polybutadiene (cis-1,4)", tg: -100 },
     { name: "Polyacrylonitrile", tg: 95 }
   ];
 
