@@ -2947,7 +2947,13 @@ function wireEmulsionPanel() {
         ? `Add ${emFmt(mediator.mass, 3)} g of ${mediator.name} along with the monomer. It partitions into the organic phase and mediates chain growth once particles nucleate.`
         : "",
       `Dissolve the initiator in a small aliquot of water and add it to start the reaction (or feed it in over time for better control of the exotherm).`,
-      `Hold at temperature, monitoring conversion gravimetrically: pull a small aliquot, weigh it, dry to constant mass, and compare the nonvolatile fraction to the theoretical value at full conversion.`,
+      (() => {
+        // The same nonvolatiles the solids tile counts: polymer, surfactant, initiator.
+        const total = base.mMonomer + base.mWater + base.mSurf + base.mInit;
+        const fixed = base.mSurf + base.mInit;
+        const at = (x) => emFmt((base.mMonomer * x + fixed) / total * 100, 1);
+        return `Hold at temperature, monitoring conversion gravimetrically: pull a small aliquot into a tared pan with a drop of hydroquinone solution (so it stops polymerizing while it dries), weigh it, dry to constant mass, and weigh again. Solids should reach ${at(1)}% at full conversion (${at(base.conversion / 100)}% at your ${emFmt(base.conversion, 0)}% target); conversion = (solids fraction &times; ${emFmt(total, 1)} g &minus; ${emFmt(fixed, 2)} g) &divide; ${emFmt(base.mMonomer, 1)} g.`;
+      })(),
       `Once at target conversion, cool the batch and add a shortstop/inhibitor if you need to halt the reaction immediately.`,
       `Filter the latex through cheesecloth or a 100&ndash;325 mesh screen to remove any coagulum before use.`,
       `Characterize: particle size by DLS, Mₙ/&#272; by GPC after breaking the latex and isolating the polymer, and solids content by gravimetric analysis.`,
