@@ -3275,7 +3275,7 @@ function wireEmulsionPanel() {
       `<div class="stat"><div class="label">${escapeHtml(ligName)} to charge</div><div class="value">${emFmt(mLig, 3)} g</div><div class="sub">at ${emFmt(ligEq, 2)}&nbsp;:&nbsp;1 vs. Cu</div></div>` +
       `<div class="stat"><div class="label">Target Mₙ, full conversion</div><div class="value">${fmtNum(mnFull)}</div><div class="sub">g/mol</div></div>` +
       `<div class="stat"><div class="label">Predicted Mₙ at ${emFmt(base.conversion, 1)}%</div><div class="value">${fmtNum(mnPred)}</div><div class="sub">g/mol</div></div>`;
-    return { type, name: initName, mass: mInitiator };
+    return { type, name: initName, mass: mInitiator, extra: [[cuName, mCu], [ligName, mLig]] };
   }
 
   function renderProcedure(base, mediator) {
@@ -3313,6 +3313,23 @@ function wireEmulsionPanel() {
       (/persulfate|^KPS$|^APS$/i.test(base.initName) && !(mediator && mediator.type === "atrp") ? `${base.initName} is a strong oxidizer. Keep it away from reducing agents and organics in bulk, and handle per its SDS. ` : "") +
       "Monomers carry standard flammability/inhalation hazards; work in a fume hood with appropriate PPE." + mediatorHazard
     );
+    // The same "Copy recipe as text" the other recipe tabs carry. The ATRP route leaves the persulfate out.
+    const atrpRoute = mediator && mediator.type === "atrp";
+    const emText = [
+      `Emulsion recipe (${mediator ? (mediator.type === "raft" ? "RAFT-mediated" : "ATRP-mediated") : "conventional"})`,
+      "",
+      `  Water: ${emFmt(base.mWater, 1)} g`,
+      `  ${base.surfName}: ${emFmt(base.mSurf, 2)} g`,
+      `  ${base.monomerName}: ${emFmt(base.mMonomer, 1)} g`,
+      ...(atrpRoute ? [] : [`  ${base.initName}: ${emFmt(base.mInit, 3)} g`]),
+      ...(mediator ? [`  ${mediator.name}: ${emFmt(mediator.mass, 3)} g`] : []),
+      ...((mediator && mediator.extra) || []).map(([n, g]) => `  ${n}: ${emFmt(g, 3)} g`),
+      "",
+      `Target conversion: ${emFmt(base.conversion, 1)}%`,
+    ].join("\n");
+    $("em-procedure").insertAdjacentHTML("beforeend", '<div class="actions"><button type="button" class="copy-btn" id="em-copy-btn">Copy recipe as text</button></div>');
+    const emCopy = $("em-copy-btn");
+    emCopy.addEventListener("click", () => copyWithFeedback(emCopy, emText + adviceText(panelAdvice("em"))));
   }
 
   function recalcAll() {
