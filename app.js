@@ -2530,7 +2530,7 @@ function wirePolyurethanePanel() {
     prepStats.innerHTML =
       `<div class="stat"><div class="label">Polyol eq wt</div><div class="value">${puFmt(eqwtPolyol, 1)}</div><div class="sub">g/eq OH &middot; Mₙ &asymp; <span data-mn="${polyolMn}" data-mn-unit>${puFmt(polyolMn, 0)} g/mol</span> at f = ${puFmt(f, 2)}</div></div>` +
       `<div class="stat"><div class="label">OH equivalents</div><div class="value">${puFmt(eqOH * 1000, 1)}</div><div class="sub">meq, from ${puFmt(mPolyol, 1)} g polyol</div></div>` +
-      `<div class="stat stat--primary"><div class="label">Diisocyanate to charge</div><div class="value">${puFmt(mIso, 2)} g</div><div class="sub">${puFmt(eqNCO * 1000, 1)} meq NCO at ${puFmt(ratio, 2)} : 1</div></div>` +
+      `<div class="stat stat--primary" data-bar="Diisocyanate"><div class="label">Diisocyanate to charge</div><div class="value">${puFmt(mIso, 2)} g</div><div class="sub">${puFmt(eqNCO * 1000, 1)} meq NCO at ${puFmt(ratio, 2)} : 1</div></div>` +
       (simple
         ? `<div class="stat"><div class="label">Free NCO remaining</div><div class="value">${puFmt(freeNCOeq * 1000, 1)}</div><div class="sub">meq, in ${puFmt(mPrepTotal, 1)} g prepolymer at 100% OH conversion</div></div>`
         : `<div class="stat"><div class="label">Theoretical %NCO</div><div class="value">${puFmt(theoNCO, 2)}%</div><div class="sub">of ${puFmt(mPrepTotal, 1)} g prepolymer at 100% OH conversion &middot; confirm by dibutylamine back-titration (ASTM D2572) or in-line IR</div></div>`) +
@@ -2586,7 +2586,7 @@ function wirePolyurethanePanel() {
 
     extStats.innerHTML =
       `<div class="stat"><div class="label">NCO to consume</div><div class="value">${puFmt(eqNCOavail * 1000, 1)}</div><div class="sub">meq${simple ? ", from Step 1's free NCO" : `, at ${puFmt(pctNCO, 2)}% NCO (${usingMeasured ? "measured" : "theoretical"})`}</div></div>` +
-      `<div class="stat stat--primary"><div class="label">Extender to charge</div><div class="value">${puFmt(mExt, 2)} g</div><div class="sub">${puFmt(eqExtNeeded * 1000, 1)} meq at index ${puFmt(index, 2)}</div></div>` +
+      `<div class="stat stat--primary" data-bar="Extender"><div class="label">Extender to charge</div><div class="value">${puFmt(mExt, 2)} g</div><div class="sub">${puFmt(eqExtNeeded * 1000, 1)} meq at index ${puFmt(index, 2)}</div></div>` +
       `<div class="stat"><div class="label">Final batch mass</div><div class="value">${puFmt(mFinal, 1)} g</div><div class="sub">prepolymer + extender</div></div>` +
       `<div class="stat"><div class="label">Hard segment content</div><div class="value">${puFmt(hardSeg, 1)}%</div><div class="sub">diisocyanate + extender, by mass &middot; soft segment ${puFmt(100 - hardSeg, 1)}%</div></div>` +
       (useCat ? `<div class="stat"><div class="label">${escapeHtml(catShort)} to charge</div><div class="value">${catMassText}</div><div class="sub">${puFmt(catPct, 3)} wt% of final batch</div></div>` : "") +
