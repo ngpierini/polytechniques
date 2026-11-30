@@ -7,10 +7,12 @@ const { computeCore, planStockSolution, STOCK_MASS_LADDER_MG, STOCK_VOL_LADDER_M
 /* ---------------------------------------------------------------------
    Reference reagent data. MW values (g/mol) are literature reference
    values for convenience only — verify against your reagent's COA.
+   Densities (g/mL) are for the liquid near 20 °C; styrene's 0.906 is the
+   PubChem (USCG) 20 °C value.
 --------------------------------------------------------------------- */
 
 const VINYL_MONOMERS = [
-  { name: "Styrene", mw: 104.15, density: 0.909 },
+  { name: "Styrene", mw: 104.15, density: 0.906 },
   { name: "Methyl methacrylate (MMA)", mw: 100.12, density: 0.940 },
   { name: "Methyl acrylate (MA)", mw: 86.09, density: 0.953 },
   { name: "Ethyl acrylate (EA)", mw: 100.12, density: 0.917 },
@@ -2864,7 +2866,7 @@ const EM_NA = 6.02214076e23;
 // (Maxwell, Verdurmen & German, Makromol. Chem. 1992, 193, 2677, Table 1:
 // 5.3, 6.6, 5.3, 7.0 mol/L) as a volume fraction, using the densities here.
 const EM_MONOMERS = [
-  { name: "Styrene", mw: 104.15, density: 0.909, polyDensity: 1.05, phiSat: 0.61, kpA: 4.27e7, kpEa: 32.5, sdsArea: 0.47 },
+  { name: "Styrene", mw: 104.15, density: 0.906, polyDensity: 1.05, phiSat: 0.61, kpA: 4.27e7, kpEa: 32.5, sdsArea: 0.47 },
   { name: "Methyl methacrylate", mw: 100.12, density: 0.940, polyDensity: 1.18, phiSat: 0.70, kpA: 2.67e6, kpEa: 22.4, sdsArea: 1.52 },
   { name: "n-Butyl acrylate", mw: 128.17, density: 0.898, polyDensity: 1.08, phiSat: 0.76, kpA: 2.21e7, kpEa: 17.9 },
   { name: "Vinyl acetate", mw: 86.09, density: 0.934, polyDensity: 1.19, phiSat: 0.65, kpA: 1.35e7, kpEa: 20.4 },
