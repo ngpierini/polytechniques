@@ -3950,7 +3950,7 @@ function renderBcpResults(res) {
   const bcpSteps = (function () {
     const first = res.blockResults[0];
     const steps = [
-      `Set up Block 1 exactly as a normal ${res.cfg.label} run: charge ${fmtMass(res.massX)} of ${res.agentName}${secondary.masses.length ? " plus the catalyst/initiator system from the recipe table" : ""}, then ${fmtMass(first.massM)}${first.volM != null ? ` (${fmtVol(first.volM)})` : ""} of ${first.name} (inhibitor removed).${res.volTotalL != null ? ` Add solvent to roughly ${fmtVol(res.volTotalL * 1000)}.` : ""}`,
+      `Set up Block 1 exactly as a normal ${res.cfg.label} run: charge ${fmtMass(res.massX)} of ${res.agentName}${secondary.masses.length ? " plus the catalyst/initiator system from the recipe table" : ""}, then ${fmtMass(first.massM)}${first.volM != null ? ` (${fmtVol(first.volM)})` : ""} of ${first.name}${res.cfg.id === "romp" ? "" : " (inhibitor removed)"}.${res.volTotalL != null ? ` Add solvent to roughly ${fmtVol(res.volTotalL * 1000)}.` : ""}`,
       `Degas thoroughly (see the <a href="air-free-technique.html">air-free guide</a>) and run at ${(() => {
         // The RAFT card now asks for a temperature; use it, so the steps and the living-chain tile agree.
         const tC = res.cfg.secondary === "raft" && $("bcp-cat-enable") && $("bcp-cat-enable").checked ? parseFloat($("bcp-cat-temp").value) : NaN;
