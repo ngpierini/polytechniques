@@ -544,7 +544,7 @@ function mwUnitPref() {
 }
 // A figure and its unit stay on one line ("25.03 g", "80–100 °C"): split by a
 // wrap they read as two values. Applied to every node the calculator renders.
-const glueUnitText = (s) => s.replace(/(\d) (?=(?:[µμm]?g|kg|[µμm]?L|[µμm]?mol|meq|eq|h|min|K|nm|[µμ]m|mm|cm|k?Da|kJ|ppm|rpm|wt|°C|%)(?![\w]))/g, "$1\u00a0").replace(/(^|\S) = (?=[\d−-])/g, "$1\u00a0=\u00a0");
+const glueUnitText = (s) => s.replace(/(\d) (?=(?:[µμm]?g|kg|[µμm]?L|[µμm]?mol|meq|eq|h|min|K|nm|[µμ]m|mm|cm|k?Da|kJ|ppm|rpm|wt|°C|%)(?![\w]))/g, "$1\u00a0").replace(/(^|\S) = (?=[\d−-])/g, "$1\u00a0=\u00a0").replace(/(\d) × (?=10)/g, "$1\u00a0×\u00a0");
 function glueUnits(node) {
   if (node.nodeType === 3) {
     const glued = glueUnitText(node.data);
@@ -2428,7 +2428,7 @@ function polyurethaneTemplate() {
         <div class="field pu-advanced-only">
           <label for="pu-ohn">OH number (mg KOH/g)</label>
           <input type="number" id="pu-ohn" value="56.1" step="any" min="0.1">
-          <span class="hint">From the polyol's COA. Eq wt = 56100 &divide; OH#</span>
+          <span class="hint">From the polyol's COA. Eq wt = 56100&nbsp;&divide;&nbsp;OH#</span>
         </div>
         <div class="field pu-advanced-only">
           <label for="pu-f">Functionality (OH per chain)</label>
@@ -2451,7 +2451,7 @@ function polyurethaneTemplate() {
         <div class="field pu-advanced-only">
           <label for="pu-iso-eq">Diisocyanate eq wt (g/eq NCO)</label>
           <input type="number" id="pu-iso-eq" value="125.13" step="any" min="1">
-          <span class="hint">= 4202 &divide; %NCO of the isocyanate</span>
+          <span class="hint">= 4202&nbsp;&divide;&nbsp;%NCO of the isocyanate</span>
         </div>
         <div class="field pu-simple-only">
           <label for="pu-iso-mw">Diisocyanate MW (g/mol)</label>
