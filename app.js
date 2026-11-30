@@ -426,6 +426,10 @@ function predictDispersityFloor(id, R, conv) {
 // split as "...pe / ntanoic". <wbr> adds that break without entering copied text.
 // The warning notes as plain lines for a copied recipe, so a pasted recipe for a
 // combination that will not work still says so.
+// Every advice note showing in a panel, read at copy time so a note added
+// anywhere in the results (the stock-solution card's Cu(I) note) is not missed.
+const panelAdvice = (panelId) => [...document.querySelectorAll(`#panel-${panelId} .calc-advice`)].map((n) => n.outerHTML).join("");
+
 function adviceText(notesHTML) {
   if (!notesHTML) return "";
   const box = document.createElement("div");
@@ -1876,7 +1880,7 @@ function renderResults(cfg, core, ctx) {
 
   const copyBtn = $(`${id}-copy-btn`);
   copyBtn.addEventListener("click", () => {
-    navigator.clipboard.writeText(recipeText + adviceText(agentNote)).then(() => {
+    navigator.clipboard.writeText(recipeText + adviceText(panelAdvice(id))).then(() => {
       copyBtn.textContent = "Copied!";
       setTimeout(() => (copyBtn.textContent = "Copy recipe as text"), 1400);
     });
@@ -3782,7 +3786,7 @@ function renderBcpResults(res) {
 
   const copyBtn = $("bcp-copy-btn");
   copyBtn.addEventListener("click", () => {
-    const text = buildBcpRecipeText(res, secondary) + adviceText(blockOrderNotes(res) + bcpMonomerNotes(res));
+    const text = buildBcpRecipeText(res, secondary) + adviceText(panelAdvice("bcp"));
     navigator.clipboard.writeText(text).then(() => {
       copyBtn.textContent = "Copied!";
       setTimeout(() => (copyBtn.textContent = "Copy recipe as text"), 1400);
