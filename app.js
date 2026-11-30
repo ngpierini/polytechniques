@@ -60,13 +60,23 @@ const ATRP_CU_SOURCES = [
 
 const ATRP_LIGANDS = [
   { name: "PMDETA", mw: 173.30 },
-  { name: "2,2'-Bipyridine (bpy)", mw: 156.19 },
+  { name: "2,2'-Bipyridine (bpy)", mw: 156.19, perCu: 2 },
   { name: "Me6TREN", mw: 230.39 },
-  { name: "4,4'-Dinonyl-2,2'-bipyridine (dNbpy)", mw: 408.66 },
+  { name: "4,4'-Dinonyl-2,2'-bipyridine (dNbpy)", mw: 408.66, perCu: 2 },
   { name: "Tris(2-pyridylmethyl)amine (TPMA)", mw: 290.36 },
 ];
 
 // z: the thiocarbonylthio class; carboxyR marks DDMAT's carboxy-tertiary R group.
+// Picking a ligand sets its amount: bidentate bpy and dNbpy need 2 per Cu,
+// the tri- and tetradentate amines 1. cuEq is the Cu amount the ligand is
+// scaled against (per initiator on the ATRP tabs; 1.1 gives the emulsion tab's
+// small ligand excess). The field stays editable.
+function setLigandEq(ligSelect, ligEqEl, cuEq) {
+  const L = ATRP_LIGANDS[Number(ligSelect.value)];
+  if (!L || !ligEqEl) return;
+  ligEqEl.value = String(Number(((L.perCu || 1) * cuEq).toPrecision(6)));
+}
+
 const RAFT_CTAS = [
   { name: "4-Cyano-4-(phenylcarbonothioylthio)pentanoic acid (CPADB)", mw: 279.37, z: "dithiobenzoate" },
   { name: "CDTPA", mw: 403.66, z: "trithiocarbonate" },
@@ -496,6 +506,7 @@ function panelTemplate(cfg) {
             <div class="field">
               <label>Ligand equivalents (per initiator)</label>
               <input type="number" id="${id}-lig-eq" value="1" step="any" min="0">
+              <span class="hint">1 per Cu for PMDETA, Me<sub>6</sub>TREN and TPMA; 2 per Cu for bpy and dNbpy. Set when you pick a ligand.</span>
             </div>
           </div>
         </div>
@@ -946,6 +957,10 @@ function wirePanel(cfg) {
   if (cfg.secondary === "atrp") {
     bindDbSelect(el("cat-select"), el("cat-mw"), null, ATRP_CU_SOURCES, recalc);
     bindDbSelect(el("lig-select"), el("lig-mw"), null, ATRP_LIGANDS, recalc);
+    el("lig-select").addEventListener("change", () => {
+      setLigandEq(el("lig-select"), el("lig-eq"), parseFloat(el("cat-eq").value) || 1);
+      recalc();
+    });
   } else if (cfg.secondary === "raft") {
     bindDbSelect(el("cat-select"), el("cat-mw"), null, RADICAL_INITIATORS, recalc);
     const petToggle = el("pet-toggle");
@@ -2947,6 +2962,7 @@ function wireEmulsionPanel() {
   });
   $("em-lig-select").addEventListener("change", function () {
     $("em-lig-mw").value = ATRP_LIGANDS[parseInt(this.value, 10)].mw;
+    setLigandEq(this, $("em-lig-eq"), 1.1);
     recalcAll();
   });
 
@@ -3272,6 +3288,10 @@ function renderAgentSection(techniqueId) {
       </div>`;
     bindDbSelect($("bcp-cat-select"), $("bcp-cat-mw"), null, ATRP_CU_SOURCES, recalcBcp);
     bindDbSelect($("bcp-lig-select"), $("bcp-lig-mw"), null, ATRP_LIGANDS, recalcBcp);
+    $("bcp-lig-select").addEventListener("change", () => {
+      setLigandEq($("bcp-lig-select"), $("bcp-lig-eq"), parseFloat($("bcp-cat-eq").value) || 1);
+      recalcBcp();
+    });
     $("bcp-cat-enable").addEventListener("change", () => {
       const enabled = $("bcp-cat-enable").checked;
       $("bcp-cat-fields").style.opacity = enabled ? "1" : "0.4";
