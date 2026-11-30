@@ -469,7 +469,11 @@ const panelAdvice = (panelId) => [...document.querySelectorAll(`#panel-${panelId
 // still copy there (as nav.js does for "Copy results").
 function copyWithFeedback(btn, text) {
   const label = btn.textContent;
-  const flash = (msg) => { btn.textContent = msg; setTimeout(() => { btn.textContent = label; }, 1400); };
+  // Live only while the result shows, so a screen reader says "Copied!" but not the label coming back.
+  const flash = (msg) => {
+    btn.setAttribute("aria-live", "polite"); btn.textContent = msg;
+    setTimeout(() => { btn.removeAttribute("aria-live"); btn.textContent = label; }, 1400);
+  };
   const legacy = () => {
     const ta = document.createElement("textarea");
     ta.value = text; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
