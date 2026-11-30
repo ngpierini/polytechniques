@@ -2399,11 +2399,14 @@ const EM_NA = 6.02214076e23;
 
 // kpA (L/mol/s) and kpEa (kJ/mol): IUPAC benchmark PLP-SEC Arrhenius fits,
 // Hutchinson & Beuermann, Pure Appl. Chem. 2019, 91, 1883, Table 1.
+// phiSat: saturation monomer concentration in homopolymer particles at 50 °C
+// (Maxwell, Verdurmen & German, Makromol. Chem. 1992, 193, 2677, Table 1:
+// 5.3, 6.6, 5.3, 7.0 mol/L) as a volume fraction, using the densities here.
 const EM_MONOMERS = [
-  { name: "Styrene", mw: 104.15, density: 0.909, polyDensity: 1.05, phiSat: 0.60, kpA: 4.27e7, kpEa: 32.5 },
-  { name: "Methyl methacrylate", mw: 100.12, density: 0.940, polyDensity: 1.18, phiSat: 0.45, kpA: 2.67e6, kpEa: 22.4 },
-  { name: "n-Butyl acrylate", mw: 128.17, density: 0.898, polyDensity: 1.08, phiSat: 0.65, kpA: 2.21e7, kpEa: 17.9 },
-  { name: "Vinyl acetate", mw: 86.09, density: 0.934, polyDensity: 1.19, phiSat: 0.35, kpA: 1.35e7, kpEa: 20.4 },
+  { name: "Styrene", mw: 104.15, density: 0.909, polyDensity: 1.05, phiSat: 0.61, kpA: 4.27e7, kpEa: 32.5 },
+  { name: "Methyl methacrylate", mw: 100.12, density: 0.940, polyDensity: 1.18, phiSat: 0.70, kpA: 2.67e6, kpEa: 22.4 },
+  { name: "n-Butyl acrylate", mw: 128.17, density: 0.898, polyDensity: 1.08, phiSat: 0.76, kpA: 2.21e7, kpEa: 17.9 },
+  { name: "Vinyl acetate", mw: 86.09, density: 0.934, polyDensity: 1.19, phiSat: 0.65, kpA: 1.35e7, kpEa: 20.4 },
   { name: "Custom (enter values below)", mw: null, density: null, polyDensity: null, phiSat: null, kpA: null, kpEa: null },
 ];
 // kp at a temperature in °C, to three significant figures (the fits are good to about 10%).
@@ -2622,7 +2625,7 @@ function emulsionTemplate() {
 
     <div class="card">
       <h3>Reference data</h3>
-      <p class="guide-note">Typical literature values. Always verify against your reagent's COA and your own kinetic data where it exists. Half-life and swelling values here are approximate order-of-magnitude figures, not certified constants. k<sub>p</sub> comes from the IUPAC benchmark Arrhenius fits (Hutchinson &amp; Beuermann, <i>Pure Appl. Chem.</i> 2019, 91, 1883; &plusmn;10%, &plusmn;15% for vinyl acetate) and is evaluated at your reaction temperature. For butyl acrylate above about 60&nbsp;&deg;C, backbiting makes the effective rate lower than this chain-end value.</p>
+      <p class="guide-note">Typical literature values. Always verify against your reagent's COA and your own kinetic data where it exists. Half-life values are approximate order-of-magnitude figures, not certified constants. &phi;<sub>sat</sub> is the saturation monomer concentration in homopolymer latex particles at 50&nbsp;&deg;C (Maxwell, Verdurmen &amp; German, <i>Makromol. Chem.</i> 1992, 193, 2677) expressed as a volume fraction. k<sub>p</sub> comes from the IUPAC benchmark Arrhenius fits (Hutchinson &amp; Beuermann, <i>Pure Appl. Chem.</i> 2019, 91, 1883; &plusmn;10%, &plusmn;15% for vinyl acetate) and is evaluated at your reaction temperature. For butyl acrylate above about 60&nbsp;&deg;C, backbiting makes the effective rate lower than this chain-end value.</p>
       <div class="table-scroll">
         <table class="recipe">
           <thead><tr><th>Monomer</th><th>Density (g/mL)</th><th>Polymer density (g/mL)</th><th>&phi;<sub>sat</sub></th><th>k<sub>p</sub> at 50&nbsp;&deg;C (L/mol/s)</th></tr></thead>
