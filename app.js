@@ -2561,7 +2561,13 @@ function emFmt(n, digits) {
   if (!isFinite(n)) return "n/a";
   if (n === 0) return "0";
   const abs = Math.abs(n);
-  if (abs >= 10000 || abs < 1e-3) return n.toExponential(2);
+  // 4.22 × 10¹⁸ rather than 4.22e+18. Unicode superscripts, not <sup>, so the
+  // value still reads right when Copy results takes the tile as plain text.
+  if (abs >= 10000 || abs < 1e-3) {
+    const [m, e] = n.toExponential(2).split("e");
+    const sup = { "-": "⁻", 0: "⁰", 1: "¹", 2: "²", 3: "³", 4: "⁴", 5: "⁵", 6: "⁶", 7: "⁷", 8: "⁸", 9: "⁹" };
+    return m + " × 10" + String(Number(e)).replace(/[-0-9]/g, (c) => sup[c]);
+  }
   if (abs >= 100) return n.toFixed(1);
   if (abs >= 1) return n.toFixed(digits == null ? 2 : digits);
   return n.toFixed(3);
@@ -2879,7 +2885,7 @@ function wireEmulsionPanel() {
     stats.innerHTML =
       (belowCmc ? `<div class="stat" style="grid-column:1/-1;"><div class="label">Surfactant vs. CMC</div><div class="value" style="color:var(--danger);font-size:var(--fs-md);">Below CMC, no micelles</div><div class="sub">${emFmt(sTotalM * 1000, 2)} mmol/L total vs. ${emFmt(cmc, 2)} mmol/L CMC. Micellar nucleation doesn't apply here; particle number/size below aren't meaningful.</div></div>` : "") +
       `<div class="stat"><div class="label">Surfactant available for micelles</div><div class="value">${emFmt(sMicellarM * 1000, 2)}</div><div class="sub">mmol/L, above the ${emFmt(cmc, 2)} mmol/L CMC</div></div>` +
-      `<div class="stat"><div class="label">Radical generation rate, R<sub>i</sub></div><div class="value">${emFmt(RiMolPerLs, 2)}</div><div class="sub">mol radicals / (L&middot;s), k<sub>d</sub> = ${emFmt(kd, 2)} s<sup>-1</sup></div></div>` +
+      `<div class="stat"><div class="label">Radical generation rate, R<sub>i</sub></div><div class="value">${emFmt(RiMolPerLs, 2)}</div><div class="sub">mol radicals / (L&middot;s), k<sub>d</sub> = ${emFmt(kd, 2)} s⁻¹</div></div>` +
       `<div class="stat"><div class="label">Predicted particle number</div><div class="value">${emFmt(NperL, 2)}</div><div class="sub">particles/L water &middot; ${emFmt(totalParticles, 2)} total</div></div>` +
       `<div class="stat stat--primary"><div class="label">Predicted particle diameter</div><div class="value">${emFmt(diamNm, 1)} nm</div><div class="sub">at ${emFmt(conversion, 1)}% conversion &middot; order-of-magnitude estimate only</div></div>` +
       `<div class="stat"><div class="label">Solids content</div><div class="value">${emFmt(solidsPct, 1)}%</div><div class="sub">nonvolatiles (polymer, surfactant, initiator) of total charge</div></div>`;
