@@ -1871,7 +1871,11 @@ const summaryBar = (function () {
       // The next answer card down the page, else the nearest one above: on PU,
       // below both steps the jump goes back to Step 2, not all the way to Step 1.
       const next = cards.find((c) => c.getBoundingClientRect().top > 0) || cards[cards.length - 1];
-      if (next) next.scrollIntoView({ behavior: "smooth", block: "start" });
+      if (!next) return;
+      next.scrollIntoView({ behavior: "smooth", block: "start" });
+      // Bring keyboard and screen-reader focus along, so Tab continues from the results, not the bar.
+      if (!next.hasAttribute("tabindex")) next.setAttribute("tabindex", "-1");
+      next.focus({ preventScroll: true });
     });
 
     hookScroll();
