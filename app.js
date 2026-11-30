@@ -1713,8 +1713,10 @@ const summaryBar = (function () {
       document.body.appendChild(live);
     }
     if (!tile) return;
+    // An error message stands in for the answer when the inputs are invalid.
     const v = tile.querySelector(".value");
-    const text = `${tile.dataset.bar}: ${v ? v.textContent : ""} ${tileUnit(tile)}`.trim();
+    const text = tile.classList.contains("error-msg") ? tile.textContent.trim()
+      : `${tile.dataset.bar}: ${v ? v.textContent : ""} ${tileUnit(tile)}`.trim();
     if (!armed) { lastSaid = text; return; }
     if (text === lastSaid) return;
     liveTimer = setTimeout(() => { live.textContent = text; lastSaid = text; }, 1000);
@@ -1723,7 +1725,7 @@ const summaryBar = (function () {
   function refresh() {
     const panel = document.querySelector(".panel.active");
     const tiles = panel ? panel.querySelectorAll(".stat--primary[data-bar]") : [];
-    announce(tiles[0]);
+    announce(tiles[0] || (panel && panel.querySelector(".error-msg")));
     if (!tiles.length || window.matchMedia("(min-width: 1000px)").matches) {
       card = null;
       setVisible(false);
