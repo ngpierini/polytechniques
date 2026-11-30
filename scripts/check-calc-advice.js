@@ -37,9 +37,9 @@ function arraySource(name) {
 const ctx = {};
 vm.createContext(ctx);
 vm.runInContext(
-  ["VINYL_MONOMERS", "RAFT_CTAS", "ATRP_CU_SOURCES", "EM_MONOMERS"].map(arraySource).join("\n") + "\n" + lineSource("emKpAt") + "\n" +
+  ["VINYL_MONOMERS", "RAFT_CTAS", "ATRP_CU_SOURCES", "EM_MONOMERS", "RADICAL_INITIATORS", "ROMP_CATALYSTS", "ATRP_LIGANDS"].map(arraySource).join("\n") + "\n" + lineSource("emKpAt") + "\n" +
   ["monomerFamily", "techniqueMonomerNote", "raftAgentNote", "catalystNotes", "blockOrderNotes"].map(fnSource).join("\n") +
-  "\nthis.api = { EM_MONOMERS, emKpAt, VINYL_MONOMERS, RAFT_CTAS, monomerFamily, techniqueMonomerNote, raftAgentNote, catalystNotes, blockOrderNotes };",
+  "\nthis.api = { RADICAL_INITIATORS, ROMP_CATALYSTS, ATRP_LIGANDS, ATRP_CU_SOURCES, EM_MONOMERS, emKpAt, VINYL_MONOMERS, RAFT_CTAS, monomerFamily, techniqueMonomerNote, raftAgentNote, catalystNotes, blockOrderNotes };",
   ctx);
 const A = ctx.api;
 
@@ -95,8 +95,38 @@ const emK = (name, t) => A.emKpAt(A.EM_MONOMERS.find((m) => m.name.startsWith(na
 [["Styrene", 50, 238], ["Methyl methacrylate", 50, 639], ["n-Butyl acrylate", 50, 28300], ["Vinyl acetate", 50, 6810], ["Styrene", 70, 482]]
   .forEach(([n, t, want]) => { const got = emK(n, t); if (got !== want) errors.push("kp " + n + " at " + t + " °C: got " + got + ", want " + want); });
 
+// Saturation swelling reproduces Maxwell, Verdurmen & German (Makromol. Chem.
+// 1992, 193, 2677) Table 1 within 0.06 mol/L ([M]p = phiSat x density x 1000 / MW; phiSat is
+// stored to two decimals, which alone moves [M]p by up to ~0.054 mol/L).
+[["Styrene", 5.3], ["Methyl methacrylate", 6.6], ["n-Butyl acrylate", 5.3], ["Vinyl acetate", 7.0]].forEach(([n, cs]) => {
+  const m = A.EM_MONOMERS.find((x) => x.name.startsWith(n));
+  const mp = m.phiSat * m.density * 1000 / m.mw;
+  if (Math.abs(mp - cs) > 0.06) errors.push("phiSat " + n + ": [M]p " + mp.toFixed(2) + " mol/L, Maxwell gives " + cs);
+});
+
+// 10-hour half-life temperatures (FUJIFILM Wako catalog).
+[["AIBN", 65], ["V-70", 30], ["V-50", 56], ["V-501", 69]].forEach(([n, t]) => {
+  const i = A.RADICAL_INITIATORS.find((x) => new RegExp("(^|[^\\w-])" + n + "([^\\w-]|$)").test(x.name)); // "V-50" must not match "V-501"
+  if (!i || i.t10 !== t) errors.push("t10 " + n + ": got " + (i && i.t10) + ", want " + t);
+});
+
+// Reagent molecular weights match their formulas (IUPAC atomic weights).
+const AW = { C: 12.011, H: 1.008, N: 14.007, O: 15.999, S: 32.06, Cl: 35.45, P: 30.974, Ru: 101.07, Br: 79.904, Cu: 63.546 };
+const fw = (formula) => [...formula.matchAll(/([A-Z][a-z]?)(\d*)/g)].reduce((t, [, el, n]) => t + (el ? AW[el] * (Number(n) || 1) : 0), 0);
+const lists = [A.ROMP_CATALYSTS, A.ATRP_LIGANDS, A.RAFT_CTAS, A.RADICAL_INITIATORS, A.ATRP_CU_SOURCES];
+[["Grubbs 1st", "C43H72Cl2P2Ru"], ["Grubbs 2nd", "C46H65Cl2N2PRu"], ["Grubbs 3rd", "C38H42Cl2N4Ru"],
+ ["Hoveyda-Grubbs 1st", "C28H45Cl2OPRu"], ["Hoveyda-Grubbs 2nd", "C31H38Cl2N2ORu"],
+ ["Bipyridine", "C10H8N2"], ["PMDETA", "C9H23N3"], ["TPMA", "C18H18N4"], ["Me6TREN", "C12H30N4"],
+ ["CPADB", "C13H13NO2S2"], ["CPDB", "C11H11NS2"], ["DDMAT", "C17H32O2S3"],
+ ["AIBN", "C8H12N4"], ["V-70", "C16H28N4O2"], ["CuBr", "CuBr"]].forEach(([n, formula]) => {
+  const item = lists.flat().find((x) => x.name.includes(n));
+  if (!item) { errors.push("no listed reagent matching " + n); return; }
+  const want = fw(formula);
+  if (Math.abs(item.mw - want) > 0.05) errors.push("MW " + item.name + ": listed " + item.mw + ", " + formula + " gives " + want.toFixed(2));
+});
+
 if (errors.length) {
   console.error("check-calc-advice: " + errors.length + " failure(s)\n  " + errors.join("\n  "));
   process.exit(1);
 }
-console.log("check-calc-advice: warnings fire exactly where expected, and emulsion kp matches the IUPAC benchmark values.");
+console.log("check-calc-advice: warnings fire where expected; kp, phiSat, initiator t10 and reagent MWs match their sources.");
