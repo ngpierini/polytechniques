@@ -2969,7 +2969,13 @@ function wireEmulsionPanel() {
       `<div class="stat stat--primary"><div class="label">Predicted particle diameter</div><div class="value">${emFmt(diamNm, 1)} nm</div><div class="sub">at ${emFmt(conversion, 1)}% conversion &middot; order-of-magnitude estimate only</div></div>` +
       `<div class="stat"><div class="label">Solids content</div><div class="value">${emFmt(solidsPct, 1)}%</div><div class="sub">nonvolatiles (polymer, surfactant, initiator) of total charge</div></div>`;
 
-    return { mMonomer, mWater, mSurf, mInit, molInit, conversion, monomerName: EM_MONOMERS[parseInt($("em-monomer-select").value, 10)] ? EM_MONOMERS[parseInt($("em-monomer-select").value, 10)].name.replace(/ \(.*$/, "") : "monomer", surfName: EM_SURFACTANTS[parseInt($("em-surf-select").value, 10)] ? EM_SURFACTANTS[parseInt($("em-surf-select").value, 10)].name.replace(/ \(.*$/, "") : "surfactant", initName: EM_INITIATORS[parseInt($("em-init-select").value, 10)] ? EM_INITIATORS[parseInt($("em-init-select").value, 10)].name.replace(/ \(.*$/, "") : "initiator", diamNm, solidsPct };
+    // Short reagent name for the procedure; a "Custom" entry reads as the generic word.
+    const shortName = (list, id, generic) => {
+      const item = list[parseInt($(id).value, 10)];
+      const n = item ? item.name.replace(/ \(.*$/, "") : generic;
+      return /^Custom/.test(n) ? generic : n;
+    };
+    return { mMonomer, mWater, mSurf, mInit, molInit, conversion, monomerName: shortName(EM_MONOMERS, "em-monomer-select", "monomer"), surfName: shortName(EM_SURFACTANTS, "em-surf-select", "surfactant"), initName: shortName(EM_INITIATORS, "em-init-select", "initiator"), diamNm, solidsPct };
   }
 
   function recalcMediator(base) {
@@ -3024,14 +3030,14 @@ function wireEmulsionPanel() {
   function renderProcedure(base, mediator) {
     if (!base) { $("em-procedure").innerHTML = ""; return; }
     const steps = [
-      `Charge ${emFmt(base.mWater, 1)} g of water and ${emFmt(base.mSurf, 2)} g of ${base.surfName} to the reactor, purge with nitrogen, and heat to the reaction temperature with agitation.`,
+      `Charge ${emFmt(base.mWater, 1)} g of water and ${emFmt(base.mSurf, 2)} g of ${base.surfName} to the reactor, purge with nitrogen, and heat to ${isFinite(parseFloat($("em-temp").value)) ? `${emFmt(parseFloat($("em-temp").value), 0)}&nbsp;&deg;C` : "the reaction temperature"} with agitation.`,
       mediator && mediator.type === "atrp"
         ? `Pre-homogenize the monomer with the ATRP catalyst system (and a costabilizer such as hexadecane) to form a miniemulsion before charging, since ATRP's hydrophobic catalyst won't redistribute between droplets the way monomer and radicals do in a classical batch charge.`
-        : `Charge ${emFmt(base.mMonomer, 1)} g of monomer to the reactor with continued agitation.`,
+        : `Charge ${emFmt(base.mMonomer, 1)} g of ${base.monomerName} (inhibitor removed) to the reactor with continued agitation.`,
       mediator && mediator.type === "raft"
         ? `Add ${emFmt(mediator.mass, 3)} g of ${mediator.name} along with the monomer. It partitions into the organic phase and mediates chain growth once particles nucleate.`
         : "",
-      `Dissolve the initiator in a small aliquot of water and add it to start the reaction (or feed it in over time for better control of the exotherm).`,
+      `Dissolve ${emFmt(base.mInit, 3)} g of ${base.initName} in a small aliquot of water and add it to start the reaction (or feed it in over time for better control of the exotherm).`,
       (() => {
         // The same nonvolatiles the solids tile counts: polymer, surfactant, initiator.
         const total = base.mMonomer + base.mWater + base.mSurf + base.mInit;
