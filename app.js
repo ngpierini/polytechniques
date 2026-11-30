@@ -3964,7 +3964,7 @@ function renderBcpResults(res) {
     if (small.length) steps.unshift(`Dose ${small.length > 1 ? `${small.slice(0, -1).join(", ")} and ${small[small.length - 1]}` : small[0]} from stock solutions: ${small.length > 1 ? "each is" : "it is"} under ${fmtNum(minG * 1000)}&nbsp;mg, and the <a href="#stock">Stock solutions tab</a> plans one.`);
     res.blockResults.slice(1).forEach((b, i) => {
       steps.push(
-        `When Block ${i + 1} reaches its target conversion, pull a sample for GPC/NMR, then add ${fmtMass(b.massM)}${b.volM != null ? ` (${fmtVol(b.volM)})` : ""} of degassed ${b.name} directly to the living reaction. (Alternatively, isolate and purify the intermediate as a ${res.cfg.macroTerm} and start a fresh polymerization: cleaner blocks, but more work.)`
+        `When Block ${i + 1} reaches its target conversion, pull a sample for GPC/NMR, then add ${fmtMass(b.massM)}${b.volM != null ? ` (${fmtVol(b.volM)})` : ""} of degassed ${b.name} directly to the living reaction. ${res.cfg.id === "romp" ? "Add it promptly: the ruthenium chain end does not survive isolation, so ROMP blocks are grown in one pot." : `(Alternatively, isolate and purify the intermediate as a ${res.cfg.macroTerm} and start a fresh polymerization: cleaner blocks, but more work.)`}`
       );
     });
     // One block from a small-molecule agent is an ordinary run, not a chain extension.
