@@ -840,11 +840,11 @@ details.assumptions ul { margin: 6px 0; padding-left: 20px; }
    card. Capped and led like #mol-status above so long reading stays easy; the
    equations keep to the same column. Boxed warnings (calc-advice) stay full width. */
 #app .card p.guide-note:not(.calc-advice), #calc-guide .card p.guide-note,
-#app .card .guide-formula, #calc-guide .card .guide-formula { max-width: 66ch; }
+#app .card .guide-formula, #calc-guide .card .guide-formula, #calc-guide .card .guide-list { max-width: 66ch; }
 /* A box holding two or three relations breaks between them, never inside one
    (a phone split "r =" from its right-hand side). */
 .guide-formula .eq { display: inline-block; margin: 0 0.8em; }
-#app .card p.guide-note:not(.calc-advice), #calc-guide .card p.guide-note { line-height: 1.55; }
+#app .card p.guide-note:not(.calc-advice), #calc-guide .card p.guide-note, #calc-guide .card .guide-list { line-height: 1.55; }
 h4.guide-subhead { margin: 14px 0 8px; font-size: var(--fs-sm); }
 /* A subscript (Xₙ, M_AA) otherwise opens its line 2-3 px wider than the rest of the paragraph. */
 #app sub, #app sup, #calc-guide sub, #calc-guide sup { line-height: 0; }
