@@ -4380,6 +4380,23 @@ function applyStockDispenseMode() {
 }
 
 // The inputs an error names get aria-invalid (red border); each recalc clears its own section first.
+// A marked field is described by the message that explains it, so a screen reader
+// says why on focus: the message in the field's own card (the stock calculators),
+// else the one in its tab (Results). Runs after each render, once both exist.
+let errorMsgSeq = 0;
+function describeInvalidFields(root) {
+  root.querySelectorAll("[aria-describedby^='calc-error-']").forEach((f) => {
+    if (f.getAttribute("aria-invalid") !== "true") f.removeAttribute("aria-describedby");
+  });
+  root.querySelectorAll('[aria-invalid="true"]').forEach((f) => {
+    const card = f.closest(".card"), panel = f.closest(".panel");
+    const msg = (card && card.querySelector(".error-msg")) || (panel && panel.querySelector(".error-msg"));
+    if (!msg) return;
+    if (!msg.id) msg.id = "calc-error-" + (++errorMsgSeq);
+    f.setAttribute("aria-describedby", msg.id);
+  });
+}
+
 function markInvalid(scope, checks) {
   scope.querySelectorAll("[aria-invalid]").forEach((e) => e.removeAttribute("aria-invalid"));
   checks.forEach(([id, ok]) => { const input = typeof id === "string" ? $(id) : id; if (!ok && input) input.setAttribute("aria-invalid", "true"); });
@@ -4654,6 +4671,7 @@ function init() {
 
   const mwObserver = new MutationObserver((muts) => {
     muts.forEach((m) => m.addedNodes.forEach(glueUnits));
+    describeInvalidFields(appEl);
     // Every re-render, not only renderResults(), must reach the phone bar and the announcer.
     requestAnimationFrame(mwUnitPref() === "kg" ? applyMwUnitDisplay : summaryBar.refresh);
     linkFieldLabels(appEl);
