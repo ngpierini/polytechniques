@@ -27,7 +27,7 @@ const VINYL_MONOMERS = [
   { name: "Acrylic acid (AA)", mw: 72.06, density: 1.051 },
   { name: "Methacrylic acid (MAA)", mw: 86.09, density: 1.015 },
   { name: "tert-Butyl acrylate (tBA)", mw: 128.17, density: 0.879 },
-  { name: "tert-Butyl methacrylate (tBMA)", mw: 142.20, density: 0.870 },
+  { name: "tert-Butyl methacrylate (tBMA)", mw: 142.20, density: 0.875 },
   { name: "Vinyl acetate (VAc)", mw: 86.09, density: 0.934 },
   { name: "4-Vinylpyridine (4VP)", mw: 105.14, density: 0.975 },
   { name: "Acrylonitrile (AN)", mw: 53.06, density: 0.806 },
