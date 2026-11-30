@@ -2397,13 +2397,17 @@ function wirePolyurethanePanel() {
 
 const EM_NA = 6.02214076e23;
 
+// kpA (L/mol/s) and kpEa (kJ/mol): IUPAC benchmark PLP-SEC Arrhenius fits,
+// Hutchinson & Beuermann, Pure Appl. Chem. 2019, 91, 1883, Table 1.
 const EM_MONOMERS = [
-  { name: "Styrene", mw: 104.15, density: 0.909, polyDensity: 1.05, phiSat: 0.60, kp: 176 },
-  { name: "Methyl methacrylate", mw: 100.12, density: 0.940, polyDensity: 1.18, phiSat: 0.45, kp: 367 },
-  { name: "n-Butyl acrylate", mw: 128.17, density: 0.898, polyDensity: 1.08, phiSat: 0.65, kp: 20000 },
-  { name: "Vinyl acetate", mw: 86.09, density: 0.934, polyDensity: 1.19, phiSat: 0.35, kp: 3000 },
-  { name: "Custom (enter values below)", mw: null, density: null, polyDensity: null, phiSat: null, kp: null },
+  { name: "Styrene", mw: 104.15, density: 0.909, polyDensity: 1.05, phiSat: 0.60, kpA: 4.27e7, kpEa: 32.5 },
+  { name: "Methyl methacrylate", mw: 100.12, density: 0.940, polyDensity: 1.18, phiSat: 0.45, kpA: 2.67e6, kpEa: 22.4 },
+  { name: "n-Butyl acrylate", mw: 128.17, density: 0.898, polyDensity: 1.08, phiSat: 0.65, kpA: 2.21e7, kpEa: 17.9 },
+  { name: "Vinyl acetate", mw: 86.09, density: 0.934, polyDensity: 1.19, phiSat: 0.35, kpA: 1.35e7, kpEa: 20.4 },
+  { name: "Custom (enter values below)", mw: null, density: null, polyDensity: null, phiSat: null, kpA: null, kpEa: null },
 ];
+// kp at a temperature in °C, to three significant figures (the fits are good to about 10%).
+const emKpAt = (m, tC) => Number((m.kpA * Math.exp(-m.kpEa * 1000 / (8.314462618 * (tC + 273.15)))).toPrecision(3));
 
 const EM_SURFACTANTS = [
   { name: "SDS (sodium dodecyl sulfate)", mw: 288.38, cmc: 8.2, area: 0.40 },
@@ -2485,7 +2489,7 @@ function emulsionTemplate() {
         <div class="field">
           <label for="em-monomer-select">Monomer</label>
           <select id="em-monomer-select">${opts(EM_MONOMERS)}</select>
-          <span class="hint">Autofills density, polymer density, saturation swelling, and k<sub>p</sub>; edit freely</span>
+          <span class="hint">Autofills density, polymer density, saturation swelling, and k<sub>p</sub> at the reaction temperature; edit freely</span>
         </div>
         <div class="field">
           <label for="em-monomer-mass">Monomer mass (g)</label>
@@ -2518,7 +2522,7 @@ function emulsionTemplate() {
         <div class="field">
           <label for="em-temp">Reaction temperature (&deg;C)</label>
           <input type="number" id="em-temp" value="70" step="any">
-          <span class="hint">Context only. k<sub>p</sub> and the half-life below should already be at (or near) this temperature</span>
+          <span class="hint">Sets k<sub>p</sub> for the listed monomers. The initiator half-life below is still yours to enter for this temperature</span>
         </div>
         <div class="field">
           <label for="em-half-life">Initiator half-life at this temperature (h)</label>
@@ -2618,12 +2622,12 @@ function emulsionTemplate() {
 
     <div class="card">
       <h3>Reference data</h3>
-      <p class="guide-note">Typical literature values. Always verify against your reagent's COA and your own kinetic data where it exists. k<sub>p</sub>, half-life, and swelling values here are approximate order-of-magnitude figures, not certified constants.</p>
+      <p class="guide-note">Typical literature values. Always verify against your reagent's COA and your own kinetic data where it exists. Half-life and swelling values here are approximate order-of-magnitude figures, not certified constants. k<sub>p</sub> comes from the IUPAC benchmark Arrhenius fits (Hutchinson &amp; Beuermann, <i>Pure Appl. Chem.</i> 2019, 91, 1883; &plusmn;10%, &plusmn;15% for vinyl acetate) and is evaluated at your reaction temperature. For butyl acrylate above about 60&nbsp;&deg;C, backbiting makes the effective rate lower than this chain-end value.</p>
       <div class="table-scroll">
         <table class="recipe">
-          <thead><tr><th>Monomer</th><th>Density (g/mL)</th><th>Polymer density (g/mL)</th><th>&phi;<sub>sat</sub></th><th>k<sub>p</sub> (L/mol/s, ~50&deg;C)</th></tr></thead>
+          <thead><tr><th>Monomer</th><th>Density (g/mL)</th><th>Polymer density (g/mL)</th><th>&phi;<sub>sat</sub></th><th>k<sub>p</sub> at 50&nbsp;&deg;C (L/mol/s)</th></tr></thead>
           <tbody>${EM_MONOMERS.filter((m) => m.mw).map((m) =>
-            `<tr><td>${m.name}</td><td class="num">${m.density}</td><td class="num">${m.polyDensity}</td><td class="num">${m.phiSat}</td><td class="num">${m.kp}</td></tr>`).join("")}
+            `<tr><td>${m.name}</td><td class="num">${m.density}</td><td class="num">${m.polyDensity}</td><td class="num">${m.phiSat}</td><td class="num">${emKpAt(m, 50)}</td></tr>`).join("")}
           </tbody>
         </table>
       </div>
@@ -2819,10 +2823,11 @@ function wireEmulsionPanel() {
       $("em-monomer-density").value = mo.density;
       $("em-poly-density").value = mo.polyDensity;
       $("em-phi-sat").value = mo.phiSat;
-      $("em-kp").value = mo.kp;
     }
+    syncKp();
     recalcAll();
   });
+  $("em-temp").addEventListener("input", () => { syncKp(); recalcAll(); });
   $("em-surf-select").addEventListener("change", function () {
     const s = EM_SURFACTANTS[parseInt(this.value, 10)];
     if (s && s.mw != null) { $("em-surf-mw").value = s.mw; $("em-cmc").value = s.cmc; $("em-area").value = s.area; }
@@ -2865,7 +2870,7 @@ function wireEmulsionPanel() {
       <div class="field"><label for="em-monomer-density">Monomer density (g/mL)</label><input type="number" id="em-monomer-density" value="${EM_MONOMERS[0].density}" step="any"></div>
       <div class="field"><label for="em-poly-density">Polymer density (g/mL)</label><input type="number" id="em-poly-density" value="${EM_MONOMERS[0].polyDensity}" step="any"></div>
       <div class="field"><label for="em-phi-sat">Saturation swelling, &phi;<sub>sat</sub></label><input type="number" id="em-phi-sat" value="${EM_MONOMERS[0].phiSat}" step="any" min="0.05" max="0.95"></div>
-      <div class="field"><label for="em-kp">k<sub>p</sub> (L/mol/s)</label><input type="number" id="em-kp" value="${EM_MONOMERS[0].kp}" step="any" min="0.1"></div>
+      <div class="field"><label for="em-kp">k<sub>p</sub> (L/mol/s)</label><input type="number" id="em-kp" value="" step="any" min="0.1"></div>
       <div class="field"><label for="em-surf-mw">Surfactant MW (g/mol)</label><input type="number" id="em-surf-mw" value="${EM_SURFACTANTS[0].mw}" step="any"></div>
       <div class="field"><label for="em-cmc">CMC (mmol/L)</label><input type="number" id="em-cmc" value="${EM_SURFACTANTS[0].cmc}" step="any" min="0"></div>
       <div class="field"><label for="em-area">Area/molecule (nm&sup2;)</label><input type="number" id="em-area" value="${EM_SURFACTANTS[0].area}" step="any" min="0.01"></div>
@@ -2881,6 +2886,15 @@ function wireEmulsionPanel() {
     $(id).addEventListener("input", recalcAll);
   });
   $("em-sek").addEventListener("change", recalcAll);
+
+  // Listed monomers take kp from the benchmark fit at the reaction temperature;
+  // "Custom" keeps whatever was typed.
+  function syncKp() {
+    const mo = EM_MONOMERS[parseInt($("em-monomer-select").value, 10)];
+    const t = parseFloat($("em-temp").value);
+    if (mo && mo.kpA && isFinite(t)) $("em-kp").value = emKpAt(mo, t);
+  }
+  syncKp();
 
   toggleMediatorFields();
   recalcAll();
