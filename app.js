@@ -3834,21 +3834,17 @@ function renderBcpResults(res) {
 
   const statGrid = `
     <div class="stat-grid">
-      <div class="stat">
-        <div class="label">Blocks</div>
-        <div class="value">${res.blockResults.length}</div>
-        <div class="sub">sequential</div>
-      </div>
       <div class="stat stat--primary" data-bar="Final Mₙ">
         <div class="label">Final Mₙ at full conversion</div>
         <div class="value">${fmtNum(res.totalMnFull)}</div>
         <div class="sub">g/mol</div>
       </div>
+      ${/* with every block at full conversion this repeats the tile above it */ fmtNum(res.totalMnPredicted) !== fmtNum(res.totalMnFull) ? `
       <div class="stat">
         <div class="label">Predicted final Mₙ</div>
         <div class="value">${fmtNum(res.totalMnPredicted)}</div>
         <div class="sub">g/mol, at stated conversions</div>
-      </div>
+      </div>` : ""}
       <div class="stat" title="${escapeHtml(res.cfg.dispersityNote)}">
         <div class="label">Typical Đ (${res.cfg.label})</div>
         <div class="value">${res.cfg.typicalDj}</div>
