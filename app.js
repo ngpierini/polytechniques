@@ -3285,6 +3285,8 @@ function wireEmulsionPanel() {
         `<div class="stat"><div class="label">${escapeHtml(ctaName)} to charge</div><div class="value">${emFmt(mCta, 3)} g</div><div class="sub">${emFmt(nMediator * 1000, 3)} mmol${base.molInit > 0 ? `, ${emFmt(nMediator / base.molInit, 1)}&nbsp;:&nbsp;1 vs. ${escapeHtml(base.initName)} (typical 5&ndash;10 : 1${nMediator / base.molInit < 5 ? "; lower starts more chains from initiator, without a RAFT end" : nMediator / base.molInit > 10 ? "; higher slows the polymerization" : ""})` : ""}</div></div>` +
         `<div class="stat"><div class="label">Target Mₙ, full conversion</div><div class="value">${fmtNum(mnFull)}</div><div class="sub">g/mol</div></div>` +
         `<div class="stat"><div class="label">Predicted Mₙ at ${emFmt(base.conversion, 1)}%</div><div class="value">${fmtNum(mnPred)}</div><div class="sub">g/mol</div></div>`;
+      // The RAFT tab's agent-match advice: a dithiobenzoate stops vinyl acetate, a xanthate barely controls styrene.
+      mediatorStats.insertAdjacentHTML("beforeend", raftAgentNote(base.monomerName, RAFT_CTAS[parseInt($("em-cta-select").value, 10)]));
       return { type, name: ctaName, mass: mCta };
     }
 
@@ -3310,6 +3312,7 @@ function wireEmulsionPanel() {
       `<div class="stat"><div class="label">${escapeHtml(ligName)} to charge</div><div class="value">${emFmt(mLig, 3)} g</div><div class="sub">at ${emFmt(ligEq, 2)}&nbsp;:&nbsp;1 vs. Cu</div></div>` +
       `<div class="stat"><div class="label">Target Mₙ, full conversion</div><div class="value">${fmtNum(mnFull)}</div><div class="sub">g/mol</div></div>` +
       `<div class="stat"><div class="label">Predicted Mₙ at ${emFmt(base.conversion, 1)}%</div><div class="value">${fmtNum(mnPred)}</div><div class="sub">g/mol</div></div>`;
+    mediatorStats.insertAdjacentHTML("beforeend", techniqueMonomerNote("atrp", base.monomerName) + atrpInitiatorNote(base.monomerName, initName));
     return { type, name: initName, mass: mInitiator, extra: [[cuName, mCu], [ligName, mLig]] };
   }
 
