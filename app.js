@@ -544,7 +544,7 @@ function mwUnitPref() {
 }
 // A figure and its unit stay on one line ("25.03 g", "80–100 °C"): split by a
 // wrap they read as two values. Applied to every node the calculator renders.
-const glueUnitText = (s) => s.replace(/(\d) (?=(?:[µμm]?g|kg|[µμm]?L|[µμm]?mol|meq|eq|h|min|K|nm|[µμ]m|mm|cm|k?Da|kJ|ppm|rpm|wt|°C|%)(?![\w]))/g, "$1\u00a0").replace(/(\S) = (?=[\d−-])/g, "$1\u00a0=\u00a0");
+const glueUnitText = (s) => s.replace(/(\d) (?=(?:[µμm]?g|kg|[µμm]?L|[µμm]?mol|meq|eq|h|min|K|nm|[µμ]m|mm|cm|k?Da|kJ|ppm|rpm|wt|°C|%)(?![\w]))/g, "$1\u00a0").replace(/(^|\S) = (?=[\d−-])/g, "$1\u00a0=\u00a0");
 function glueUnits(node) {
   if (node.nodeType === 3) {
     const glued = glueUnitText(node.data);
