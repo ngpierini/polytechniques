@@ -2405,7 +2405,7 @@ function polyurethaneTemplate() {
           allophanate/biuret crosslinking.
         </p>
         <div class="guide-formula">
-          Polyol eq wt = 56100 &divide; OH# &nbsp;|&nbsp; Diisocyanate eq wt = 4202 &divide; %NCO &nbsp;|&nbsp; %NCO<sub>prepolymer</sub> = 4202 &times; (eq NCO &minus; eq OH) &divide; total mass
+          <span class="eq">Polyol eq wt = 56100 &divide; OH#</span> <span class="eq">Diisocyanate eq wt = 4202 &divide; %NCO</span> <span class="eq">%NCO<sub>prepolymer</sub> = 4202 &times; (eq NCO &minus; eq OH) &divide; total mass</span>
         </div>
         <p class="guide-note" style="margin-top:8px;">
           OH# and %NCO are read directly off your polyol and isocyanate certificates of analysis. Nothing here is titrated as part of this synthesis. 56100 and 4202 are just the standard conversion constants for turning those two reporting conventions into equivalent weight (100 &times; 42.02, the molecular weight of the &minus;NCO group itself, for the isocyanate side).
@@ -2420,7 +2420,7 @@ function polyurethaneTemplate() {
           Follow the reaction by in-line IR (isocyanate stretch at ~2270 cm<sup>&minus;1</sup>) if you have the setup for it.
         </p>
         <div class="guide-formula">
-          Polyol eq wt = Mₙ &divide; 2 &nbsp;|&nbsp; Diisocyanate eq wt = MW &divide; 2 &nbsp;|&nbsp; Extender eq wt = MW &divide; 2
+          <span class="eq">Polyol eq wt = Mₙ &divide; 2</span> <span class="eq">Diisocyanate eq wt = MW &divide; 2</span> <span class="eq">Extender eq wt = MW &divide; 2</span>
         </div>
         <p class="guide-note" style="margin-top:8px;">
           Dividing by 2 assumes every reagent here is difunctional (a linear diol soft segment, a diisocyanate, and a diol chain extender), which is exactly what a segmented block copolymer needs.
@@ -2911,7 +2911,7 @@ function emulsionTemplate() {
         whereas more initiator raises the rate but lowers molecular weight, as in a bulk polymerization.
       </p>
       <div class="guide-formula">
-        N &asymp; k (R<sub>i</sub> &divide; &mu;)<sup>0.4</sup> (a<sub>s</sub> &middot; [S])<sup>0.6</sup> &nbsp;&nbsp; (Smith-Ewart, particles per volume of water)
+        <span class="eq">N &asymp; k (R<sub>i</sub> &divide; &mu;)<sup>0.4</sup> (a<sub>s</sub> &middot; [S])<sup>0.6</sup></span> <span class="eq">(Smith-Ewart, particles per volume of water)</span>
       </div>
       <p class="guide-note" style="margin-top:8px;">
         This is a textbook scaling estimate, not a validated simulation. Treat it as order-of-magnitude and
@@ -4937,7 +4937,7 @@ function stepGrowthTemplate() {
         Step-growth is unforgiving in a way chain-growth is not. Any two species can react with each other, so chain length is set entirely by how far the reaction has gone: at 90% conversion the average chain is ten units long, at 99% a hundred, at 99.9% a thousand. Nothing is a polymer until the very end, which is why a polyester or polyamide has to be driven to conversions that would be considered excellent in any other chemistry and are merely adequate here.
       </p>
       <div class="guide-formula">
-        X<sub>n</sub> = (1 + r) &divide; (1 + r &minus; 2rp) &nbsp;&nbsp;&nbsp; r = N<sub>A</sub> &divide; N<sub>B</sub> &le; 1
+        <span class="eq">X<sub>n</sub> = (1 + r) &divide; (1 + r &minus; 2rp)</span> <span class="eq">r = N<sub>A</sub> &divide; N<sub>B</sub> &le; 1</span>
       </div>
       <p class="guide-note">
         Stoichiometry is the second trap. An excess of one monomer eventually caps every chain end with the group in surplus, and nothing grows further however long the reaction runs. A monofunctional impurity or a deliberate endcapper counts <strong>twice</strong> in that ratio, because it consumes a group and terminates a chain rather than extending it: r = N<sub>A</sub> &divide; (N<sub>B</sub> + 2N<sub>B'</sub>). That is why a 1% monofunctional contaminant is far more damaging than a 1% weighing error.
@@ -5011,7 +5011,7 @@ function stepGrowthTemplate() {
         Two models, and the disagreement is the lesson. <strong>Carothers</strong> asks when the number-average chain length becomes infinite, which is necessarily <em>after</em> the first infinite molecule appears, so it predicts gelation <strong>late</strong>. <strong>Flory&ndash;Stockmayer</strong> asks when the first infinite network appears but assumes every reaction is intermolecular; real systems waste conversion on intramolecular loops that build no network, so it predicts gelation <strong>early</strong>. The true gel point sits between them, usually nearer Flory&ndash;Stockmayer.
       </p>
       <div class="guide-formula">
-        Carothers: p<sub>gel</sub> = 2 &divide; f<sub>avg</sub> &nbsp;&nbsp;&nbsp;&nbsp; Flory&ndash;Stockmayer: p<sub>gel</sub> = 1 &divide; &radic;[r (f<sub>w,A</sub> &minus; 1)(f<sub>w,B</sub> &minus; 1)]
+        <span class="eq">Carothers: p<sub>gel</sub> = 2 &divide; f<sub>avg</sub></span> <span class="eq">Flory&ndash;Stockmayer: p<sub>gel</sub> = 1 &divide; &radic;[r (f<sub>w,A</sub> &minus; 1)(f<sub>w,B</sub> &minus; 1)]</span>
       </div>
       <div class="dyn-row-labels" aria-hidden="true">
         <span>Component</span>
