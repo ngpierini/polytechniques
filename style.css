@@ -1923,7 +1923,7 @@ h4.guide-subhead { margin: 14px 0 8px; font-size: var(--fs-sm); }
   #app .checkbox-row { min-height: 44px; }
   #app .preset-name-input, #app .preset-select, #app .dyn-row input, #app .dyn-row select { min-height: 44px; }
   /* The tab strip (36px) and the sticky bar's Results jump (~30px) sit outside #app. */
-  #tabs .tab-btn, .calc-summary-bar .csb-jump { min-height: 44px; }
+  #tabs .tab-btn, .tab-tools .tab-btn, .calc-summary-bar .csb-jump { min-height: 44px; }
 }
 /* Sized exactly like .dyn-row below it, wrap included, so that on a narrow
    screen the labels break into the same grid the inputs do instead of running
@@ -2233,7 +2233,7 @@ h4.guide-subhead { margin: 14px 0 8px; font-size: var(--fs-sm); }
     display: none !important;
   }
 
-  .print-btn { display: none !important; }
+  .print-btn, .tab-tools { display: none !important; }
 
   #app, #guide, #calc-guide, main {
     max-width: 100%;
@@ -3166,13 +3166,15 @@ input.input-invalid {
 
 /* ---------- Calculator tab-row utility buttons ---------- */
 .tab-tools { display: flex; gap: 6px; margin-left: auto; }
+/* Beside Print recipe in the heading they take its shape: one set of actions. */
+.panel-head .tab-tools .tab-btn { border-radius: 7px; color: var(--text); padding: 7px 14px; }
 .mw-unit-toggle, .share-recipe-btn {
   font-size: var(--fs-xs);
   padding: 7px 13px;
 }
 /* The nine mechanism tabs fit one row at desktop widths with 13px sides
-   instead of 18px (~1,000px of a 1,032px row), so the two utilities above wrap
-   to their own right-aligned row instead of stranding one tab beside them. */
+   instead of 18px (~1,000px of a 1,032px row). The two utilities above live
+   in the open tab's heading, beside Print recipe (placeTabTools in app.js). */
 @media (min-width: 768px) { .tabs .tab-btn[data-target] { padding-left: 13px; padding-right: 13px; } }
 
 /* ---------- Ctrl+K command palette (nav.js) ---------- */
