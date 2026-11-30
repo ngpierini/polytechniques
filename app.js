@@ -1471,7 +1471,7 @@ function setStockPrefs(p) {
 /* planStockSolution lives in polymer-calc-core.js (aliased at the top). */
 
 function fmtUL(uL) {
-  return uL >= 1000 ? `${fmtNum(uL / 1000)} mL` : `${fmtNum(uL)} µL`;
+  return unitAbs(uL) >= 1000 ? `${fmtNum(uL / 1000)} mL` : `${fmtNum(uL)} µL`;
 }
 
 /* panelId scopes the DOM ids: every technique panel is in the document at

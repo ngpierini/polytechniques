@@ -4,7 +4,7 @@
 "use strict";
 
 const path = require("path");
-const { computeCore } = require(path.join(__dirname, "..", "polymer-calc-core.js"));
+const { computeCore, planStockSolution } = require(path.join(__dirname, "..", "polymer-calc-core.js"));
 
 const errors = [];
 const near = (got, want, tol, what) => {
@@ -39,6 +39,12 @@ for (const c of [0, 150, NaN]) {
   r = computeCore(Object.assign({}, base, { mwM: 104.15, mwX: 195.05, conversionPct: c }));
   if (!r.error) errors.push("conversion " + c + "% should be rejected");
 }
+
+// A component of exactly the weighing threshold is weighed, even when float
+// round-off delivers it as 9.999999999999998 mg; just under it gets a stock.
+const prefs = { minWeighMg: 10, aliquotUL: 100 };
+if (planStockSolution((1 / 49) * 49 * 0.01, prefs) !== null) errors.push("10 mg (with round-off) should be weighed, not stocked");
+if (planStockSolution(0.0099, prefs) === null) errors.push("9.9 mg should get a stock solution");
 
 if (errors.length) {
   console.error("check-calc-core: " + errors.length + " failure(s)\n  " + errors.join("\n  "));
