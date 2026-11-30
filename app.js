@@ -325,6 +325,11 @@ function predictDispersityFloor(id, R, conv) {
    Formatting helpers
 --------------------------------------------------------------------- */
 
+// A chemical name breaks only where its punctuation allows, and there is no
+// break after ")" - so "4-Cyano-4-(phenylcarbonothioylthio)pentanoic acid"
+// split as "...pe / ntanoic". <wbr> adds that break without entering copied text.
+const nameBreaks = (s) => String(s).replace(/\)(?=[A-Za-z])/g, ")<wbr>");
+
 function fmtNum(num, sig = 4) {
   if (num === null || num === undefined || !isFinite(num)) return "n/a";
   if (num === 0) return "0";
@@ -1379,7 +1384,7 @@ function stockSolutionsHTML(panelId, components, prefs, volTotalL) {
 
   const rows = plans.map((p) => `
     <tr>
-      <td>${p.name}</td>
+      <td>${nameBreaks(p.name)}</td>
       <td class="num">${fmtMass(p.massG)}</td>
       <td class="num stock-make">${fmtNum(p.plan.massMg)}&nbsp;mg in ${fmtNum(p.plan.volML)}&nbsp;mL<span class="stock-conc"><span class="sep">, </span>${fmtNum(p.plan.concMgML)}&nbsp;mg/mL</span></td>
       <td class="num"><strong>${fmtUL(p.plan.aliquotUL)}</strong></td>
@@ -1699,7 +1704,7 @@ function renderResults(cfg, core, ctx) {
       <thead><tr><th>Component</th><th>Amount</th><th>Mass</th><th>Volume</th></tr></thead>
       <tbody>
         <tr><td>${monomerName}</td><td class="num">${fmtMol(core.nM_mol)}</td><td class="num">${fmtMass(core.massM_g)}</td>${monomerVolRow}</tr>
-        <tr><td>${agentName}</td><td class="num">${fmtMol(core.nX_mol)}</td><td class="num">${fmtMass(core.massX_g)}</td><td class="num"></td></tr>
+        <tr><td>${nameBreaks(agentName)}</td><td class="num">${fmtMol(core.nX_mol)}</td><td class="num">${fmtMass(core.massX_g)}</td><td class="num"></td></tr>
         ${secondaryRows}
         ${volumeRows}
       </tbody>
@@ -3521,7 +3526,7 @@ function renderBcpResults(res) {
     <table class="recipe recipe-data">
       <thead><tr><th>Component</th><th>Amount</th><th>Mass</th><th>Volume</th></tr></thead>
       <tbody>
-        <tr><td>${res.agentName}</td><td class="num">${fmtMol(res.nX_mol)}</td><td class="num">${fmtMass(res.massX)}</td><td class="num"></td></tr>
+        <tr><td>${nameBreaks(res.agentName)}</td><td class="num">${fmtMol(res.nX_mol)}</td><td class="num">${fmtMass(res.massX)}</td><td class="num"></td></tr>
         ${secondary.rowsHTML}
         ${monomerRows}
         ${volumeRows}
