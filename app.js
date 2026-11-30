@@ -878,7 +878,7 @@ function presetBarHTML(tabId) {
       </div>
       <div class="preset-row">
         <input type="text" id="${tabId}-preset-name" class="preset-name-input" placeholder="Name this recipe…" aria-label="Name for this recipe">
-        <button type="button" class="copy-btn" id="${tabId}-preset-save-btn">Save current as…</button>
+        <button type="button" class="copy-btn" id="${tabId}-preset-save-btn">Save</button>
       </div>
     </details>
   `;
@@ -966,11 +966,16 @@ function wirePresetBar(tabId, collectFn, applyFn) {
     const name = nameInput.value.trim();
     if (!name) { nameInput.focus(); return; }
     const store = getStore();
+    if (store[name] && !confirm(`Replace the saved recipe "${name}" with the current inputs?`)) return;
     store[name] = collectFn();
     setStore(store);
     refreshSelect();
     $(`${tabId}-preset-select`).value = name;
     nameInput.value = "";
+  });
+  // Enter in the name box saves, as it would in any one-field form.
+  $(`${tabId}-preset-name`).addEventListener("keydown", (e) => {
+    if (e.key === "Enter") { e.preventDefault(); $(`${tabId}-preset-save-btn`).click(); }
   });
 
   $(`${tabId}-preset-load-btn`).addEventListener("click", () => {
@@ -983,6 +988,7 @@ function wirePresetBar(tabId, collectFn, applyFn) {
   $(`${tabId}-preset-delete-btn`).addEventListener("click", () => {
     const name = $(`${tabId}-preset-select`).value;
     if (!name) return;
+    if (!confirm(`Delete the saved recipe "${name}"? This cannot be undone.`)) return;
     const store = getStore();
     delete store[name];
     setStore(store);
