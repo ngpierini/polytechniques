@@ -2714,14 +2714,15 @@ const EM_INITIATORS = [
   { name: "Custom (enter MW below)", mw: null },
 ];
 
-function emFmt(n, digits) {
+// mantissa: decimals in the scientific form (2 gives 4.22 × 10¹⁸).
+function emFmt(n, digits, mantissa = 2) {
   if (!isFinite(n)) return "n/a";
   if (n === 0) return "0";
   const abs = Math.abs(n);
   // 4.22 × 10¹⁸ rather than 4.22e+18. Unicode superscripts, not <sup>, so the
   // value still reads right when Copy results takes the tile as plain text.
   if (abs >= 10000 || abs < 1e-3) {
-    const [m, e] = n.toExponential(2).split("e");
+    const [m, e] = n.toExponential(mantissa).split("e");
     const sup = { "-": "⁻", 0: "⁰", 1: "¹", 2: "²", 3: "³", 4: "⁴", 5: "⁵", 6: "⁶", 7: "⁷", 8: "⁸", 9: "⁹" };
     return m + " × 10" + String(Number(e)).replace(/[-0-9]/g, (c) => sup[c]);
   }
@@ -3048,8 +3049,8 @@ function wireEmulsionPanel() {
       // Below the CMC there are no micelles: say so as a warning, and leave the
       // particle tiles blank rather than showing 0 and "n/a nm".
       (belowCmc ? `<p class="guide-note calc-advice" style="grid-column:1/-1;"><strong>Below the CMC, no micelles:</strong> ${emFmt(sTotalM * 1000, 2)} mmol/L of surfactant against a CMC of ${emFmt(cmc, 2)} mmol/L. Micellar nucleation does not apply, so no particle number or size is predicted; add surfactant or expect homogeneous nucleation.</p>` : "") +
-      `<div class="stat stat--primary" data-bar="Particle diameter"><div class="label">Predicted particle diameter</div><div class="value">${belowCmc ? "&mdash;" : `${emFmt(diamNm, 1)} nm`}</div><div class="sub">${belowCmc ? "not predicted below the CMC" : `at ${emFmt(conversion, 1)}% conversion &middot; order-of-magnitude estimate only`}</div></div>` +
-      `<div class="stat"><div class="label">Predicted particle number</div><div class="value">${belowCmc ? "&mdash;" : emFmt(NperL, 2)}</div><div class="sub">${belowCmc ? "no micelles to nucleate particles" : `particles/L water; ${emFmt(totalParticles, 2)} in the batch`}</div></div>` +
+      `<div class="stat stat--primary" data-bar="Particle diameter"><div class="label">Predicted particle diameter</div><div class="value">${belowCmc ? "&mdash;" : `${+diamNm.toPrecision(2)} nm`}</div><div class="sub">${belowCmc ? "not predicted below the CMC" : `at ${emFmt(conversion, 1)}% conversion &middot; order-of-magnitude estimate only`}</div></div>` +
+      `<div class="stat"><div class="label">Predicted particle number</div><div class="value">${belowCmc ? "&mdash;" : emFmt(NperL, 2, 1)}</div><div class="sub">${belowCmc ? "no micelles to nucleate particles" : `particles/L water; ${emFmt(totalParticles, 2, 1)} in the batch`}</div></div>` +
       `<div class="stat"><div class="label">Solids content</div><div class="value">${emFmt(solidsPct, 1)}%</div><div class="sub">nonvolatiles (polymer, surfactant, initiator) of total charge</div></div>` +
       `<div class="stat"><div class="label">Surfactant available for micelles</div><div class="value">${emFmt(sMicellarM * 1000, 2)}</div><div class="sub">${belowCmc ? `mmol/L: none, below the ${emFmt(cmc, 2)} mmol/L CMC` : `mmol/L above the ${emFmt(cmc, 2)} mmol/L CMC`}</div></div>` +
       `<div class="stat"><div class="label">Radical generation rate, R<sub>i</sub></div><div class="value">${emFmt(RiMolPerLs, 2)}</div><div class="sub">mol radicals / (L&middot;s), k<sub>d</sub> = ${emFmt(kd, 2)} s⁻¹</div></div>`;
