@@ -38,8 +38,8 @@ const ctx = {};
 vm.createContext(ctx);
 vm.runInContext(
   ["VINYL_MONOMERS", "CYCLIC_MONOMERS", "ATRP_INITIATORS", "PET_PHOTOCATALYSTS", "EM_SURFACTANTS", "PU_DIISOS", "PU_EXTENDERS", "RAFT_CTAS", "ATRP_CU_SOURCES", "EM_MONOMERS", "RADICAL_INITIATORS", "ROMP_CATALYSTS", "ATRP_LIGANDS"].map(arraySource).join("\n") + "\n" + lineSource("emKpAt") + "\n" + lineSource("unitAbs") + "\n" +
-  ["monomerFamily", "techniqueMonomerNote", "atrpInitiatorNote", "raftAgentNote", "catalystNotes", "blockOrderNotes", "gelPoint", "raftLivingFraction", "chooseMassUnit", "chooseMolUnit", "chooseVolUnit"].map(fnSource).join("\n") +
-  "\nthis.api = { PET_PHOTOCATALYSTS, EM_SURFACTANTS, PU_DIISOS, PU_EXTENDERS, CYCLIC_MONOMERS, ATRP_INITIATORS, RADICAL_INITIATORS, ROMP_CATALYSTS, ATRP_LIGANDS, ATRP_CU_SOURCES, EM_MONOMERS, emKpAt, VINYL_MONOMERS, RAFT_CTAS, monomerFamily, techniqueMonomerNote, atrpInitiatorNote, raftAgentNote, catalystNotes, blockOrderNotes, gelPoint, raftLivingFraction, chooseMassUnit, chooseMolUnit, chooseVolUnit };",
+  ["monomerFamily", "techniqueMonomerNote", "atrpInitiatorNote", "raftAgentNote", "catalystNotes", "blockOrderNotes", "gelPoint", "raftLivingFraction", "initiatorRateNote", "fmtNum", "chooseMassUnit", "chooseMolUnit", "chooseVolUnit"].map(fnSource).join("\n") +
+  "\nthis.api = { PET_PHOTOCATALYSTS, EM_SURFACTANTS, PU_DIISOS, PU_EXTENDERS, CYCLIC_MONOMERS, ATRP_INITIATORS, RADICAL_INITIATORS, ROMP_CATALYSTS, ATRP_LIGANDS, ATRP_CU_SOURCES, EM_MONOMERS, emKpAt, VINYL_MONOMERS, RAFT_CTAS, monomerFamily, techniqueMonomerNote, atrpInitiatorNote, raftAgentNote, catalystNotes, blockOrderNotes, gelPoint, raftLivingFraction, initiatorRateNote, chooseMassUnit, chooseMolUnit, chooseVolUnit };",
   ctx);
 const A = ctx.api;
 
@@ -131,6 +131,15 @@ const ini = (n) => A.RADICAL_INITIATORS.find((x) => x.name === n);
   if (i.ea !== ea || Math.abs(halfH - 10) > 1) errors.push("initiator " + n + ": Ea " + i.ea + " with ln A " + lnA + " gives t1/2 " + halfH.toFixed(1) + " h at t10");
 });
 if (A.raftLivingFraction(A.RADICAL_INITIATORS.find((x) => x.name.includes("BPO")), 70, 8, 5) !== null) errors.push("BPO has no rate data: expected no estimate");
+
+// Initiator matched to the temperature, or not: V-70 at 70 C is spent in
+// minutes, AIBN at 30 C barely moves, and the matched pairs stay quiet.
+const rate = (n, t, h) => { const i = ini(n) || A.RADICAL_INITIATORS.find((x) => x.name.startsWith(n)); const L = A.raftLivingFraction(i, t, h, 5); return A.initiatorRateNote(i, n, t, h, L ? L.spent : NaN); };
+has(rate("V-70", 70, 8), "spent early", "rate V-70 at 70 C");
+has(rate("AIBN", 30, 8), "barely decomposes", "rate AIBN at 30 C");
+none(rate("AIBN", 70, 8), "rate AIBN at 70 C");
+none(rate("V-70", 30, 8), "rate V-70 at 30 C");
+none(A.initiatorRateNote(A.RADICAL_INITIATORS.find((x) => x.name.includes("BPO")), "BPO", 70, 8, 0.5), "rate BPO (no data)");
 
 // Unit choice survives float round-off: 1 g of norbornene comes back from
 // (1/94.15) x 94.15 as 0.9999999999999999 g and must still read "1 g".
