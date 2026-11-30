@@ -3100,13 +3100,11 @@ input.input-invalid {
 .mol-xref-link:hover { border-color: var(--primary); background: var(--primary-dim); }
 
 /* ---------- Calculator tab-row utility buttons ---------- */
+.tab-tools { display: flex; gap: 6px; margin-left: auto; }
 .mw-unit-toggle, .share-recipe-btn {
-  margin-left: auto;
   font-size: var(--fs-xs);
   padding: 7px 13px;
 }
-.mw-unit-toggle + .share-recipe-btn,
-.share-recipe-btn + .mw-unit-toggle { margin-left: 0; }
 /* The nine mechanism tabs fit one row at desktop widths with 13px sides
    instead of 18px (~1,000px of a 1,032px row), so the two utilities above wrap
    to their own right-aligned row instead of stranding one tab beside them. */

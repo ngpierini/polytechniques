@@ -4298,6 +4298,12 @@ function init() {
 
   wireStepGrowthPanel();
 
+  // The two utilities share one group so they wrap together: at mid widths the
+  // toggle fitted beside the tabs and Share dropped alone onto the next row.
+  const tabTools = document.createElement("span");
+  tabTools.className = "tab-tools";
+  tabsEl.appendChild(tabTools);
+
   // Molecular-weight unit toggle, rendered at the end of the tab row
   const unitBtn = document.createElement("button");
   unitBtn.className = "tab-btn mw-unit-toggle";
@@ -4311,7 +4317,7 @@ function init() {
     refreshUnitBtn();
     applyMwUnitDisplay();
   });
-  tabsEl.appendChild(unitBtn);
+  tabTools.appendChild(unitBtn);
 
   const mwObserver = new MutationObserver(() => {
     if (mwUnitPref() === "kg") requestAnimationFrame(applyMwUnitDisplay);
@@ -4341,7 +4347,7 @@ function init() {
       setTimeout(() => { shareBtn.textContent = orig; }, 1400);
     }).catch(() => {});
   });
-  tabsEl.appendChild(shareBtn);
+  tabTools.appendChild(shareBtn);
   tabsEl.querySelectorAll(".tab-btn[data-target]").forEach((b) => b.setAttribute("aria-pressed", String(b.classList.contains("active"))));
 
   // Restore a shared recipe from the URL hash; wins over the last-used tab
