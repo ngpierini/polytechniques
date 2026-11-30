@@ -1538,10 +1538,18 @@ function stockSolutionsHTML(panelId, components, prefs, volTotalL) {
     ? `<p class="guide-note">Added neat by syringe rather than as a stock: ${neat.map((c) => `${c.name} (${fmtVol(c.neatVolML)})`).join(", ")}. Dissolving a bulk liquid in solvent only to redilute it wastes volume you need for the reaction.</p>`
     : "";
 
+  // A Cu(I) halide is the one reagent here a plain stock does not suit: it
+  // dissolves poorly until the ligand binds it, and the complex oxidizes in air.
+  const cu1 = plans.find((p) => /^Cu(Br|Cl|I)$/.test(p.name));
+  const cuNote = cu1
+    ? `<p class="guide-note calc-advice"><strong>${cu1.name} as a stock:</strong> it dissolves poorly in most ATRP solvents until its ligand complexes it, and the Cu(I) complex oxidizes to Cu(II) in air. Make one stock of ${cu1.name} and ligand together, in degassed solvent under inert gas, and use it the same day, or scale up until the ${cu1.name} can be weighed directly.</p>`
+    : "";
+
   return `
     <div class="card" id="${panelId}-stock-solutions">
       <h3>Stock solutions</h3>
       <p class="guide-note">${lead}${volNote}</p>
+      ${cuNote}
       <div class="table-scroll">
         <table class="recipe recipe-data">
           <thead><tr><th>Component</th><th>Needed</th><th>Stock to make</th><th>Deliver</th></tr></thead>
