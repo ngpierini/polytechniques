@@ -175,7 +175,7 @@ window.POLYMER_DB = [
   {
     noScheme: "vinyl alcohol does not exist - it is the enol form of acetaldehyde and sits entirely as that tautomer - so closing this repeat unit invents a monomer that was never polymerised; PVA is made by alcoholysis of poly(vinyl acetate) with methanol (Odian, 4th ed., Sec. 9-4)",
     name: "Poly(vinyl alcohol)", aka: ["PVA", "PVOH"], monomer: "Vinyl alcohol (via PVAc hydrolysis)",
-    cls: "Addition (vinyl)", cas: "9002-89-5", tg: "85 °C", tm: "230 °C", tags: ["water-soluble", "packaging"],
+    cls: "Addition (vinyl)", cas: "9002-89-5", tg: "85 °C", tgSource: "358 K, from Ellis & Smith, Polymers: A Property Database (CRC Press, 2008) (their ref. 5), as compiled in Epure et al., Polymers 13, 4151 (2021), doi:10.3390/polym13234151, Supplementary Table S1 (read from the page image). Tg moves with hydrolysis degree, tacticity and absorbed water.", tm: "230 °C", tags: ["water-soluble", "packaging"],
     atoms: [{ id: 1, el: "C" }, { id: 2, el: "C" }, { id: 3, el: "O" }, { id: "S0", el: "*" }, { id: "S1", el: "*" }],
     bonds: [{ a: "S0", b: 1, order: 1 }, { a: 1, b: 2, order: 1 }, { a: 2, b: 3, order: 1 }, { a: 2, b: "S1", order: 1 }]
   },
@@ -218,7 +218,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Polyacrylamide", aka: ["PAM"], monomer: "Acrylamide", cls: "Addition (vinyl)",
-    cas: "9003-05-8", tg: "165 °C (dry)", tags: ["water-soluble"],
+    cas: "9003-05-8", tg: "165 °C (dry)", tgSource: "438 K, from the Sigma-Aldrich homopolymer table (their ref. 2), as compiled in Epure et al., Polymers 13, 4151 (2021), doi:10.3390/polym13234151, Supplementary Table S1 (read from the page image).", tags: ["water-soluble"],
     atoms: [{ id: 1, el: "C" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: 4, el: "O" }, { id: 5, el: "N" }, { id: "S0", el: "*" }, { id: "S1", el: "*" }],
     bonds: [{ a: "S0", b: 1, order: 1 }, { a: 1, b: 2, order: 1 }, { a: 2, b: 3, order: 1 }, { a: 3, b: 4, order: 2 }, { a: 3, b: 5, order: 1 }, { a: 2, b: "S1", order: 1 }]
   },
@@ -327,7 +327,7 @@ window.POLYMER_DB = [
       source: "Odian, Principles of Polymerization (4th ed.), §7-2b-7"
     },
     name: "Poly(ethylene oxide)", aka: ["PEO", "PEG", "polyethylene glycol"], monomer: "Ethylene oxide",
-    cls: "Ring-opening", cas: "25322-68-3", tg: "-60 °C", tm: "65 °C", tags: ["polyether", "water-soluble", "biomedical"],
+    cls: "Ring-opening", cas: "25322-68-3", tg: "-60 °C", tgSource: "213 K for poly(ethylene glycol), from Törmälä, Eur. Polym. J. 10, 519 (1974) (their ref. 11), as compiled in Epure et al., Polymers 13, 4151 (2021), doi:10.3390/polym13234151, Supplementary Table S1 (read from the page image). Odian Table 1-3 gives -53 °C; the assignment is disputed because crystallinity masks the glass transition.", tm: "65 °C", tags: ["polyether", "water-soluble", "biomedical"],
     note: "Odian's Table 1-3 gives Tg −53 °C and Tm 66 °C; the figures here are 7 K and 1 K away from those and are not yet attributed to a source.",
     atoms: [{ id: 1, el: "C" }, { id: 2, el: "C" }, { id: 3, el: "O" }, { id: "S0", el: "*" }, { id: "S1", el: "*" }],
     bonds: [{ a: "S0", b: 1, order: 1 }, { a: 1, b: 2, order: 1 }, { a: 2, b: 3, order: 1 }, { a: 3, b: "S1", order: 1 }]
@@ -799,13 +799,13 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(N,N-dimethylacrylamide)", aka: ["PDMA", "PDMAm"], monomer: "N,N-Dimethylacrylamide",
-    cls: "Addition (vinyl)", cas: "26793-34-0", tg: "~89 °C", tags: ["acrylic", "water-soluble"],
+    cls: "Addition (vinyl)", cas: "26793-34-0", tg: "~89 °C", tgSource: "362 K, from the Sigma-Aldrich homopolymer table (their ref. 2), as compiled in Epure et al., Polymers 13, 4151 (2021), doi:10.3390/polym13234151, Supplementary Table S1 (read from the page image).", tags: ["acrylic", "water-soluble"],
     atoms: [{ id: 1, el: "C" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: 4, el: "O" }, { id: 5, el: "N" }, { id: 6, el: "C" }, { id: 7, el: "C" }, { id: "S0", el: "*" }, { id: "S1", el: "*" }],
     bonds: [{ a: "S0", b: 1, order: 1 }, { a: 1, b: 2, order: 1 }, { a: 2, b: "S1", order: 1 }, { a: 2, b: 3, order: 1 }, { a: 3, b: 4, order: 2 }, { a: 3, b: 5, order: 1 }, { a: 5, b: 6, order: 1 }, { a: 5, b: 7, order: 1 }]
   },
   {
     name: "Poly(tetrahydrofuran)", aka: ["PTHF", "PTMO", "PTMEG", "poly(tetramethylene oxide)"], monomer: "Tetrahydrofuran",
-    cls: "Ring-opening", cas: "25190-06-1", tg: "-84 °C", tm: "~35 °C", tags: ["polyether", "elastomer"],
+    cls: "Ring-opening", cas: "25190-06-1", tg: "-84 °C", tgSource: "189 K, from the Sigma-Aldrich homopolymer table (their ref. 2), as compiled in Epure et al., Polymers 13, 4151 (2021), doi:10.3390/polym13234151, Supplementary Table S1 (read from the page image).", tm: "~35 °C", tags: ["polyether", "elastomer"],
     note: "Common soft segment in thermoplastic polyurethanes and elastomers.",
     atoms: [{ id: 1, el: "O" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: "S0", el: "*" }, { id: "S1", el: "*" }],
     bonds: [{ a: "S0", b: 1, order: 1 }, { a: 1, b: 2, order: 1 }, { a: 2, b: 3, order: 1 }, { a: 3, b: 4, order: 1 }, { a: 4, b: 5, order: 1 }, { a: 5, b: "S1", order: 1 }]
