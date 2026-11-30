@@ -2762,6 +2762,23 @@ function wirePolyurethanePanel() {
       false,
       "Diisocyanates are potent respiratory and skin sensitizers. Handle them only with proper engineering controls (fume hood, sealed transfers), and note that MOCA is a suspected human carcinogen subject to strict occupational limits." + catHazard
     );
+    // The same "Copy recipe as text" the other recipe tabs carry: what to weigh, in order.
+    const puText = [
+      `Polyurethane recipe (${simple ? "diol-only block copolymer" : "two-step prepolymer route"})`,
+      "",
+      "Step 1: prepolymer",
+      `  ${shortName(polyolSel.name)}: ${puFmt(mPolyol, 1)} g`,
+      `  ${shortName(isoSel.name)}: ${puFmt(mIso, 2)} g (NCO:OH ${puFmt(ratio, 2)} : 1)`,
+      "",
+      `Step 2: chain extension of ${puFmt(mPre, 1)} g prepolymer`,
+      `  ${shortName(extSel.name)}: ${puFmt(mExt, 2)} g (index ${puFmt(index, 2)})`,
+      ...(useCat ? [`  ${catShort}: ${catMassText} (${puFmt(catPct, 3)} wt%)`] : []),
+      "",
+      `Final batch: ${puFmt(mFinal, 1)} g`,
+    ].join("\n");
+    $("pu-procedure").insertAdjacentHTML("beforeend", '<div class="actions"><button type="button" class="copy-btn" id="pu-copy-btn">Copy recipe as text</button></div>');
+    const puCopy = $("pu-copy-btn");
+    puCopy.addEventListener("click", () => copyWithFeedback(puCopy, puText + adviceText(panelAdvice("pu"))));
   }
 
   $("pu-simple-mode").addEventListener("change", function () {
