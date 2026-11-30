@@ -94,7 +94,7 @@ const RAFT_MONOMER_CLASSES = {
     family: "Tertiary more-activated monomer (MAM)", rank: 3,
     best: "Same requirement as methacrylates: tertiary-cyanoalkyl R agents such as CPDB or CDTPA; fewer agents rate as excellent here than for methacrylates.",
     avoid: "Secondary-R agents, xanthates, and dialkyl dithiocarbamates.",
-    caveats: "Aqueous work favors the acid-functional trithiocarbonates (CDTPA, CPADB) with a water-soluble azo initiator (ACVA).",
+    caveats: "Aqueous work favors the acid-functional agents (the trithiocarbonate CDTPA or the dithiobenzoate CPADB) with a water-soluble azo initiator (ACVA).",
     conditions: "Water or water/alcohol at 60–70 °C with ACVA is common.",
   },
   acrylate: {
@@ -126,7 +126,7 @@ const RAFT_MONOMER_CLASSES = {
     family: "Less-activated monomer (LAM)", rank: 1,
     best: "Xanthates (O-ethyl xanthates such as Rhodixan A1) or N,N-dialkyl dithiocarbamates (e.g. cyanomethyl methyl(phenyl) dithiocarbamate).",
     avoid: "Dithiobenzoates and trithiocarbonates inhibit vinyl ester polymerization outright; the poorly stabilized propagating radical adds to them and never fragments back out.",
-    caveats: "The reactive chain end also makes vinyl esters prone to head-to-tail defects; expect somewhat broader dispersities than MAM systems.",
+    caveats: "The reactive chain end also makes vinyl esters prone to head-to-head additions, which leave a poorly stabilized primary-radical chain end; expect somewhat broader dispersities than MAM systems.",
     conditions: "Bulk or ethyl acetate solution at 60 °C with AIBN.",
   },
   vinylamide: {
@@ -153,10 +153,10 @@ function raftChooserAdvice(monoKey, blockKey) {
   if (block) {
     if (mono.rank >= 2 && block.rank === 1) {
       html += `<p class="guide-note"><strong>Block order (${mono.label.split(" (")[0]} → ${block.label.split(" (")[0]}):</strong> crossing from a MAM to a LAM defeats every conventional agent: a LAM-capable agent loses control of the MAM and vice versa. Use a switchable N-(4-pyridinyl)-N-methyl dithiocarbamate: polymerize the MAM block first with the agent protonated (add a strong acid such as TsOH), then neutralize and grow the LAM block. The MAM block must come first regardless.</p>`;
-    } else if (mono.rank < block.rank) {
-      html += `<p class="guide-note"><strong>Block order warning:</strong> grow the ${block.short} block <em>first</em>. ${/^[aeiou]/i.test(mono.short) ? "An" : "A"} ${mono.short}-terminal chain is a poor homolytic leaving group against a ${block.short} propagating radical, so chain extension in your stated order gives slow, incomplete reinitiation and a dead-chain shoulder. The general rule: the block whose propagating radical is the better leaving group (methacrylates > acrylates/styrenics > vinyl esters/amides) goes first.</p>`;
     } else if (mono.rank === 1 && block.rank >= 2) {
       html += `<p class="guide-note"><strong>Block order warning:</strong> a LAM-first sequence into a MAM does not work: the LAM macro-CTA has a very low transfer constant in MAM polymerization. Make the MAM block first (with a switchable dithiocarbamate if you need control over both).</p>`;
+    } else if (mono.rank < block.rank) {
+      html += `<p class="guide-note"><strong>Block order warning:</strong> grow the ${block.short} block <em>first</em>. ${/^[aeiou]/i.test(mono.short) ? "An" : "A"} ${mono.short}-terminal chain is a poor homolytic leaving group against a ${block.short} propagating radical, so chain extension in your stated order gives slow, incomplete reinitiation and a dead-chain shoulder. The general rule: the block whose propagating radical is the better leaving group (methacrylates > acrylates/styrenics > vinyl esters/amides) goes first.</p>`;
     } else {
       html += `<p class="guide-note"><strong>Block order:</strong> this pairing works in the order stated${mono.rank > block.rank ? " (your first block's propagating radical is the better leaving group, which is exactly what a macro-CTA needs)" : ", and either order is workable since the two families have comparable leaving-group ability. Pick an agent rated excellent for both"}.</p>`;
     }
