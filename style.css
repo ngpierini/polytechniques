@@ -480,6 +480,12 @@ input[type="number"]:focus, input[type="text"]:focus, input[type="search"]:focus
    (no fill, a solid hairline - dashed read as an empty slot, not a value).
    #app is the calculator page, so this covers every tab, each of which marks
    its own answer tiles stat--primary. */
+/* Tiles in a row line up label to label and value to value, even when one label
+   wraps ('Predicted Mₙ at 100% conv.' beside 'Target ratio'): each takes three rows of
+   the grid and shares them through subgrid, as the input fields do. */
+@supports (grid-template-rows: subgrid) {
+  #app .stat-grid > .stat { display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 0; align-content: start; }
+}
 #app .stat--primary { border-left-width: 1px; }
 #app .stat:not(.stat--primary) { background: transparent; border: 1px solid var(--border); }
 #app .stat:not(.stat--primary) .value { font-size: var(--fs-md); color: var(--text); font-weight: 600; }
@@ -3370,9 +3376,10 @@ input.input-invalid {
 }
 
 /* ---------- Polyurethane simple/advanced mode toggle ---------- */
-.pu-simple-only { display: none; }
-#panel-pu.pu-simple .pu-simple-only { display: revert; }
-#panel-pu.pu-simple .pu-advanced-only { display: none; }
+/* Hide-only, and !important: the field layout rule (#app .grid > .field, display: grid)
+   outranked a plain class and showed the simple-mode fields in advanced mode. A shown
+   element keeps its own display instead of being reverted to block. */
+#panel-pu:not(.pu-simple) .pu-simple-only, #panel-pu.pu-simple .pu-advanced-only { display: none !important; }
 
 /* ---------- Sponsor slot ----------
    One cookieless ad unit, injected by nav.js and only when a publisher id is
