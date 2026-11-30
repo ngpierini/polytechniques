@@ -783,7 +783,7 @@ function panelTemplate(cfg) {
         </div>
         <div class="field">
           <label>MW (g/mol)</label>
-          <input type="number" id="${id}-monomer-mw" value="${cfg.monomers[0].mw}" step="any">
+          <input type="number" id="${id}-monomer-mw" value="${cfg.monomers[0].mw}" step="any" aria-label="${cfg.monomerLabel} MW (g/mol)">
         </div>
         <div class="field">
           <label>Density (g/mL)</label>
@@ -833,7 +833,7 @@ function panelTemplate(cfg) {
         </div>
         <div class="field">
           <label>MW (g/mol)</label>
-          <input type="number" id="${id}-agent-mw" value="${cfg.agents[0].mw}" step="any">
+          <input type="number" id="${id}-agent-mw" value="${cfg.agents[0].mw}" step="any" aria-label="${cfg.agentLabel} MW (g/mol)">
         </div>
       </div>
       <div id="${id}-agent-macro-fields" class="grid" style="display:none;">
@@ -3709,6 +3709,7 @@ function addBlock(monomerSet, isFirst) {
   return blockEl;
 }
 
+let bcpLabelUid = 0;
 function renumberBlocks() {
   const blocks = Array.from(document.querySelectorAll("#bcp-blocks .bcp-block"));
   blocks.forEach((b, i) => {
@@ -3716,6 +3717,17 @@ function renumberBlocks() {
     // Several identical "Remove block" buttons read the same to a screen reader; name the block.
     const rm = b.querySelector(".bcp-remove-block");
     if (rm) rm.setAttribute("aria-label", `Remove block ${i + 1}`);
+    // Every block repeats the same visible labels; name each field by its block title plus its own
+    // label, which also follows the target label when the basis switches between Mn and DP.
+    const uid = b.dataset.uid || (b.dataset.uid = String(++bcpLabelUid));
+    const title = b.querySelector(".block-title");
+    title.id = `bcp-bt-${uid}`;
+    b.querySelectorAll(".field").forEach((fld, k) => {
+      const lab = fld.querySelector("label"), ctl = fld.querySelector("select, input:not([type=radio])");
+      if (!lab || !ctl) return;
+      lab.id = lab.id || `bcp-bl-${uid}-${k}`;
+      ctl.setAttribute("aria-labelledby", `${title.id} ${lab.id}`);
+    });
   });
 }
 
@@ -3762,7 +3774,7 @@ function renderAgentSection(techniqueId) {
     </div>
     <div class="field">
       <label>MW (g/mol)</label>
-      <input type="number" id="bcp-agent-mw" value="${cfg.agents[0].mw}" step="any">
+      <input type="number" id="bcp-agent-mw" value="${cfg.agents[0].mw}" step="any" aria-label="${cfg.agentLabel} MW (g/mol)">
     </div>
   `;
   bindDbSelect($("bcp-agent-select"), $("bcp-agent-mw"), null, cfg.agents, recalcBcp);
