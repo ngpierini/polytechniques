@@ -4033,7 +4033,7 @@ function renderBcpResults(res) {
     ${bcpMonomerNotes(res)}
     <div class="table-scroll">
     <table class="recipe recipe-data recipe-tight bcp-blocks">
-      <thead><tr><th>Block</th><th>DP added</th><th>Cumulative Mₙ, full conv. (g/mol)</th><th>Predicted Mₙ (g/mol)</th><th>mol%</th><th>wt%</th></tr></thead>
+      <thead><tr><th>Block</th><th>DP added</th><th>Mₙ at 100% (g/mol)</th><th>Mₙ at set conv. (g/mol)</th><th>mol%</th><th>wt%</th></tr></thead>
       <tbody>${blockRows}</tbody>
     </table>
     </div>
