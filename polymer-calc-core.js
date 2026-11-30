@@ -98,7 +98,8 @@
   // combination landing near the user's preferred pipette volume, preferring
   // the smallest stock that gets there so reagent isn't wasted.
   function planStockSolution(massG, prefs, force) {
-    const targetMg = massG * 1000;
+    // 9-figure rounding: an exact 10 mg that arrives as 9.999999999 mg is weighable.
+    const targetMg = +(massG * 1000).toPrecision(9);
     if (!(targetMg > 0)) return null;
     if (!force && targetMg >= prefs.minWeighMg) return null;
     let best = null;
