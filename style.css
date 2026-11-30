@@ -3437,6 +3437,8 @@ input.input-invalid {
    its own input so the pair never separates across a wrap point.
 --------------------------------------------------------------------- */
 
+/* An explanatory note above the inputs (step-growth's Working backwards) needs the same air an h3 gives. */
+#app .guide-note + .calc-grid { margin-top: 14px; }
 .calc-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
