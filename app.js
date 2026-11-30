@@ -2856,7 +2856,7 @@ const EM_MONOMERS = [
 const emKpAt = (m, tC) => Number((m.kpA * Math.exp(-m.kpEa * 1000 / (8.314462618 * (tC + 273.15)))).toPrecision(3));
 
 const EM_SURFACTANTS = [
-  { name: "SDS (sodium dodecyl sulfate)", mw: 288.38, cmc: 8.2, area: 0.40 },
+  { name: "SDS (sodium dodecyl sulfate)", mw: 288.38, cmc: 8.2, area: 0.47 },
   { name: "Custom (enter values below)", mw: null, cmc: null, area: null },
 ];
 
@@ -3077,7 +3077,7 @@ function emulsionTemplate() {
 
     <div class="card reference-card">
       <h3>Reference data</h3>
-      <p class="guide-note">Typical literature values. Always verify against your reagent's COA and your own kinetic data where it exists. Half-life values are approximate order-of-magnitude figures, not certified constants. &phi;<sub>sat</sub> is the saturation monomer concentration in homopolymer latex particles at 50&nbsp;&deg;C (Maxwell, Verdurmen &amp; German, <i>Makromol. Chem.</i> 1992, 193, 2677) expressed as a volume fraction. k<sub>p</sub> comes from the IUPAC benchmark Arrhenius fits (Hutchinson &amp; Beuermann, <i>Pure Appl. Chem.</i> 2019, 91, 1883; &plusmn;10%, &plusmn;15% for vinyl acetate) and is evaluated at your reaction temperature. For butyl acrylate above about 60&nbsp;&deg;C, backbiting makes the effective rate lower than this chain-end value.</p>
+      <p class="guide-note">Typical literature values. Always verify against your reagent's COA and your own kinetic data where it exists. Half-life values are approximate order-of-magnitude figures, not certified constants. &phi;<sub>sat</sub> is the saturation monomer concentration in homopolymer latex particles at 50&nbsp;&deg;C (Maxwell, Verdurmen &amp; German, <i>Makromol. Chem.</i> 1992, 193, 2677) expressed as a volume fraction. k<sub>p</sub> comes from the IUPAC benchmark Arrhenius fits (Hutchinson &amp; Beuermann, <i>Pure Appl. Chem.</i> 2019, 91, 1883; &plusmn;10%, &plusmn;15% for vinyl acetate) and is evaluated at your reaction temperature. For butyl acrylate above about 60&nbsp;&deg;C, backbiting makes the effective rate lower than this chain-end value. The SDS area per molecule, 0.47&nbsp;nm<sup>2</sup>, is its saturation value on polystyrene latex with no added salt (Piirma &amp; Chen, <i>J. Colloid Interface Sci.</i> 1980, 74, 90); it is far larger on a polar polymer (about 1.5&nbsp;nm<sup>2</sup> on PMMA), larger when hot and smaller in salt, so edit it for other monomers. The 0.40&nbsp;nm<sup>2</sup> often quoted is the air&ndash;water value.</p>
       <div class="table-scroll">
         <table class="recipe">
           <thead><tr><th>Monomer</th><th>Density (g/mL)</th><th>Polymer density (g/mL)</th><th>&phi;<sub>sat</sub></th><th>k<sub>p</sub> at 50&nbsp;&deg;C (L/mol/s)</th></tr></thead>
