@@ -1829,7 +1829,8 @@ function buildRecipeText(cfg, core, ctx, monomerName, agentName, secondaryRowsHT
   lines.push(`${monomerName}: ${fmtMol(core.nM_mol)}, ${fmtMass(core.massM_g)}${ctx.densityM ? `, ${fmtVol(core.massM_g / ctx.densityM)}` : ""}`);
   lines.push(`${agentName}: ${fmtMol(core.nX_mol)}, ${fmtMass(core.massX_g)}`);
   const tmp = document.createElement("div");
-  tmp.innerHTML = secondaryRowsHTML;
+  // Bare <tr> markup is dropped when parsed into a <div>; it needs a table around it.
+  tmp.innerHTML = `<table><tbody>${secondaryRowsHTML}</tbody></table>`;
   tmp.querySelectorAll("tr").forEach((tr) => {
     const tds = tr.querySelectorAll("td");
     lines.push(`${tds[0].textContent}: ${tds[1].textContent}, ${tds[2].textContent}`);
