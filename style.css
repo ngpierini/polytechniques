@@ -3272,6 +3272,9 @@ input.input-invalid {
   border-top: 1px solid var(--border);
   padding-top: 14px;
 }
+/* The rule and gap divide a procedure from results above it; opening its own
+   card (emulsion), there is nothing to divide from. */
+.card > div:first-child > .procedure:first-child { margin-top: 0; border-top: 0; padding-top: 0; }
 .procedure-title {
   margin: 0 0 10px;
   font-size: var(--fs-base);
