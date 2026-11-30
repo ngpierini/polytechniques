@@ -3763,18 +3763,20 @@ function computeBcp() {
     ? ($("bcp-agent-macro-name").value.trim() || cap(cfg.macroTerm))
     : $("bcp-agent-select").options[$("bcp-agent-select").selectedIndex].text.split(" (")[0];
 
-  if (!(mwX > 0)) return { error: "Enter a valid agent / macroinitiator molecular weight." };
+  // Each error names its inputs (an id, or a block's own field) so the panel can mark them.
+  const fail = (error, ...fields) => ({ error, fields });
+  if (!(mwX > 0)) return fail("Enter a valid agent / macroinitiator molecular weight.", macroMode ? "bcp-agent-macro-mn" : "bcp-agent-mw");
   const endX = endGroupMass(cfg, $("bcp-agent-select"), mwX, macroMode);   // what the agent leaves on the chain
 
   const blockEls = Array.from(document.querySelectorAll("#bcp-blocks .bcp-block"));
   if (blockEls.length === 0) return { error: "Add at least one block." };
 
   const b1 = readBlockInputs(blockEls[0]);
-  if (!(b1.mw > 0)) return { error: "Block 1: monomer MW must be greater than zero." };
+  if (!(b1.mw > 0)) return fail("Block 1: monomer MW must be greater than zero.", blockEls[0].querySelector(".block-monomer-mw"));
 
   const DP1 = b1.targetMode === "mn" ? (b1.targetValue - endX) / b1.mw : b1.targetValue;
   if (!isFinite(DP1) || DP1 <= 0) {
-    return { error: "Block 1: target Mₙ must exceed the agent/macroinitiator Mₙ (or choose a positive DP)." };
+    return fail("Block 1: target Mₙ must exceed the agent/macroinitiator Mₙ (or choose a positive DP).", blockEls[0].querySelector(".block-target-value"));
   }
 
   const scaleMode = document.querySelector('input[name="bcp-scale-mode"]:checked').value;
@@ -3782,16 +3784,16 @@ function computeBcp() {
   let volTotalL = null;
   if (scaleMode === "mass") {
     const v = parseFloat($("bcp-scale-mass").value);
-    if (!(v > 0)) return { error: "Enter a Block 1 monomer mass above zero." };
+    if (!(v > 0)) return fail("Enter a Block 1 monomer mass above zero.", "bcp-scale-mass");
     nM1 = v / b1.mw;
   } else if (scaleMode === "moles") {
     const v = parseFloat($("bcp-scale-moles").value);
-    if (!(v > 0)) return { error: "Enter a Block 1 monomer amount above zero." };
+    if (!(v > 0)) return fail("Enter a Block 1 monomer amount above zero.", "bcp-scale-moles");
     nM1 = v / 1000;
   } else {
     const conc = parseFloat($("bcp-target-conc").value);
     const vol = parseFloat($("bcp-scale-volume").value);
-    if (!(conc > 0) || !(vol > 0)) return { error: "Enter a target concentration and a total volume above zero." };
+    if (!(conc > 0) || !(vol > 0)) return fail("Enter a target concentration and a total volume above zero.", ...[!(conc > 0) && "bcp-target-conc", !(vol > 0) && "bcp-scale-volume"].filter(Boolean));
     nM1 = (conc * vol) / 1000;
     volTotalL = vol / 1000;
   }
@@ -3806,11 +3808,11 @@ function computeBcp() {
   const blockResults = [];
   for (let i = 0; i < blockEls.length; i++) {
     const b = readBlockInputs(blockEls[i]);
-    if (!(b.mw > 0)) return { error: `Block ${i + 1}: monomer MW must be greater than zero.` };
-    if (!(b.conversionPct > 0 && b.conversionPct <= 100)) return { error: `Block ${i + 1}: conversion must be above 0 and at most 100%.` };
+    if (!(b.mw > 0)) return fail(`Block ${i + 1}: monomer MW must be greater than zero.`, blockEls[i].querySelector(".block-monomer-mw"));
+    if (!(b.conversionPct > 0 && b.conversionPct <= 100)) return fail(`Block ${i + 1}: conversion must be above 0 and at most 100%.`, blockEls[i].querySelector(".block-conversion"));
     const DPi = b.targetMode === "mn" ? (b.targetValue - cumulativeMnFull) / b.mw : b.targetValue;
     if (!isFinite(DPi) || DPi <= 0) {
-      return { error: `Block ${i + 1}: target cumulative Mₙ must exceed the Mₙ after the previous block (or choose a positive DP).` };
+      return fail(`Block ${i + 1}: target cumulative Mₙ must exceed the Mₙ after the previous block (or choose a positive DP).`, blockEls[i].querySelector(".block-target-value"));
     }
     const nMi = nX_mol * DPi;
     const massMi = nMi * b.mw;
@@ -3946,6 +3948,7 @@ function bcpMonomerNotes(res) {
 
 function renderBcpResults(res) {
   const body = $("bcp-results-body");
+  markInvalid($("panel-bcp"), (res.fields || []).map((f) => [f, false]));
   if (res.error) {
     body.innerHTML = `<div class="error-msg">${res.error}</div>`;
     return;
@@ -4379,7 +4382,7 @@ function applyStockDispenseMode() {
 // The inputs an error names get aria-invalid (red border); each recalc clears its own section first.
 function markInvalid(scope, checks) {
   scope.querySelectorAll("[aria-invalid]").forEach((e) => e.removeAttribute("aria-invalid"));
-  checks.forEach(([id, ok]) => { const input = $(id); if (!ok && input) input.setAttribute("aria-invalid", "true"); });
+  checks.forEach(([id, ok]) => { const input = typeof id === "string" ? $(id) : id; if (!ok && input) input.setAttribute("aria-invalid", "true"); });
 }
 
 function recalcStockPrepare() {
