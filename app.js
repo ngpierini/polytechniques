@@ -110,6 +110,8 @@ function techniqueMonomerNote(id, monomerName) {
     else if (/vinylpyridine/.test(n)) t = "4-vinylpyridine competes with the ligand for copper. Use a strongly binding ligand (TPMA or Me6TREN) and a chloride initiating system.";
   } else if (id === "romp") {
     if (/^cyclopentene/.test(n)) t = "cyclopentene has little ring strain, so its ROMP is an equilibrium: conversion levels off at the equilibrium monomer concentration instead of reaching 100%. Run concentrated and cold.";
+    else if (/dicyclopentadiene/.test(n)) t = "both rings can open: the norbornene ring polymerizes first and the cyclopentene ring then crosslinks, so ROMP of DCPD normally gives a crosslinked thermoset (poly-DCPD). The target Mₙ only describes the early, linear stage.";
+    else if (/cyclooctadiene|^cyclooctene/.test(n)) t = "with ring strain far below norbornene's, secondary metathesis (backbiting and chain exchange) can scramble chain lengths, so Đ drifts toward 2 as conversion rises. Stop early for narrow chains; an acyclic olefin added on purpose turns this into a chain-transfer route to telechelics.";
   }
   return t ? `<p class="guide-note calc-advice"><strong>Monomer note:</strong> ${t}</p>` : "";
 }
