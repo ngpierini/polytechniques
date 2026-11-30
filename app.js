@@ -4745,7 +4745,7 @@ function wireStepGrowthPanel() {
       : (imbalance < 1e-9 ? "groups balanced" : imbalance.toFixed(2) + "% excess of one group");
 
     stats.innerHTML =
-      '<div class="stat stat--primary"><div class="label">X<sub>n</sub> at p = ' + p + '</div><div class="value">' +
+      '<div class="stat stat--primary" data-bar="Xₙ"><div class="label">X<sub>n</sub> at p = ' + p + '</div><div class="value">' +
         (isFinite(xn) ? xn.toFixed(1) : "&infin;") + '</div><div class="sub">' +
         (mn ? "M<sub>n</sub> &asymp; " + Math.round(mn).toLocaleString() + " g/mol" : "enter a unit mass for M<sub>n</sub>") + '</div></div>' +
       '<div class="stat"><div class="label">Stoichiometric ratio r</div><div class="value">' + r.toFixed(4) +
