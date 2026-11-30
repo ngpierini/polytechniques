@@ -2543,10 +2543,12 @@ function wirePolyurethanePanel() {
       `<div class="stat"><div class="label">Final batch mass</div><div class="value">${puFmt(mFinal, 1)} g</div><div class="sub">prepolymer + extender</div></div>` +
       `<div class="stat"><div class="label">Hard segment content</div><div class="value">${puFmt(hardSeg, 1)}%</div><div class="sub">diisocyanate + extender, by mass &middot; soft segment ${puFmt(100 - hardSeg, 1)}%</div></div>` +
       (useCat ? `<div class="stat"><div class="label">${escapeHtml(catShort)} to charge</div><div class="value">${catMassText}</div><div class="sub">${puFmt(catPct, 3)} wt% of final batch</div></div>` : "") +
-      (!simple && extSel.type === "amine" ? `<div class="stat"><div class="label">Chemistry note</div><div class="value" style="font-size:var(--fs-base);">Urea hard segments</div><div class="sub">amine curatives give a urethane-urea; faster reaction, shorter pot life, harder product</div></div>` : "") +
-      (!simple && extSel.type === "triol" ? `<div class="stat"><div class="label">Chemistry note</div><div class="value" style="font-size:var(--fs-base);">Crosslinked network</div><div class="sub">f = 3 curative: this is a thermoset formulation, not a linear TPU</div></div>` : "") +
+      // Chemistry warnings as advice notes (amber, copied with the recipe) rather
+      // than tiles, which read as results.
+      (!simple && extSel.type === "amine" ? `<p class="guide-note calc-advice" style="grid-column:1/-1;"><strong>Urea hard segments:</strong> an amine curative gives a urethane-urea, with faster reaction, shorter pot life and a harder product.</p>` : "") +
+      (!simple && extSel.type === "triol" ? `<p class="guide-note calc-advice" style="grid-column:1/-1;"><strong>Crosslinked network:</strong> an f = 3 curative makes this a thermoset formulation, not a linear TPU.</p>` : "") +
       // Excess OH: Carothers with r = 1/index caps how many units can couple.
-      (index > 1 ? `<div class="stat"><div class="label">Chemistry note</div><div class="value" style="font-size:var(--fs-base);">OH-terminated chains</div><div class="sub">excess OH caps growth at X<sub>n</sub> &asymp; ${puFmt((1 + 1 / index) / (1 - 1 / index), 0)} units (Carothers, r = 1/index); stay at or below 1.00 for a high-M<sub>n</sub> elastomer</div></div>` : "");
+      (index > 1 ? `<p class="guide-note calc-advice" style="grid-column:1/-1;"><strong>OH-terminated chains:</strong> excess OH caps growth at X<sub>n</sub> &asymp; ${puFmt((1 + 1 / index) / (1 - 1 / index), 0)} units (Carothers, r = 1/index); stay at or below 1.00 for a high-M<sub>n</sub> elastomer.</p>` : "");
 
     const isoSel = PU_DIISOS[parseInt($("pu-iso-select").value, 10)] || PU_DIISOS[0];
     const polyolSel = PU_POLYOLS[parseInt($("pu-polyol-select").value, 10)] || PU_POLYOLS[0];
