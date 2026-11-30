@@ -87,7 +87,8 @@ const bcp = (tech, names) => A.blockOrderNotes({ cfg: { id: tech, label: tech.to
 has(bcp("atrp", ["Styrene", "Methyl methacrylate"]), "Block 2 (methacrylate)", "ATRP St -> MMA");
 has(bcp("raft", ["n-Butyl acrylate", "Vinyl acetate"]), "an acrylate", "RAFT BA -> VAc");
 none(bcp("atrp", ["Methyl methacrylate", "Styrene"]), "ATRP MMA -> St");
-none(bcp("frp", ["Styrene", "Methyl methacrylate"]), "FRP St -> MMA");
+has(bcp("frp", ["Styrene", "Methyl methacrylate"]), "No living chain end", "FRP St -> MMA");
+none(bcp("frp", ["Styrene"]), "FRP one block");
 
 // Gel point (Stockmayer), against the cases check-calculator-math.js pins for
 // the Network Formation page, plus a triol on the EXCESS side, which gels.
