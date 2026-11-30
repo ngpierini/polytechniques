@@ -702,6 +702,20 @@ function $(id) { return document.getElementById(id); }
    first thing you met was a feature you can only use after you have already
    used the calculator once. The saved count in the summary is what makes it
    worth opening, so it is the only thing on show. */
+/* Most field templates write <label>Text</label> beside the control without
+   for=, so screen readers announced an unnamed field and a click on the label
+   did nothing. Link each one to its field's control here, once for all tabs and
+   for cloned block-copolymer rows (which have no ids, so they get aria-label).
+   Radio groups are skipped: their label names the group, not the first radio. */
+function linkFieldLabels(root) {
+  root.querySelectorAll(".field > label:not([for])").forEach((lab) => {
+    const ctl = lab.parentElement.querySelector("input, select, textarea");
+    if (!ctl || ctl.type === "radio" || ctl.type === "checkbox" || lab.contains(ctl)) return;
+    if (ctl.id) lab.htmlFor = ctl.id;
+    else if (!ctl.hasAttribute("aria-label")) ctl.setAttribute("aria-label", lab.textContent.trim());
+  });
+}
+
 function presetBarHTML(tabId) {
   return `
     <details class="card preset-bar">
@@ -4058,9 +4072,11 @@ function init() {
 
   const mwObserver = new MutationObserver(() => {
     if (mwUnitPref() === "kg") requestAnimationFrame(applyMwUnitDisplay);
+    linkFieldLabels(appEl);
   });
   mwObserver.observe(appEl, { childList: true, subtree: true });
   applyMwUnitDisplay();
+  linkFieldLabels(appEl);
 
   // Share button: encodes the active tab's inputs into a URL hash so a
   // recipe can be sent as a link. Display-only base64 of the same state
