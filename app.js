@@ -1360,9 +1360,7 @@ function stockSolutionsHTML(panelId, components, prefs, volTotalL) {
     <tr>
       <td>${p.name}</td>
       <td class="num">${fmtMass(p.massG)}</td>
-      <td class="num">${fmtNum(p.plan.massMg)} mg</td>
-      <td class="num">${fmtNum(p.plan.volML)} mL</td>
-      <td class="num">${fmtNum(p.plan.concMgML)} mg/mL</td>
+      <td class="num stock-make">${fmtNum(p.plan.massMg)}&nbsp;mg in ${fmtNum(p.plan.volML)}&nbsp;mL<span class="stock-conc">${fmtNum(p.plan.concMgML)}&nbsp;mg/mL</span></td>
       <td class="num"><strong>${fmtUL(p.plan.aliquotUL)}</strong></td>
     </tr>`).join("");
 
@@ -1392,7 +1390,7 @@ function stockSolutionsHTML(panelId, components, prefs, volTotalL) {
       <p class="guide-note">${lead}${volNote}</p>
       <div class="table-scroll">
         <table class="recipe recipe-data">
-          <thead><tr><th>Component</th><th>Needed</th><th>Weigh</th><th>Dissolve in</th><th>Concentration</th><th>Deliver</th></tr></thead>
+          <thead><tr><th>Component</th><th>Needed</th><th>Stock to make</th><th>Deliver</th></tr></thead>
           <tbody>${rows}</tbody>
         </table>
       </div>

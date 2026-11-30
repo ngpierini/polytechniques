@@ -554,6 +554,10 @@ table.recipe th { color: var(--text-dim); font-weight: 600; font-size: var(--fs-
 .calc-output table.recipe.recipe-data th:not(:first-child) { white-space: normal; }
 /* "4-Cyano-4-(phenylcarbonothioylthio)pentanoic acid" has no break point narrow enough otherwise. */
 .calc-output table.recipe.recipe-data td:first-child { overflow-wrap: anywhere; }
+/* Stock table: the concentration to write on the vial, under the mass and volume that make it. */
+.stock-conc { display: block; color: var(--text-dim); font-size: var(--fs-xs); }
+/* Units are tied to their numbers, so a tight column breaks only around "in". */
+table.recipe.recipe-data td.stock-make:not(:first-child) { white-space: normal; }
 table.recipe tr:last-child td { border-bottom: none; }
 /* Right-aligned tabular figures put decimal points in a line, which is the
    reason to tabulate numbers at all. Scoped to cells the author marked .num,
