@@ -1627,7 +1627,7 @@ function renderResults(cfg, core, ctx) {
   // (a predicted dispersity, a concentration you supplied) recede.
   const statGrid = `
     <div class="stat-grid">
-      <div class="stat stat--primary" data-bar="Predicted Mₙ">
+      <div class="stat stat--primary" data-bar="${id === "frp" ? "Feed-ratio Mₙ" : "Predicted Mₙ"}">
         <div class="label">${id === "frp" ? "Feed-ratio Mₙ estimate" : "Predicted Mₙ"} at ${fmtNum(core.conversion * 100)}% conv.</div>
         <div class="value">${fmtNum(core.predictedMn)}</div>
         <div class="sub">${id === "frp" ? "g/mol, one chain per initiator; real FRP Mₙ is set by kinetics" : "g/mol"}</div>
@@ -2793,7 +2793,7 @@ function wireEmulsionPanel() {
       mediatorStats.innerHTML =
         `<div class="stat"><div class="label">${escapeHtml(ctaName)} to charge</div><div class="value">${emFmt(mCta, 3)} g</div><div class="sub">${emFmt(nMediator * 1000, 3)} mmol</div></div>` +
         `<div class="stat"><div class="label">Target Mn, full conversion</div><div class="value">${emFmt(mnFull, 0)}</div><div class="sub">g/mol</div></div>` +
-        `<div class="stat"><div class="label">Predicted Mn at ${emFmt(base.conversion, 1)}%</div><div class="value">${emFmt(mnPred, 0)}</div><div class="sub">g/mol</div></div>`;
+        `<div class="stat"><div class="label">Predicted Mₙ at ${emFmt(base.conversion, 1)}%</div><div class="value">${emFmt(mnPred, 0)}</div><div class="sub">g/mol</div></div>`;
       return { type, name: ctaName, mass: mCta };
     }
 
@@ -2816,7 +2816,7 @@ function wireEmulsionPanel() {
       `<div class="stat"><div class="label">${escapeHtml(cuName)} to charge</div><div class="value">${emFmt(mCu, 3)} g</div><div class="sub">at ${emFmt(cuEq, 2)} : 1 vs. initiator</div></div>` +
       `<div class="stat"><div class="label">${escapeHtml(ligName)} to charge</div><div class="value">${emFmt(mLig, 3)} g</div><div class="sub">at ${emFmt(ligEq, 2)} : 1 vs. Cu</div></div>` +
       `<div class="stat"><div class="label">Target Mn, full conversion</div><div class="value">${emFmt(mnFull, 0)}</div><div class="sub">g/mol</div></div>` +
-      `<div class="stat"><div class="label">Predicted Mn at ${emFmt(base.conversion, 1)}%</div><div class="value">${emFmt(mnPred, 0)}</div><div class="sub">g/mol</div></div>`;
+      `<div class="stat"><div class="label">Predicted Mₙ at ${emFmt(base.conversion, 1)}%</div><div class="value">${emFmt(mnPred, 0)}</div><div class="sub">g/mol</div></div>`;
     return { type, name: initName, mass: mInitiator };
   }
 
