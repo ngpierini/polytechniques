@@ -1028,7 +1028,7 @@ function wirePresetBar(tabId, collectFn, applyFn) {
   let resetArmed = null;
   if (resetBtn) resetBtn.addEventListener("click", () => {
     if (!resetArmed) {
-      resetBtn.textContent = "Click again to reset";
+      resetBtn.textContent = "Confirm reset";
       resetArmed = setTimeout(() => { resetArmed = null; resetBtn.textContent = "Reset to defaults"; }, 3000);
       return;
     }
