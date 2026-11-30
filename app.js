@@ -3085,7 +3085,7 @@ function wireEmulsionPanel() {
       const mnFull = targetDP * monomerMw + ctaMw;
       const mnPred = targetDP * (base.conversion / 100) * monomerMw + ctaMw;
       mediatorStats.innerHTML =
-        `<div class="stat"><div class="label">${escapeHtml(ctaName)} to charge</div><div class="value">${emFmt(mCta, 3)} g</div><div class="sub">${emFmt(nMediator * 1000, 3)} mmol${base.molInit > 0 ? `, ${emFmt(nMediator / base.molInit, 1)} : 1 vs. ${escapeHtml(base.initName)} (5&ndash;10 : 1 typical)` : ""}</div></div>` +
+        `<div class="stat"><div class="label">${escapeHtml(ctaName)} to charge</div><div class="value">${emFmt(mCta, 3)} g</div><div class="sub">${emFmt(nMediator * 1000, 3)} mmol${base.molInit > 0 ? `, ${emFmt(nMediator / base.molInit, 1)} : 1 vs. ${escapeHtml(base.initName)} (typical 5&ndash;10 : 1${nMediator / base.molInit < 5 ? "; lower starts more chains from initiator, without a RAFT end" : nMediator / base.molInit > 10 ? "; higher slows the polymerization" : ""})` : ""}</div></div>` +
         `<div class="stat"><div class="label">Target Mₙ, full conversion</div><div class="value">${fmtNum(mnFull)}</div><div class="sub">g/mol</div></div>` +
         `<div class="stat"><div class="label">Predicted Mₙ at ${emFmt(base.conversion, 1)}%</div><div class="value">${fmtNum(mnPred)}</div><div class="sub">g/mol</div></div>`;
       return { type, name: ctaName, mass: mCta };
