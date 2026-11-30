@@ -2864,7 +2864,14 @@ function wirePolyurethanePanel() {
   $("pu-cat-note").textContent = PU_CATALYSTS[0].note;
   recalcPu();
 
-  wirePresetBar("pu", () => collectPanelState("pu"), (state) => applyPanelState("pu", state, recalcPu));
+  wirePresetBar("pu", () => collectPanelState("pu"), (state) => {
+    applyPanelState("pu", state, recalcPu);
+    // Restoring sets the selects without their change handlers; bring the reagent notes along (not the eq wts).
+    const c = PU_CATALYSTS[parseInt($("pu-cat-select").value, 10)];
+    $("pu-cat-note").textContent = c ? c.note : "";
+    const e = PU_EXTENDERS[parseInt($("pu-ext-select").value, 10)];
+    $("pu-ext-note").textContent = e ? e.note || "" : "";
+  });
 }
 
 /* ---------------------------------------------------------------------
