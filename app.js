@@ -3144,8 +3144,8 @@ function emulsionTemplate() {
       </p>
       <p class="guide-note" style="margin-top:8px;">
         The Smith-Ewart picture also assumes radicals are captured by micelles, which holds best for styrene (water
-        solubility ~0.07 g/L). Well above the CMC even methyl methacrylate (~16 g/L) still nucleates &gt;99%
-        micellarly, but nearer the CMC, and for the more water-soluble vinyl acetate, a real fraction of particles
+        solubility ~0.3 g/L). Well above the CMC even methyl methacrylate (~16 g/L) still nucleates &gt;99%
+        micellarly, but nearer the CMC, and for the more water-soluble vinyl acetate (~20&ndash;24 g/L), a real fraction of particles
         nucleate homogeneously in the water phase, so treat the predicted particle number and size for those cases
         as a rougher, lower-confidence estimate.
       </p>
@@ -3290,6 +3290,11 @@ function wireEmulsionPanel() {
       `<div class="stat"><div class="label">Solids content</div><div class="value">${emFmt(solidsPct, 1)}%</div><div class="sub">nonvolatiles (polymer, surfactant, initiator) of total charge</div></div>` +
       `<div class="stat"><div class="label">Surfactant available for micelles</div><div class="value">${emFmt(sMicellarM * 1000, 2)}</div><div class="sub">${belowCmc ? `mmol/L: none, below the ${emFmt(cmc, 2)} mmol/L CMC` : `mmol/L above the ${emFmt(cmc, 2)} mmol/L CMC`}</div></div>` +
       `<div class="stat"><div class="label">Radical generation rate, R<sub>i</sub></div><div class="value">${emFmt(RiMolPerLs, 2)}</div><div class="sub">mol radicals / (L&middot;s), k<sub>d</sub> = ${emFmt(kd, 2)} s⁻¹</div></div>`;
+
+    // Vinyl acetate dissolves in water (2.0-2.4 wt% at 20 C, PubChem), so the micellar picture fits it worst.
+    if (!belowCmc && /vinyl acetate/i.test((EM_MONOMERS[parseInt($("em-monomer-select").value, 10)] || {}).name || "")) {
+      stats.insertAdjacentHTML("beforeend", `<p class="guide-note calc-advice" style="grid-column:1/-1;"><strong>Monomer note:</strong> vinyl acetate dissolves in water (about 2&nbsp;wt% at 20&nbsp;&deg;C), so many particles nucleate in the water phase rather than in micelles, and radicals leave particles readily. The Smith-Ewart estimate fits it worst: treat the particle number and size as rough.</p>`);
+    }
 
     // Short reagent name for the procedure; a "Custom" entry reads as the generic word.
     const shortName = (list, id, generic) => {
