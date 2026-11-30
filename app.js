@@ -1755,8 +1755,14 @@ function renderResults(cfg, core, ctx) {
   const procedureSteps = techniqueProcedureSteps(cfg, core, ctx, { monomer: monomerName, agent: agentName }, sec);
 
   const agentSel = $(`${id}-agent-select`);
+  // A Cu(II) halide alone is the deactivator: the recipe needs a way to make Cu(I).
+  const catSel = id === "atrp" ? $(`${id}-cat-select`) : null;
+  const catOn = id === "atrp" && $(`${id}-cat-enable`) && $(`${id}-cat-enable`).checked;
+  const cuIINote = catOn && catSel && /^Cu(Br|Cl)2$/.test((ATRP_CU_SOURCES[Number(catSel.value)] || {}).name || "")
+    ? `<p class="guide-note"><strong>Catalyst note:</strong> ${ATRP_CU_SOURCES[Number(catSel.value)].name.replace("2", "₂")} is the deactivator, so on its own it will not start a normal ATRP. Add a reducing agent (ARGET: ascorbic acid or tin(II) 2-ethylhexanoate) or a small amount of conventional radical initiator (ICAR or reverse ATRP), or use the Cu(I) halide instead.</p>`
+    : "";
   const agentNote = (id === "raft" && !ctx.macroMode && agentSel ? raftAgentNote(monomerName, cfg.agents[Number(agentSel.value)]) : "") +
-    techniqueMonomerNote(id, monomerName);
+    techniqueMonomerNote(id, monomerName) + cuIINote;
 
   body.innerHTML = `
     ${statGrid}
