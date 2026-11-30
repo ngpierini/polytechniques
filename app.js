@@ -444,7 +444,7 @@ function adviceText(notesHTML) {
 // "2-bromoisobutyrate" wraps as "bromo-isobutyrate" rather than at an
 // arbitrary letter (the browser may have no hyphenation dictionary).
 const NAME_PARTS = /(?<=[a-z]{3})(?=bromo|chloro|iso|butyr|propion|carbon|thio|sulfanyl|phenyl|dodecyl|pyridyl|cyano|amino)/g;
-const nameBreaks = (s) => String(s).replace(/\)(?=[A-Za-z])/g, ")<wbr>").replace(NAME_PARTS, "­");
+const nameBreaks = (s) => String(s).replace(/\)(?=[A-Za-z])/g, ")<wbr>").replace(NAME_PARTS, "\u00ad");
 
 function fmtNum(num, sig = 4) {
   if (num === null || num === undefined || !isFinite(num)) return "n/a";
@@ -481,9 +481,9 @@ function chooseVolUnit(mL) {
 }
 // A no-break space keeps "143.4 mg" on one line in a narrow stat; it is a
 // character, not &nbsp;, because these also feed the plain-text recipe copy.
-function fmtMol(mol) { const u = chooseMolUnit(mol); return `${fmtNum(u.v)} ${u.u}`; }
-function fmtMass(g) { const u = chooseMassUnit(g); return `${fmtNum(u.v)} ${u.u}`; }
-function fmtVol(mL) { const u = chooseVolUnit(mL); return `${fmtNum(u.v)} ${u.u}`; }
+function fmtMol(mol) { const u = chooseMolUnit(mol); return `${fmtNum(u.v)}\u00a0${u.u}`; }
+function fmtMass(g) { const u = chooseMassUnit(g); return `${fmtNum(u.v)}\u00a0${u.u}`; }
+function fmtVol(mL) { const u = chooseVolUnit(mL); return `${fmtNum(u.v)}\u00a0${u.u}`; }
 
 /* Molecular weight display units: g/mol (as computed) or kg/mol.
    Display-layer only - every calculation stays in g/mol. Stats keep their
@@ -1472,7 +1472,7 @@ function setStockPrefs(p) {
 /* planStockSolution lives in polymer-calc-core.js (aliased at the top). */
 
 function fmtUL(uL) {
-  return unitAbs(uL) >= 1000 ? `${fmtNum(uL / 1000)} mL` : `${fmtNum(uL)} µL`;
+  return unitAbs(uL) >= 1000 ? `${fmtNum(uL / 1000)}\u00a0mL` : `${fmtNum(uL)}\u00a0µL`;
 }
 
 /* panelId scopes the DOM ids: every technique panel is in the document at
