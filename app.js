@@ -5213,7 +5213,12 @@ function wireStepGrowthPanel() {
       '<select class="sg-g-type" aria-label="Functional group type"><option value="A">A</option><option value="B">B</option></select>' +
       '<button type="button" class="dyn-row-remove" aria-label="Remove component">&times;</button>';
     row.querySelector(".sg-g-type").value = group || "A";
-    row.querySelector(".dyn-row-remove").addEventListener("click", () => { row.remove(); recalcGel(); });
+    // Name the button after its row ("Remove Triol (A₃)"): several identical "Remove component" buttons read the same.
+    const rm = row.querySelector(".dyn-row-remove"), nameIn = row.querySelector(".sg-g-name");
+    const nameRm = () => rm.setAttribute("aria-label", "Remove " + (nameIn.value.trim() || "component"));
+    nameRm();
+    nameIn.addEventListener("input", nameRm);
+    rm.addEventListener("click", () => { row.remove(); recalcGel(); $("sg-gel-add").focus(); });
     row.addEventListener("input", recalcGel);
     row.addEventListener("change", recalcGel);
     return row;
