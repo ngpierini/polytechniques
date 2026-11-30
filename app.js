@@ -4380,29 +4380,37 @@ function applyStockDispenseMode() {
   $("stock-dispense-mw-field").style.display = mode === "moles" ? "none" : "";
 }
 
+// The inputs an error names get aria-invalid (red border); each recalc clears its own section first.
+function markInvalid(scope, checks) {
+  scope.querySelectorAll("[aria-invalid]").forEach((e) => e.removeAttribute("aria-invalid"));
+  checks.forEach(([id, ok]) => { if (!ok) $(id).setAttribute("aria-invalid", "true"); });
+}
+
 function recalcStockPrepare() {
   const out = $("stock-prep-results");
+  const card = out.closest(".card");
+  markInvalid(card, []);
   const mw = parseFloat($("stock-prep-mw").value);
   const mode = document.querySelector('input[name="stock-prep-mode"]:checked').value;
   const name = ($("stock-prep-name").value || "Solute").trim();
 
-  if (!(mw > 0)) { out.innerHTML = '<div class="error-msg">Enter a valid MW.</div>'; return; }
+  if (!(mw > 0)) { markInvalid(card, [["stock-prep-mw", false]]); out.innerHTML = '<div class="error-msg">Enter a valid MW.</div>'; return; }
 
   let massG, concM, volL;
   if (mode === "mass") {
     concM = parseFloat($("stock-prep-conc").value);
     volL = parseFloat($("stock-prep-vol").value) / 1000;
-    if (!(concM >= 0) || !(volL >= 0)) { out.innerHTML = '<div class="error-msg">Enter a valid concentration and volume.</div>'; return; }
+    if (!(concM >= 0) || !(volL >= 0)) { markInvalid(card, [["stock-prep-conc", concM >= 0], ["stock-prep-vol", volL >= 0]]); out.innerHTML = '<div class="error-msg">Enter a valid concentration and volume.</div>'; return; }
     massG = concM * volL * mw;
   } else if (mode === "conc") {
     massG = parseFloat($("stock-prep-mass").value);
     volL = parseFloat($("stock-prep-vol").value) / 1000;
-    if (!(massG >= 0) || !(volL > 0)) { out.innerHTML = '<div class="error-msg">Enter a valid mass and volume.</div>'; return; }
+    if (!(massG >= 0) || !(volL > 0)) { markInvalid(card, [["stock-prep-mass", massG >= 0], ["stock-prep-vol", volL > 0]]); out.innerHTML = '<div class="error-msg">Enter a valid mass and volume.</div>'; return; }
     concM = (massG / mw) / volL;
   } else {
     massG = parseFloat($("stock-prep-mass").value);
     concM = parseFloat($("stock-prep-conc").value);
-    if (!(massG >= 0) || !(concM > 0)) { out.innerHTML = '<div class="error-msg">Enter a valid mass and concentration.</div>'; return; }
+    if (!(massG >= 0) || !(concM > 0)) { markInvalid(card, [["stock-prep-mass", massG >= 0], ["stock-prep-conc", concM > 0]]); out.innerHTML = '<div class="error-msg">Enter a valid mass and concentration.</div>'; return; }
     volL = (massG / mw) / concM;
   }
 
@@ -4439,9 +4447,11 @@ function recalcStockDilute() {
   const c1 = parseFloat($("stock-dilute-c1").value);
   const c2 = parseFloat($("stock-dilute-c2").value);
   const v2 = parseFloat($("stock-dilute-v2").value);
+  const card = out.closest(".card");
+  markInvalid(card, []);
 
-  if (!(c1 > 0) || !(c2 >= 0) || !(v2 >= 0)) { out.innerHTML = '<div class="error-msg">Enter valid concentrations and a target volume.</div>'; return; }
-  if (c2 > c1) { out.innerHTML = '<div class="error-msg">Target concentration can\'t exceed the stock concentration. You can only dilute down.</div>'; return; }
+  if (!(c1 > 0) || !(c2 >= 0) || !(v2 >= 0)) { markInvalid(card, [["stock-dilute-c1", c1 > 0], ["stock-dilute-c2", c2 >= 0], ["stock-dilute-v2", v2 >= 0]]); out.innerHTML = '<div class="error-msg">Enter valid concentrations and a target volume.</div>'; return; }
+  if (c2 > c1) { markInvalid(card, [["stock-dilute-c2", false]]); out.innerHTML = '<div class="error-msg">Target concentration can\'t exceed the stock concentration. You can only dilute down.</div>'; return; }
 
   const v1 = (c2 * v2) / c1;
   const diluent = v2 - v1;
@@ -4462,19 +4472,21 @@ function recalcStockDilute() {
 function recalcStockDispense() {
   const out = $("stock-dispense-results");
   const conc = parseFloat($("stock-dispense-conc").value);
+  const card = out.closest(".card");
+  markInvalid(card, []);
   const mode = document.querySelector('input[name="stock-dispense-mode"]:checked').value;
 
-  if (!(conc > 0)) { out.innerHTML = '<div class="error-msg">Enter a valid stock concentration.</div>'; return; }
+  if (!(conc > 0)) { markInvalid(card, [["stock-dispense-conc", false]]); out.innerHTML = '<div class="error-msg">Enter a valid stock concentration.</div>'; return; }
 
   let molesTarget;
   if (mode === "moles") {
     const mmol = parseFloat($("stock-dispense-moles").value);
-    if (!(mmol >= 0)) { out.innerHTML = '<div class="error-msg">Enter a valid target amount.</div>'; return; }
+    if (!(mmol >= 0)) { markInvalid(card, [["stock-dispense-moles", false]]); out.innerHTML = '<div class="error-msg">Enter a valid target amount.</div>'; return; }
     molesTarget = mmol / 1000;
   } else {
     const massMg = parseFloat($("stock-dispense-mass").value);
     const mw = parseFloat($("stock-dispense-mw").value);
-    if (!(massMg >= 0) || !(mw > 0)) { out.innerHTML = '<div class="error-msg">Enter a valid mass and MW.</div>'; return; }
+    if (!(massMg >= 0) || !(mw > 0)) { markInvalid(card, [["stock-dispense-mass", massMg >= 0], ["stock-dispense-mw", mw > 0]]); out.innerHTML = '<div class="error-msg">Enter a valid mass and MW.</div>'; return; }
     molesTarget = (massMg / 1000) / mw;
   }
 
@@ -4877,7 +4889,9 @@ function wireStepGrowthPanel() {
           body = document.querySelector("#sg-table tbody");
     if (!stats) return;
 
-    if (!isFinite(p) || p < 0 || p > 1 || !isFinite(nA) || !isFinite(nB) || nA <= 0 || nB <= 0) {
+    const bad = [["sg-p", isFinite(p) && p >= 0 && p <= 1], ["sg-na", nA > 0], ["sg-nb", nB > 0]];
+    markInvalid(stats.closest(".card"), bad);
+    if (bad.some(([, ok]) => !ok)) {
       stats.innerHTML = '<div class="error-msg">Enter a conversion between 0 and 1 and a positive number of equivalents for both groups.</div>';
       wrap.style.display = "none";
       return;
