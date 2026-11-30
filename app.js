@@ -542,6 +542,18 @@ const MW_UNIT_KEY = "polytechniques_mw_unit";
 function mwUnitPref() {
   try { return localStorage.getItem(MW_UNIT_KEY) === "kg" ? "kg" : "g"; } catch (e) { return "g"; }
 }
+// A figure and its unit stay on one line ("25.03 g", "80–100 °C"): split by a
+// wrap they read as two values. Applied to every node the calculator renders.
+const glueUnitText = (s) => s.replace(/(\d) (?=(?:[µμm]?g|kg|[µμm]?L|[µμm]?mol|meq|eq|h|min|K|nm|[µμ]m|mm|cm|k?Da|kJ|ppm|rpm|wt|°C|%)(?![\w]))/g, "$1\u00a0");
+function glueUnits(node) {
+  if (node.nodeType === 3) {
+    const glued = glueUnitText(node.data);
+    if (glued !== node.data) node.data = glued;
+  } else if (node.nodeType === 1 && !node.closest("textarea, script, style")) {
+    const walk = document.createTreeWalker(node, NodeFilter.SHOW_TEXT);
+    for (let n; (n = walk.nextNode());) glueUnits(n);
+  }
+}
 function applyMwUnitDisplay() {
   const pref = mwUnitPref();
   document.querySelectorAll("#app .stat").forEach((stat) => {
@@ -577,7 +589,7 @@ function applyMwUnitDisplay() {
   // heading names the unit; an inline figure (data-mn-unit) carries its own.
   document.querySelectorAll("#app [data-mn]").forEach((td) => {
     if (!td.dataset.origVal) td.dataset.origVal = td.textContent;
-    const v = pref === "kg" && isFinite(+td.dataset.mn) ? fmtNum(+td.dataset.mn / 1000) +("mnUnit" in td.dataset ? " kg/mol" : "") : td.dataset.origVal;
+    const v = pref === "kg" && isFinite(+td.dataset.mn) ? fmtNum(+td.dataset.mn / 1000) +("mnUnit" in td.dataset ? "\u00a0kg/mol" : "") : td.dataset.origVal;
     if (td.textContent !== v) td.textContent = v;
     // nav.js copies the heading into data-label for the stacked phone layout.
     const label = td.dataset.label && td.dataset.label.replace(/\(k?g\/mol\)/, pref === "kg" ? "(kg/mol)" : "(g/mol)");
@@ -4601,12 +4613,14 @@ function init() {
   });
   tabTools.appendChild(unitBtn);
 
-  const mwObserver = new MutationObserver(() => {
+  const mwObserver = new MutationObserver((muts) => {
+    muts.forEach((m) => m.addedNodes.forEach(glueUnits));
     // Every re-render, not only renderResults(), must reach the phone bar and the announcer.
     requestAnimationFrame(mwUnitPref() === "kg" ? applyMwUnitDisplay : summaryBar.refresh);
     linkFieldLabels(appEl);
   });
   mwObserver.observe(appEl, { childList: true, subtree: true });
+  glueUnits(appEl);
   applyMwUnitDisplay();
   linkFieldLabels(appEl);
 

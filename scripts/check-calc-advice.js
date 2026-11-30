@@ -37,9 +37,9 @@ function arraySource(name) {
 const ctx = {};
 vm.createContext(ctx);
 vm.runInContext(
-  ["VINYL_MONOMERS", "CYCLIC_MONOMERS", "ATRP_INITIATORS", "PET_PHOTOCATALYSTS", "EM_SURFACTANTS", "PU_DIISOS", "PU_EXTENDERS", "RAFT_CTAS", "ATRP_CU_SOURCES", "EM_MONOMERS", "RADICAL_INITIATORS", "ROMP_CATALYSTS", "ATRP_LIGANDS"].map(arraySource).join("\n") + "\n" + lineSource("emKpAt") + "\n" + lineSource("unitAbs") + "\n" +
+  ["VINYL_MONOMERS", "CYCLIC_MONOMERS", "ATRP_INITIATORS", "PET_PHOTOCATALYSTS", "EM_SURFACTANTS", "PU_DIISOS", "PU_EXTENDERS", "RAFT_CTAS", "ATRP_CU_SOURCES", "EM_MONOMERS", "RADICAL_INITIATORS", "ROMP_CATALYSTS", "ATRP_LIGANDS"].map(arraySource).join("\n") + "\n" + lineSource("emKpAt") + "\n" + lineSource("unitAbs") + "\n" + lineSource("glueUnitText") + "\n" +
   ["monomerFamily", "techniqueMonomerNote", "atrpInitiatorNote", "raftAgentNote", "catalystNotes", "blockOrderNotes", "gelPoint", "raftLivingFraction", "initiatorRateNote", "fmtNum", "chooseMassUnit", "chooseMolUnit", "chooseVolUnit"].map(fnSource).join("\n") +
-  "\nthis.api = { PET_PHOTOCATALYSTS, EM_SURFACTANTS, PU_DIISOS, PU_EXTENDERS, CYCLIC_MONOMERS, ATRP_INITIATORS, RADICAL_INITIATORS, ROMP_CATALYSTS, ATRP_LIGANDS, ATRP_CU_SOURCES, EM_MONOMERS, emKpAt, VINYL_MONOMERS, RAFT_CTAS, monomerFamily, techniqueMonomerNote, atrpInitiatorNote, raftAgentNote, catalystNotes, blockOrderNotes, gelPoint, raftLivingFraction, initiatorRateNote, chooseMassUnit, chooseMolUnit, chooseVolUnit };",
+  "\nthis.api = { PET_PHOTOCATALYSTS, EM_SURFACTANTS, PU_DIISOS, PU_EXTENDERS, CYCLIC_MONOMERS, ATRP_INITIATORS, RADICAL_INITIATORS, ROMP_CATALYSTS, ATRP_LIGANDS, ATRP_CU_SOURCES, EM_MONOMERS, emKpAt, VINYL_MONOMERS, RAFT_CTAS, monomerFamily, techniqueMonomerNote, atrpInitiatorNote, raftAgentNote, catalystNotes, blockOrderNotes, gelPoint, raftLivingFraction, initiatorRateNote, chooseMassUnit, chooseMolUnit, chooseVolUnit, glueUnitText };",
   ctx);
 const A = ctx.api;
 
@@ -201,6 +201,15 @@ const lists = [A.ROMP_CATALYSTS, A.ATRP_LIGANDS, A.RAFT_CTAS, A.RADICAL_INITIATO
   const mw = fw(formula);
   if (Math.abs(item.mw - mw) > 0.05) errors.push("PU MW " + item.name + ": listed " + item.mw + ", " + formula + " gives " + mw.toFixed(2));
   if (Math.abs(item.eq - mw / f) > 0.05) errors.push("PU eq wt " + item.name + ": listed " + item.eq + ", " + formula + "/" + f + " gives " + (mw / f).toFixed(2));
+});
+
+// A figure stays glued to its unit (no-break space); words, ranges and formulas are left alone.
+const glued = (a, b) => a + String.fromCharCode(160) + b;
+[["25.03 g", glued("25.03", "g")], ["80–100 °C under", glued("80–100", "°C under")], ["2–3 h (aliphatic", glued("2–3", "h (aliphatic")],
+ ["0.1 mol/L", glued("0.1", "mol/L")], ["162.23 g/mol", glued("162.23", "g/mol")], ["9 % of", glued("9", "% of")], ["15–30 min", glued("15–30", "min")],
+ ["Block 1 charge", "Block 1 charge"], ["roughly 100 equivalents", "roughly 100 equivalents"], ["1 hour", "1 hour"], ["56100 ÷ OH#", "56100 ÷ OH#"]].forEach(([inp, want]) => {
+  const got = A.glueUnitText(inp);
+  if (got !== want) errors.push("glueUnitText(" + JSON.stringify(inp) + ") gave " + JSON.stringify(got));
 });
 
 if (errors.length) {
