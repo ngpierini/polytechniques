@@ -1557,12 +1557,18 @@ function stockSolutionsHTML(panelId, components, prefs, volTotalL) {
     ? `<p class="guide-note">Added neat by syringe rather than as a stock: ${neat.map((c) => `${c.name} (${fmtVol(c.neatVolML)})`).join(", ")}. Dissolving a bulk liquid in solvent only to redilute it wastes volume you need for the reaction.</p>`
     : "";
 
-  // A Cu(I) halide is the one reagent here a plain stock does not suit: it
-  // dissolves poorly until the ligand binds it, and the complex oxidizes in air.
+  // Reagents a plain stock does not suit, and what to do instead. A Cu(I)
+  // halide dissolves poorly until the ligand binds it and then oxidizes in air;
+  // a Ru alkylidene decomposes slowly in solution; a photocatalyst bleaches and
+  // would start the reaction early in room light.
+  const note = (p, t) => p ? `<p class="guide-note calc-advice"><strong>${p.name} as a stock:</strong> ${t}</p>` : "";
   const cu1 = plans.find((p) => /^Cu(Br|Cl|I)$/.test(p.name));
-  const cuNote = cu1
-    ? `<p class="guide-note calc-advice"><strong>${cu1.name} as a stock:</strong> it dissolves poorly in most ATRP solvents until its ligand complexes it, and the Cu(I) complex oxidizes to Cu(II) in air. Make one stock of ${cu1.name} and ligand together, in degassed solvent under inert gas, and use it the same day, or scale up until the ${cu1.name} can be weighed directly.</p>`
-    : "";
+  const ru = plans.find((p) => /Grubbs/.test(p.name));
+  const photo = plans.find((p) => /\(photocatalyst\)$/.test(p.name));
+  const cuNote =
+    note(cu1, cu1 && `it dissolves poorly in most ATRP solvents until its ligand complexes it, and the Cu(I) complex oxidizes to Cu(II) in air. Make one stock of ${cu1.name} and ligand together, in degassed solvent under inert gas, and use it the same day, or scale up until the ${cu1.name} can be weighed directly.`) +
+    note(ru, "the ruthenium alkylidene decomposes slowly in solution, faster in air. Dissolve it in dry, degassed solvent (DCM or THF) immediately before use rather than keeping the stock.") +
+    note(photo, "keep it in a foil-wrapped vial. Room light slowly bleaches dyes such as Eosin Y and fluorescein, and starts the polymerization early once the stock meets the monomer and CTA.");
 
   return `
     <div class="card" id="${panelId}-stock-solutions">
