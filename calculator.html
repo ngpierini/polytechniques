@@ -120,7 +120,7 @@
   </div>
 </header>
 
-<nav class="tabs" id="tabs" aria-label="Polymerisation type"></nav>
+<nav class="tabs" id="tabs" aria-label="Polymerization type"></nav>
 
 <main id="app"></main>
 
@@ -131,7 +131,7 @@
   <div class="card">
     <h3>The calculation behind the polymerization tabs</h3>
     <p class="guide-note">
-      For ATRP, RAFT and ROMP, and the block copolymer tab built on them, the target molecular weight comes from one idea: if you know how many chains you are starting and how much monomer each one gets, you know how long they will be. In a controlled polymerisation every initiator, chain-transfer agent or catalyst molecule begins exactly one chain and all of them grow together, so the number of chains is fixed at the start and the degree of polymerisation is simply monomer divided by chains, corrected for how much monomer has actually been consumed.
+      For ATRP, RAFT and ROMP, and the block copolymer tab built on them, the target molecular weight comes from one idea: if you know how many chains you are starting and how much monomer each one gets, you know how long they will be. In a controlled polymerization every initiator, chain-transfer agent or catalyst molecule begins exactly one chain and all of them grow together, so the number of chains is fixed at the start and the degree of polymerization is simply monomer divided by chains, corrected for how much monomer has actually been consumed.
     </p>
     <div class="guide-formula">
       DP<sub>n</sub> = ( [M]<sub>0</sub> &divide; [I]<sub>0</sub> ) &times; <em>p</em> &nbsp;&nbsp;&nbsp; M<sub>n</sub> = DP<sub>n</sub> &times; M<sub>0</sub> + M<sub>end groups</sub>
@@ -144,16 +144,16 @@
   <div class="card">
     <h3>Why free radical is the odd one out</h3>
     <p class="guide-note">
-      The relationship above holds for ATRP, RAFT and ROMP because those are controlled methods: chains start together, grow together, and stay alive. Ordinary free radical polymerisation does none of that. Radicals are generated continuously and terminate within seconds of being born, so at any moment only a vanishing fraction of chains is growing and the rest are already dead. The initiator does not count the chains &ndash; it sets the <em>rate</em> at which chains are started and killed.
+      The relationship above holds for ATRP, RAFT and ROMP because those are controlled methods: chains start together, grow together, and stay alive. Ordinary free radical polymerization does none of that. Radicals are generated continuously and terminate within seconds of being born, so at any moment only a vanishing fraction of chains is growing and the rest are already dead. The initiator does not count the chains &ndash; it sets the <em>rate</em> at which chains are started and killed.
     </p>
     <p class="guide-note">
-      The practical consequence is worth internalising before you use the free radical tab, because it inverts the intuition the other tabs build. Chain length in free radical polymerisation follows the kinetic chain length, which depends on the square root of initiator concentration rather than on it directly:
+      The practical consequence is worth internalizing before you use the free radical tab, because it inverts the intuition the other tabs build. Chain length in free radical polymerization follows the kinetic chain length, which depends on the square root of initiator concentration rather than on it directly:
     </p>
     <div class="guide-formula">
       DP<sub>n</sub> &nbsp;&prop;&nbsp; [M] &divide; [I]<sup>&frac12;</sup>
     </div>
     <p class="guide-note">
-      So in ATRP or RAFT, doubling the initiator halves the molecular weight. In free radical polymerisation, doubling the initiator divides it by only about 1.4 &ndash; and buys you a faster, hotter reaction in exchange. You cannot dial in a target molecular weight this way with any precision, which is the whole reason the controlled methods exist. Free radical dispersity reflects the same physics: it sits near 1.5 when chains terminate by combination and near 2.0 when they disproportionate, against the 1.1 or below a well-behaved controlled polymerisation reaches. The <a href="radical-kinetics.html">FRP kinetics page</a> works through the rate expressions, and the <a href="dispersity-predictor.html">dispersity predictor</a> covers what broadens a controlled polymerisation.
+      So in ATRP or RAFT, doubling the initiator halves the molecular weight. In free radical polymerization, doubling the initiator divides it by only about 1.4 &ndash; and buys you a faster, hotter reaction in exchange. You cannot dial in a target molecular weight this way with any precision, which is the whole reason the controlled methods exist. Free radical dispersity reflects the same physics: it sits near 1.5 when chains terminate by combination and near 2.0 when they disproportionate, against the 1.1 or below a well-behaved controlled polymerization reaches. The <a href="radical-kinetics.html">FRP kinetics page</a> works through the rate expressions, and the <a href="dispersity-predictor.html">dispersity predictor</a> covers what broadens a controlled polymerization.
     </p>
   </div>
 
@@ -178,7 +178,7 @@
 </footer>
 
 <script src="polymer-calc-core.js?v=4" defer></script>
-<script src="app.js?v=147" defer></script>
+<script src="app.js?v=148" defer></script>
 <script>
 if ("serviceWorker" in navigator) {
   // A failed registration only costs offline caching. Unhandled, it reached the

@@ -665,7 +665,7 @@ function panelTemplate(cfg) {
          worse than no button. -->
     <div class="card" id="${id}-paste-card" hidden>
       <h3>Read a procedure</h3>
-      <p class="guide-note">Paste the synthesis paragraph from a paper or its SI. The reagents and amounts are read out of the text; every ratio, degree of polymerisation and concentration below is then computed here from those amounts, not taken from the paper.</p>
+      <p class="guide-note">Paste the synthesis paragraph from a paper or its SI. The reagents and amounts are read out of the text; every ratio, degree of polymerization and concentration below is then computed here from those amounts, not taken from the paper.</p>
       <textarea id="${id}-paste" class="recipe-paste" rows="3" maxlength="6000" spellcheck="false"
                 aria-label="Paste a synthesis procedure to fill these fields"
                 placeholder="e.g. MMA (5.0 g, 50 mmol), EBiB (48.8 mg, 0.25 mmol), CuBr (35.9 mg, 0.25 mmol) and PMDETA (43.3 mg, 0.25 mmol) in anisole (5 mL) at 60 &deg;C&hellip;"></textarea>
@@ -1412,7 +1412,7 @@ function wirePanel(cfg) {
       }
       const r = res.recipe || {};
       if (r.unusable) {
-        pasteStatus(r.missing || "That does not read as a polymerisation procedure.");
+        pasteStatus(r.missing || "That does not read as a polymerization procedure.");
         return;
       }
       applyRecipe(r);
@@ -4624,7 +4624,7 @@ function stepGrowthTemplate() {
         Neither knows anything about side reactions. A polyester that transesterifies, or a urethane forming allophanate above 120&nbsp;&deg;C, is building network by a route the functionality count never saw. For mixed functionalities, off-stoichiometry and the sol fraction past gelation, <a href="network-formation.html">Network Formation</a> runs the full recursive calculation. Past the gel point, <a href="crosslink-density.html">Crosslink Density</a> measures what the network became.
       </p>
       <p class="guide-note">
-        <strong>On the dispersity.</strong> &#272; = 1 + p is exact for the most probable distribution at balanced stoichiometry, so a step-growth polymer taken to high conversion is always close to 2 &mdash; that is a property of the mechanism, not of your technique. With the groups deliberately unbalanced there is no equally tidy closed form, and the obvious-looking extension of this one is wrong: simulating the polymerisation directly shows &#272; stays near 2 rather than narrowing as that extension predicts. The figure quoted here held to within about 1.5% of the simulation down to r = 0.8, which is well inside the uncertainty of any GPC that would measure it.
+        <strong>On the dispersity.</strong> &#272; = 1 + p is exact for the most probable distribution at balanced stoichiometry, so a step-growth polymer taken to high conversion is always close to 2 &mdash; that is a property of the mechanism, not of your technique. With the groups deliberately unbalanced there is no equally tidy closed form, and the obvious-looking extension of this one is wrong: simulating the polymerization directly shows &#272; stays near 2 rather than narrowing as that extension predicts. The figure quoted here held to within about 1.5% of the simulation down to r = 0.8, which is well inside the uncertainty of any GPC that would measure it.
       </p>
     </div>
   `;
