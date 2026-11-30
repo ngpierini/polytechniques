@@ -4938,7 +4938,11 @@ function init() {
   });
   tabTools.appendChild(shareBtn);
   placeTabTools();
-  tabsEl.querySelectorAll(".tab-btn[data-target]").forEach((b) => b.setAttribute("aria-pressed", String(b.classList.contains("active"))));
+  // Each tab button names the panel it shows, so assistive tech can relate the two.
+  tabsEl.querySelectorAll(".tab-btn[data-target]").forEach((b) => {
+    b.setAttribute("aria-pressed", String(b.classList.contains("active")));
+    if ($(`panel-${b.dataset.target}`)) b.setAttribute("aria-controls", `panel-${b.dataset.target}`);
+  });
 
   // A reload, or Back from a linked page, keeps what was typed: each tab's inputs
   // are kept for this browser session only, so a new visit still starts from the
