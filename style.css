@@ -357,6 +357,12 @@ body {
    the aside about it competed instead of ranking. */
 .field label { font-size: var(--fs-xs); color: var(--text); font-weight: 600; }
 .field .hint { font-size: var(--fs-2xs); color: var(--text-dim); font-weight: 400; line-height: 1.4; }
+/* Calculator fields in a row line up label to label and input to input, even
+   when one label wraps to a second line: each field takes three rows of the
+   parent grid (label, control, hint) and shares them through subgrid. */
+@supports (grid-template-rows: subgrid) {
+  #app .grid > .field { display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 4px; align-content: start; }
+}
 
 input[type="number"], input[type="text"], input[type="search"], select {
   border: 1px solid var(--border);
