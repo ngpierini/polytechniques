@@ -60,7 +60,7 @@ const ATRP_CU_SOURCES = [
 
 const ATRP_LIGANDS = [
   { name: "PMDETA", mw: 173.30 },
-  { name: "2,2'-Bipyridine (bpy)", mw: 156.22 },
+  { name: "2,2'-Bipyridine (bpy)", mw: 156.19 },
   { name: "Me6TREN", mw: 230.39 },
   { name: "4,4'-Dinonyl-2,2'-bipyridine (dNbpy)", mw: 408.66 },
   { name: "Tris(2-pyridylmethyl)amine (TPMA)", mw: 290.36 },
@@ -71,7 +71,7 @@ const RAFT_CTAS = [
   { name: "CDTPA", mw: 403.66 },
   { name: "DDMAT", mw: 364.63 },
   { name: "Cumyl dithiobenzoate (CDB)", mw: 272.42 },
-  { name: "2-Cyano-2-propyl benzodithioate (CPDB)", mw: 221.32 },
+  { name: "2-Cyano-2-propyl benzodithioate (CPDB)", mw: 221.34 },
 ];
 
 /* ---------------------------------------------------------------------
@@ -197,7 +197,7 @@ const ROMP_CATALYSTS = [
   { name: "Grubbs 1st Generation", mw: 822.96, end: 104.15 },
   { name: "Grubbs 2nd Generation", mw: 848.97, end: 104.15 },
   { name: "Grubbs 3rd Generation (bispyridine)", mw: 726.76, end: 104.15 },
-  { name: "Hoveyda-Grubbs 1st Generation", mw: 596.52, end: 162.23 },
+  { name: "Hoveyda-Grubbs 1st Generation", mw: 600.61, end: 162.23 },
   { name: "Hoveyda-Grubbs 2nd Generation", mw: 626.61, end: 162.23 },
 ];
 
