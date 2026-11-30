@@ -3174,7 +3174,9 @@ function wireEmulsionPanel() {
       mediator ? `emulsion, ${mediator.type === "raft" ? "RAFT-mediated" : "ATRP-mediated"}` : "conventional emulsion",
       steps,
       false,
-      "Potassium persulfate is a strong oxidizer. Keep it away from reducing agents and organics in bulk, and handle per its SDS. Monomers carry standard flammability/inhalation hazards; work in a fume hood with appropriate PPE." + mediatorHazard
+      // Only when a persulfate is actually charged: the ATRP route leaves it out.
+      (/persulfate|^KPS$|^APS$/i.test(base.initName) && !(mediator && mediator.type === "atrp") ? `${base.initName} is a strong oxidizer. Keep it away from reducing agents and organics in bulk, and handle per its SDS. ` : "") +
+      "Monomers carry standard flammability/inhalation hazards; work in a fume hood with appropriate PPE." + mediatorHazard
     );
   }
 
