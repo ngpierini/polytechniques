@@ -2379,54 +2379,12 @@ function polyurethaneTemplate() {
 
     ${presetBarHTML("pu")}
 
+    <div class="calc-inputs">
     <div class="card">
       <label class="checkbox-row" style="margin-bottom:0;">
         <input type="checkbox" id="pu-simple-mode">
         <span>Simplified mode: diol-only block copolymer, molecular weights only</span>
       </label>
-    </div>
-
-    <div class="card">
-      <h3>How this works</h3>
-      <div class="pu-advanced-only">
-        <p class="guide-note">
-          First, <strong>cap</strong> a hydroxyl-terminated polyol with an excess of diisocyanate so every chain end
-          becomes an isocyanate (the NCO:OH ratio, typically 1.6&ndash;2.2:1, sets how much free NCO remains). The
-          theoretical %NCO below assumes the capping reaction goes to completion, with every polyol OH consumed and
-          none left over, which is why measuring the real value in Step 2 matters. Second,
-          <strong>chain extend</strong> the NCO-terminated prepolymer with a short diol or diamine, building the hard
-          segments and driving molecular weight up. In practice, <strong>measure the real %NCO</strong> of your
-          prepolymer before extending by following the isocyanate stretch at ~2270 cm<sup>&minus;1</sup> by in-line IR
-          and quantify against a calibration. Side reactions, moisture, and polyol batch variation all pull the real
-          value below theory, and Step 2 accepts your measured value for exactly that reason. Although the urethane
-          bond forms by addition, with no small molecule split off, the chain still builds by step-growth, so its
-          molecular weight is set by the Step 2 stoichiometry (the Carothers limit X<sub>n</sub> = (1 + r) &divide; (1 &minus; r),
-          with r the equivalents ratio). That is the deeper reason the extender index has to sit close to 1.00: a
-          couple percent off stoichiometry caps how high Mₙ can climb, quite apart from leaving free NCO for
-          allophanate/biuret crosslinking.
-        </p>
-        <div class="guide-formula">
-          <span class="eq">Polyol eq wt = 56100 &divide; OH#</span> <span class="eq">Diisocyanate eq wt = 4202 &divide; %NCO</span> <span class="eq">%NCO<sub>prepolymer</sub> = 4202 &times; (eq NCO &minus; eq OH) &divide; total mass</span>
-        </div>
-        <p class="guide-note" style="margin-top:8px;">
-          OH# and %NCO are read directly off your polyol and isocyanate certificates of analysis. Nothing here is titrated as part of this synthesis. 56100 and 4202 are just the standard conversion constants for turning those two reporting conventions into equivalent weight (100 &times; 42.02, the molecular weight of the &minus;NCO group itself, for the isocyanate side).
-        </p>
-      </div>
-      <div class="pu-simple-only">
-        <p class="guide-note">
-          A segmented polyurethane block copolymer, built the same two-step way, using molecular weights directly
-          for every reagent. First, <strong>cap</strong> a diol (the soft segment, given as an Mₙ) with
-          excess diisocyanate so both chain ends become isocyanates. Second, <strong>chain extend</strong> with a
-          short diol to consume the leftover isocyanate, building the hard segment and driving up molecular weight.
-          Follow the reaction by in-line IR (isocyanate stretch at ~2270 cm<sup>&minus;1</sup>) if you have the setup for it.
-        </p>
-        <div class="guide-formula">
-          <span class="eq">Polyol eq wt = Mₙ &divide; 2</span> <span class="eq">Diisocyanate eq wt = MW &divide; 2</span> <span class="eq">Extender eq wt = MW &divide; 2</span>
-        </div>
-        <p class="guide-note" style="margin-top:8px;">
-          Dividing by 2 assumes every reagent here is difunctional (a linear diol soft segment, a diisocyanate, and a diol chain extender), which is exactly what a segmented block copolymer needs.
-        </p>
-      </div>
     </div>
 
     <div class="card">
@@ -2477,7 +2435,6 @@ function polyurethaneTemplate() {
           <span class="hint">1.6&ndash;2.2 typical. Below ~2, some chain coupling during capping is unavoidable; at 2+ more free diisocyanate remains</span>
         </div>
       </div>
-      <div class="stat-grid" id="pu-prep-stats" style="margin-top:16px;"></div>
     </div>
 
     <div class="card">
@@ -2524,8 +2481,65 @@ function polyurethaneTemplate() {
           <span class="hint">0.01&ndash;0.2 wt% typical; more catalyst = shorter pot life. The diol and diisocyanate reaction proceeds without a catalyst, and is often run uncatalyzed to suppress side reactions; the catalyst mainly buys rate and pot-life control, not a different product.</span>
         </div>
       </div>
-      <div class="stat-grid" id="pu-ext-stats" style="margin-top:16px;"></div>
+    </div>
+    </div><!-- /.calc-inputs -->
+
+    <div class="calc-output">
+    <div class="card" id="pu-results">
+      <h3>Prepolymer</h3>
+      <div class="stat-grid" id="pu-prep-stats"></div>
+      <h3 style="margin-top:18px;">Chain extension</h3>
+      <div class="stat-grid" id="pu-ext-stats"></div>
+    </div>
+
+    <div class="card">
       <div id="pu-procedure"></div>
+    </div>
+    </div><!-- /.calc-output -->
+
+    <!-- Reading matter spans both columns under the calculator. -->
+    <div class="calc-after">
+    <div class="card">
+      <h3>How this works</h3>
+      <div class="pu-advanced-only">
+        <p class="guide-note">
+          First, <strong>cap</strong> a hydroxyl-terminated polyol with an excess of diisocyanate so every chain end
+          becomes an isocyanate (the NCO:OH ratio, typically 1.6&ndash;2.2:1, sets how much free NCO remains). The
+          theoretical %NCO below assumes the capping reaction goes to completion, with every polyol OH consumed and
+          none left over, which is why measuring the real value in Step 2 matters. Second,
+          <strong>chain extend</strong> the NCO-terminated prepolymer with a short diol or diamine, building the hard
+          segments and driving molecular weight up. In practice, <strong>measure the real %NCO</strong> of your
+          prepolymer before extending by following the isocyanate stretch at ~2270 cm<sup>&minus;1</sup> by in-line IR
+          and quantify against a calibration. Side reactions, moisture, and polyol batch variation all pull the real
+          value below theory, and Step 2 accepts your measured value for exactly that reason. Although the urethane
+          bond forms by addition, with no small molecule split off, the chain still builds by step-growth, so its
+          molecular weight is set by the Step 2 stoichiometry (the Carothers limit X<sub>n</sub> = (1 + r) &divide; (1 &minus; r),
+          with r the equivalents ratio). That is the deeper reason the extender index has to sit close to 1.00: a
+          couple percent off stoichiometry caps how high Mₙ can climb, quite apart from leaving free NCO for
+          allophanate/biuret crosslinking.
+        </p>
+        <div class="guide-formula">
+          <span class="eq">Polyol eq wt = 56100 &divide; OH#</span> <span class="eq">Diisocyanate eq wt = 4202 &divide; %NCO</span> <span class="eq">%NCO<sub>prepolymer</sub> = 4202 &times; (eq NCO &minus; eq OH) &divide; total mass</span>
+        </div>
+        <p class="guide-note" style="margin-top:8px;">
+          OH# and %NCO are read directly off your polyol and isocyanate certificates of analysis. Nothing here is titrated as part of this synthesis. 56100 and 4202 are just the standard conversion constants for turning those two reporting conventions into equivalent weight (100 &times; 42.02, the molecular weight of the &minus;NCO group itself, for the isocyanate side).
+        </p>
+      </div>
+      <div class="pu-simple-only">
+        <p class="guide-note">
+          A segmented polyurethane block copolymer, built the same two-step way, using molecular weights directly
+          for every reagent. First, <strong>cap</strong> a diol (the soft segment, given as an Mₙ) with
+          excess diisocyanate so both chain ends become isocyanates. Second, <strong>chain extend</strong> with a
+          short diol to consume the leftover isocyanate, building the hard segment and driving up molecular weight.
+          Follow the reaction by in-line IR (isocyanate stretch at ~2270 cm<sup>&minus;1</sup>) if you have the setup for it.
+        </p>
+        <div class="guide-formula">
+          <span class="eq">Polyol eq wt = Mₙ &divide; 2</span> <span class="eq">Diisocyanate eq wt = MW &divide; 2</span> <span class="eq">Extender eq wt = MW &divide; 2</span>
+        </div>
+        <p class="guide-note" style="margin-top:8px;">
+          Dividing by 2 assumes every reagent here is difunctional (a linear diol soft segment, a diisocyanate, and a diol chain extender), which is exactly what a segmented block copolymer needs.
+        </p>
+      </div>
     </div>
 
     <div class="card pu-advanced-only reference-card">
@@ -2585,6 +2599,7 @@ function polyurethaneTemplate() {
         </table>
       </div>
     </div>
+    </div><!-- /.calc-after -->
   `;
 }
 
