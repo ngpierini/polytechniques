@@ -754,6 +754,8 @@ details.assumptions { font-size: var(--fs-sm); color: var(--text-dim); }
 details.assumptions summary { cursor: pointer; font-weight: 600; color: var(--text); }
 details.assumptions .body { margin-top: 8px; }
 details.assumptions ul { margin: 6px 0; padding-left: 20px; }
+/* Under the results card it starts on the cards' text line (28px padding + 1px rule), not at their edge. */
+.calc-output > details.assumptions { padding-inline: 29px; }
 
 .footer {
   max-width: 1080px;
