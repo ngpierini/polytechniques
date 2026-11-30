@@ -4646,6 +4646,7 @@ function init() {
     navigator.clipboard.writeText(url).then(() => flash("Link copied ✓", 1400), fallback);
   });
   tabTools.appendChild(shareBtn);
+  placeTabTools();
   tabsEl.querySelectorAll(".tab-btn[data-target]").forEach((b) => b.setAttribute("aria-pressed", String(b.classList.contains("active"))));
 
   // Restore a shared recipe from the URL hash; wins over the last-used tab
@@ -5239,6 +5240,14 @@ function wireStepGrowthPanel() {
     });
 }
 
+// The unit toggle and Share act on the open tab, so they sit in its heading
+// beside Print recipe rather than on a row of their own under the tabs (and
+// off-screen at the end of the scrolling tab row on a phone).
+function placeTabTools() {
+  const tools = document.querySelector(".tab-tools");
+  const print = document.querySelector(".panel.active > .panel-head > .print-btn");
+  if (tools && print && tools.nextElementSibling !== print) print.before(tools);
+}
 function switchTab(targetId) {
   // aria-pressed says which mechanism is showing; it was colour only. (The row
   // is a set of view buttons, not an ARIA tablist: no arrow keys, no panels
@@ -5248,6 +5257,7 @@ function switchTab(targetId) {
     b.setAttribute("aria-pressed", String(b.dataset.target === targetId));
   });
   document.querySelectorAll(".panel").forEach((p) => p.classList.toggle("active", p.id === `panel-${targetId}`));
+  placeTabTools();
   try { localStorage.setItem(LAST_TAB_KEY, targetId); } catch (e) {}
   // The address names the open tab, so it can be bookmarked or copied; a #r=
   // share link is left alone.
