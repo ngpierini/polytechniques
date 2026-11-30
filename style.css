@@ -490,6 +490,7 @@ input[type="number"]:focus, input[type="text"]:focus, input[type="search"]:focus
   font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1;
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
+.calc-summary-bar .csb-unit { font-size: var(--fs-3xs); font-weight: 600; color: var(--text-dim); }
 .calc-summary-bar .csb-jump {
   align-self: center; flex: 0 0 auto;
   border: 1px solid var(--border); background: var(--bg); color: var(--text);

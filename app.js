@@ -543,6 +543,8 @@ function applyMwUnitDisplay() {
       if (swapped !== unitNode.data) unitNode.data = swapped;
     }
   });
+  // The phone summary bar copied the numbers before this pass ran.
+  summaryBar.refresh();
 }
 function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
 function escapeHtml(s) {
@@ -1691,9 +1693,11 @@ const summaryBar = (function () {
     bar.innerHTML =
       shown.map((t) => {
         const v = t.querySelector(".value");
+        // The Mₙ tile keeps its unit in the sub line, which the bar does not show.
+        const unit = (t.querySelector(".sub") || { textContent: "" }).textContent.match(/^k?g\/mol/);
         return `<div class="csb-item">
             <div class="csb-label">${escapeHtml(t.dataset.bar)}</div>
-            <div class="csb-value">${escapeHtml(v ? v.textContent : "")}</div>
+            <div class="csb-value">${escapeHtml(v ? v.textContent : "")}${unit ? `<span class="csb-unit">&nbsp;${unit[0]}</span>` : ""}</div>
           </div>`;
       }).join("") +
       `<button type="button" class="csb-jump">Results</button>`;
