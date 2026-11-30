@@ -55,6 +55,13 @@ const foxPair = [[0.70, 100], [0.30, -24]];
 check("Fox, 70:30 styrene / ethyl acrylate", foxC(foxPair), 51.5, 0.05, "C");
 check("rule of mixtures, same feed", linearC(foxPair), 62.8, 0.05, "C");
 check("Fox vs linear gap", linearC(foxPair) - foxC(foxPair), 11.3, 0.05, "C");
+// The page's Gordon-Taylor note: k = Tg1/Tg2 in kelvin reproduces Fox, and k = 1 is linear mixing.
+function gordonTaylorC([[w1, t1], [w2, t2]], k) {
+  const T1 = t1 + 273.15, T2 = t2 + 273.15;
+  return (w1 * T1 + k * w2 * T2) / (w1 + k * w2) - 273.15;
+}
+check("Gordon-Taylor, k = Tg1/Tg2 equals Fox", gordonTaylorC(foxPair, 373.15 / 249.15), foxC(foxPair), 1e-9, "C");
+check("Gordon-Taylor, k = 1 equals linear", gordonTaylorC(foxPair, 1), linearC(foxPair), 1e-9, "C");
 
 // The predictor's clickable reference list must quote the library's sourced Tg, by the
 // library's name; it had drifted on three polymers (PEA -22 vs -24, PVAc 32 vs 30, cis-PB -95 vs -100).
