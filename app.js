@@ -499,7 +499,13 @@ function fmtNum(num, sig = 4) {
   const abs = Math.abs(num);
   // Plain digits up to 10⁹, so an ultra-high Mn reads 2000000 rather than 2.000e+6
   // (and the kg/mol toggle, which parses the tile text, still reads it).
-  if (abs < 1e-4 || abs >= 1e9) return num.toExponential(3);
+  // Outside that range, 1.000 × 10⁻⁶ as emFmt writes it, not "1.000e-6": Unicode
+  // superscripts, so Copy results still reads it right as plain text.
+  if (abs < 1e-4 || abs >= 1e9) {
+    const [m, e] = num.toExponential(3).split("e");
+    const sup = { "-": "⁻", 0: "⁰", 1: "¹", 2: "²", 3: "³", 4: "⁴", 5: "⁵", 6: "⁶", 7: "⁷", 8: "⁸", 9: "⁹" };
+    return m + " × 10" + String(Number(e)).replace(/[-0-9]/g, (c) => sup[c]);
+  }
   const magnitude = Math.floor(Math.log10(abs));
   const decimals = Math.max(sig - magnitude - 1, 0);
   let rounded = Number(num.toFixed(Math.min(decimals, 10)));
