@@ -1620,7 +1620,7 @@ function stockSolutionsHTML(panelId, components, prefs, volTotalL) {
   const cuNote =
     note(cu1, cu1 && `it dissolves poorly in most ATRP solvents until its ligand complexes it, and the Cu(I) complex oxidizes to Cu(II) in air. Make one stock of ${cu1.name} and ligand together, in degassed solvent under inert gas, and use it the same day, or scale up until the ${cu1.name} can be weighed directly.`) +
     note(ru, "the ruthenium alkylidene decomposes slowly in solution, faster in air. Dissolve it in dry, degassed solvent (DCM or THF) immediately before use rather than keeping the stock.") +
-    note(photo, "keep it in a foil-wrapped vial. Room light slowly bleaches dyes such as Eosin Y and fluorescein, and starts the polymerization early once the stock meets the monomer and CTA.");
+    note(photo, photo && `keep it in a foil-wrapped vial, since room light ${/eosin|fluorescein/i.test(photo.name) ? "slowly bleaches the dye and " : ""}starts the polymerization early once the stock meets the monomer and CTA.`);
 
   return `
     <div class="card" id="${panelId}-stock-solutions">
