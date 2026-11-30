@@ -3602,7 +3602,7 @@ function renderBcpResults(res) {
     ${blockOrderNotes(res)}
     <div class="table-scroll">
     <table class="recipe recipe-data">
-      <thead><tr><th>Block</th><th>DP added</th><th>Cumulative Mₙ (full conv.)</th><th>Predicted Mₙ</th><th>mol%</th><th>wt%</th></tr></thead>
+      <thead><tr><th>Block</th><th>DP added</th><th>Cumulative Mₙ, full conv. (g/mol)</th><th>Predicted Mₙ (g/mol)</th><th>mol%</th><th>wt%</th></tr></thead>
       <tbody>${blockRows}</tbody>
     </table>
     </div>
