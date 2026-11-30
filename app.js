@@ -93,11 +93,11 @@ function keepLigandRatio(cuEl, ligEl) {
 }
 
 const RAFT_CTAS = [
-  { name: "4-Cyano-4-(phenylcarbonothioylthio)pentanoic acid (CPADB)", mw: 279.37, z: "dithiobenzoate" },
+  { name: "CPADB (4-cyano-4-(phenylcarbonothioylthio)pentanoic acid)", mw: 279.37, z: "dithiobenzoate" },
   { name: "CDTPA", mw: 403.66, z: "trithiocarbonate" },
   { name: "DDMAT", mw: 364.63, z: "trithiocarbonate", carboxyR: true },
   { name: "Cumyl dithiobenzoate (CDB)", mw: 272.42, z: "dithiobenzoate" },
-  { name: "2-Cyano-2-propyl benzodithioate (CPDB)", mw: 221.34, z: "dithiobenzoate" },
+  { name: "CPDB (2-cyano-2-propyl benzodithioate)", mw: 221.34, z: "dithiobenzoate" },
 ];
 
 // Catalyst choices that undercut the recipe: a Cu(II) halide alone is the ATRP
