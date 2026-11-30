@@ -1381,7 +1381,7 @@ function stockSolutionsHTML(panelId, components, prefs, volTotalL) {
     <tr>
       <td>${p.name}</td>
       <td class="num">${fmtMass(p.massG)}</td>
-      <td class="num stock-make">${fmtNum(p.plan.massMg)}&nbsp;mg in ${fmtNum(p.plan.volML)}&nbsp;mL<span class="stock-conc">${fmtNum(p.plan.concMgML)}&nbsp;mg/mL</span></td>
+      <td class="num stock-make">${fmtNum(p.plan.massMg)}&nbsp;mg in ${fmtNum(p.plan.volML)}&nbsp;mL<span class="stock-conc"><span class="sep">, </span>${fmtNum(p.plan.concMgML)}&nbsp;mg/mL</span></td>
       <td class="num"><strong>${fmtUL(p.plan.aliquotUL)}</strong></td>
     </tr>`).join("");
 

@@ -556,6 +556,8 @@ table.recipe th { color: var(--text-dim); font-weight: 600; font-size: var(--fs-
 .calc-output table.recipe.recipe-data td:first-child { overflow-wrap: anywhere; }
 /* Stock table: the concentration to write on the vial, under the mass and volume that make it. */
 .stock-conc { display: block; color: var(--text-dim); font-size: var(--fs-xs); }
+/* Unseen, but kept in copied text and read aloud: "50 mg in 0.5 mL, 100 mg/mL". */
+.stock-conc .sep { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 /* Units are tied to their numbers, so a tight column breaks only around "in". */
 table.recipe.recipe-data td.stock-make:not(:first-child) { white-space: normal; }
 table.recipe tr:last-child td { border-bottom: none; }

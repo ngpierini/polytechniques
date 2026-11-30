@@ -654,7 +654,9 @@
   // into - no page needs to opt in.
   function resultsAsText() {
     var out = [];
-    out.push(document.title.replace(/: PolyTechniques$/, ""));
+    // The calculator holds nine tools in one page: name the one being copied.
+    var tabHead = document.querySelector(".panel.active .panel-head h2");
+    out.push(document.title.replace(/: PolyTechniques$/, "") + (tabHead ? ": " + tabHead.textContent.trim() : ""));
     out.push("");
     document.querySelectorAll(".panel.active .stat, #guide .stat").forEach(function (stat) {
       var label = stat.querySelector(".label");
