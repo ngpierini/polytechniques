@@ -4139,11 +4139,22 @@ function recalcStockPrepare() {
     ${procedureBlock(null, [
       `Tare a weighing vessel and weigh out ${fmtMass(massG)} of ${escapeHtml(name)}.`,
       `Dissolve in roughly 80% of the final solvent volume, stirring until fully dissolved.`,
-      `Transfer quantitatively to a ${fmtVol(volL * 1000)} volumetric flask (or graduated vessel), rinsing the weighing vessel into it.`,
+      flaskStep(volL * 1000, massG, name),
       `Fill to the mark with solvent, cap, and invert several times to mix.`,
       `Label with contents, concentration (${fmtNum(concM)} mol/L), solvent, date, and your initials.`,
     ], true)}
   `;
+}
+
+// Volumetric flasks come in set sizes. "Volume needed" mode can ask for 6.97 mL,
+// which no flask holds, so say so and offer the next size up instead.
+const FLASK_ML = [1, 2, 5, 10, 20, 25, 50, 100, 200, 250, 500, 1000, 2000];
+function flaskStep(mL, massG, name) {
+  const rinse = "rinsing the weighing vessel into it.";
+  if (FLASK_ML.some((f) => Math.abs(f - mL) / f < 0.001)) return `Transfer quantitatively to a ${fmtVol(mL)} volumetric flask, ${rinse}`;
+  const up = FLASK_ML.find((f) => f > mL);
+  if (!up || !(mL > 0)) return `Transfer quantitatively to a graduated vessel, ${rinse}`;
+  return `There is no ${fmtVol(mL)} volumetric flask: transfer to a graduated vessel, ${rinse} For volumetric accuracy, make ${fmtVol(up)} instead (${fmtMass(massG * up / mL)} of ${escapeHtml(name)}) and take ${fmtVol(mL)} of it.`;
 }
 
 function recalcStockDilute() {
