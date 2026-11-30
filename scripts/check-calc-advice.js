@@ -37,9 +37,9 @@ function arraySource(name) {
 const ctx = {};
 vm.createContext(ctx);
 vm.runInContext(
-  ["VINYL_MONOMERS", "RAFT_CTAS", "ATRP_CU_SOURCES", "EM_MONOMERS", "RADICAL_INITIATORS", "ROMP_CATALYSTS", "ATRP_LIGANDS"].map(arraySource).join("\n") + "\n" + lineSource("emKpAt") + "\n" +
-  ["monomerFamily", "techniqueMonomerNote", "raftAgentNote", "catalystNotes", "blockOrderNotes", "gelPoint", "raftLivingFraction"].map(fnSource).join("\n") +
-  "\nthis.api = { RADICAL_INITIATORS, ROMP_CATALYSTS, ATRP_LIGANDS, ATRP_CU_SOURCES, EM_MONOMERS, emKpAt, VINYL_MONOMERS, RAFT_CTAS, monomerFamily, techniqueMonomerNote, raftAgentNote, catalystNotes, blockOrderNotes, gelPoint, raftLivingFraction };",
+  ["VINYL_MONOMERS", "RAFT_CTAS", "ATRP_CU_SOURCES", "EM_MONOMERS", "RADICAL_INITIATORS", "ROMP_CATALYSTS", "ATRP_LIGANDS"].map(arraySource).join("\n") + "\n" + lineSource("emKpAt") + "\n" + lineSource("unitAbs") + "\n" +
+  ["monomerFamily", "techniqueMonomerNote", "raftAgentNote", "catalystNotes", "blockOrderNotes", "gelPoint", "raftLivingFraction", "chooseMassUnit", "chooseMolUnit", "chooseVolUnit"].map(fnSource).join("\n") +
+  "\nthis.api = { RADICAL_INITIATORS, ROMP_CATALYSTS, ATRP_LIGANDS, ATRP_CU_SOURCES, EM_MONOMERS, emKpAt, VINYL_MONOMERS, RAFT_CTAS, monomerFamily, techniqueMonomerNote, raftAgentNote, catalystNotes, blockOrderNotes, gelPoint, raftLivingFraction, chooseMassUnit, chooseMolUnit, chooseVolUnit };",
   ctx);
 const A = ctx.api;
 
@@ -117,6 +117,13 @@ const ini = (n) => A.RADICAL_INITIATORS.find((x) => x.name === n);
   if (i.ea !== ea || Math.abs(halfH - 10) > 1) errors.push("initiator " + n + ": Ea " + i.ea + " with ln A " + lnA + " gives t1/2 " + halfH.toFixed(1) + " h at t10");
 });
 if (A.raftLivingFraction(A.RADICAL_INITIATORS.find((x) => x.name.includes("BPO")), 70, 8, 5) !== null) errors.push("BPO has no rate data: expected no estimate");
+
+// Unit choice survives float round-off: 1 g of norbornene comes back from
+// (1/94.15) x 94.15 as 0.9999999999999999 g and must still read "1 g".
+[[A.chooseMassUnit((1 / 94.15) * 94.15), "g", 1], [A.chooseMassUnit(0.25), "mg", 250],
+ [A.chooseMolUnit((1 / 49) * 49 / 1000), "mmol", 1], [A.chooseVolUnit(999.9999999999999), "L", 1]].forEach(([got, u, v], i) => {
+  if (got.u !== u || Math.abs(got.v - v) > 1e-9) errors.push("unit case " + i + ": got " + got.v + " " + got.u + ", want " + v + " " + u);
+});
 
 // Emulsion kp from the IUPAC benchmark Arrhenius fits (Hutchinson & Beuermann,
 // Pure Appl. Chem. 2019): values at 50 °C, and the 70 °C styrene default.
