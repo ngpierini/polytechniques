@@ -2990,11 +2990,13 @@ function wireEmulsionPanel() {
     const solidsPct = ((massPolymer + mSurf + mInit) / totalCharge) * 100;
 
     stats.innerHTML =
-      (belowCmc ? `<div class="stat" style="grid-column:1/-1;"><div class="label">Surfactant vs. CMC</div><div class="value" style="color:var(--danger);font-size:var(--fs-md);">Below CMC, no micelles</div><div class="sub">${emFmt(sTotalM * 1000, 2)} mmol/L total vs. ${emFmt(cmc, 2)} mmol/L CMC. Micellar nucleation doesn't apply here; particle number/size below aren't meaningful.</div></div>` : "") +
-      `<div class="stat"><div class="label">Surfactant available for micelles</div><div class="value">${emFmt(sMicellarM * 1000, 2)}</div><div class="sub">mmol/L, above the ${emFmt(cmc, 2)} mmol/L CMC</div></div>` +
+      // Below the CMC there are no micelles: say so as a warning, and leave the
+      // particle tiles blank rather than showing 0 and "n/a nm".
+      (belowCmc ? `<p class="guide-note calc-advice" style="grid-column:1/-1;"><strong>Below the CMC, no micelles:</strong> ${emFmt(sTotalM * 1000, 2)} mmol/L of surfactant against a CMC of ${emFmt(cmc, 2)} mmol/L. Micellar nucleation does not apply, so no particle number or size is predicted; add surfactant or expect homogeneous nucleation.</p>` : "") +
+      `<div class="stat"><div class="label">Surfactant available for micelles</div><div class="value">${emFmt(sMicellarM * 1000, 2)}</div><div class="sub">${belowCmc ? `mmol/L: none, below the ${emFmt(cmc, 2)} mmol/L CMC` : `mmol/L above the ${emFmt(cmc, 2)} mmol/L CMC`}</div></div>` +
       `<div class="stat"><div class="label">Radical generation rate, R<sub>i</sub></div><div class="value">${emFmt(RiMolPerLs, 2)}</div><div class="sub">mol radicals / (L&middot;s), k<sub>d</sub> = ${emFmt(kd, 2)} s⁻¹</div></div>` +
-      `<div class="stat"><div class="label">Predicted particle number</div><div class="value">${emFmt(NperL, 2)}</div><div class="sub">particles/L water &middot; ${emFmt(totalParticles, 2)} total</div></div>` +
-      `<div class="stat stat--primary"><div class="label">Predicted particle diameter</div><div class="value">${emFmt(diamNm, 1)} nm</div><div class="sub">at ${emFmt(conversion, 1)}% conversion &middot; order-of-magnitude estimate only</div></div>` +
+      `<div class="stat"><div class="label">Predicted particle number</div><div class="value">${belowCmc ? "&mdash;" : emFmt(NperL, 2)}</div><div class="sub">${belowCmc ? "no micelles to nucleate particles" : `particles/L water &middot; ${emFmt(totalParticles, 2)} total`}</div></div>` +
+      `<div class="stat stat--primary"><div class="label">Predicted particle diameter</div><div class="value">${belowCmc ? "&mdash;" : `${emFmt(diamNm, 1)} nm`}</div><div class="sub">${belowCmc ? "not predicted below the CMC" : `at ${emFmt(conversion, 1)}% conversion &middot; order-of-magnitude estimate only`}</div></div>` +
       `<div class="stat"><div class="label">Solids content</div><div class="value">${emFmt(solidsPct, 1)}%</div><div class="sub">nonvolatiles (polymer, surfactant, initiator) of total charge</div></div>`;
 
     // Short reagent name for the procedure; a "Custom" entry reads as the generic word.
