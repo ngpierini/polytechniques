@@ -2641,12 +2641,12 @@ function wirePolyurethanePanel() {
 
     prepStats.innerHTML =
       `<div class="stat stat--primary" data-bar="Diisocyanate"><div class="label">Diisocyanate to charge</div><div class="value">${puFmt(mIso, 2)} g</div><div class="sub">${puFmt(eqNCO * 1000, 1)} meq NCO at ${puFmt(ratio, 2)}&nbsp;:&nbsp;1</div></div>` +
-      `<div class="stat"><div class="label">Polyol eq wt</div><div class="value">${puFmt(eqwtPolyol, 1)}</div><div class="sub">g/eq OH &middot; Mₙ &asymp; <span data-mn="${polyolMn}" data-mn-unit>${puFmt(polyolMn, 0)} g/mol</span> at f = ${puFmt(f, 2)}</div></div>` +
+      `<div class="stat"><div class="label">Polyol eq wt</div><div class="value">${puFmt(eqwtPolyol, 1)}</div><div class="sub">g/eq OH; Mₙ &asymp; <span data-mn="${polyolMn}" data-mn-unit>${puFmt(polyolMn, 0)} g/mol</span> at f = ${puFmt(f, 2)}</div></div>` +
       `<div class="stat"><div class="label">OH equivalents</div><div class="value">${puFmt(eqOH * 1000, 1)}</div><div class="sub">meq, from ${puFmt(mPolyol, 1)} g polyol</div></div>` +
       (simple
         ? `<div class="stat"><div class="label">Free NCO remaining</div><div class="value">${puFmt(freeNCOeq * 1000, 1)}</div><div class="sub">meq, in ${puFmt(mPrepTotal, 1)} g prepolymer at 100% OH conversion</div></div>`
-        : `<div class="stat"><div class="label">Theoretical %NCO</div><div class="value">${puFmt(theoNCO, 2)}%</div><div class="sub">of ${puFmt(mPrepTotal, 1)} g prepolymer at 100% OH conversion &middot; confirm by dibutylamine back-titration (ASTM D2572) or in-line IR</div></div>`) +
-      `<div class="stat"><div class="label">Idealized capped adduct Mₙ</div><div class="value">${puFmt(idealMn, 0)}</div><div class="sub">g/mol${ratio < 2 ? " &middot; ratio &lt; 2: real Mₙ runs higher from chain coupling" : " &middot; real prepolymer also contains free diisocyanate"}</div></div>`;
+        : `<div class="stat"><div class="label">Theoretical %NCO</div><div class="value">${puFmt(theoNCO, 2)}%</div><div class="sub">of ${puFmt(mPrepTotal, 1)} g prepolymer at 100% OH conversion; confirm by dibutylamine back-titration (ASTM D2572) or in-line IR</div></div>`) +
+      `<div class="stat"><div class="label">Idealized capped adduct Mₙ</div><div class="value">${puFmt(idealMn, 0)}</div><div class="sub">g/mol${ratio < 2 ? "; ratio &lt; 2: real Mₙ runs higher from chain coupling" : "; real prepolymer also contains free diisocyanate"}</div></div>`;
 
     // A polyol above f = 2 branches. With every OH reacted, Flory-Stockmayer
     // (r = OH/NCO, f_NCO = 2) puts the prepolymer at its gel point when
@@ -2701,7 +2701,7 @@ function wirePolyurethanePanel() {
       `<div class="stat stat--primary" data-bar="Extender"><div class="label">Extender to charge</div><div class="value">${puFmt(mExt, 2)} g</div><div class="sub">${puFmt(eqExtNeeded * 1000, 1)} meq at index ${puFmt(index, 2)}</div></div>` +
       `<div class="stat"><div class="label">NCO to consume</div><div class="value">${puFmt(eqNCOavail * 1000, 1)}</div><div class="sub">meq${simple ? ", from Step 1's free NCO" : `, at ${puFmt(pctNCO, 2)}% NCO (${usingMeasured ? "measured" : "theoretical"})`}</div></div>` +
       `<div class="stat"><div class="label">Final batch mass</div><div class="value">${puFmt(mFinal, 1)} g</div><div class="sub">prepolymer + extender</div></div>` +
-      `<div class="stat"><div class="label">Hard segment content</div><div class="value">${puFmt(hardSeg, 1)}%</div><div class="sub">diisocyanate + extender, by mass &middot; soft segment ${puFmt(100 - hardSeg, 1)}%</div></div>` +
+      `<div class="stat"><div class="label">Hard segment content</div><div class="value">${puFmt(hardSeg, 1)}%</div><div class="sub">diisocyanate + extender, by mass; soft segment ${puFmt(100 - hardSeg, 1)}%</div></div>` +
       (useCat ? `<div class="stat"><div class="label">${escapeHtml(catShort)} to charge</div><div class="value">${catMassText}</div><div class="sub">${puFmt(catPct, 3)} wt% of final batch</div></div>` : "") +
       // Chemistry warnings as advice notes (amber, copied with the recipe) rather
       // than tiles, which read as results.
@@ -3166,7 +3166,7 @@ function wireEmulsionPanel() {
       // Below the CMC there are no micelles: say so as a warning, and leave the
       // particle tiles blank rather than showing 0 and "n/a nm".
       (belowCmc ? `<p class="guide-note calc-advice" style="grid-column:1/-1;"><strong>Below the CMC, no micelles:</strong> ${emFmt(sTotalM * 1000, 2)} mmol/L of surfactant against a CMC of ${emFmt(cmc, 2)} mmol/L. Micellar nucleation does not apply, so no particle number or size is predicted; add surfactant or expect homogeneous nucleation.</p>` : "") +
-      `<div class="stat stat--primary" data-bar="Particle diameter"><div class="label">Predicted particle diameter</div><div class="value">${belowCmc ? "&mdash;" : `${+diamNm.toPrecision(2)} nm`}</div><div class="sub">${belowCmc ? "not predicted below the CMC" : `at ${emFmt(conversion, 1)}% conversion &middot; order-of-magnitude estimate only`}</div></div>` +
+      `<div class="stat stat--primary" data-bar="Particle diameter"><div class="label">Predicted particle diameter</div><div class="value">${belowCmc ? "&mdash;" : `${+diamNm.toPrecision(2)} nm`}</div><div class="sub">${belowCmc ? "not predicted below the CMC" : `at ${emFmt(conversion, 1)}% conversion; order-of-magnitude estimate only`}</div></div>` +
       `<div class="stat"><div class="label">Predicted particle number</div><div class="value">${belowCmc ? "&mdash;" : emFmt(NperL, 2, 1)}</div><div class="sub">${belowCmc ? "no micelles to nucleate particles" : `particles/L water; ${emFmt(totalParticles, 2, 1)} in the batch`}</div></div>` +
       `<div class="stat"><div class="label">Solids content</div><div class="value">${emFmt(solidsPct, 1)}%</div><div class="sub">nonvolatiles (polymer, surfactant, initiator) of total charge</div></div>` +
       `<div class="stat"><div class="label">Surfactant available for micelles</div><div class="value">${emFmt(sMicellarM * 1000, 2)}</div><div class="sub">${belowCmc ? `mmol/L: none, below the ${emFmt(cmc, 2)} mmol/L CMC` : `mmol/L above the ${emFmt(cmc, 2)} mmol/L CMC`}</div></div>` +
