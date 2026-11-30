@@ -21,6 +21,12 @@ function fnSource(name) {
   }
   return src.slice(start, i + 1);
 }
+// Source of a one-line `const NAME = ...;` (an arrow function).
+function lineSource(name) {
+  const m = src.match(new RegExp("const " + name + " = [^\\n]*;"));
+  if (!m) throw new Error("app.js has no const " + name);
+  return m[0];
+}
 // Source of `const NAME = [ ... ];`.
 function arraySource(name) {
   const m = src.match(new RegExp("const " + name + " = \\[[\\s\\S]*?\\n\\];"));
@@ -31,9 +37,9 @@ function arraySource(name) {
 const ctx = {};
 vm.createContext(ctx);
 vm.runInContext(
-  ["VINYL_MONOMERS", "RAFT_CTAS", "ATRP_CU_SOURCES"].map(arraySource).join("\n") + "\n" +
+  ["VINYL_MONOMERS", "RAFT_CTAS", "ATRP_CU_SOURCES", "EM_MONOMERS"].map(arraySource).join("\n") + "\n" + lineSource("emKpAt") + "\n" +
   ["monomerFamily", "techniqueMonomerNote", "raftAgentNote", "catalystNotes", "blockOrderNotes"].map(fnSource).join("\n") +
-  "\nthis.api = { VINYL_MONOMERS, RAFT_CTAS, monomerFamily, techniqueMonomerNote, raftAgentNote, catalystNotes, blockOrderNotes };",
+  "\nthis.api = { EM_MONOMERS, emKpAt, VINYL_MONOMERS, RAFT_CTAS, monomerFamily, techniqueMonomerNote, raftAgentNote, catalystNotes, blockOrderNotes };",
   ctx);
 const A = ctx.api;
 
@@ -83,8 +89,14 @@ has(bcp("raft", ["n-Butyl acrylate", "Vinyl acetate"]), "an acrylate", "RAFT BA 
 none(bcp("atrp", ["Methyl methacrylate", "Styrene"]), "ATRP MMA -> St");
 none(bcp("frp", ["Styrene", "Methyl methacrylate"]), "FRP St -> MMA");
 
+// Emulsion kp from the IUPAC benchmark Arrhenius fits (Hutchinson & Beuermann,
+// Pure Appl. Chem. 2019): values at 50 °C, and the 70 °C styrene default.
+const emK = (name, t) => A.emKpAt(A.EM_MONOMERS.find((m) => m.name.startsWith(name)), t);
+[["Styrene", 50, 238], ["Methyl methacrylate", 50, 639], ["n-Butyl acrylate", 50, 28300], ["Vinyl acetate", 50, 6810], ["Styrene", 70, 482]]
+  .forEach(([n, t, want]) => { const got = emK(n, t); if (got !== want) errors.push("kp " + n + " at " + t + " °C: got " + got + ", want " + want); });
+
 if (errors.length) {
   console.error("check-calc-advice: " + errors.length + " failure(s)\n  " + errors.join("\n  "));
   process.exit(1);
 }
-console.log("check-calc-advice: monomer, agent, catalyst and block-order warnings fire exactly where expected.");
+console.log("check-calc-advice: warnings fire exactly where expected, and emulsion kp matches the IUPAC benchmark values.");
