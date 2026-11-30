@@ -1892,6 +1892,8 @@ h4.guide-subhead { margin: 14px 0 8px; font-size: var(--fs-sm); }
   #app details > summary { padding-top: 13px; padding-bottom: 13px; }
   #app .checkbox-row { min-height: 44px; }
   #app .preset-name-input, #app .preset-select, #app .dyn-row input, #app .dyn-row select { min-height: 44px; }
+  /* The tab strip (36px) and the sticky bar's Results jump (~30px) sit outside #app. */
+  #tabs .tab-btn, .calc-summary-bar .csb-jump { min-height: 44px; }
 }
 /* Sized exactly like .dyn-row below it, wrap included, so that on a narrow
    screen the labels break into the same grid the inputs do instead of running
