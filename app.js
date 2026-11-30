@@ -4024,6 +4024,7 @@ function init() {
     }).catch(() => {});
   });
   tabsEl.appendChild(shareBtn);
+  tabsEl.querySelectorAll(".tab-btn[data-target]").forEach((b) => b.setAttribute("aria-pressed", String(b.classList.contains("active"))));
 
   // Restore a shared recipe from the URL hash; wins over the last-used tab
   let restoredFromHash = false;
@@ -4607,7 +4608,13 @@ function wireStepGrowthPanel() {
 }
 
 function switchTab(targetId) {
-  document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b.dataset.target === targetId));
+  // aria-pressed says which mechanism is showing; it was colour only. (The row
+  // is a set of view buttons, not an ARIA tablist: no arrow keys, no panels
+  // wired with aria-controls, so it no longer claims to be one.)
+  document.querySelectorAll(".tab-btn[data-target]").forEach((b) => {
+    b.classList.toggle("active", b.dataset.target === targetId);
+    b.setAttribute("aria-pressed", String(b.dataset.target === targetId));
+  });
   document.querySelectorAll(".panel").forEach((p) => p.classList.toggle("active", p.id === `panel-${targetId}`));
   try { localStorage.setItem(LAST_TAB_KEY, targetId); } catch (e) {}
   syncWideLayout();
