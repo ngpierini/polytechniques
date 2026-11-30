@@ -1881,6 +1881,9 @@ h4.guide-subhead { margin: 14px 0 8px; font-size: var(--fs-sm); }
   justify-content: center;
 }
 .dyn-row-remove:hover { border-color: var(--danger); color: var(--danger); }
+/* 30px is fine for a mouse; on a touch screen the delete control beside each
+   component row needs the same 44px target as the fields around it. */
+@media (pointer: coarse) { .dyn-row-remove { width: 44px; height: 44px; } }
 /* Sized exactly like .dyn-row below it, wrap included, so that on a narrow
    screen the labels break into the same grid the inputs do instead of running
    off the side. The padding lives on the spans (border-box) so the container
