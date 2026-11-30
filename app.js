@@ -220,7 +220,7 @@ const TYPES = [
   {
     id: "atrp",
     label: "ATRP",
-    full: "Atom Transfer Radical Polymerization",
+    full: "Atom transfer radical polymerization",
     monomers: VINYL_MONOMERS,
     monomerLabel: "Monomer",
     agentLabel: "Initiator (R–X)",
@@ -240,7 +240,7 @@ const TYPES = [
   {
     id: "raft",
     label: "RAFT",
-    full: "Reversible Addition Fragmentation chain Transfer polymerization",
+    full: "Reversible addition–fragmentation chain-transfer polymerization",
     monomers: VINYL_MONOMERS,
     monomerLabel: "Monomer",
     agentLabel: "Chain transfer agent (CTA)",
@@ -260,7 +260,7 @@ const TYPES = [
   {
     id: "romp",
     label: "ROMP",
-    full: "Ring Opening Metathesis Polymerization",
+    full: "Ring-opening metathesis polymerization",
     monomers: CYCLIC_MONOMERS,
     monomerLabel: "Cyclic olefin monomer",
     agentLabel: "Catalyst",
@@ -280,7 +280,7 @@ const TYPES = [
   {
     id: "frp",
     label: "FRP",
-    full: "Free Radical Polymerization",
+    full: "Free-radical polymerization",
     monomers: VINYL_MONOMERS,
     monomerLabel: "Monomer",
     agentLabel: "Initiator",
