@@ -134,10 +134,10 @@
       For ATRP, RAFT and ROMP, and the block copolymer tab built on them, the target molecular weight comes from one idea: if you know how many chains you are starting and how much monomer each one gets, you know how long they will be. In a controlled polymerization every initiator, chain-transfer agent or catalyst molecule begins exactly one chain and all of them grow together, so the number of chains is fixed at the start and the degree of polymerization is simply monomer divided by chains, corrected for how much monomer has actually been consumed.
     </p>
     <div class="guide-formula">
-      <span class="eq">DP<sub>n</sub> = ( [M]<sub>0</sub> &divide; [I]<sub>0</sub> ) &times; <em>p</em></span> <span class="eq">M<sub>n</sub> = DP<sub>n</sub> &times; M<sub>0</sub> + M<sub>end groups</sub></span>
+      <span class="eq">DP<sub>n</sub> = ([M]<sub>0</sub> &divide; [I]<sub>0</sub>) &times; <em>p</em></span> <span class="eq">M<sub>n</sub> = DP<sub>n</sub> &times; M<sub>0</sub> + M<sub>end groups</sub></span>
     </div>
     <p class="guide-note">
-      <em>p</em> is fractional conversion, M<sub>0</sub> the monomer's molecular weight, and M<sub>end groups</sub> the mass of whatever the initiator or chain-transfer agent leaves on the ends. That last term is the one people drop, and it is only safe to drop when the chains are long. Targeting DP&nbsp;20 of methyl methacrylate from an ethyl &alpha;-bromoisobutyrate initiator gives 2,002&nbsp;g/mol of monomer carrying a 195&nbsp;g/mol end group &ndash; nearly 9&nbsp;% of the total. At DP&nbsp;500 the same end group is 0.4&nbsp;% and genuinely negligible. Short targets need the full expression.
+      <em>p</em> is fractional conversion, M<sub>0</sub> the monomer's molecular weight, and M<sub>end groups</sub> the mass of whatever the initiator or chain-transfer agent leaves on the ends. That last term is the one people drop, and it is only safe to drop when the chains are long. Targeting DP&nbsp;20 of methyl methacrylate from an ethyl &alpha;-bromoisobutyrate initiator gives 2,002&nbsp;g/mol of monomer carrying a 195&nbsp;g/mol end group &ndash; nearly 9% of the total. At DP&nbsp;500 the same end group is 0.4% and genuinely negligible. Short targets need the full expression.
     </p>
   </div>
 
@@ -163,10 +163,10 @@
       A recipe designed here is a ratio, not a batch. <a href="recipe-scaling.html">Recipe scaling</a> takes it to the amounts you will actually weigh out, keeping the stoichiometry fixed while the scale changes, which is where a mole ratio quietly becomes a rounding error on a balance.
     </p>
     <ul class="guide-list">
-      <li><strong>Conversion has to be measured, not assumed.</strong> Every target above is conditional on <em>p</em>, and a recipe designed for full conversion delivers a proportionally shorter chain if it stalls at 60&nbsp;%. Take an NMR or gravimetric point rather than trusting the clock &ndash; see <a href="conversion-monitoring.html">monitoring conversion</a>.</li>
+      <li><strong>Conversion has to be measured, not assumed.</strong> Every target above is conditional on <em>p</em>, and a recipe designed for full conversion delivers a proportionally shorter chain if it stalls at 60%. Take an NMR or gravimetric point rather than trusting the clock &ndash; see <a href="conversion-monitoring.html">monitoring conversion</a>.</li>
       <li><strong>GPC will not agree with your target, and that is expected.</strong> A conventional GPC reports the molecular weight a polystyrene chain would need to elute at the same time, not yours. Convert before you compare, on the <a href="gpc-calibration.html">GPC calibration page</a>; a two-fold disagreement between target and raw GPC is often calibration rather than chemistry.</li>
       <li><strong>Compare M<sub>n</sub> with M<sub>n</sub>, not M<sub>w</sub> or M<sub>p</sub>.</strong> GPC software reports M<sub>n</sub>, M<sub>w</sub> and M<sub>p</sub>, and they are not interchangeable. The target here is a number average; checking it against a peak or weight average will look like a failure that is not one.</li>
-      <li><strong>Initiator efficiency is rarely 100&nbsp;%.</strong> If the measured molecular weight sits consistently above target, the usual cause is that not every initiator started a chain, so the monomer was shared among fewer chains than the recipe assumed. Consistently below target points instead at transfer, or at an impurity starting extra chains.</li>
+      <li><strong>Initiator efficiency is rarely 100%.</strong> If the measured molecular weight sits consistently above target, the usual cause is that not every initiator started a chain, so the monomer was shared among fewer chains than the recipe assumed. Consistently below target points instead at transfer, or at an impurity starting extra chains.</li>
       <li><strong>Sanity-check the magnitude.</strong> DP times monomer molecular weight should land where you expect &ndash; a DP of 200 in a 100&nbsp;g/mol monomer is a 20&nbsp;kg/mol polymer. If the answer is out by a factor of ten, a concentration or a unit is usually the reason.</li>
     </ul>
   </div>
