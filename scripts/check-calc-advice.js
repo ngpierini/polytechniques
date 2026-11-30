@@ -38,8 +38,8 @@ const ctx = {};
 vm.createContext(ctx);
 vm.runInContext(
   ["VINYL_MONOMERS", "CYCLIC_MONOMERS", "ATRP_INITIATORS", "PET_PHOTOCATALYSTS", "EM_SURFACTANTS", "PU_DIISOS", "PU_EXTENDERS", "RAFT_CTAS", "ATRP_CU_SOURCES", "EM_MONOMERS", "RADICAL_INITIATORS", "ROMP_CATALYSTS", "ATRP_LIGANDS"].map(arraySource).join("\n") + "\n" + lineSource("emKpAt") + "\n" + lineSource("unitAbs") + "\n" + lineSource("glueUnitText") + "\n" +
-  ["monomerFamily", "techniqueMonomerNote", "atrpInitiatorNote", "raftAgentNote", "catalystNotes", "blockOrderNotes", "gelPoint", "raftLivingFraction", "initiatorRateNote", "fmtNum", "chooseMassUnit", "chooseMolUnit", "chooseVolUnit"].map(fnSource).join("\n") +
-  "\nthis.api = { PET_PHOTOCATALYSTS, EM_SURFACTANTS, PU_DIISOS, PU_EXTENDERS, CYCLIC_MONOMERS, ATRP_INITIATORS, RADICAL_INITIATORS, ROMP_CATALYSTS, ATRP_LIGANDS, ATRP_CU_SOURCES, EM_MONOMERS, emKpAt, VINYL_MONOMERS, RAFT_CTAS, monomerFamily, techniqueMonomerNote, atrpInitiatorNote, raftAgentNote, catalystNotes, blockOrderNotes, gelPoint, raftLivingFraction, initiatorRateNote, chooseMassUnit, chooseMolUnit, chooseVolUnit, glueUnitText };",
+  ["monomerFamily", "techniqueMonomerNote", "atrpInitiatorNote", "raftAgentNote", "catalystNotes", "blockOrderNotes", "gelPoint", "raftLivingFraction", "initiatorRateNote", "fmtNum", "chooseMassUnit", "chooseMolUnit", "chooseVolUnit", "prose"].map(fnSource).join("\n") +
+  "\nthis.api = { PET_PHOTOCATALYSTS, EM_SURFACTANTS, PU_DIISOS, PU_EXTENDERS, CYCLIC_MONOMERS, ATRP_INITIATORS, RADICAL_INITIATORS, ROMP_CATALYSTS, ATRP_LIGANDS, ATRP_CU_SOURCES, EM_MONOMERS, emKpAt, VINYL_MONOMERS, RAFT_CTAS, monomerFamily, techniqueMonomerNote, atrpInitiatorNote, raftAgentNote, catalystNotes, blockOrderNotes, gelPoint, raftLivingFraction, initiatorRateNote, chooseMassUnit, chooseMolUnit, chooseVolUnit, glueUnitText, prose };",
   ctx);
 const A = ctx.api;
 
@@ -212,6 +212,12 @@ const glued = (a, b) => a + String.fromCharCode(160) + b;
   if (got !== want) errors.push("glueUnitText(" + JSON.stringify(inp) + ") gave " + JSON.stringify(got));
 });
 
+// Reagent names mid-sentence: common names lower-cased; formulas, abbreviations and eponyms kept.
+[["Styrene", "styrene"], ["4-Cyano-4-(phenylcarbonothioylthio)pentanoic acid", "4-cyano-4-(phenylcarbonothioylthio)pentanoic acid"],
+ ["Ethyl 2-bromoisobutyrate", "ethyl 2-bromoisobutyrate"], ["CuBr", "CuBr"], ["Me6TREN", "Me6TREN"], ["AIBN", "AIBN"],
+ ["Grubbs 3rd Generation (bispyridine)", "Grubbs 3rd Generation (bispyridine)"], ["N-Isopropylacrylamide (NIPAM)", "N-Isopropylacrylamide (NIPAM)"], ["V-70", "V-70"]].forEach(([inp, want]) => {
+  if (A.prose(inp) !== want) errors.push("prose(" + inp + ") gave " + A.prose(inp));
+});
 if (errors.length) {
   console.error("check-calc-advice: " + errors.length + " failure(s)\n  " + errors.join("\n  "));
   process.exit(1);
