@@ -2934,7 +2934,7 @@ function emulsionTemplate() {
         <table class="recipe">
           <thead><tr><th>Monomer</th><th>Density (g/mL)</th><th>Polymer density (g/mL)</th><th>&phi;<sub>sat</sub></th><th>k<sub>p</sub> at 50&nbsp;&deg;C (L/mol/s)</th></tr></thead>
           <tbody>${EM_MONOMERS.filter((m) => m.mw).map((m) =>
-            `<tr><td>${m.name}</td><td class="num">${m.density}</td><td class="num">${m.polyDensity}</td><td class="num">${m.phiSat}</td><td class="num">${emKpAt(m, 50)}</td></tr>`).join("")}
+            `<tr><td>${m.name}</td><td class="num">${m.density.toFixed(3)}</td><td class="num">${m.polyDensity.toFixed(2)}</td><td class="num">${m.phiSat.toFixed(2)}</td><td class="num">${emKpAt(m, 50)}</td></tr>`).join("")}
           </tbody>
         </table>
       </div>
