@@ -480,18 +480,22 @@ function applyMwUnitDisplay() {
       sub.dataset.origSub = origSub;
       val.dataset.origVal = val.textContent;
     }
-    let targetVal, targetSub;
+    let targetVal;
     if (pref === "kg") {
       const n = parseFloat(val.dataset.origVal);
       if (!isFinite(n)) return;
       targetVal = fmtNum(n / 1000);
-      targetSub = origSub.replace(/^g\/mol/, "kg/mol");
     } else {
       targetVal = val.dataset.origVal;
-      targetSub = origSub;
     }
     if (val.textContent !== targetVal) val.textContent = targetVal;
-    if (sub.textContent !== targetSub) sub.textContent = targetSub;
+    // Swap only the leading unit, in the first text node, so a link later in
+    // the sub line survives the toggle.
+    const unitNode = sub.firstChild;
+    if (unitNode && unitNode.nodeType === 3) {
+      const swapped = unitNode.data.replace(/^k?g\/mol/, pref === "kg" ? "kg/mol" : "g/mol");
+      if (swapped !== unitNode.data) unitNode.data = swapped;
+    }
   });
 }
 function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
@@ -1737,7 +1741,7 @@ function renderResults(cfg, core, ctx) {
       <div class="stat stat--primary" data-bar="${id === "frp" ? "Feed-ratio Mₙ" : "Predicted Mₙ"}">
         <div class="label">${id === "frp" ? "Feed-ratio Mₙ estimate" : "Predicted Mₙ"} at ${fmtNum(core.conversion * 100)}% conv.</div>
         <div class="value">${fmtNum(core.predictedMn)}</div>
-        <div class="sub">${id === "frp" ? "g/mol, one chain per initiator; real FRP Mₙ is set by kinetics" : "g/mol"}</div>
+        <div class="sub">${id === "frp" ? 'g/mol, one chain per initiator; real FRP Mₙ is set by kinetics. <a href="radical-kinetics.html">Estimate it from the kinetics</a>' : "g/mol"}</div>
       </div>
       <div class="stat stat--primary" data-bar="Ratio [M]:[X]">
         <div class="label">Target ratio [M]:[X]</div>
