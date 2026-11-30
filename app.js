@@ -2187,7 +2187,20 @@ function procedureBlock(titleNote, steps, compact, extraLead) {
   });
 })();
 
+// A listed reagent name carries a capital ("Styrene", "4-Cyano-4-..."); mid-sentence
+// in a procedure it takes lower case. Formulas and abbreviations (CuBr, Me6TREN, AIBN)
+// and names after people (Grubbs, Hoveyda) keep theirs.
+function prose(name) {
+  if (/^[A-Z][a-z]?[A-Z0-9]|^(Grubbs|Hoveyda)/.test(name)) return name;
+  return String(name).replace(/^([^A-Za-z]*)([A-Z])(?=[a-z])/, (m, pre, c) => pre + c.toLowerCase());
+}
+
 function techniqueProcedureSteps(cfg, core, ctx, names, sec) {
+  names = { monomer: prose(names.monomer), agent: prose(names.agent) };
+  if (sec) {
+    sec = Object.assign({}, sec);
+    ["catName", "ligName", "initName", "petName"].forEach((k) => { if (sec[k]) sec[k] = prose(sec[k]); });
+  }
   const monomerAmt = `${fmtMass(core.massM_g)}${ctx.densityM ? ` (${fmtVol(core.massM_g / ctx.densityM)})` : ""} of ${names.monomer}`;
   const agentAmt = `${fmtMass(core.massX_g)} of ${names.agent}`;
   const solventStep = core.volTotalL != null
@@ -3239,16 +3252,16 @@ function wireEmulsionPanel() {
   function renderProcedure(base, mediator) {
     if (!base) { $("em-procedure").innerHTML = ""; return; }
     const steps = [
-      `Charge ${emFmt(base.mWater, 1)} g of water and ${emFmt(base.mSurf, 2)} g of ${base.surfName} to the reactor, purge with nitrogen, and heat to ${isFinite(parseFloat($("em-temp").value)) ? `${emFmt(parseFloat($("em-temp").value), 0)}&nbsp;&deg;C` : "the reaction temperature"} with agitation.`,
+      `Charge ${emFmt(base.mWater, 1)} g of water and ${emFmt(base.mSurf, 2)} g of ${prose(base.surfName)} to the reactor, purge with nitrogen, and heat to ${isFinite(parseFloat($("em-temp").value)) ? `${emFmt(parseFloat($("em-temp").value), 0)}&nbsp;&deg;C` : "the reaction temperature"} with agitation.`,
       mediator && mediator.type === "atrp"
-        ? `Pre-homogenize ${emFmt(base.mMonomer, 1)} g of ${base.monomerName} with ${emFmt(mediator.mass, 3)} g of ${mediator.name}, the copper and ligand amounts above, and a costabilizer such as hexadecane, to form a miniemulsion before charging, since ATRP's hydrophobic catalyst won't redistribute between droplets the way monomer and radicals do in a classical batch charge.`
-        : `Charge ${emFmt(base.mMonomer, 1)} g of ${base.monomerName} (inhibitor removed) to the reactor with continued agitation.`,
+        ? `Pre-homogenize ${emFmt(base.mMonomer, 1)} g of ${prose(base.monomerName)} with ${emFmt(mediator.mass, 3)} g of ${prose(mediator.name)}, the copper and ligand amounts above, and a costabilizer such as hexadecane, to form a miniemulsion before charging, since ATRP's hydrophobic catalyst won't redistribute between droplets the way monomer and radicals do in a classical batch charge.`
+        : `Charge ${emFmt(base.mMonomer, 1)} g of ${prose(base.monomerName)} (inhibitor removed) to the reactor with continued agitation.`,
       mediator && mediator.type === "raft"
-        ? `Add ${emFmt(mediator.mass, 3)} g of ${mediator.name} along with the monomer. It partitions into the organic phase and mediates chain growth once particles nucleate.`
+        ? `Add ${emFmt(mediator.mass, 3)} g of ${prose(mediator.name)} along with the monomer. It partitions into the organic phase and mediates chain growth once particles nucleate.`
         : "",
       mediator && mediator.type === "atrp"
-        ? `Bring the degassed miniemulsion to temperature to start the polymerization. The alkyl halide and the Cu(I) complex initiate it, so leave out the ${base.initName}: a persulfate here adds uncontrolled radicals. The AGET route instead charges Cu(II) and starts it with a water-soluble reductant such as ascorbic acid.`
-        : `Dissolve ${emFmt(base.mInit, 3)} g of ${base.initName} in a small aliquot of water and add it to start the reaction (or feed it in over time for better control of the exotherm).`,
+        ? `Bring the degassed miniemulsion to temperature to start the polymerization. The alkyl halide and the Cu(I) complex initiate it, so leave out the ${prose(base.initName)}: a persulfate here adds uncontrolled radicals. The AGET route instead charges Cu(II) and starts it with a water-soluble reductant such as ascorbic acid.`
+        : `Dissolve ${emFmt(base.mInit, 3)} g of ${prose(base.initName)} in a small aliquot of water and add it to start the reaction (or feed it in over time for better control of the exotherm).`,
       (() => {
         // The same nonvolatiles the solids tile counts: polymer, surfactant, initiator.
         const total = base.mMonomer + base.mWater + base.mSurf + base.mInit;
@@ -4078,7 +4091,7 @@ function renderBcpResults(res) {
   const bcpSteps = (function () {
     const first = res.blockResults[0];
     const steps = [
-      `Set up Block 1 exactly as a normal ${res.cfg.label} run: charge ${fmtMass(res.massX)} of ${res.agentName}${secondary.masses.length ? " plus the catalyst/initiator system from the recipe table" : ""}, then ${fmtMass(first.massM)}${first.volM != null ? ` (${fmtVol(first.volM)})` : ""} of ${first.name}${res.cfg.id === "romp" ? "" : " (inhibitor removed)"}.${res.volTotalL != null ? ` Add solvent to roughly ${fmtVol(res.volTotalL * 1000)}.` : ""}`,
+      `Set up Block 1 exactly as a normal ${res.cfg.label} run: charge ${fmtMass(res.massX)} of ${prose(res.agentName)}${secondary.masses.length ? " plus the catalyst/initiator system from the recipe table" : ""}, then ${fmtMass(first.massM)}${first.volM != null ? ` (${fmtVol(first.volM)})` : ""} of ${first.name}${res.cfg.id === "romp" ? "" : " (inhibitor removed)"}.${res.volTotalL != null ? ` Add solvent to roughly ${fmtVol(res.volTotalL * 1000)}.` : ""}`,
       `Degas thoroughly (see the <a href="air-free-technique.html">air-free guide</a>) and run at ${(() => {
         // The RAFT card now asks for a temperature; use it, so the steps and the living-chain tile agree.
         const tC = res.cfg.secondary === "raft" && $("bcp-cat-enable") && $("bcp-cat-enable").checked ? parseFloat($("bcp-cat-temp").value) : NaN;
@@ -4092,7 +4105,7 @@ function renderBcpResults(res) {
     if (small.length) steps.unshift(`Dose ${small.length > 1 ? `${small.slice(0, -1).join(", ")} and ${small[small.length - 1]}` : small[0]} from stock solutions: ${small.length > 1 ? "each is" : "it is"} under ${fmtNum(minG * 1000)}&nbsp;mg, and the <a href="#stock">Stock solutions tab</a> plans one.`);
     res.blockResults.slice(1).forEach((b, i) => {
       steps.push(
-        `When Block ${i + 1} reaches its target conversion, pull a sample for GPC/NMR, then add ${fmtMass(b.massM)}${b.volM != null ? ` (${fmtVol(b.volM)})` : ""} of degassed ${b.name} directly to the living reaction. ${res.cfg.id === "romp" ? "Add it promptly: the ruthenium chain end does not survive isolation, so ROMP blocks are grown in one pot." : `(Alternatively, isolate and purify the intermediate as a ${res.cfg.macroTerm} and start a fresh polymerization: cleaner blocks, but more work.)`}`
+        `When Block ${i + 1} reaches its target conversion, pull a sample for GPC/NMR, then add ${fmtMass(b.massM)}${b.volM != null ? ` (${fmtVol(b.volM)})` : ""} of degassed ${prose(b.name)} directly to the living reaction. ${res.cfg.id === "romp" ? "Add it promptly: the ruthenium chain end does not survive isolation, so ROMP blocks are grown in one pot." : `(Alternatively, isolate and purify the intermediate as a ${res.cfg.macroTerm} and start a fresh polymerization: cleaner blocks, but more work.)`}`
       );
     });
     // One block from a small-molecule agent is an ordinary run, not a chain extension.
