@@ -3713,6 +3713,9 @@ function renumberBlocks() {
   const blocks = Array.from(document.querySelectorAll("#bcp-blocks .bcp-block"));
   blocks.forEach((b, i) => {
     b.querySelector(".block-title").textContent = `Block ${i + 1}`;
+    // Several identical "Remove block" buttons read the same to a screen reader; name the block.
+    const rm = b.querySelector(".bcp-remove-block");
+    if (rm) rm.setAttribute("aria-label", `Remove block ${i + 1}`);
   });
 }
 
@@ -4429,6 +4432,7 @@ function wireBlockCopolymerPanel() {
       e.target.closest(".bcp-block").remove();
       renumberBlocks();
       recalcBcp();
+      $("bcp-add-block").focus(); // the pressed button is gone; keep keyboard users in the block list
     }
   });
   $("bcp-blocks").addEventListener("input", (e) => {
