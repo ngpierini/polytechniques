@@ -4917,7 +4917,10 @@ function init() {
     if (!reg) return;
     const payload = JSON.stringify({ t: tab, s: reg.collect() });
     const url = location.origin + location.pathname + "#r=" + btoa(unescape(encodeURIComponent(payload)));
-    const flash = (msg, ms) => { shareBtn.textContent = msg; setTimeout(() => { shareBtn.textContent = "Share"; }, ms); };
+    const flash = (msg, ms) => { // live only while the result shows, as in copyWithFeedback
+      shareBtn.setAttribute("aria-live", "polite"); shareBtn.textContent = msg;
+      setTimeout(() => { shareBtn.removeAttribute("aria-live"); shareBtn.textContent = "Share"; }, ms);
+    };
     // No clipboard (older browser, permission refused): the button used to do
     // nothing at all. Put the link in the address bar to copy from there.
     const fallback = () => { history.replaceState(null, "", url); flash("Link in address bar", 2600); };
