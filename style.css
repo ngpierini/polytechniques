@@ -536,6 +536,8 @@ table.recipe { width: 100%; table-layout: fixed; border-collapse: collapse; font
 table.recipe.recipe-data { table-layout: auto; min-width: 480px; }
 table.recipe th, table.recipe td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); overflow-wrap: break-word; }
 table.recipe th { color: var(--text-dim); font-weight: 600; font-size: var(--fs-xs); text-transform: uppercase; }
+/* In the calculator's results, column heads in sentence case like the tile labels above them. */
+.calc-output table.recipe th { text-transform: none; }
 table.recipe tr:last-child td { border-bottom: none; }
 /* Right-aligned tabular figures put decimal points in a line, which is the
    reason to tabulate numbers at all. Scoped to cells the author marked .num,
