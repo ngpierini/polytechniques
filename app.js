@@ -428,7 +428,9 @@ function fmtNum(num, sig = 4) {
   if (num === null || num === undefined || !isFinite(num)) return "n/a";
   if (num === 0) return "0";
   const abs = Math.abs(num);
-  if (abs < 1e-4 || abs >= 1e6) return num.toExponential(3);
+  // Plain digits up to 10⁹, so an ultra-high Mn reads 2000000 rather than 2.000e+6
+  // (and the kg/mol toggle, which parses the tile text, still reads it).
+  if (abs < 1e-4 || abs >= 1e9) return num.toExponential(3);
   const magnitude = Math.floor(Math.log10(abs));
   const decimals = Math.max(sig - magnitude - 1, 0);
   let rounded = Number(num.toFixed(Math.min(decimals, 10)));
