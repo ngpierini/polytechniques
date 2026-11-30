@@ -38,8 +38,8 @@ const ctx = {};
 vm.createContext(ctx);
 vm.runInContext(
   ["VINYL_MONOMERS", "RAFT_CTAS", "ATRP_CU_SOURCES", "EM_MONOMERS", "RADICAL_INITIATORS", "ROMP_CATALYSTS", "ATRP_LIGANDS"].map(arraySource).join("\n") + "\n" + lineSource("emKpAt") + "\n" +
-  ["monomerFamily", "techniqueMonomerNote", "raftAgentNote", "catalystNotes", "blockOrderNotes"].map(fnSource).join("\n") +
-  "\nthis.api = { RADICAL_INITIATORS, ROMP_CATALYSTS, ATRP_LIGANDS, ATRP_CU_SOURCES, EM_MONOMERS, emKpAt, VINYL_MONOMERS, RAFT_CTAS, monomerFamily, techniqueMonomerNote, raftAgentNote, catalystNotes, blockOrderNotes };",
+  ["monomerFamily", "techniqueMonomerNote", "raftAgentNote", "catalystNotes", "blockOrderNotes", "gelPoint"].map(fnSource).join("\n") +
+  "\nthis.api = { RADICAL_INITIATORS, ROMP_CATALYSTS, ATRP_LIGANDS, ATRP_CU_SOURCES, EM_MONOMERS, emKpAt, VINYL_MONOMERS, RAFT_CTAS, monomerFamily, techniqueMonomerNote, raftAgentNote, catalystNotes, blockOrderNotes, gelPoint };",
   ctx);
 const A = ctx.api;
 
@@ -89,6 +89,19 @@ has(bcp("raft", ["n-Butyl acrylate", "Vinyl acetate"]), "an acrylate", "RAFT BA 
 none(bcp("atrp", ["Methyl methacrylate", "Styrene"]), "ATRP MMA -> St");
 none(bcp("frp", ["Styrene", "Methyl methacrylate"]), "FRP St -> MMA");
 
+// Gel point (Stockmayer), against the cases check-calculator-math.js pins for
+// the Network Formation page, plus a triol on the EXCESS side, which gels.
+const C = (mol, fn, type) => ({ mol, f: fn, type });
+[["A3 + B2 balanced", [C(1, 3, "A"), C(1.5, 2, "B")], 0.70711],
+ ["mixed triol/diol + B2", [C(2, 3, "A"), C(1, 2, "A"), C(4, 2, "B")], 0.7559],
+ ["A3 + B2 at r = 0.5", [C(1, 3, "A"), C(3, 2, "B")], 1],
+ ["glycerol in excess OH", [C(2, 3, "A"), C(2, 2, "B")], 0.86603]].forEach(([what, comps, want]) => {
+  const got = A.gelPoint(comps).pFS;
+  if (got == null || Math.abs(got - want) > 1e-4) errors.push("gel point " + what + ": got " + got + ", want " + want);
+});
+if (A.gelPoint([C(1, 2, "A"), C(1, 2, "B")]).pFS !== null) errors.push("A2 + B2 must not gel");
+if (A.gelPoint([C(1, 3, "A"), C(4, 2, "B")]).pFS !== null) errors.push("A3 + B2 at r = 0.375 must not gel");
+
 // Emulsion kp from the IUPAC benchmark Arrhenius fits (Hutchinson & Beuermann,
 // Pure Appl. Chem. 2019): values at 50 °C, and the 70 °C styrene default.
 const emK = (name, t) => A.emKpAt(A.EM_MONOMERS.find((m) => m.name.startsWith(name)), t);
@@ -129,4 +142,4 @@ if (errors.length) {
   console.error("check-calc-advice: " + errors.length + " failure(s)\n  " + errors.join("\n  "));
   process.exit(1);
 }
-console.log("check-calc-advice: warnings fire where expected; kp, phiSat, initiator t10 and reagent MWs match their sources.");
+console.log("check-calc-advice: warnings fire where expected; kp, phiSat, initiator t10, gel points and reagent MWs match their sources.");

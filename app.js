@@ -4445,7 +4445,7 @@ function stepGrowthTemplate() {
         Two models, and the disagreement is the lesson. <strong>Carothers</strong> asks when the number-average chain length becomes infinite, which is necessarily <em>after</em> the first infinite molecule appears, so it predicts gelation <strong>late</strong>. <strong>Flory&ndash;Stockmayer</strong> asks when the first infinite network appears but assumes every reaction is intermolecular; real systems waste conversion on intramolecular loops that build no network, so it predicts gelation <strong>early</strong>. The true gel point sits between them, usually nearer Flory&ndash;Stockmayer.
       </p>
       <div class="guide-formula">
-        Carothers: p<sub>gel</sub> = 2 &divide; f<sub>avg</sub> &nbsp;&nbsp;&nbsp;&nbsp; Flory&ndash;Stockmayer: &alpha;<sub>c</sub> = 1 &divide; (f<sub>b</sub> &minus; 1)
+        Carothers: p<sub>gel</sub> = 2 &divide; f<sub>avg</sub> &nbsp;&nbsp;&nbsp;&nbsp; Flory&ndash;Stockmayer: p<sub>gel</sub> = 1 &divide; &radic;[r (f<sub>w,A</sub> &minus; 1)(f<sub>w,B</sub> &minus; 1)]
       </div>
       <div class="dyn-row-labels">
         <span>Component</span>
@@ -4549,6 +4549,22 @@ function wireStepGrowthPanel() {
     }).join("");
   }
 
+  // Stockmayer's general gel condition: r p^2 (fwA - 1)(fwB - 1) = 1, with p
+  // the limiting group's conversion and fw each group's weight-average
+  // functionality, sum(n f^2) / sum(n f). A branch unit on EITHER side counts,
+  // so glycerol in excess OH against a diacid still gels.
+  function gelPoint(comps) {
+    const eq = (t) => comps.filter((c) => c.type === t).reduce((s, c) => s + c.mol * c.f, 0);
+    const fw = (t) => comps.filter((c) => c.type === t).reduce((s, c) => s + c.mol * c.f * c.f, 0) / eq(t);
+    const eqA = eq("A"), eqB = eq("B");
+    const fwA = fw("A"), fwB = fw("B");
+    const r = Math.min(eqA, eqB) / Math.max(eqA, eqB);
+    const prod = (fwA - 1) * (fwB - 1);
+    const branched = comps.some((c) => c.f >= 3);
+    const p = branched && prod > 0 ? 1 / Math.sqrt(r * prod) : Infinity;
+    return { eqA, eqB, fwA, fwB, r, branched, limitType: eqA <= eqB ? "A" : "B", pFS: p <= 1 ? p : null };
+  }
+
   function makeGelRow(name, mol, f, group) {
     const row = document.createElement("div");
     row.className = "dyn-row sg-gel-row";
@@ -4592,12 +4608,9 @@ function wireStepGrowthPanel() {
       detail.innerHTML = ""; return;
     }
 
-    let eqA = 0, eqB = 0, nMol = 0, eqTotal = 0;
-    comps.forEach((c) => {
-      const e = c.mol * c.f;
-      if (c.type === "A") eqA += e; else eqB += e;
-      nMol += c.mol; eqTotal += e;
-    });
+    const g = gelPoint(comps);
+    const { eqA, eqB, r, limitType, pFS } = g;
+    const nMol = comps.reduce((s, c) => s + c.mol, 0), eqTotal = eqA + eqB;
 
     // Both models run on the LIMITING group: an excess that can never find a
     // partner would otherwise flatter the average functionality.
@@ -4606,33 +4619,15 @@ function wireStepGrowthPanel() {
     const fAvg = 2 * limiting / nMol;
     const pC = fAvg > 0 ? 2 / fAvg : Infinity;
 
-    // Flory-Stockmayer: alpha = r p^2 rho / (1 - r p^2 (1-rho)), gel where
-    // alpha reaches 1/(fb - 1). Solved for p in closed form.
-    const limitType = eqA <= eqB ? "A" : "B";
-    const r = limiting / Math.max(eqA, eqB);
-    const branch = comps.filter((c) => c.type === limitType && c.f >= 3);
-    const branchEq = branch.reduce((s, c) => s + c.mol * c.f, 0);
-    const limitEq = comps.filter((c) => c.type === limitType).reduce((s, c) => s + c.mol * c.f, 0);
-    const rho = limitEq > 0 ? branchEq / limitEq : 0;
-    const branchMol = branch.reduce((s, c) => s + c.mol, 0);
-    const fb = branchMol > 0 ? branchEq / branchMol : 0;
-    const mixedBranch = branch.length > 1 && branch.some((c) => c.f !== branch[0].f);
-
-    let pFS = null, fsNote = "";
-    if (!branch.length) {
-      fsNote = "no branch unit on the limiting group, so no gel forms &mdash; this is a linear system";
-    } else {
-      const ac = 1 / (fb - 1);
-      const denom = r * (rho + ac * (1 - rho));
-      pFS = denom > 0 ? Math.sqrt(ac / denom) : Infinity;
-      if (!(pFS <= 1)) { fsNote = "exceeds 1, so this formulation cannot gel at any conversion"; pFS = null; }
-    }
+    const fsNote = !g.branched
+      ? "no component carries three or more groups, so no gel forms &mdash; this is a linear system"
+      : (pFS == null ? "the Flory&ndash;Stockmayer conversion exceeds 1, so this mixture cannot gel at any conversion" : "");
 
     stats.innerHTML =
       '<div class="stat"><div class="label">Flory&ndash;Stockmayer p<sub>gel</sub></div><div class="value">' +
         (pFS != null ? pFS.toFixed(4) : "&mdash;") + '</div><div class="sub">first infinite network; gels early</div></div>' +
       '<div class="stat"><div class="label">Carothers p<sub>gel</sub></div><div class="value">' +
-        (isFinite(pC) && pC <= 1 ? pC.toFixed(4) : (pC > 1 ? "&gt; 1" : "&mdash;")) +
+        (!g.branched ? "&mdash;" : isFinite(pC) && pC <= 1 ? pC.toFixed(4) : (pC > 1 ? "&gt; 1" : "&mdash;")) +
         '</div><div class="sub">infinite X<sub>n</sub>; gels late</div></div>' +
       '<div class="stat"><div class="label">Average functionality</div><div class="value">' + fAvg.toFixed(3) +
         '</div><div class="sub">on the limiting group (' + limitType + ')</div></div>';
@@ -4645,19 +4640,15 @@ function wireStepGrowthPanel() {
         fAvgAll.toFixed(3) + "; the value above discounts the " + Math.abs(eqA - eqB).toFixed(3) +
         " equivalents in excess, which can never react.");
     }
-    if (branch.length) {
-      lines.push("<strong>Branching:</strong> " + (rho * 100).toFixed(1) +
-        "% of the limiting group sits on units with f &ge; 3, of functionality f<sub>b</sub> = " + fb.toFixed(2) + ".");
-      if (mixedBranch) {
-        lines.push("<em>Caution:</em> more than one branch functionality is present. Flory&ndash;Stockmayer is evaluated at their average, which is an approximation; the exact treatment needs the weight-average branch functionality.");
-      }
+    if (g.branched) {
+      lines.push("<strong>Branching:</strong> weight-average functionality f<sub>w</sub> = " + g.fwA.toFixed(3) + " for A and " +
+        g.fwB.toFixed(3) + " for B (&Sigma;nf&sup2; &divide; &Sigma;nf), the average that sets how fast branches meet. p<sub>gel</sub> is the conversion of the limiting group, " + limitType + ".");
       if (pFS != null && isFinite(pC) && pC <= 1) {
         lines.push("<strong>Expect the real gel point between " + pFS.toFixed(3) + " and " + pC.toFixed(3) +
           "</strong>, usually nearer the lower figure. Intramolecular loops consume conversion without building network, which pushes the measured value up from Flory&ndash;Stockmayer.");
       }
-    } else if (fsNote) {
-      lines.push("<strong>No gel:</strong> " + fsNote + ".");
     }
+    if (fsNote) lines.push("<strong>No gel:</strong> " + fsNote + ".");
     detail.innerHTML = lines.join("<br>");
   }
 
