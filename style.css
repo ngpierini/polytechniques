@@ -3453,6 +3453,8 @@ input.input-invalid {
    is anchored to where the user actually is. */
 tr.sg-current { background: color-mix(in srgb, var(--primary) 12%, transparent); font-weight: 600; }
 #sg-table.sg-no-mn th:nth-child(3), #sg-table.sg-no-mn td:nth-child(3) { display: none; }
+/* Two columns spread across a full card put 0.99 and 100.0 a third of a page apart. */
+#sg-table.sg-no-mn { width: auto; min-width: min(100%, 22rem); }
 .xl-solv-row, .tg-ref-row { cursor: pointer; }
 .xl-solv-row:hover { background: color-mix(in srgb, var(--primary) 10%, transparent); }
 
