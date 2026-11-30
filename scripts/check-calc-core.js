@@ -58,6 +58,10 @@ r = computeCore(Object.assign({}, base, { mwM: 104.15, mwX: 195.05, densityM: -1
 if (String(r.fields) !== "densityM") errors.push("density -1 should be rejected naming densityM, got: " + r.error);
 r = computeCore(Object.assign({}, base, { mwM: 104.15, mwX: 195.05, densityM: null }));
 if (r.error) errors.push("a blank density should be allowed, got: " + r.error);
+// ...but then the monomer volume, and so the solvent volume, is unknown rather than the whole volume.
+if (r.volTotalL != null && r.solventVolumeML !== null) errors.push("no density: solvent volume should be null, got " + r.solventVolumeML);
+r = computeCore(Object.assign({}, base, { mwM: 104.15, mwX: 195.05, densityM: 0.909 }));
+if (r.volTotalL != null) near(r.solventVolumeML, r.volTotalL * 1000 - r.massM_g / 0.909, 1e-9, "solvent volume with a density");
 if (planStockSolution((1 / 49) * 49 * 0.01, prefs) !== null) errors.push("10 mg (with round-off) should be weighed, not stocked");
 if (planStockSolution(0.0099, prefs) === null) errors.push("9.9 mg should get a stock solution");
 

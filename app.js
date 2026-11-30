@@ -2018,7 +2018,7 @@ function renderResults(cfg, core, ctx) {
       <td>Solvent (to volume)</td>
       <td class="num"></td>
       <td class="num"></td>
-      <td class="num">${fmtVol(core.solventVolumeML)}</td>
+      <td class="num">${core.solventVolumeML != null ? fmtVol(core.solventVolumeML) : `to ${fmtVol(core.volTotalL * 1000)}`}</td>
     </tr>
     <tr>
       <td><strong>Total reaction volume</strong></td>
@@ -2113,7 +2113,7 @@ function buildRecipeText(cfg, core, ctx, monomerName, agentName, secondaryRowsHT
     lines.push(`${tds[0].textContent}: ${tds[1].textContent}, ${tds[2].textContent}`);
   });
   if (core.volTotalL != null) {
-    lines.push(`Solvent (to volume): ${fmtVol(core.solventVolumeML)}`);
+    lines.push(`Solvent (to volume): ${core.solventVolumeML != null ? fmtVol(core.solventVolumeML) : `to ${fmtVol(core.volTotalL * 1000)}`}`);
     lines.push(`Total reaction volume: ${fmtVol(core.volTotalL * 1000)}`);
   }
   if (stockComponents && stockPrefs) {
@@ -2219,7 +2219,7 @@ function techniqueProcedureSteps(cfg, core, ctx, names, sec) {
   const monomerAmt = `${fmtMass(core.massM_g)}${ctx.densityM ? ` (${fmtVol(core.massM_g / ctx.densityM)})` : ""} of ${names.monomer}`;
   const agentAmt = `${fmtMass(core.massX_g)} of ${names.agent}`;
   const solventStep = core.volTotalL != null
-    ? `Add solvent to a total reaction volume of ${fmtVol(core.volTotalL * 1000)} (roughly ${fmtVol(core.solventVolumeML)} of solvent).`
+    ? `Add solvent to a total reaction volume of ${fmtVol(core.volTotalL * 1000)}${core.solventVolumeML != null ? ` (roughly ${fmtVol(core.solventVolumeML)} of solvent)` : ""}.`
     : `Add your reaction solvent now if running in solution (this recipe was calculated without a set volume; bulk is also common).`;
   const convTarget = fmtNum(core.conversion * 100);
   const monitorStep = `Pull small aliquots periodically and track conversion against an internal standard (see <a href="conversion-monitoring.html">monitoring conversion</a>); this recipe assumes stopping near ${convTarget}% conversion.`;
@@ -3987,9 +3987,8 @@ function computeBcp() {
 
   const massX = nX_mol * mwX;
   let solventVolumeML = null;
-  if (volTotalL != null) {
-    const vol1 = blockResults[0].volM || 0;
-    solventVolumeML = volTotalL * 1000 - vol1;
+  if (volTotalL != null && blockResults[0].volM != null) {
+    solventVolumeML = volTotalL * 1000 - blockResults[0].volM;
   }
 
   const actualConc = volTotalL ? nM1 / volTotalL : null;
@@ -4018,7 +4017,7 @@ function buildBcpRecipeText(res, secondary) {
     lines.push(`Block ${b.index + 1} monomer, ${b.name}: ${fmtMol(b.nM)}, ${fmtMass(b.massM)}${b.volM != null ? `, ${fmtVol(b.volM)}` : ""}`);
   });
   if (res.volTotalL != null) {
-    lines.push(`Solvent (to initial volume): ${fmtVol(res.solventVolumeML)}`);
+    lines.push(`Solvent (to initial volume): ${res.solventVolumeML != null ? fmtVol(res.solventVolumeML) : `to ${fmtVol(res.volTotalL * 1000)}`}`);
     lines.push(`Initial reaction volume: ${fmtVol(res.volTotalL * 1000)}`);
   }
   // As the single-technique copy does: what is too small to weigh, with its stock.
@@ -4165,7 +4164,7 @@ function renderBcpResults(res) {
     <tr>
       <td>Solvent (to initial volume, Block 1 charge)</td>
       <td class="num"></td><td class="num"></td>
-      <td class="num">${fmtVol(res.solventVolumeML)}</td>
+      <td class="num">${res.solventVolumeML != null ? fmtVol(res.solventVolumeML) : `to ${fmtVol(res.volTotalL * 1000)}`}</td>
     </tr>
     <tr>
       <td><strong>Initial reaction volume (Block 1)</strong></td>
