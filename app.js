@@ -230,8 +230,8 @@ const TYPES = [
     typicalDj: "1.05 to 1.30",
     dispersityNote: "Well controlled ATRP with fast, reversible deactivation. Runs broader with low catalyst loading, high conversion, or termination.",
     assumptions: [
-      "Theoretical Mn = ([M]₀/[I]₀) × conversion × MW(monomer) + MW(initiator), assuming one growing chain per initiator molecule and 100% initiator efficiency.",
-      "Actual Mn will run higher than theoretical if initiator efficiency is below 1, or if termination/transfer occurs.",
+      "Theoretical Mₙ = ([M]₀/[I]₀) × conversion × MW(monomer) + MW(initiator), assuming one growing chain per initiator molecule and 100% initiator efficiency.",
+      "Actual Mₙ will run higher than theoretical if initiator efficiency is below 1, or if termination/transfer occurs.",
       "Catalyst (Cu source) and ligand amounts are calculated as user set molar equivalents relative to the initiator/chain. Adjust these for ARGET/ICAR/SARA ATRP, which typically use substoichiometric Cu, often at ppm levels versus monomer.",
       "Oxygen consumes the Cu(I) activator before it consumes your chains, so the regeneration variants tolerate some air in a sealed vessel at the cost of an inhibition period. That is not the same as an open flask; see the oxygen tolerance section of the air-free guide.",
       "For block copolymers, chain extending from a macroinitiator uses its Mₙ in place of the small molecule initiator's MW, assuming quantitative retention of the halide chain end. Use the Block copolymer tab to design multiblock sequences.",
@@ -250,7 +250,7 @@ const TYPES = [
     typicalDj: "1.05 to 1.30",
     dispersityNote: "Depends heavily on the CTA's transfer constant for your monomer. A poorly matched CTA/monomer pair can give Đ well above 1.5.",
     assumptions: [
-      "Theoretical Mn = ([M]₀/[CTA]₀) × conversion × MW(monomer) + MW(CTA), assuming every chain is initiated by a CTA molecule (high CTA efficiency, minimal initiator-derived chains).",
+      "Theoretical Mₙ = ([M]₀/[CTA]₀) × conversion × MW(monomer) + MW(CTA), assuming every chain is initiated by a CTA molecule (high CTA efficiency, minimal initiator-derived chains).",
       "The radical initiator should be present at a low fraction of the CTA (commonly [CTA]/[initiator] ≈ 5 to 10) to keep the fraction of dead, initiator-derived chains small.",
       "Higher [initiator]/[CTA] ratios or long reaction times increase the proportion of chains not bearing a CTA end group.",
       "For block copolymers, chain extending from a macro CTA uses its Mₙ in place of the small molecule CTA's MW, assuming quantitative retention of the thiocarbonylthio chain end. Use the Block copolymer tab to design multiblock sequences.",
@@ -270,7 +270,7 @@ const TYPES = [
     typicalDj: "1.05 to 1.20",
     dispersityNote: "Narrowest with fast initiating catalysts (Grubbs 3rd gen) where initiation outpaces propagation. Slow initiating catalysts broaden this.",
     assumptions: [
-      "Theoretical Mn = ([M]₀/[cat]₀) × conversion × MW(monomer) + MW(end groups). The catalyst is not in the chain: its alkylidene starts it and an ethyl vinyl ether quench caps the other end with =CH₂, so the end groups weigh 104.15 g/mol for the benzylidene Grubbs catalysts and 162.23 g/mol for Hoveyda-Grubbs. A custom catalyst falls back to its own MW; correct it if you know the alkylidene.",
+      "Theoretical Mₙ = ([M]₀/[cat]₀) × conversion × MW(monomer) + MW(end groups). The catalyst is not in the chain: its alkylidene starts it and an ethyl vinyl ether quench caps the other end with =CH₂, so the end groups weigh 104.15 g/mol for the benzylidene Grubbs catalysts and 162.23 g/mol for Hoveyda-Grubbs. A custom catalyst falls back to its own MW; correct it if you know the alkylidene.",
       "Assumes fast, quantitative initiation relative to propagation (living ROMP behavior), one chain per catalyst molecule, and negligible chain transfer.",
       "Catalyst loading is commonly reported in mol% relative to monomer, equal to 100 / target DP.",
       "Chain extending from a preformed macroinitiator (an isolated living chain end) is uncommon for ROMP. Most ROMP block copolymers are made by sequential monomer addition to the same living catalyst without isolating an intermediate. The Block copolymer tab models that sequential addition case directly.",
@@ -291,8 +291,8 @@ const TYPES = [
     dispersityNote: "No dormant/active equilibrium limits chain growth, so Đ approaches 1.5 (combination termination) to 2.0+ (disproportionation/transfer dominated), sometimes much higher.",
     assumptions: [
       "Free radical polymerization is not a living/controlled process: the true number average degree of polymerization depends on kinetics (kp, kt, initiator decomposition rate, temperature, chain transfer), not simply on the monomer/initiator feed ratio.",
-      "This calculator gives a simplified theoretical estimate only, treating the feed ratio the same way as a controlled polymerization (one chain per initiator molecule at the stated conversion). Real Mn in FRP is usually set by the kinetic chain length and can differ substantially from this estimate.",
-      "Use this as a rough starting point recipe, not a predictive model. Verify Mn experimentally (e.g. by GPC/SEC).",
+      "This calculator gives a simplified theoretical estimate only, treating the feed ratio the same way as a controlled polymerization (one chain per initiator molecule at the stated conversion). Real Mₙ in FRP is usually set by the kinetic chain length and can differ substantially from this estimate.",
+      "Use this as a rough starting point recipe, not a predictive model. Verify Mₙ experimentally (e.g. by GPC/SEC).",
       "True macroinitiator based block synthesis (e.g. polymeric azo or peroxide initiators) is possible in FRP but inefficient and nonquantitative; treat any macroinitiator based estimate here as a rough approximation only.",
     ],
   },
@@ -2016,7 +2016,7 @@ function polyurethaneTemplate() {
           bond forms by addition, with no small molecule split off, the chain still builds by step-growth, so its
           molecular weight is set by the Step 2 stoichiometry (the Carothers limit X<sub>n</sub> = (1 + r) &divide; (1 &minus; r),
           with r the equivalents ratio). That is the deeper reason the extender index has to sit close to 1.00: a
-          couple percent off stoichiometry caps how high Mn can climb, quite apart from leaving free NCO for
+          couple percent off stoichiometry caps how high Mₙ can climb, quite apart from leaving free NCO for
           allophanate/biuret crosslinking.
         </p>
         <div class="guide-formula">
@@ -2029,13 +2029,13 @@ function polyurethaneTemplate() {
       <div class="pu-simple-only">
         <p class="guide-note">
           A segmented polyurethane block copolymer, built the same two-step way, using molecular weights directly
-          for every reagent. First, <strong>cap</strong> a diol (the soft segment, given as an Mn) with
+          for every reagent. First, <strong>cap</strong> a diol (the soft segment, given as an Mₙ) with
           excess diisocyanate so both chain ends become isocyanates. Second, <strong>chain extend</strong> with a
           short diol to consume the leftover isocyanate, building the hard segment and driving up molecular weight.
           Follow the reaction by in-line IR (isocyanate stretch at ~2270 cm<sup>&minus;1</sup>) if you have the setup for it.
         </p>
         <div class="guide-formula">
-          Polyol eq wt = Mn &divide; 2 &nbsp;|&nbsp; Diisocyanate eq wt = MW &divide; 2 &nbsp;|&nbsp; Extender eq wt = MW &divide; 2
+          Polyol eq wt = Mₙ &divide; 2 &nbsp;|&nbsp; Diisocyanate eq wt = MW &divide; 2 &nbsp;|&nbsp; Extender eq wt = MW &divide; 2
         </div>
         <p class="guide-note" style="margin-top:8px;">
           Dividing by 2 assumes every reagent here is difunctional (a linear diol soft segment, a diisocyanate, and a diol chain extender), which is exactly what a segmented block copolymer needs.
@@ -2050,7 +2050,7 @@ function polyurethaneTemplate() {
           <label for="pu-polyol-select">Polyol (diol)</label>
           <select id="pu-polyol-select">${opts(PU_POLYOLS)}</select>
           <span class="hint pu-advanced-only">Autofills OH number and functionality; edit freely</span>
-          <span class="hint pu-simple-only">Autofills Mn; edit freely</span>
+          <span class="hint pu-simple-only">Autofills Mₙ; edit freely</span>
         </div>
         <div class="field pu-advanced-only">
           <label for="pu-ohn">OH number (mg KOH/g)</label>
@@ -2063,7 +2063,7 @@ function polyurethaneTemplate() {
           <span class="hint">2 for a diol; HTPB is often ~2.2&ndash;2.5</span>
         </div>
         <div class="field pu-simple-only">
-          <label for="pu-mn">Polyol Mn (g/mol)</label>
+          <label for="pu-mn">Polyol Mₙ (g/mol)</label>
           <input type="number" id="pu-mn" value="2000" step="any" min="1">
           <span class="hint">Number-average molecular weight of the diol soft segment</span>
         </div>
@@ -2238,7 +2238,7 @@ function wirePolyurethanePanel() {
       f = 2;
       const mn = parseFloat($("pu-mn").value);
       if (!(mn > 0)) {
-        prepStats.innerHTML = '<div class="error-msg">Enter a polyol Mn, polyol mass, diisocyanate MW, and an NCO:OH ratio &ge; 1.</div>';
+        prepStats.innerHTML = '<div class="error-msg">Enter a polyol Mₙ, polyol mass, diisocyanate MW, and an NCO:OH ratio &ge; 1.</div>';
         $("pu-ext-stats").innerHTML = ""; $("pu-procedure").innerHTML = "";
         return;
       }
@@ -2274,13 +2274,13 @@ function wirePolyurethanePanel() {
     const idealMn = polyolMn + f * (2 * eqIso);
 
     prepStats.innerHTML =
-      `<div class="stat"><div class="label">Polyol eq wt</div><div class="value">${puFmt(eqwtPolyol, 1)}</div><div class="sub">g/eq OH &middot; Mn &asymp; ${puFmt(polyolMn, 0)} g/mol at f = ${puFmt(f, 2)}</div></div>` +
+      `<div class="stat"><div class="label">Polyol eq wt</div><div class="value">${puFmt(eqwtPolyol, 1)}</div><div class="sub">g/eq OH &middot; Mₙ &asymp; ${puFmt(polyolMn, 0)} g/mol at f = ${puFmt(f, 2)}</div></div>` +
       `<div class="stat"><div class="label">OH equivalents</div><div class="value">${puFmt(eqOH * 1000, 1)}</div><div class="sub">meq, from ${puFmt(mPolyol, 1)} g polyol</div></div>` +
       `<div class="stat stat--primary"><div class="label">Diisocyanate to charge</div><div class="value">${puFmt(mIso, 2)} g</div><div class="sub">${puFmt(eqNCO * 1000, 1)} meq NCO at ${puFmt(ratio, 2)} : 1</div></div>` +
       (simple
         ? `<div class="stat"><div class="label">Free NCO remaining</div><div class="value">${puFmt(freeNCOeq * 1000, 1)}</div><div class="sub">meq, in ${puFmt(mPrepTotal, 1)} g prepolymer at 100% OH conversion</div></div>`
         : `<div class="stat"><div class="label">Theoretical %NCO</div><div class="value">${puFmt(theoNCO, 2)}%</div><div class="sub">of ${puFmt(mPrepTotal, 1)} g prepolymer at 100% OH conversion &middot; confirm by in-line IR</div></div>`) +
-      `<div class="stat"><div class="label">Idealized capped adduct Mn</div><div class="value">${puFmt(idealMn, 0)}</div><div class="sub">g/mol${ratio < 2 ? " &middot; ratio &lt; 2: real Mn runs higher from chain coupling" : " &middot; real prepolymer also contains free diisocyanate"}</div></div>`;
+      `<div class="stat"><div class="label">Idealized capped adduct Mₙ</div><div class="value">${puFmt(idealMn, 0)}</div><div class="sub">g/mol${ratio < 2 ? " &middot; ratio &lt; 2: real Mₙ runs higher from chain coupling" : " &middot; real prepolymer also contains free diisocyanate"}</div></div>`;
 
     // Keep step 2's default mass in sync until the user edits it
     if (!prepolyMassDirty) $("pu-prepoly-mass").value = puFmt(mPrepTotal, 2);
@@ -2792,7 +2792,7 @@ function wireEmulsionPanel() {
       const mnPred = targetDP * (base.conversion / 100) * monomerMw + ctaMw;
       mediatorStats.innerHTML =
         `<div class="stat"><div class="label">${escapeHtml(ctaName)} to charge</div><div class="value">${emFmt(mCta, 3)} g</div><div class="sub">${emFmt(nMediator * 1000, 3)} mmol</div></div>` +
-        `<div class="stat"><div class="label">Target Mn, full conversion</div><div class="value">${emFmt(mnFull, 0)}</div><div class="sub">g/mol</div></div>` +
+        `<div class="stat"><div class="label">Target Mₙ, full conversion</div><div class="value">${emFmt(mnFull, 0)}</div><div class="sub">g/mol</div></div>` +
         `<div class="stat"><div class="label">Predicted Mₙ at ${emFmt(base.conversion, 1)}%</div><div class="value">${emFmt(mnPred, 0)}</div><div class="sub">g/mol</div></div>`;
       return { type, name: ctaName, mass: mCta };
     }
@@ -2815,7 +2815,7 @@ function wireEmulsionPanel() {
       `<div class="stat"><div class="label">${escapeHtml(initName)} to charge</div><div class="value">${emFmt(mInitiator, 3)} g</div><div class="sub">${emFmt(nMediator * 1000, 3)} mmol</div></div>` +
       `<div class="stat"><div class="label">${escapeHtml(cuName)} to charge</div><div class="value">${emFmt(mCu, 3)} g</div><div class="sub">at ${emFmt(cuEq, 2)} : 1 vs. initiator</div></div>` +
       `<div class="stat"><div class="label">${escapeHtml(ligName)} to charge</div><div class="value">${emFmt(mLig, 3)} g</div><div class="sub">at ${emFmt(ligEq, 2)} : 1 vs. Cu</div></div>` +
-      `<div class="stat"><div class="label">Target Mn, full conversion</div><div class="value">${emFmt(mnFull, 0)}</div><div class="sub">g/mol</div></div>` +
+      `<div class="stat"><div class="label">Target Mₙ, full conversion</div><div class="value">${emFmt(mnFull, 0)}</div><div class="sub">g/mol</div></div>` +
       `<div class="stat"><div class="label">Predicted Mₙ at ${emFmt(base.conversion, 1)}%</div><div class="value">${emFmt(mnPred, 0)}</div><div class="sub">g/mol</div></div>`;
     return { type, name: initName, mass: mInitiator };
   }
@@ -2834,7 +2834,7 @@ function wireEmulsionPanel() {
       `Hold at temperature, monitoring conversion gravimetrically: pull a small aliquot, weigh it, dry to constant mass, and compare the nonvolatile fraction to the theoretical value at full conversion.`,
       `Once at target conversion, cool the batch and add a shortstop/inhibitor if you need to halt the reaction immediately.`,
       `Filter the latex through cheesecloth or a 100&ndash;325 mesh screen to remove any coagulum before use.`,
-      `Characterize: particle size by DLS, Mn/&#272; by GPC after breaking the latex and isolating the polymer, and solids content by gravimetric analysis.`,
+      `Characterize: particle size by DLS, Mₙ/&#272; by GPC after breaking the latex and isolating the polymer, and solids content by gravimetric analysis.`,
     ].filter(Boolean);
     const mediatorHazard = mediator && mediator.type === "atrp"
       ? " ATRP catalyst/ligand systems carry their own handling requirements, so check the SDS for the copper source and ligand."
