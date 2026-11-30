@@ -3318,6 +3318,7 @@ function computeBcp() {
   for (let i = 0; i < blockEls.length; i++) {
     const b = readBlockInputs(blockEls[i]);
     if (!(b.mw > 0)) return { error: `Block ${i + 1}: monomer MW must be greater than zero.` };
+    if (!(b.conversionPct > 0 && b.conversionPct <= 100)) return { error: `Block ${i + 1}: conversion must be above 0 and at most 100%.` };
     const DPi = b.targetMode === "mn" ? (b.targetValue - cumulativeMnFull) / b.mw : b.targetValue;
     if (!isFinite(DPi) || DPi <= 0) {
       return { error: `Block ${i + 1}: target cumulative Mₙ must exceed the Mₙ after the previous block (or choose a positive DP).` };
