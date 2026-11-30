@@ -242,14 +242,26 @@ function raftChooserAdvice(monoKey, blockKey) {
 // V-70 in toluene, V-501 and V-50 in water). temp: a typical working range
 // where no supplier t10 was checked.
 const RADICAL_INITIATORS = [
-  { name: "AIBN", mw: 164.21, t10: 65 },
-  { name: "4,4'-Azobis(4-cyanovaleric acid) (V-501 / ACVA)", mw: 280.28, t10: 69 },
+  { name: "AIBN", mw: 164.21, t10: 65, ea: 132.4 },
+  { name: "4,4'-Azobis(4-cyanovaleric acid) (V-501 / ACVA)", mw: 280.28, t10: 69, ea: 134.0 },
   { name: "Benzoyl peroxide (BPO)", mw: 242.23, temp: "70&ndash;85&nbsp;&deg;C" },
-  { name: "V-70", mw: 308.42, t10: 30 },
+  { name: "V-70", mw: 308.42, t10: 30, ea: 109.2 },
   { name: "Potassium persulfate (KPS)", mw: 270.32, temp: "60&ndash;80&nbsp;&deg;C in water" },
   { name: "Ammonium persulfate (APS)", mw: 228.20, temp: "60&ndash;80&nbsp;&deg;C in water" },
-  { name: "V-50", mw: 271.19, t10: 56 },
+  { name: "V-50", mw: 271.19, t10: 56, ea: 123.4 },
 ];
+
+// Fraction of RAFT chains still carrying the CTA end group (Moad; Perrier,
+// Macromolecules 2017, 50, 7433): L = [CTA]0 / ([CTA]0 + 2f[I]0(1 - e^-kd t)(1 - fc/2)),
+// taken at f = 0.5 and fc = 0 (all disproportionation), so it is the cautious
+// end. kd comes from the 10-hour half-life temperature and the activation
+// energy (Arrhenius through that one anchored point).
+function raftLivingFraction(ini, tC, hours, ctaPerInit) {
+  if (!ini || ini.ea == null || ini.t10 == null || !isFinite(tC) || !(hours >= 0) || !(ctaPerInit > 0)) return null;
+  const kd = Math.LN2 / 36000 * Math.exp(ini.ea * 1000 / 8.314 * (1 / (ini.t10 + 273.15) - 1 / (tC + 273.15)));
+  const spent = 1 - Math.exp(-kd * hours * 3600);
+  return { living: 1 / (1 + 2 * 0.5 * spent / ctaPerInit), spent };
+}
 
 // The heating instruction for the initiator actually chosen. V-70 at AIBN's
 // 60-70 deg C would be spent in minutes; a custom initiator gets the general rule.
@@ -588,6 +600,14 @@ function panelTemplate(cfg) {
                 <label>[CTA] : [Initiator] ratio</label>
                 <input type="number" id="${id}-cat-ratio" value="5" step="any" min="0.01">
                 <span class="hint">Typically 5 to 10</span>
+              </div>
+              <div class="field">
+                <label>Reaction temperature (&deg;C)</label>
+                <input type="number" id="${id}-cat-temp" value="70" step="any">
+              </div>
+              <div class="field">
+                <label>Reaction time (h)</label>
+                <input type="number" id="${id}-cat-time" value="8" step="any" min="0">
               </div>
             </div>
           </div>
@@ -1696,6 +1716,11 @@ function renderResults(cfg, core, ctx) {
       const mInit = nInit * initMw;
       secondaryRows += `<tr><td>${initName}</td><td class="num">${fmtMol(nInit)}</td><td class="num">${fmtMass(mInit)}</td><td class="num"></td></tr>`;
       sec = { initName, mInit };
+      const tC = parseFloat($(`${id}-cat-temp`).value), hours = parseFloat($(`${id}-cat-time`).value);
+      const live = raftLivingFraction(RADICAL_INITIATORS[Number($(`${id}-cat-select`).value)], tC, hours, ratio);
+      secondaryStats += live
+        ? `<div class="stat"><div class="label">Living chains (est.)</div><div class="value">${(live.living * 100).toFixed(live.living > 0.995 ? 1 : 0)}%</div><div class="sub">${(live.spent * 100).toFixed(0)}% of the initiator spent after ${fmtNum(hours)} h at ${fmtNum(tC)}&nbsp;&deg;C; f = 0.5, worst-case termination</div></div>`
+        : `<div class="stat"><div class="label">Living chains (est.)</div><div class="value">&mdash;</div><div class="sub">needs an initiator with a known decomposition rate, a temperature and a time</div></div>`;
       stockComponents.push({ name: initName, massG: mInit });
     }
   } else if (cfg.secondary === "romp") {

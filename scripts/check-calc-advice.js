@@ -38,8 +38,8 @@ const ctx = {};
 vm.createContext(ctx);
 vm.runInContext(
   ["VINYL_MONOMERS", "RAFT_CTAS", "ATRP_CU_SOURCES", "EM_MONOMERS", "RADICAL_INITIATORS", "ROMP_CATALYSTS", "ATRP_LIGANDS"].map(arraySource).join("\n") + "\n" + lineSource("emKpAt") + "\n" +
-  ["monomerFamily", "techniqueMonomerNote", "raftAgentNote", "catalystNotes", "blockOrderNotes", "gelPoint"].map(fnSource).join("\n") +
-  "\nthis.api = { RADICAL_INITIATORS, ROMP_CATALYSTS, ATRP_LIGANDS, ATRP_CU_SOURCES, EM_MONOMERS, emKpAt, VINYL_MONOMERS, RAFT_CTAS, monomerFamily, techniqueMonomerNote, raftAgentNote, catalystNotes, blockOrderNotes, gelPoint };",
+  ["monomerFamily", "techniqueMonomerNote", "raftAgentNote", "catalystNotes", "blockOrderNotes", "gelPoint", "raftLivingFraction"].map(fnSource).join("\n") +
+  "\nthis.api = { RADICAL_INITIATORS, ROMP_CATALYSTS, ATRP_LIGANDS, ATRP_CU_SOURCES, EM_MONOMERS, emKpAt, VINYL_MONOMERS, RAFT_CTAS, monomerFamily, techniqueMonomerNote, raftAgentNote, catalystNotes, blockOrderNotes, gelPoint, raftLivingFraction };",
   ctx);
 const A = ctx.api;
 
@@ -102,6 +102,22 @@ const C = (mol, fn, type) => ({ mol, f: fn, type });
 if (A.gelPoint([C(1, 2, "A"), C(1, 2, "B")]).pFS !== null) errors.push("A2 + B2 must not gel");
 if (A.gelPoint([C(1, 3, "A"), C(4, 2, "B")]).pFS !== null) errors.push("A3 + B2 at r = 0.375 must not gel");
 
+// RAFT living fraction. Each Ea with its listed ln A (Wako) reproduces the
+// 10-hour half-life within 10%; at t10 for 10 h exactly half the initiator is
+// spent, so CTA:I = 5 leaves 1/(1 + 0.5/5) = 90.9% living. AIBN at 70 °C for
+// 8 h: kd = 3.82e-5 s^-1, 66.7% spent, 88.2% living.
+const ini = (n) => A.RADICAL_INITIATORS.find((x) => x.name === n);
+[["AIBN", 65, 10, 5, 0.90909], ["V-70", 30, 10, 5, 0.90909], ["AIBN", 70, 8, 5, 0.8823]].forEach(([n, t, h, k, want]) => {
+  const got = A.raftLivingFraction(ini(n), t, h, k);
+  if (!got || Math.abs(got.living - want) > 5e-4) errors.push("RAFT living " + n + " " + t + " °C " + h + " h: got " + (got && got.living) + ", want " + want);
+});
+[["AIBN", 132.4, 36.30], ["V-70", 109.2, 32.47], ["V-50", 123.4, 34.23]].forEach(([n, ea, lnA]) => {
+  const i = ini(n) || A.RADICAL_INITIATORS.find((x) => x.name.startsWith(n));
+  const halfH = Math.LN2 / Math.exp(lnA - ea * 1000 / (8.314 * (i.t10 + 273.15))) / 3600;
+  if (i.ea !== ea || Math.abs(halfH - 10) > 1) errors.push("initiator " + n + ": Ea " + i.ea + " with ln A " + lnA + " gives t1/2 " + halfH.toFixed(1) + " h at t10");
+});
+if (A.raftLivingFraction(A.RADICAL_INITIATORS.find((x) => x.name.includes("BPO")), 70, 8, 5) !== null) errors.push("BPO has no rate data: expected no estimate");
+
 // Emulsion kp from the IUPAC benchmark Arrhenius fits (Hutchinson & Beuermann,
 // Pure Appl. Chem. 2019): values at 50 °C, and the 70 °C styrene default.
 const emK = (name, t) => A.emKpAt(A.EM_MONOMERS.find((m) => m.name.startsWith(name)), t);
@@ -142,4 +158,4 @@ if (errors.length) {
   console.error("check-calc-advice: " + errors.length + " failure(s)\n  " + errors.join("\n  "));
   process.exit(1);
 }
-console.log("check-calc-advice: warnings fire where expected; kp, phiSat, initiator t10, gel points and reagent MWs match their sources.");
+console.log("check-calc-advice: warnings fire where expected; kp, phiSat, initiator t10 and Ea, RAFT livingness, gel points and reagent MWs match their sources.");
