@@ -1710,6 +1710,10 @@ function renderResults(cfg, core, ctx) {
       secondaryRows += `<tr><td>${ligName}</td><td class="num">${fmtMol(nLig)}</td><td class="num">${fmtMass(mLig)}</td><td class="num"></td></tr>`;
       sec = { catName, mCat, ligName, mLig };
       stockComponents.push({ name: catName, massG: mCat }, { name: ligName, massG: mLig });
+      // Low-copper ATRP papers quote Cu as molar ppm of monomer, not per initiator.
+      if (nCat > 0 && core.nM_mol > 0) {
+        secondaryStats += `<div class="stat"><div class="label">Cu loading</div><div class="value">${fmtNum(nCat / core.nM_mol * 1e6)}&nbsp;ppm</div><div class="sub">molar, relative to monomer; ARGET and ICAR ATRP run at about 10&ndash;100</div></div>`;
+      }
     }
   } else if (cfg.secondary === "raft") {
     const petOn = $(`${id}-pet-toggle`) && $(`${id}-pet-toggle`).checked;
