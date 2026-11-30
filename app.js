@@ -3247,7 +3247,7 @@ function blockCopolymerTemplate() {
     <div class="panel-head">
       <div>
         <h2>Block copolymer</h2>
-        <p>Design sequential addition block copolymers (diblock, triblock, ...) for ATRP, RAFT, ROMP, or FRP.</p>
+        <p>Design block copolymers (diblock, triblock, &hellip;) by sequential monomer addition in ATRP, RAFT or ROMP, or from a free-radical macroinitiator.</p>
       </div>
       <button type="button" class="copy-btn print-btn" onclick="window.print()">Print recipe</button>
     </div>
@@ -3440,13 +3440,14 @@ function renumberBlocks() {
 
 // Open on a diblock, so the tab shows what it is for: PMMA then styrene, the
 // order in which ATRP and RAFT both reinitiate cleanly, with no caution
-// showing. ROMP stays one block: every second monomer in its list draws a
-// caution, and the starting example should not open on one.
+// showing. ROMP and FRP stay one block, since the starting example should
+// not open on a caution: every second monomer in the ROMP list draws one, and
+// a sequential FRP block always does (no living chain end).
 function resetBlocks(techniqueId) {
   const monomerSet = techniqueId === "romp" ? CYCLIC_MONOMERS : VINYL_MONOMERS;
   $("bcp-blocks").innerHTML = "";
   const sel = addBlock(monomerSet, true).querySelector(".block-monomer-select");
-  if (techniqueId === "romp") return;
+  if (techniqueId === "romp" || techniqueId === "frp") return;
   const mma = monomerSet.findIndex((m) => /^Methyl methacrylate/.test(m.name));
   if (mma >= 0) {
     sel.value = String(mma);
@@ -3784,6 +3785,9 @@ function monomerFamily(name) {
 // has its own monomers and FRP has no living chain end to extend).
 function blockOrderNotes(res) {
   const tech = res.cfg.id;
+  if (tech === "frp" && res.blockResults.length > 1) {
+    return `<p class="guide-note calc-advice"><strong>No living chain end:</strong> free-radical chains terminate within seconds of starting, so a monomer added after the first block polymerizes into a separate homopolymer, not a second block. These amounts are a feed ratio only. A free-radical block copolymer is made from a macroinitiator, a first block that carries azo or peroxide groups (tick the macroinitiator option above), or by switching to ATRP or RAFT.</p>`;
+  }
   if (tech !== "atrp" && tech !== "raft") return "";
   const notes = [];
   const an = (w) => (/^[aeiou]/i.test(w) ? "an " : "a ") + w;
