@@ -1589,14 +1589,14 @@ function renderResults(cfg, core, ctx) {
   const statGrid = `
     <div class="stat-grid">
       <div class="stat stat--primary" data-bar="Predicted Mₙ">
-        <div class="label">Predicted Mₙ at ${fmtNum(core.conversion * 100)}% conv.</div>
+        <div class="label">${id === "frp" ? "Feed-ratio Mₙ estimate" : "Predicted Mₙ"} at ${fmtNum(core.conversion * 100)}% conv.</div>
         <div class="value">${fmtNum(core.predictedMn)}</div>
-        <div class="sub">g/mol</div>
+        <div class="sub">${id === "frp" ? "g/mol, one chain per initiator; real FRP Mₙ is set by kinetics" : "g/mol"}</div>
       </div>
       <div class="stat stat--primary" data-bar="Ratio [M]:[X]">
         <div class="label">Target ratio [M]:[X]</div>
         <div class="value">${fmtNum(core.R)} : 1</div>
-        <div class="sub">DP at full conversion</div>
+        <div class="sub">${id === "frp" ? "DP only if each initiator made one chain" : "DP at full conversion"}</div>
       </div>
       ${/* at 100% conversion this repeats the tile above it, number for number */ core.conversion < 0.9995 ? `
       <div class="stat">
@@ -1694,7 +1694,9 @@ function renderResults(cfg, core, ctx) {
 function buildRecipeText(cfg, core, ctx, monomerName, agentName, secondaryRowsHTML, stockComponents, stockPrefs) {
   const lines = [];
   lines.push(`${cfg.label} recipe, target Mₙ ${fmtNum(core.theoreticalMnFull)} g/mol (ratio ${fmtNum(core.R)}:1)`);
-  lines.push(`Predicted Mₙ at ${fmtNum(core.conversion * 100)}% conversion: ${fmtNum(core.predictedMn)} g/mol`);
+  lines.push(cfg.id === "frp"
+    ? `Feed-ratio Mₙ estimate at ${fmtNum(core.conversion * 100)}% conversion: ${fmtNum(core.predictedMn)} g/mol (one chain per initiator; real FRP Mₙ is set by kinetics)`
+    : `Predicted Mₙ at ${fmtNum(core.conversion * 100)}% conversion: ${fmtNum(core.predictedMn)} g/mol`);
   lines.push("");
   lines.push(`${monomerName}: ${fmtMol(core.nM_mol)}, ${fmtMass(core.massM_g)}${ctx.densityM ? `, ${fmtVol(core.massM_g / ctx.densityM)}` : ""}`);
   lines.push(`${agentName}: ${fmtMol(core.nX_mol)}, ${fmtMass(core.massX_g)}`);
