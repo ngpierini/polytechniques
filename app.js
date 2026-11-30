@@ -4659,6 +4659,15 @@ function init() {
     linkFieldLabels(appEl);
   });
   mwObserver.observe(appEl, { childList: true, subtree: true });
+  // The message under Results points at a field that may be a screen away up the
+  // form: clicking it scrolls to and focuses the first field marked invalid.
+  appEl.addEventListener("click", (e) => {
+    const msg = e.target.closest(".error-msg");
+    const field = msg && msg.closest(".panel") && msg.closest(".panel").querySelector('[aria-invalid="true"]');
+    if (!field) return;
+    field.scrollIntoView({ block: "center", behavior: "smooth" });
+    field.focus({ preventScroll: true });
+  });
   glueUnits(appEl);
   applyMwUnitDisplay();
   linkFieldLabels(appEl);

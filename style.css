@@ -721,6 +721,7 @@ table.recipe.recipe-data td:not(:first-child), table.recipe.recipe-data th:not(:
 }
 
 #app :is(input, select)[aria-invalid="true"] { border-color: var(--danger); box-shadow: 0 0 0 1px var(--danger); }
+#app .panel:has([aria-invalid="true"]) .error-msg { cursor: pointer; }
 .error-msg {
   color: var(--danger);
   font-size: var(--fs-sm);
