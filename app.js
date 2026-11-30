@@ -19,7 +19,7 @@ const VINYL_MONOMERS = [
   { name: "n-Butyl acrylate (BA)", mw: 128.17, density: 0.898 },
   { name: "n-Butyl methacrylate (BMA)", mw: 142.20, density: 0.894 },
   { name: "2-Hydroxyethyl methacrylate (HEMA)", mw: 130.14, density: 1.073 },
-  { name: "2-Hydroxyethyl acrylate (HEA)", mw: 116.12, density: 1.106 },
+  { name: "2-Hydroxyethyl acrylate (HEA)", mw: 116.12, density: 1.011 },
   { name: "Glycidyl methacrylate (GMA)", mw: 142.15, density: 1.042 },
   { name: "N-Isopropylacrylamide (NIPAM)", mw: 113.16, density: null },
   { name: "Acrylamide", mw: 71.08, density: null },
