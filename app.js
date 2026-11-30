@@ -543,6 +543,21 @@ function applyMwUnitDisplay() {
       if (swapped !== unitNode.data) unitNode.data = swapped;
     }
   });
+  // Mₙ table cells (block copolymer stages, step-growth ladder) carry their
+  // g/mol value in data-mn; the column heading names the unit.
+  document.querySelectorAll("#app td[data-mn]").forEach((td) => {
+    if (!td.dataset.origVal) td.dataset.origVal = td.textContent;
+    const v = pref === "kg" ? fmtNum(+td.dataset.mn / 1000) : td.dataset.origVal;
+    if (td.textContent !== v) td.textContent = v;
+    // nav.js copies the heading into data-label for the stacked phone layout.
+    const label = td.dataset.label && td.dataset.label.replace(/\(k?g\/mol\)/, pref === "kg" ? "(kg/mol)" : "(g/mol)");
+    if (label && label !== td.dataset.label) td.dataset.label = label;
+  });
+  document.querySelectorAll("#app th").forEach((th) => {
+    if (!/Mₙ[^()]*\(k?g\/mol\)/.test(th.textContent)) return;
+    const v = th.textContent.replace(/\(k?g\/mol\)/, pref === "kg" ? "(kg/mol)" : "(g/mol)");
+    if (th.textContent !== v) th.textContent = v;
+  });
   // The phone summary bar copied the numbers before this pass ran.
   summaryBar.refresh();
 }
@@ -3814,8 +3829,8 @@ function renderBcpResults(res) {
     <tr>
       <td>Block ${b.index + 1}: ${nameBreaks(b.name)}</td>
       <td class="num">${fmtNum(b.DP)}</td>
-      <td class="num">${fmtNum(b.mnAfterFull)}</td>
-      <td class="num">${fmtNum(b.mnPredicted)}</td>
+      <td class="num" data-mn="${b.mnAfterFull}">${fmtNum(b.mnAfterFull)}</td>
+      <td class="num" data-mn="${b.mnPredicted}">${fmtNum(b.mnPredicted)}</td>
       <td class="num">${fmtNum(b.molPct)}</td>
       <td class="num">${fmtNum(b.wtPct)}</td>
     </tr>`).join("");
@@ -4730,8 +4745,8 @@ function wireStepGrowthPanel() {
       const x = carothersXn(r, pp);
       const cls = Math.abs(pp - p) < 1e-9 ? ' class="sg-current"' : "";
       return "<tr" + cls + "><td class=\"num\">" + pp + "</td><td class=\"num\">" +
-        (isFinite(x) ? x.toFixed(1) : "&infin;") + "</td><td class=\"num\">" +
-        (m0 > 0 && isFinite(x) ? Math.round(x * m0).toLocaleString() : "&mdash;") + "</td></tr>";
+        (isFinite(x) ? x.toFixed(1) : "&infin;") + "</td>" +
+        (m0 > 0 && isFinite(x) ? "<td class=\"num\" data-mn=\"" + x * m0 + "\">" + Math.round(x * m0).toLocaleString() : "<td class=\"num\">&mdash;") + "</td></tr>";
     }).join("");
   }
 
