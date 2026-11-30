@@ -835,7 +835,11 @@
       var ths = table.querySelectorAll("thead th");
       // Two columns already fit a 375px screen, and stacking them would turn
       // a scannable lookup (the Tg reference list) into a column of cards.
-      if (ths.length < 3) continue;
+      // Count the columns actually shown: the step-growth ladder hides its Mn
+      // column until a unit mass is entered, and must unstack when it does.
+      var shown = 0;
+      for (var s = 0; s < ths.length; s++) if (getComputedStyle(ths[s]).display !== "none") shown++;
+      if (shown < 3) { table.classList.remove("recipe-stackable"); continue; }
       var heads = [], keepCase = [];
       for (var h = 0; h < ths.length; h++) {
         heads.push(ths[h].textContent.trim());
