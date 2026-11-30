@@ -1744,7 +1744,7 @@ function renderResults(cfg, core, ctx) {
       stockComponents.push({ name: catName, massG: mCat }, { name: ligName, massG: mLig });
       // Low-copper ATRP papers quote Cu as molar ppm of monomer, not per initiator.
       if (nCat > 0 && core.nM_mol > 0) {
-        secondaryStats += `<div class="stat"><div class="label">Cu loading</div><div class="value">${fmtNum(nCat / core.nM_mol * 1e6)}&nbsp;ppm</div><div class="sub">molar, relative to monomer; ARGET and ICAR ATRP run at about 10&ndash;100</div></div>`;
+        secondaryStats += `<div class="stat"><div class="label">Cu loading</div><div class="value">${fmtNum(nCat / core.nM_mol * 1e6)}&nbsp;ppm</div><div class="sub">molar, relative to monomer; ARGET and ICAR ATRP run at about 10&ndash;100&nbsp;ppm</div></div>`;
       }
     }
   } else if (cfg.secondary === "raft") {
@@ -3548,7 +3548,7 @@ function bcpCuTile(res) {
   const nCat = res.nX_mol * (parseFloat($("bcp-cat-eq").value) || 0);
   const nM1 = res.blockResults[0] && res.blockResults[0].nM;
   if (!(nCat > 0) || !(nM1 > 0)) return "";
-  return `<div class="stat"><div class="label">Cu loading</div><div class="value">${fmtNum(nCat / nM1 * 1e6)}&nbsp;ppm</div><div class="sub">molar, relative to the block 1 monomer; ARGET and ICAR ATRP run at about 10&ndash;100</div></div>`;
+  return `<div class="stat"><div class="label">Cu loading</div><div class="value">${fmtNum(nCat / nM1 * 1e6)}&nbsp;ppm</div><div class="sub">molar, relative to the block 1 monomer; ARGET and ICAR ATRP run at about 10&ndash;100&nbsp;ppm</div></div>`;
 }
 
 function computeBcpSecondary(res) {
@@ -4628,14 +4628,13 @@ function stepGrowthTemplate() {
       <div class="guide-formula">
         Carothers: p<sub>gel</sub> = 2 &divide; f<sub>avg</sub> &nbsp;&nbsp;&nbsp;&nbsp; Flory&ndash;Stockmayer: p<sub>gel</sub> = 1 &divide; &radic;[r (f<sub>w,A</sub> &minus; 1)(f<sub>w,B</sub> &minus; 1)]
       </div>
-      <div class="dyn-row-labels">
+      <div class="dyn-row-labels" aria-hidden="true">
         <span>Component</span>
         <span>Moles</span>
         <span>Functionality f</span>
         <span>Group</span>
         <span class="dyn-label-spacer"></span>
       </div>
-      <div class="dyn-head" aria-hidden="true"><span>Component</span><span>Moles</span><span>f</span><span>Type</span><span class="dyn-head-gap"></span></div>
       <div id="sg-gel-rows" class="dyn-rows"></div>
       <div class="actions" style="justify-content:flex-start; margin-top:6px; gap:8px;">
         <button type="button" class="copy-btn" id="sg-gel-add">+ Add component</button>
