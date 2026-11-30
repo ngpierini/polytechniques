@@ -66,13 +66,30 @@ const ATRP_LIGANDS = [
   { name: "Tris(2-pyridylmethyl)amine (TPMA)", mw: 290.36 },
 ];
 
+// z: the thiocarbonylthio class; carboxyR marks DDMAT's carboxy-tertiary R group.
 const RAFT_CTAS = [
-  { name: "4-Cyano-4-(phenylcarbonothioylthio)pentanoic acid (CPADB)", mw: 279.37 },
-  { name: "CDTPA", mw: 403.66 },
-  { name: "DDMAT", mw: 364.63 },
-  { name: "Cumyl dithiobenzoate (CDB)", mw: 272.42 },
-  { name: "2-Cyano-2-propyl benzodithioate (CPDB)", mw: 221.34 },
+  { name: "4-Cyano-4-(phenylcarbonothioylthio)pentanoic acid (CPADB)", mw: 279.37, z: "dithiobenzoate" },
+  { name: "CDTPA", mw: 403.66, z: "trithiocarbonate" },
+  { name: "DDMAT", mw: 364.63, z: "trithiocarbonate", carboxyR: true },
+  { name: "Cumyl dithiobenzoate (CDB)", mw: 272.42, z: "dithiobenzoate" },
+  { name: "2-Cyano-2-propyl benzodithioate (CPDB)", mw: 221.34, z: "dithiobenzoate" },
 ];
+
+// The agent chooser's advice, applied to the monomer and agent actually picked.
+// Only the clear-cut mismatches; anything else stays with the chooser.
+function raftAgentNote(monomerName, cta) {
+  const fam = monomerFamily(monomerName);
+  if (!fam || !cta || !cta.z) return "";
+  let t = "";
+  if (fam.rank === 1) {
+    t = `a ${cta.z} inhibits vinyl ester polymerization outright: the poorly stabilized radical adds and never fragments back out. None of the listed agents suits a vinyl ester; use a xanthate or a dithiocarbamate and enter its MW.`;
+  } else if (fam.fam === "methacrylate" && cta.carboxyR) {
+    t = "DDMAT's carboxy-tertiary R group gives only partial control over methacrylates; CPDB or CDTPA, with a cyanoalkyl R group, is the better match.";
+  } else if (fam.fam === "acrylate" && cta.z === "dithiobenzoate") {
+    t = "dithiobenzoates retard acrylates at low temperature or high agent concentration; a trithiocarbonate (DDMAT or CDTPA) gives cleaner kinetics.";
+  }
+  return t ? `<p class="guide-note"><strong>Agent match:</strong> ${t}</p>` : "";
+}
 
 /* ---------------------------------------------------------------------
    RAFT agent chooser data, distilled from Moad & Rizzardo (eds.), RAFT
@@ -1697,8 +1714,12 @@ function renderResults(cfg, core, ctx) {
   const recipeText = buildRecipeText(cfg, core, ctx, monomerName, agentName, secondaryRows, stockComponents, stockPrefs);
   const procedureSteps = techniqueProcedureSteps(cfg, core, ctx, { monomer: monomerName, agent: agentName }, sec);
 
+  const agentSel = $(`${id}-agent-select`);
+  const agentNote = id === "raft" && !ctx.macroMode && agentSel ? raftAgentNote(monomerName, cfg.agents[Number(agentSel.value)]) : "";
+
   body.innerHTML = `
     ${statGrid}
+    ${agentNote}
     <div class="table-scroll">
     <table class="recipe recipe-data">
       <thead><tr><th>Component</th><th>Amount</th><th>Mass</th><th>Volume</th></tr></thead>
