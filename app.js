@@ -2253,7 +2253,7 @@ function wirePolyurethanePanel() {
     prepStats.innerHTML =
       `<div class="stat"><div class="label">Polyol eq wt</div><div class="value">${puFmt(eqwtPolyol, 1)}</div><div class="sub">g/eq OH &middot; Mn &asymp; ${puFmt(polyolMn, 0)} g/mol at f = ${puFmt(f, 2)}</div></div>` +
       `<div class="stat"><div class="label">OH equivalents</div><div class="value">${puFmt(eqOH * 1000, 1)}</div><div class="sub">meq, from ${puFmt(mPolyol, 1)} g polyol</div></div>` +
-      `<div class="stat"><div class="label">Diisocyanate to charge</div><div class="value">${puFmt(mIso, 2)} g</div><div class="sub">${puFmt(eqNCO * 1000, 1)} meq NCO at ${puFmt(ratio, 2)} : 1</div></div>` +
+      `<div class="stat stat--primary"><div class="label">Diisocyanate to charge</div><div class="value">${puFmt(mIso, 2)} g</div><div class="sub">${puFmt(eqNCO * 1000, 1)} meq NCO at ${puFmt(ratio, 2)} : 1</div></div>` +
       (simple
         ? `<div class="stat"><div class="label">Free NCO remaining</div><div class="value">${puFmt(freeNCOeq * 1000, 1)}</div><div class="sub">meq, in ${puFmt(mPrepTotal, 1)} g prepolymer at 100% OH conversion</div></div>`
         : `<div class="stat"><div class="label">Theoretical %NCO</div><div class="value">${puFmt(theoNCO, 2)}%</div><div class="sub">of ${puFmt(mPrepTotal, 1)} g prepolymer at 100% OH conversion &middot; confirm by in-line IR</div></div>`) +
@@ -2298,7 +2298,7 @@ function wirePolyurethanePanel() {
 
     extStats.innerHTML =
       `<div class="stat"><div class="label">NCO to consume</div><div class="value">${puFmt(eqNCOavail * 1000, 1)}</div><div class="sub">meq${simple ? ", from Step 1's free NCO" : `, at ${puFmt(pctNCO, 2)}%NCO (${usingMeasured ? "measured" : "theoretical"})`}</div></div>` +
-      `<div class="stat"><div class="label">Extender to charge</div><div class="value">${puFmt(mExt, 2)} g</div><div class="sub">${puFmt(eqExtNeeded * 1000, 1)} meq at index ${puFmt(index, 2)}</div></div>` +
+      `<div class="stat stat--primary"><div class="label">Extender to charge</div><div class="value">${puFmt(mExt, 2)} g</div><div class="sub">${puFmt(eqExtNeeded * 1000, 1)} meq at index ${puFmt(index, 2)}</div></div>` +
       `<div class="stat"><div class="label">Final batch mass</div><div class="value">${puFmt(mFinal, 1)} g</div><div class="sub">prepolymer + extender</div></div>` +
       `<div class="stat"><div class="label">Hard segment content</div><div class="value">${puFmt(hardSeg, 1)}%</div><div class="sub">diisocyanate + extender, by mass &middot; soft segment ${puFmt(100 - hardSeg, 1)}%</div></div>` +
       (useCat ? `<div class="stat"><div class="label">${escapeHtml(catShort)} to charge</div><div class="value">${catMassText}</div><div class="sub">${puFmt(catPct, 3)} wt% of final batch</div></div>` : "") +
@@ -2720,7 +2720,7 @@ function wireEmulsionPanel() {
       `<div class="stat"><div class="label">Surfactant available for micelles</div><div class="value">${emFmt(sMicellarM * 1000, 2)}</div><div class="sub">mmol/L, above the ${emFmt(cmc, 2)} mmol/L CMC</div></div>` +
       `<div class="stat"><div class="label">Radical generation rate, R<sub>i</sub></div><div class="value">${emFmt(RiMolPerLs, 2)}</div><div class="sub">mol radicals / (L&middot;s), k<sub>d</sub> = ${emFmt(kd, 2)} s<sup>-1</sup></div></div>` +
       `<div class="stat"><div class="label">Predicted particle number</div><div class="value">${emFmt(NperL, 2)}</div><div class="sub">particles/L water &middot; ${emFmt(totalParticles, 2)} total</div></div>` +
-      `<div class="stat"><div class="label">Predicted particle diameter</div><div class="value">${emFmt(diamNm, 1)} nm</div><div class="sub">at ${emFmt(conversion, 1)}% conversion &middot; order-of-magnitude estimate only</div></div>` +
+      `<div class="stat stat--primary"><div class="label">Predicted particle diameter</div><div class="value">${emFmt(diamNm, 1)} nm</div><div class="sub">at ${emFmt(conversion, 1)}% conversion &middot; order-of-magnitude estimate only</div></div>` +
       `<div class="stat"><div class="label">Solids content</div><div class="value">${emFmt(solidsPct, 1)}%</div><div class="sub">polymer + surfactant, of total charge</div></div>`;
 
     return { mMonomer, mWater, mSurf, mInit, conversion, monomerName: EM_MONOMERS[parseInt($("em-monomer-select").value, 10)] ? EM_MONOMERS[parseInt($("em-monomer-select").value, 10)].name.replace(/ \(.*$/, "") : "monomer", surfName: EM_SURFACTANTS[parseInt($("em-surf-select").value, 10)] ? EM_SURFACTANTS[parseInt($("em-surf-select").value, 10)].name.replace(/ \(.*$/, "") : "surfactant", initName: EM_INITIATORS[parseInt($("em-init-select").value, 10)] ? EM_INITIATORS[parseInt($("em-init-select").value, 10)].name.replace(/ \(.*$/, "") : "initiator", diamNm, solidsPct };
@@ -3373,7 +3373,7 @@ function renderBcpResults(res) {
         <div class="value">${res.blockResults.length}</div>
         <div class="sub">sequential</div>
       </div>
-      <div class="stat">
+      <div class="stat stat--primary">
         <div class="label">Final Mₙ at full conversion</div>
         <div class="value">${fmtNum(res.totalMnFull)}</div>
         <div class="sub">g/mol</div>
@@ -3803,7 +3803,7 @@ function recalcStockPrepare() {
   }
 
   out.innerHTML = `
-    <div class="stat"><div class="label">${escapeHtml(name)} mass</div><div class="value">${fmtMass(massG)}</div></div>
+    <div class="stat stat--primary"><div class="label">${escapeHtml(name)} mass</div><div class="value">${fmtMass(massG)}</div></div>
     <div class="stat"><div class="label">Concentration</div><div class="value">${fmtNum(concM)}</div><div class="sub">mol/L</div></div>
     <div class="stat"><div class="label">Volume</div><div class="value">${fmtVol(volL * 1000)}</div></div>
     <div class="stat"><div class="label">Moles</div><div class="value">${fmtMol(massG / mw)}</div></div>
@@ -3829,7 +3829,7 @@ function recalcStockDilute() {
   const v1 = (c2 * v2) / c1;
   const diluent = v2 - v1;
   out.innerHTML = `
-    <div class="stat"><div class="label">Stock volume to use</div><div class="value">${fmtVol(v1)}</div></div>
+    <div class="stat stat--primary"><div class="label">Stock volume to use</div><div class="value">${fmtVol(v1)}</div></div>
     <div class="stat"><div class="label">Diluent to add</div><div class="value">${fmtVol(diluent)}</div></div>
     <div class="stat"><div class="label">Final volume</div><div class="value">${fmtVol(v2)}</div></div>
     ${procedureBlock(null, [
@@ -3861,7 +3861,7 @@ function recalcStockDispense() {
 
   const volL = molesTarget / conc;
   out.innerHTML = `
-    <div class="stat"><div class="label">Volume to dispense</div><div class="value">${fmtVol(volL * 1000)}</div></div>
+    <div class="stat stat--primary"><div class="label">Volume to dispense</div><div class="value">${fmtVol(volL * 1000)}</div></div>
     <div class="stat"><div class="label">Moles delivered</div><div class="value">${fmtMol(molesTarget)}</div></div>
   `;
 }
@@ -4254,7 +4254,7 @@ function wireStepGrowthPanel() {
       : (imbalance < 1e-9 ? "groups balanced" : imbalance.toFixed(2) + "% excess of one group");
 
     stats.innerHTML =
-      '<div class="stat"><div class="label">X<sub>n</sub> at p = ' + p + '</div><div class="value">' +
+      '<div class="stat stat--primary"><div class="label">X<sub>n</sub> at p = ' + p + '</div><div class="value">' +
         (isFinite(xn) ? xn.toFixed(1) : "&infin;") + '</div><div class="sub">' +
         (mn ? "M<sub>n</sub> &asymp; " + Math.round(mn).toLocaleString() + " g/mol" : "enter a unit mass for M<sub>n</sub>") + '</div></div>' +
       '<div class="stat"><div class="label">Stoichiometric ratio r</div><div class="value">' + r.toFixed(4) +
