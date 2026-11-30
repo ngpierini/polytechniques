@@ -1397,7 +1397,7 @@ function wirePanel(cfg) {
     if (mMon && mCar && mCar > 0) {
       setDpOnPanel(mMon / mCar);
     } else {
-      notes.push("not enough amounts to set a target - fill the Target box yourself");
+      notes.push("not enough amounts to set a target, so fill the Target box yourself");
     }
 
     // ATRP equivalents, again as a ratio computed from the reported amounts.
