@@ -820,6 +820,8 @@ details.assumptions ul { margin: 6px 0; padding-left: 20px; }
 #app .card .guide-formula, #calc-guide .card .guide-formula { max-width: 66ch; }
 #app .card p.guide-note:not(.calc-advice), #calc-guide .card p.guide-note { line-height: 1.55; }
 h4.guide-subhead { margin: 14px 0 8px; font-size: var(--fs-sm); }
+/* A subscript (Xₙ, M_AA) otherwise opens its line 2-3 px wider than the rest of the paragraph. */
+#app sub, #app sup, #calc-guide sub, #calc-guide sup { line-height: 0; }
 
 /* Running DSC, TGA and DMA: step lists for TRIOS and STARe side by side, with
    a switch to show one vendor. Headings inside a guide card that are not a
