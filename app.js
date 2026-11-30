@@ -2859,7 +2859,7 @@ function emulsionTemplate() {
         <div class="field">
           <label for="em-half-life">Initiator half-life at this temperature (h)</label>
           <input type="number" id="em-half-life" value="5" step="any" min="0.01">
-          <span class="hint">From your supplier/literature data at your actual temperature and pH; this varies a lot and matters a lot. For a persulfate it rescales when you change the temperature (E<sub>a</sub> about 140 kJ/mol)</span>
+          <span class="hint">From your supplier/literature data at your actual temperature and pH; this varies a lot and matters a lot. For KPS buffered near neutral, Kolthoff and Miller measured about 8 h at 70 &deg;C; an unbuffered charge turns acidic and decomposes faster, hence the 5 h default. For a persulfate it rescales when you change the temperature (E<sub>a</sub> about 140 kJ/mol)</span>
         </div>
         <div class="field">
           <label for="em-f">Initiator efficiency, f</label>
