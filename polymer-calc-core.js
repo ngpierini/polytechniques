@@ -22,10 +22,14 @@
   // moles/masses/volumes and predicted vs full-conversion Mn.
   function computeCore(p) {
     const conversion = p.conversionPct / 100;
+    // The mass the agent leaves on the chain. Usually the whole agent (an ATRP
+    // initiator, a RAFT agent, a macroinitiator), but a ROMP catalyst leaves only
+    // its alkylidene, so the caller may pass endMass; weighing still uses mwX.
+    const endMass = p.endMass > 0 ? p.endMass : p.mwX;
 
     let R;
     if (p.targetMode === "mn") {
-      R = (p.targetValue - p.mwX) / p.mwM;
+      R = (p.targetValue - endMass) / p.mwM;
     } else {
       R = p.targetValue;
     }
@@ -68,8 +72,8 @@
       solventVolumeML = volTotalL * 1000 - volMonomerML;
     }
 
-    const predictedMn = R * conversion * p.mwM + p.mwX;
-    const theoreticalMnFull = R * p.mwM + p.mwX;
+    const predictedMn = R * conversion * p.mwM + endMass;
+    const theoreticalMnFull = R * p.mwM + endMass;
     const actualConc = volTotalL ? nM_mol / volTotalL : null;
 
     return {
