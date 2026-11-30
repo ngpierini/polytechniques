@@ -1200,6 +1200,16 @@ function wirePanel(cfg) {
       };
       chooserMono.addEventListener("change", updateChooser);
       chooserBlock.addEventListener("change", updateChooser);
+      // Start the chooser on the monomer the recipe uses; it can still be changed by hand.
+      const famKey = { methacrylate: "methacrylate", acrylate: "acrylate", acrylamide: "acrylamide", styrenic: "styrenic", "vinyl ester": "vinylester" };
+      const monoSel = el("monomer-select");
+      const syncChooser = () => {
+        const fam = monomerFamily(monoSel.options[monoSel.selectedIndex].text);
+        chooserMono.value = (fam && famKey[fam.fam]) || ""; // no listed family (acrylonitrile, custom): back to "Choose"
+        updateChooser();
+      };
+      monoSel.addEventListener("change", syncChooser);
+      syncChooser();
     }
   }
 
