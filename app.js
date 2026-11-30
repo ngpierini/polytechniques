@@ -3496,6 +3496,16 @@ function bcpLivingTile(res) {
   return `<div class="stat"><div class="label">Living chains after block ${n} (est.)</div><div class="value">${pct(ends[n - 1])}</div><div class="sub">${trail}; ${fmtNum(hours)} h per block at ${fmtNum(tC)}&nbsp;&deg;C, f = 0.5, worst-case termination</div></div>`;
 }
 
+// Cu as molar ppm of monomer, as on the ATRP tab. All the Cu is present from
+// the start, so it is quoted against the block 1 monomer it first meets.
+function bcpCuTile(res) {
+  if (res.cfg.secondary !== "atrp" || !$("bcp-cat-enable") || !$("bcp-cat-enable").checked) return "";
+  const nCat = res.nX_mol * (parseFloat($("bcp-cat-eq").value) || 0);
+  const nM1 = res.blockResults[0] && res.blockResults[0].nM;
+  if (!(nCat > 0) || !(nM1 > 0)) return "";
+  return `<div class="stat"><div class="label">Cu loading</div><div class="value">${fmtNum(nCat / nM1 * 1e6)}&nbsp;ppm</div><div class="sub">molar, relative to the block 1 monomer; ARGET and ICAR ATRP run at about 10&ndash;100</div></div>`;
+}
+
 function computeBcpSecondary(res) {
   const cfg = res.cfg;
   let rowsHTML = "";
@@ -3747,6 +3757,7 @@ function renderBcpResults(res) {
         <div class="sub">mol/L</div>
       </div>` : ""}
       ${bcpLivingTile(res)}
+      ${bcpCuTile(res)}
     </div>
   `;
 
