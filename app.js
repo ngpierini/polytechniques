@@ -3682,16 +3682,16 @@ function computeBcp() {
   let volTotalL = null;
   if (scaleMode === "mass") {
     const v = parseFloat($("bcp-scale-mass").value);
-    if (!(v >= 0)) return { error: "Enter a valid Block 1 monomer mass." };
+    if (!(v > 0)) return { error: "Enter a Block 1 monomer mass above zero." };
     nM1 = v / b1.mw;
   } else if (scaleMode === "moles") {
     const v = parseFloat($("bcp-scale-moles").value);
-    if (!(v >= 0)) return { error: "Enter a valid Block 1 monomer amount." };
+    if (!(v > 0)) return { error: "Enter a Block 1 monomer amount above zero." };
     nM1 = v / 1000;
   } else {
     const conc = parseFloat($("bcp-target-conc").value);
     const vol = parseFloat($("bcp-scale-volume").value);
-    if (!(conc > 0) || !(vol >= 0)) return { error: "Enter a target concentration and total volume." };
+    if (!(conc > 0) || !(vol > 0)) return { error: "Enter a target concentration and a total volume above zero." };
     nM1 = (conc * vol) / 1000;
     volTotalL = vol / 1000;
   }

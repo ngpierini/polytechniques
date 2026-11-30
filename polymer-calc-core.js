@@ -49,14 +49,14 @@
     let volTotalL = null;
 
     if (p.scaleMode === "mass") {
-      if (!(p.scaleValue >= 0)) return { error: "Enter a valid monomer mass." };
+      if (!(p.scaleValue > 0)) return { error: "Enter a monomer mass above zero." };
       nM_mol = p.scaleValue / p.mwM;
     } else if (p.scaleMode === "moles") {
-      if (!(p.scaleValue >= 0)) return { error: "Enter a valid monomer amount." };
+      if (!(p.scaleValue > 0)) return { error: "Enter a monomer amount above zero." };
       nM_mol = p.scaleValue / 1000;
     } else {
-      if (!(p.targetConc > 0) || !(p.totalVolumeML >= 0)) {
-        return { error: "Enter a target concentration and total volume." };
+      if (!(p.targetConc > 0) || !(p.totalVolumeML > 0)) {
+        return { error: "Enter a target concentration and a total volume above zero." };
       }
       nM_mol = (p.targetConc * p.totalVolumeML) / 1000;
       volTotalL = p.totalVolumeML / 1000;
