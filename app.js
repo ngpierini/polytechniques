@@ -2846,8 +2846,8 @@ const EM_NA = 6.02214076e23;
 // (Maxwell, Verdurmen & German, Makromol. Chem. 1992, 193, 2677, Table 1:
 // 5.3, 6.6, 5.3, 7.0 mol/L) as a volume fraction, using the densities here.
 const EM_MONOMERS = [
-  { name: "Styrene", mw: 104.15, density: 0.909, polyDensity: 1.05, phiSat: 0.61, kpA: 4.27e7, kpEa: 32.5 },
-  { name: "Methyl methacrylate", mw: 100.12, density: 0.940, polyDensity: 1.18, phiSat: 0.70, kpA: 2.67e6, kpEa: 22.4 },
+  { name: "Styrene", mw: 104.15, density: 0.909, polyDensity: 1.05, phiSat: 0.61, kpA: 4.27e7, kpEa: 32.5, sdsArea: 0.47 },
+  { name: "Methyl methacrylate", mw: 100.12, density: 0.940, polyDensity: 1.18, phiSat: 0.70, kpA: 2.67e6, kpEa: 22.4, sdsArea: 1.52 },
   { name: "n-Butyl acrylate", mw: 128.17, density: 0.898, polyDensity: 1.08, phiSat: 0.76, kpA: 2.21e7, kpEa: 17.9 },
   { name: "Vinyl acetate", mw: 86.09, density: 0.934, polyDensity: 1.19, phiSat: 0.65, kpA: 1.35e7, kpEa: 20.4 },
   { name: "Custom (enter values below)", mw: null, density: null, polyDensity: null, phiSat: null, kpA: null, kpEa: null },
@@ -3077,7 +3077,7 @@ function emulsionTemplate() {
 
     <div class="card reference-card">
       <h3>Reference data</h3>
-      <p class="guide-note">Typical literature values. Always verify against your reagent's COA and your own kinetic data where it exists. Half-life values are approximate order-of-magnitude figures, not certified constants. &phi;<sub>sat</sub> is the saturation monomer concentration in homopolymer latex particles at 50&nbsp;&deg;C (Maxwell, Verdurmen &amp; German, <i>Makromol. Chem.</i> 1992, 193, 2677) expressed as a volume fraction. k<sub>p</sub> comes from the IUPAC benchmark Arrhenius fits (Hutchinson &amp; Beuermann, <i>Pure Appl. Chem.</i> 2019, 91, 1883; &plusmn;10%, &plusmn;15% for vinyl acetate) and is evaluated at your reaction temperature. For butyl acrylate above about 60&nbsp;&deg;C, backbiting makes the effective rate lower than this chain-end value. The SDS area per molecule, 0.47&nbsp;nm<sup>2</sup>, is its saturation value on polystyrene latex with no added salt (Piirma &amp; Chen, <i>J. Colloid Interface Sci.</i> 1980, 74, 90); it is far larger on a polar polymer (about 1.5&nbsp;nm<sup>2</sup> on PMMA), larger when hot and smaller in salt, so edit it for other monomers. The 0.40&nbsp;nm<sup>2</sup> often quoted is the air&ndash;water value.</p>
+      <p class="guide-note">Typical literature values. Always verify against your reagent's COA and your own kinetic data where it exists. Half-life values are approximate order-of-magnitude figures, not certified constants. &phi;<sub>sat</sub> is the saturation monomer concentration in homopolymer latex particles at 50&nbsp;&deg;C (Maxwell, Verdurmen &amp; German, <i>Makromol. Chem.</i> 1992, 193, 2677) expressed as a volume fraction. k<sub>p</sub> comes from the IUPAC benchmark Arrhenius fits (Hutchinson &amp; Beuermann, <i>Pure Appl. Chem.</i> 2019, 91, 1883; &plusmn;10%, &plusmn;15% for vinyl acetate) and is evaluated at your reaction temperature. For butyl acrylate above about 60&nbsp;&deg;C, backbiting makes the effective rate lower than this chain-end value. The SDS area per molecule, 0.47&nbsp;nm<sup>2</sup>, is its saturation value on polystyrene latex with no added salt (Piirma &amp; Chen, <i>J. Colloid Interface Sci.</i> 1980, 74, 90); on PMMA latex the same study found 1.52&nbsp;nm<sup>2</sup>, so the field follows the monomer for those two. For other monomers there is no measured value here: edit it (it is also larger when hot and smaller in salt). The 0.40&nbsp;nm<sup>2</sup> often quoted is the air&ndash;water value.</p>
       <div class="table-scroll">
         <table class="recipe">
           <thead><tr><th>Monomer</th><th>Density (g/mL)</th><th>Polymer density (g/mL)</th><th>&phi;<sub>sat</sub></th><th>k<sub>p</sub> at 50&nbsp;&deg;C (L/mol/s)</th></tr></thead>
@@ -3346,6 +3346,10 @@ function wireEmulsionPanel() {
       $("em-poly-density").value = mo.polyDensity;
       $("em-phi-sat").value = mo.phiSat;
     }
+    // SDS packs far more sparsely on PMMA than on polystyrene (Piirma & Chen 1980):
+    // where the area is sourced for this polymer, it follows the monomer.
+    const surf = EM_SURFACTANTS[parseInt($("em-surf-select").value, 10)];
+    if (mo && mo.mw != null && surf && /^SDS/.test(surf.name)) $("em-area").value = mo.sdsArea || surf.area;
     syncKp();
     recalcAll();
   });
@@ -3369,7 +3373,11 @@ function wireEmulsionPanel() {
   });
   $("em-surf-select").addEventListener("change", function () {
     const s = EM_SURFACTANTS[parseInt(this.value, 10)];
-    if (s && s.mw != null) { $("em-surf-mw").value = s.mw; $("em-cmc").value = s.cmc; $("em-area").value = s.area; }
+    if (s && s.mw != null) {
+      const mo = EM_MONOMERS[parseInt($("em-monomer-select").value, 10)];
+      $("em-surf-mw").value = s.mw; $("em-cmc").value = s.cmc;
+      $("em-area").value = /^SDS/.test(s.name) && mo && mo.sdsArea ? mo.sdsArea : s.area;
+    }
     recalcAll();
   });
   $("em-init-select").addEventListener("change", function () {

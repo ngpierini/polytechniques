@@ -226,6 +226,8 @@ const glued = (a, b) => a + String.fromCharCode(160) + b;
 // SDS area per molecule on polystyrene latex, no added salt: 47.1 Å² (Piirma & Chen, J. Colloid Interface Sci. 1980, 74, 90).
 const sds = A.EM_SURFACTANTS.find((x) => /^SDS/.test(x.name));
 if (!sds || sds.area !== 0.47) errors.push("SDS area should be 0.47 nm² (Piirma & Chen 1980, polystyrene latex), got " + (sds && sds.area));
+// Same study: 152 Å² on PMMA latex. Only those two are sourced.
+["Styrene", 0.47, "Methyl methacrylate", 1.52].forEach((v, i, arr) => { if (i % 2) return; const m = A.EM_MONOMERS.find((x) => x.name === v); if (!m || m.sdsArea !== arr[i + 1]) errors.push("sdsArea for " + v + " should be " + arr[i + 1] + ", got " + (m && m.sdsArea)); });
 if (errors.length) {
   console.error("check-calc-advice: " + errors.length + " failure(s)\n  " + errors.join("\n  "));
   process.exit(1);
