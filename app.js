@@ -2686,6 +2686,19 @@ function wireEmulsionPanel() {
       $("em-procedure").innerHTML = "";
       return null;
     }
+    // Values the model cannot mean: say which, rather than print 0 nm or n/a.
+    const outOfRange = [
+      [conversion > 0 && conversion <= 100, "Conversion must be above 0 and at most 100%."],
+      [f > 0 && f <= 1, "Initiator efficiency f must be above 0 and at most 1."],
+      [phiSat > 0 && phiSat < 1, "Saturation swelling &phi;<sub>sat</sub> is a volume fraction, so it must be between 0 and 1."],
+      [kp > 0, "k<sub>p</sub> must be greater than zero."],
+      [mInit > 0, "Add initiator: with none there are no radicals to nucleate particles."],
+    ].find(([ok]) => !ok);
+    if (outOfRange) {
+      stats.innerHTML = `<div class="error-msg">${outOfRange[1]}</div>`;
+      $("em-procedure").innerHTML = "";
+      return null;
+    }
 
     const Vwater = mWater; // cm3, assuming water density 1 g/mL
 
