@@ -253,12 +253,13 @@ function raftChooserAdvice(monoKey, blockKey) {
 }
 
 // t10: 10-hour half-life temperature, deg C (FUJIFILM Wako catalog: AIBN and
-// V-70 in toluene, V-501 and V-50 in water). temp: a typical working range
+// V-70 in toluene, V-501 and V-50 in water; BPO: Nouryon Perkadox L-W75 data
+// sheet, chlorobenzene, Ea 122.35 kJ/mol). temp: a typical working range
 // where no supplier t10 was checked.
 const RADICAL_INITIATORS = [
   { name: "AIBN", mw: 164.21, t10: 65, ea: 132.4 },
   { name: "4,4'-Azobis(4-cyanovaleric acid) (V-501 / ACVA)", mw: 280.28, t10: 69, ea: 134.0 },
-  { name: "Benzoyl peroxide (BPO)", mw: 242.23, temp: "70&ndash;85&nbsp;&deg;C" },
+  { name: "Benzoyl peroxide (BPO)", mw: 242.23, t10: 71, ea: 122.35 },
   { name: "V-70", mw: 308.42, t10: 30, ea: 109.2 },
   { name: "Potassium persulfate (KPS)", mw: 270.32, temp: "60&ndash;80&nbsp;&deg;C in water" },
   { name: "Ammonium persulfate (APS)", mw: 228.20, temp: "60&ndash;80&nbsp;&deg;C in water" },
