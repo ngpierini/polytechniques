@@ -3042,25 +3042,36 @@ function wireEmulsionPanel() {
     const initMw = parseFloat($("em-init-mw").value);
 
     const stats = $("em-stats");
+    // As on the single-technique tabs: the inputs an error names are marked invalid.
+    const vals = { "em-monomer-mass": mMonomer, "em-water-mass": mWater, "em-conversion": conversion, "em-surf-mass": mSurf, "em-init-mass": mInit,
+      "em-half-life": halfLifeH, "em-f": f, "em-monomer-mw": monomerMw, "em-monomer-density": monomerDensity, "em-poly-density": polyDensity,
+      "em-phi-sat": phiSat, "em-kp": kp, "em-surf-mw": surfMw, "em-cmc": cmc, "em-area": area, "em-init-mw": initMw };
+    const markInvalid = (ids) => {
+      document.querySelectorAll("#panel-em [aria-invalid]").forEach((e) => e.removeAttribute("aria-invalid"));
+      ids.forEach((i) => $(i).setAttribute("aria-invalid", "true"));
+    };
     const bad = [mMonomer, mWater, conversion, mSurf, mInit, halfLifeH, f, k,
       monomerMw, monomerDensity, polyDensity, phiSat, kp, surfMw, cmc, area, initMw]
       .some((v) => !isFinite(v));
     if (bad || mMonomer <= 0 || mWater <= 0 || halfLifeH <= 0) {
+      markInvalid(Object.keys(vals).filter((i) => !isFinite(vals[i]) || (/monomer-mass|water-mass|half-life/.test(i) && vals[i] <= 0)));
       stats.innerHTML = '<div class="error-msg">Fill in every field (use "Custom" and enter your own values if a reagent isn\'t listed).</div>';
       $("em-procedure").innerHTML = "";
       return null;
     }
     // Values the model cannot mean: say which, rather than print 0 nm or n/a.
     const outOfRange = [
-      [conversion > 0 && conversion <= 100, "Conversion must be above 0 and at most 100%."],
-      [f > 0 && f <= 1, "Initiator efficiency f must be above 0 and at most 1."],
-      [phiSat > 0 && phiSat < 1, "Saturation swelling &phi;<sub>sat</sub> is a volume fraction, so it must be between 0 and 1."],
-      [kp > 0, "k<sub>p</sub> must be greater than zero."],
-      [monomerMw > 0 && surfMw > 0 && initMw > 0, "Molecular weights must be greater than zero."],
-      [monomerDensity > 0 && polyDensity > 0, "Monomer and polymer densities must be greater than zero."],
-      [area > 0, "The surfactant area per molecule must be greater than zero."],
-      [mInit > 0, "Add initiator: with none there are no radicals to nucleate particles."],
+      [conversion > 0 && conversion <= 100, "Conversion must be above 0 and at most 100%.", ["em-conversion"]],
+      [f > 0 && f <= 1, "Initiator efficiency f must be above 0 and at most 1.", ["em-f"]],
+      [phiSat > 0 && phiSat < 1, "Saturation swelling &phi;<sub>sat</sub> is a volume fraction, so it must be between 0 and 1.", ["em-phi-sat"]],
+      [kp > 0, "k<sub>p</sub> must be greater than zero.", ["em-kp"]],
+      [monomerMw > 0 && surfMw > 0 && initMw > 0, "Molecular weights must be greater than zero.", ["em-monomer-mw", "em-surf-mw", "em-init-mw"]],
+      [monomerDensity > 0 && polyDensity > 0, "Monomer and polymer densities must be greater than zero.", ["em-monomer-density", "em-poly-density"]],
+      [area > 0, "The surfactant area per molecule must be greater than zero.", ["em-area"]],
+      [mInit > 0, "Add initiator: with none there are no radicals to nucleate particles.", ["em-init-mass"]],
     ].find(([ok]) => !ok);
+    const ids = outOfRange ? outOfRange[2] : [];
+    markInvalid(ids.length > 1 ? ids.filter((i) => !(vals[i] > 0)) : ids);
     if (outOfRange) {
       stats.innerHTML = `<div class="error-msg">${outOfRange[1]}</div>`;
       $("em-procedure").innerHTML = "";
