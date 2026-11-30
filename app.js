@@ -5005,6 +5005,9 @@ function wireStepGrowthPanel() {
     if (reachable) {
       lines.push("At the r = " + r.toFixed(4) + " entered above, the conversion required is <strong>" +
         pNeed.toFixed(5) + "</strong>, leaving " + ((1 - pNeed) * 100).toPrecision(3) + "% of groups unreacted.");
+      // Melt polycondensations rarely get much past 99.5%: the last fraction is
+      // an equilibrium fight against the by-product, not a matter of time.
+      if (pNeed > 0.995) lines.push("<strong>Hard to reach:</strong> beyond about 99.5% conversion an equilibrium polycondensation is limited by removing the small-molecule by-product (high vacuum, thin melt films, long times), and a target this high is often met instead by chain extension or solid-state post-condensation.");
     } else {
       lines.push("<strong>Not reachable as charged.</strong> r = " + r.toFixed(4) + " caps X<sub>n</sub> at " +
         (isFinite(ceiling) ? ceiling.toFixed(1) : "&infin;") + ", below the target. Correct the stoichiometry before worrying about conversion.");
