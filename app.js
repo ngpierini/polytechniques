@@ -277,6 +277,20 @@ function raftLivingFraction(ini, tC, hours, ctaPerInit) {
   return { living: 1 / (1 + 2 * 0.5 * spent / ctaPerInit), spent };
 }
 
+// An initiator badly matched to the temperature, by the same t10/Ea model:
+// spent within the first tenth of the run (conversion stalls), or under 10%
+// decomposed over it (the run crawls). Empty when matched or unknown.
+function initiatorRateNote(ini, name, tC, hours, spent) {
+  if (!ini || ini.t10 == null || ini.ea == null || !isFinite(tC) || !(hours > 0) || !isFinite(spent)) return "";
+  const halfH = 10 * Math.exp(ini.ea * 1000 / 8.314 * (1 / (tC + 273.15) - 1 / (ini.t10 + 273.15)));
+  const t = halfH < 1 ? `${fmtNum(+(halfH * 60).toPrecision(2))} min` : `${fmtNum(+halfH.toPrecision(2))} h`;
+  const at = `${fmtNum(tC)}&nbsp;&deg;C`, t10 = `${ini.t10}&nbsp;&deg;C`;
+  const p = (x) => `<p class="guide-note calc-advice" style="grid-column:1/-1;"><strong>Initiator note:</strong> ${x}</p>`;
+  if (halfH < hours / 10) return p(`${name} has a half-life of about ${t} at ${at}, so it is spent early in the run: radical generation stops and conversion stalls with monomer left. Run nearer its 10-hour half-life temperature (${t10}).`);
+  if (spent < 0.1) return p(`${name} barely decomposes at ${at} (${(spent * 100).toFixed(1)}% in ${fmtNum(hours)} h; half-life about ${t}), so the polymerization will be very slow. Heat toward its 10-hour half-life temperature (${t10}).`);
+  return "";
+}
+
 // The heating instruction for the initiator actually chosen. V-70 at AIBN's
 // 60-70 deg C would be spent in minutes; a custom initiator gets the general rule.
 function initiatorTempPhrase(ini) {
@@ -1846,15 +1860,7 @@ function renderResults(cfg, core, ctx) {
       const tC = parseFloat($(`${id}-cat-temp`).value), hours = parseFloat($(`${id}-cat-time`).value);
       Object.assign(sec, { tC, hours });
       const live = raftLivingFraction(RADICAL_INITIATORS[Number($(`${id}-cat-select`).value)], tC, hours, ratio);
-      // Say when the initiator is badly matched to the temperature: spent in the
-      // first tenth of the run (conversion stalls), or barely decomposing.
-      const ini = RADICAL_INITIATORS[Number($(`${id}-cat-select`).value)];
-      if (live && ini && ini.t10 != null) {
-        const halfH = Math.LN2 / (Math.LN2 / 36000 * Math.exp(ini.ea * 1000 / 8.314 * (1 / (ini.t10 + 273.15) - 1 / (tC + 273.15)))) / 3600;
-        const t = halfH < 1 ? `${fmtNum(+(halfH * 60).toPrecision(2))} min` : `${fmtNum(+halfH.toPrecision(2))} h`;
-        if (halfH < hours / 10) secondaryStats += `<p class="guide-note calc-advice" style="grid-column:1/-1;"><strong>Initiator note:</strong> ${initName} has a half-life of about ${t} at ${fmtNum(tC)}&nbsp;&deg;C, so it is spent early in the run: radical generation stops and conversion stalls with monomer left. Run nearer its 10-hour half-life temperature (${ini.t10}&nbsp;&deg;C).</p>`;
-        else if (live.spent < 0.1) secondaryStats += `<p class="guide-note calc-advice" style="grid-column:1/-1;"><strong>Initiator note:</strong> ${initName} barely decomposes at ${fmtNum(tC)}&nbsp;&deg;C (${(live.spent * 100).toFixed(1)}% in ${fmtNum(hours)} h; half-life about ${t}), so the polymerization will be very slow. Heat toward its 10-hour half-life temperature (${ini.t10}&nbsp;&deg;C).</p>`;
-      }
+      if (live) secondaryStats += initiatorRateNote(RADICAL_INITIATORS[Number($(`${id}-cat-select`).value)], initName, tC, hours, live.spent);
       secondaryStats += live
         ? `<div class="stat"><div class="label">Living chains (est.)</div><div class="value">${(live.living * 100).toFixed(live.living > 0.995 ? 1 : 0)}%</div><div class="sub">${(live.spent * 100).toFixed(0)}% of the initiator spent after ${fmtNum(hours)} h at ${fmtNum(tC)}&nbsp;&deg;C; f = 0.5, worst-case termination</div></div>`
         : `<div class="stat"><div class="label">Living chains (est.)</div><div class="value">&mdash;</div><div class="sub">needs an initiator with a known decomposition rate, a temperature and a time</div></div>`;
@@ -3663,7 +3669,9 @@ function bcpLivingTile(res) {
   if (!ends[0]) return `<div class="stat"><div class="label">Living chains (est.)</div><div class="value">&mdash;</div><div class="sub">needs an initiator with a known decomposition rate, a temperature and a time</div></div>`;
   const pct = (x) => (x.living * 100).toFixed(x.living > 0.995 ? 1 : 0) + "%";
   const trail = n > 1 ? ends.map((e, i) => `block ${i + 1}: ${pct(e)}`).join(", ") : `${(ends[0].spent * 100).toFixed(0)}% of the initiator spent`;
-  return `<div class="stat"><div class="label">Living chains after block ${n} (est.)</div><div class="value">${pct(ends[n - 1])}</div><div class="sub">${trail}; ${fmtNum(hours)} h per block at ${fmtNum(tC)}&nbsp;&deg;C, f = 0.5, worst-case termination</div></div>`;
+  const iniName = $("bcp-cat-select").options[$("bcp-cat-select").selectedIndex].text.split(" (")[0];
+  const note = initiatorRateNote(ini, iniName, tC, hours * n, ends[n - 1].spent);
+  return `<div class="stat"><div class="label">Living chains after block ${n} (est.)</div><div class="value">${pct(ends[n - 1])}</div><div class="sub">${trail}; ${fmtNum(hours)} h per block at ${fmtNum(tC)}&nbsp;&deg;C, f = 0.5, worst-case termination</div></div>` + note;
 }
 
 // Cu as molar ppm of monomer, as on the ATRP tab. All the Cu is present from
