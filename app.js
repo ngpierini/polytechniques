@@ -77,6 +77,21 @@ function setLigandEq(ligSelect, ligEqEl, cuEq) {
   ligEqEl.value = String(Number(((L.perCu || 1) * cuEq).toPrecision(6)));
 }
 
+// The ligand is dosed per Cu, so when the user edits the Cu equivalents the
+// ligand follows (bpy picked at 2 per Cu stays 2 per Cu at half the copper).
+// The starting Cu is re-read on focus, because the ratio box, presets and the
+// procedure reader set the field without input events.
+function keepLigandRatio(cuEl, ligEl) {
+  if (!cuEl || !ligEl) return;
+  let prev = parseFloat(cuEl.value);
+  cuEl.addEventListener("focus", () => { prev = parseFloat(cuEl.value); });
+  cuEl.addEventListener("input", () => {
+    const cu = parseFloat(cuEl.value), lig = parseFloat(ligEl.value);
+    if (cu > 0 && prev > 0 && isFinite(lig)) ligEl.value = String(Number((lig * cu / prev).toPrecision(6)));
+    if (cu > 0) prev = cu;
+  });
+}
+
 const RAFT_CTAS = [
   { name: "4-Cyano-4-(phenylcarbonothioylthio)pentanoic acid (CPADB)", mw: 279.37, z: "dithiobenzoate" },
   { name: "CDTPA", mw: 403.66, z: "trithiocarbonate" },
@@ -961,6 +976,7 @@ function wirePanel(cfg) {
       setLigandEq(el("lig-select"), el("lig-eq"), parseFloat(el("cat-eq").value) || 1);
       recalc();
     });
+    keepLigandRatio(el("cat-eq"), el("lig-eq"));
   } else if (cfg.secondary === "raft") {
     bindDbSelect(el("cat-select"), el("cat-mw"), null, RADICAL_INITIATORS, recalc);
     const petToggle = el("pet-toggle");
@@ -3298,6 +3314,7 @@ function renderAgentSection(techniqueId) {
       setLigandEq($("bcp-lig-select"), $("bcp-lig-eq"), parseFloat($("bcp-cat-eq").value) || 1);
       recalcBcp();
     });
+    keepLigandRatio($("bcp-cat-eq"), $("bcp-lig-eq"));
     $("bcp-cat-enable").addEventListener("change", () => {
       const enabled = $("bcp-cat-enable").checked;
       $("bcp-cat-fields").style.opacity = enabled ? "1" : "0.4";
