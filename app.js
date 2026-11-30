@@ -3824,7 +3824,9 @@ function renderBcpResults(res) {
     });
     steps.push(
       `Chain-end fidelity is everything in sequential addition. Keep conversions per block in the range where the chain ends stay living for your technique, and keep everything rigorously degassed between additions.`,
-      `After the final block, quench as usual for ${res.cfg.label}, precipitate into a suitable non-solvent, filter, and dry under vacuum.`,
+      `After the final block, ${res.cfg.id === "romp" && res.nX_mol > 0
+        ? `quench with about ${fmtVol(+(res.nX_mol * 100 * 72.11 / 0.753).toPrecision(2))} of ethyl vinyl ether (roughly 100 equivalents versus catalyst) for 15&ndash;30 min`
+        : `quench as usual for ${res.cfg.label}`}, precipitate into a suitable non-solvent, filter, and dry under vacuum.`,
       `Characterize each stage: a clean shift of the whole GPC trace to higher molecular weight after each block, without a residual low-MW shoulder, is the signature of successful chain extension.`
     );
     return steps;
