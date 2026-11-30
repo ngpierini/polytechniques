@@ -76,8 +76,10 @@
 
     let solventVolumeML = null;
     let volMonomerML = null;
-    if (volTotalL != null) {
-      volMonomerML = p.densityM ? massM_g / p.densityM : 0;
+    // Without a density the monomer's own volume is unknown, and so is the
+    // solvent's: null, so nothing reports the whole volume as solvent.
+    if (volTotalL != null && p.densityM) {
+      volMonomerML = massM_g / p.densityM;
       solventVolumeML = volTotalL * 1000 - volMonomerML;
     }
 
