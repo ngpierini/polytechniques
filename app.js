@@ -3798,7 +3798,11 @@ function renderBcpResults(res) {
     const first = res.blockResults[0];
     const steps = [
       `Set up Block 1 exactly as a normal ${res.cfg.label} run: charge ${fmtMass(res.massX)} of ${res.agentName} plus the catalyst/initiator system from the recipe table, then ${fmtMass(first.massM)}${first.volM != null ? ` (${fmtVol(first.volM)})` : ""} of ${first.name} (inhibitor removed).${res.volTotalL != null ? ` Add solvent to roughly ${fmtVol(res.volTotalL * 1000)}.` : ""}`,
-      `Degas thoroughly (see the <a href="air-free-technique.html">air-free guide</a>) and run at your chosen temperature, tracking conversion by aliquot (see <a href="conversion-monitoring.html">monitoring conversion</a>).`,
+      `Degas thoroughly (see the <a href="air-free-technique.html">air-free guide</a>) and run at ${(() => {
+        // The RAFT card now asks for a temperature; use it, so the steps and the living-chain tile agree.
+        const tC = res.cfg.secondary === "raft" && $("bcp-cat-enable") && $("bcp-cat-enable").checked ? parseFloat($("bcp-cat-temp").value) : NaN;
+        return isFinite(tC) ? `${fmtNum(tC)}&nbsp;&deg;C` : "your chosen temperature";
+      })()}, tracking conversion by aliquot (see <a href="conversion-monitoring.html">monitoring conversion</a>).`,
     ];
     res.blockResults.slice(1).forEach((b, i) => {
       steps.push(
