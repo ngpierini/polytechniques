@@ -2957,7 +2957,7 @@ function wireEmulsionPanel() {
       `<div class="stat stat--primary"><div class="label">Predicted particle diameter</div><div class="value">${emFmt(diamNm, 1)} nm</div><div class="sub">at ${emFmt(conversion, 1)}% conversion &middot; order-of-magnitude estimate only</div></div>` +
       `<div class="stat"><div class="label">Solids content</div><div class="value">${emFmt(solidsPct, 1)}%</div><div class="sub">nonvolatiles (polymer, surfactant, initiator) of total charge</div></div>`;
 
-    return { mMonomer, mWater, mSurf, mInit, conversion, monomerName: EM_MONOMERS[parseInt($("em-monomer-select").value, 10)] ? EM_MONOMERS[parseInt($("em-monomer-select").value, 10)].name.replace(/ \(.*$/, "") : "monomer", surfName: EM_SURFACTANTS[parseInt($("em-surf-select").value, 10)] ? EM_SURFACTANTS[parseInt($("em-surf-select").value, 10)].name.replace(/ \(.*$/, "") : "surfactant", initName: EM_INITIATORS[parseInt($("em-init-select").value, 10)] ? EM_INITIATORS[parseInt($("em-init-select").value, 10)].name.replace(/ \(.*$/, "") : "initiator", diamNm, solidsPct };
+    return { mMonomer, mWater, mSurf, mInit, molInit, conversion, monomerName: EM_MONOMERS[parseInt($("em-monomer-select").value, 10)] ? EM_MONOMERS[parseInt($("em-monomer-select").value, 10)].name.replace(/ \(.*$/, "") : "monomer", surfName: EM_SURFACTANTS[parseInt($("em-surf-select").value, 10)] ? EM_SURFACTANTS[parseInt($("em-surf-select").value, 10)].name.replace(/ \(.*$/, "") : "surfactant", initName: EM_INITIATORS[parseInt($("em-init-select").value, 10)] ? EM_INITIATORS[parseInt($("em-init-select").value, 10)].name.replace(/ \(.*$/, "") : "initiator", diamNm, solidsPct };
   }
 
   function recalcMediator(base) {
@@ -2980,7 +2980,7 @@ function wireEmulsionPanel() {
       const mnFull = targetDP * monomerMw + ctaMw;
       const mnPred = targetDP * (base.conversion / 100) * monomerMw + ctaMw;
       mediatorStats.innerHTML =
-        `<div class="stat"><div class="label">${escapeHtml(ctaName)} to charge</div><div class="value">${emFmt(mCta, 3)} g</div><div class="sub">${emFmt(nMediator * 1000, 3)} mmol</div></div>` +
+        `<div class="stat"><div class="label">${escapeHtml(ctaName)} to charge</div><div class="value">${emFmt(mCta, 3)} g</div><div class="sub">${emFmt(nMediator * 1000, 3)} mmol${base.molInit > 0 ? `, ${emFmt(nMediator / base.molInit, 1)} : 1 vs. ${escapeHtml(base.initName)} (5&ndash;10 : 1 typical)` : ""}</div></div>` +
         `<div class="stat"><div class="label">Target Mₙ, full conversion</div><div class="value">${emFmt(mnFull, 0)}</div><div class="sub">g/mol</div></div>` +
         `<div class="stat"><div class="label">Predicted Mₙ at ${emFmt(base.conversion, 1)}%</div><div class="value">${emFmt(mnPred, 0)}</div><div class="sub">g/mol</div></div>`;
       return { type, name: ctaName, mass: mCta };
