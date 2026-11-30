@@ -3745,8 +3745,10 @@ function computeBcp() {
 
 function buildBcpRecipeText(res, secondary) {
   const lines = [];
-  lines.push(`Block copolymer recipe (${res.cfg.label}), ${res.blockResults.length} block(s)`);
-  lines.push(`Final Mₙ at full conversion: ${fmtNum(res.totalMnFull)} g/mol; predicted at stated conversions: ${fmtNum(res.totalMnPredicted)} g/mol`);
+  const n = res.blockResults.length;
+  lines.push(`Block copolymer recipe (${res.cfg.label}), ${n} block${n === 1 ? "" : "s"}`);
+  const predicted = fmtNum(res.totalMnPredicted) !== fmtNum(res.totalMnFull) ? `; predicted at stated conversions: ${fmtNum(res.totalMnPredicted)} g/mol` : "";
+  lines.push(`Final Mₙ at full conversion: ${fmtNum(res.totalMnFull)} g/mol${predicted}`);
   lines.push("");
   res.blockResults.forEach((b) => {
     lines.push(`Block ${b.index + 1} (${b.name}): DP ${fmtNum(b.DP)}, cumulative Mₙ ${fmtNum(b.mnAfterFull)} g/mol (${fmtNum(b.molPct)} mol%, ${fmtNum(b.wtPct)} wt%)`);
