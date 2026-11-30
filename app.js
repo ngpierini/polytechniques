@@ -3904,6 +3904,15 @@ function buildBcpRecipeText(res, secondary) {
     lines.push(`Solvent (to initial volume): ${fmtVol(res.solventVolumeML)}`);
     lines.push(`Initial reaction volume: ${fmtVol(res.volTotalL * 1000)}`);
   }
+  // As the single-technique copy does: what is too small to weigh, with its stock.
+  const prefs = getStockPrefs();
+  const stocks = (res.macroMode ? [] : [{ name: res.agentName, g: res.massX }]).concat(secondary.masses)
+    .map((m) => ({ name: m.name, plan: planStockSolution(m.g, prefs) })).filter((m) => m.plan);
+  if (stocks.length) {
+    lines.push("");
+    lines.push(`Stock solutions (components below ${fmtNum(prefs.minWeighMg)} mg):`);
+    stocks.forEach(({ name, plan }) => lines.push(`  ${name}: dissolve ${fmtNum(plan.massMg)} mg in ${fmtNum(plan.volML)} mL (${fmtNum(plan.concMgML)} mg/mL), deliver ${fmtUL(plan.aliquotUL)}`));
+  }
   return lines.join("\n");
 }
 
