@@ -3568,7 +3568,7 @@ function blockCopolymerTemplate() {
   `;
 }
 
-function blockCardHTML(idx, monomerSet, isFirst) {
+function blockCardHTML(idx, monomerSet, isFirst, mn0) {
   return `
     <div class="card bcp-block" data-index="${idx}">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
@@ -3599,7 +3599,7 @@ function blockCardHTML(idx, monomerSet, isFirst) {
       <div class="grid">
         <div class="field">
           <label class="block-target-label">${isFirst ? "Target Mₙ (g/mol)" : "Target cumulative Mₙ (g/mol)"}</label>
-          <input type="number" class="block-target-value" value="${isFirst ? 20000 : 40000}" step="any" min="0">
+          <input type="number" class="block-target-value" value="${mn0}" step="any" min="0">
         </div>
         <div class="field">
           <label>Conversion (%)</label>
@@ -3613,8 +3613,10 @@ let bcpBlockCounter = 0;
 
 function addBlock(monomerSet, isFirst) {
   const idx = bcpBlockCounter++;
+  // 20 kg/mol per block, so an added block's cumulative target always exceeds the one before it.
+  const blockMn = () => 20000 * (Array.from(document.querySelectorAll("#bcp-blocks .bcp-block")).indexOf(blockEl) + 1);
   const wrap = document.createElement("div");
-  wrap.innerHTML = blockCardHTML(idx, monomerSet, isFirst).trim();
+  wrap.innerHTML = blockCardHTML(idx, monomerSet, isFirst, 20000 * (document.querySelectorAll("#bcp-blocks .bcp-block").length + 1)).trim();
   const blockEl = wrap.firstElementChild;
   $("bcp-blocks").appendChild(blockEl);
 
@@ -3633,7 +3635,7 @@ function addBlock(monomerSet, isFirst) {
       const valueInput = blockEl.querySelector(".block-target-value");
       if (r.checked && r.value === "mn") {
         label.textContent = isFirst ? "Target Mₙ (g/mol)" : "Target cumulative Mₙ (g/mol)";
-        valueInput.value = isFirst ? 20000 : 40000;
+        valueInput.value = blockMn();
       } else if (r.checked && r.value === "dp") {
         label.textContent = "Target DP added by this block";
         valueInput.value = 100;
