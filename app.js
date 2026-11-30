@@ -116,12 +116,26 @@ function catalystNotes(tech, cuName, rompCatName) {
 }
 
 // Listed monomers a method handles badly, with the standard way round it.
+// ATRP initiation has to be at least as fast as propagation: the initiator's
+// C-X bond must be as active as the dormant chain end it makes. A methacrylate
+// end is tertiary, so it needs a tertiary initiator; a primary benzyl bromide
+// is slow for every listed monomer.
+function atrpInitiatorNote(monomerName, agentName) {
+  const fam = monomerFamily(monomerName);
+  const a = String(agentName);
+  let t = "";
+  if (fam && fam.rank === 3 && !/isobutyrate/i.test(a)) t = `${a} is a ${/^benzyl/i.test(a) ? "primary" : "secondary"} halide, less active than the tertiary methacrylate chain end it makes, so initiation is slow and incomplete: M<sub>n</sub> overshoots and &#272; broadens. Use a tertiary &alpha;-bromoester such as EBiB.`;
+  else if (/^benzyl bromide/i.test(a)) t = "benzyl bromide is a primary halide and initiates slowly compared with propagation, so M<sub>n</sub> overshoots and &#272; broadens. 1-Phenylethyl bromide matches styrene, and a 2-bromopropionate matches acrylates.";
+  return t ? `<p class="guide-note calc-advice"><strong>Initiator note:</strong> ${t.charAt(0).toUpperCase() + t.slice(1)}</p>` : "";
+}
+
 function techniqueMonomerNote(id, monomerName) {
   const n = String(monomerName).toLowerCase();
   let t = "";
   if (id === "atrp") {
     if (/vinyl acetate/.test(n)) t = "vinyl acetate is not polymerized in a controlled way by ATRP: its dormant carbon-halogen bond is too strong to reactivate. Use RAFT with a xanthate instead.";
     else if (/^(meth)?acrylic acid/.test(n)) t = "a free carboxylic acid protonates the amine ligand and binds the copper, so a standard ATRP recipe gives poor control. The usual route is to polymerize the tert-butyl ester (tBA or tBMA) and hydrolyze it afterwards, or to use RAFT; direct ATRP of the acid has been done in water with acid-stable catalysts and electrochemical or light activation, but needs those specialist conditions.";
+    else if (/acrylamide/.test(n)) t = "(meth)acrylamides are hard to control by ATRP: the amide binds the copper, and the halide chain end is lost by cyclization, so conversion stalls and the deactivator runs short. Use Me6TREN with a chloride system and some added Cu(II), or RAFT with a trithiocarbonate.";
     else if (/vinylpyridine/.test(n)) t = "4-vinylpyridine competes with the ligand for copper. Use a strongly binding ligand (TPMA or Me6TREN) and a chloride initiating system.";
   } else if (id === "romp") {
     if (/^cyclopentene/.test(n)) t = "cyclopentene has little ring strain, so its ROMP is an equilibrium: conversion levels off at the equilibrium monomer concentration instead of reaching 100%. Run concentrated and cold.";
@@ -1958,6 +1972,7 @@ function renderResults(cfg, core, ctx) {
   const catNote = catalystNotes(id, cuSel && (ATRP_CU_SOURCES[Number(cuSel.value)] || {}).name, rompCat && rompCat.name);
   const agentNote = (id === "raft" && !ctx.macroMode && agentSel ? raftAgentNote(monomerName, cfg.agents[Number(agentSel.value)]) : "") +
     techniqueMonomerNote(id, monomerName) + catNote +
+    (id === "atrp" && !ctx.macroMode ? atrpInitiatorNote(monomerName, agentName) : "") +
     (id === "frp" && /persulfate/i.test(agentName) ? `<p class="guide-note calc-advice"><strong>Initiator note:</strong> ${escapeHtml(agentName)} dissolves in water, not in organic monomers or solvents. Use it for aqueous solution polymerization of a water-soluble monomer; for a water-insoluble one such as styrene, that is an emulsion, which the <a href="#em">Emulsion tab</a> plans.</p>` : "");
 
   body.innerHTML = `
