@@ -4286,7 +4286,7 @@ function stockSolutionsTemplate() {
           <input type="number" id="stock-prep-vol" value="10" step="any" min="0">
         </div>
       </div>
-      <div class="stat-grid" id="stock-prep-results" style="margin-top:16px;"></div>
+      <div id="stock-prep-results" style="margin-top:16px;"></div>
     </div>
 
     <div class="card">
@@ -4305,7 +4305,7 @@ function stockSolutionsTemplate() {
           <input type="number" id="stock-dilute-v2" value="10" step="any" min="0">
         </div>
       </div>
-      <div class="stat-grid" id="stock-dilute-results" style="margin-top:16px;"></div>
+      <div id="stock-dilute-results" style="margin-top:16px;"></div>
     </div>
 
     <div class="card">
@@ -4383,10 +4383,12 @@ function recalcStockPrepare() {
   }
 
   out.innerHTML = `
+    <div class="stat-grid">
     <div class="stat stat--primary"><div class="label">${escapeHtml(name)} mass</div><div class="value">${fmtMass(massG)}</div></div>
-    <div class="stat"><div class="label">Concentration</div><div class="value">${fmtNum(concM)}</div><div class="sub">mol/L</div></div>
+    <div class="stat"><div class="label">Concentration</div><div class="value">${fmtNum(concM)} mol/L</div></div>
     <div class="stat"><div class="label">Volume</div><div class="value">${fmtVol(volL * 1000)}</div></div>
     <div class="stat"><div class="label">Moles</div><div class="value">${fmtMol(massG / mw)}</div></div>
+    </div>
     ${procedureBlock(null, [
       `Tare a weighing vessel and weigh out ${fmtMass(massG)} of ${escapeHtml(name)}.`,
       `Dissolve in about half the final solvent volume, stirring until fully dissolved; that leaves room for the rinses in the next step.`,
@@ -4420,9 +4422,11 @@ function recalcStockDilute() {
   const v1 = (c2 * v2) / c1;
   const diluent = v2 - v1;
   out.innerHTML = `
+    <div class="stat-grid">
     <div class="stat stat--primary"><div class="label">Stock volume to use</div><div class="value">${fmtUL(v1 * 1000)}</div>${v1 > 0 && v1 * 1000 < 20 ? `<div class="sub">below what a pipette delivers reliably (about 20&nbsp;µL); dilute in two steps, or make ${Math.pow(10, Math.ceil(Math.log10(20 / (v1 * 1000))))}&times; the final volume</div>` : ""}</div>
     <div class="stat"><div class="label">Diluent to add</div><div class="value">${fmtVol(diluent)}</div></div>
     <div class="stat"><div class="label">Final volume</div><div class="value">${fmtVol(v2)}</div></div>
+    </div>
     ${procedureBlock(null, [
       `Measure ${fmtUL(v1 * 1000)} of the stock solution accurately (volumetric pipette or syringe, per the precision you need).`,
       `Add diluent up to a final volume of ${fmtVol(v2)}. In a volumetric flask, fill to the mark, then cap and invert to mix.`,
