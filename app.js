@@ -1561,7 +1561,7 @@ function stockSolutionsHTML(panelId, components, prefs, volTotalL) {
   // halide dissolves poorly until the ligand binds it and then oxidizes in air;
   // a Ru alkylidene decomposes slowly in solution; a photocatalyst bleaches and
   // would start the reaction early in room light.
-  const note = (p, t) => p ? `<p class="guide-note calc-advice"><strong>${p.name} as a stock:</strong> ${t}</p>` : "";
+  const note = (p, t) => p ? `<p class="guide-note calc-advice"><strong>${p.name.replace(/ \(photocatalyst\)$/, "")} as a stock:</strong> ${t}</p>` : "";
   const cu1 = plans.find((p) => /^Cu(Br|Cl|I)$/.test(p.name));
   const ru = plans.find((p) => /Grubbs/.test(p.name));
   const photo = plans.find((p) => /\(photocatalyst\)$/.test(p.name));
