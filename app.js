@@ -3009,7 +3009,7 @@ function blockCopolymerTemplate() {
           <li>Each block's feed ratio is designed assuming the previous block reacted to completion before the next monomer was added (standard sequential addition protocol). Cumulative Mₙ values "at full conversion" chain onto each other in that order.</li>
           <li>The predicted Mₙ for a given block also accounts for that block's own stated conversion; earlier blocks are assumed fully converted by the time it's added.</li>
           <li>All blocks share the same population of chains (moles of agent/macroinitiator, set by Block 1's scale), one chain per agent molecule, 100% efficiency assumed.</li>
-          <li>Composition (mol%/wt%) is calculated from the target feed ratios, not measured values.</li>
+          <li>Composition (mol%/wt%) is calculated from the target feed ratios, not measured values, and covers the blocks listed here: end groups and any macroinitiator are left out.</li>
           <li>Solvent/volume is computed for the initial (Block 1) charge only. Later block additions change the total volume but aren't rediluted automatically.</li>
           <li><strong>Block order matters chemically</strong>, and this calculator doesn't check it. For RAFT (and analogously ATRP), the block whose propagating radical is the better homolytic leaving group must come first: methacrylates/methacrylamides before acrylates, styrenics, or acrylamides, and any of those before vinyl esters/amides. Reversing the order gives slow, incomplete reinitiation off the macro-agent. The RAFT tab's agent chooser flags this for specific pairings.</li>
           <li>See the single technique tabs for assumptions specific to ATRP, RAFT, ROMP, and FRP.</li>
@@ -3336,9 +3336,12 @@ function computeBcp() {
 
   const totalDP = blockResults.reduce((s, b) => s + b.DP, 0);
   const totalMnFull = cumulativeMnFull;
+  // Both percentages over the blocks built here, so each column sums to 100;
+  // dividing mass by the whole chain Mn counted end groups (or a macroinitiator) in.
+  const totalBlockMass = blockResults.reduce((s, b) => s + b.DP * b.mw, 0);
   blockResults.forEach((b) => {
     b.molPct = (b.DP / totalDP) * 100;
-    b.wtPct = ((b.DP * b.mw) / totalMnFull) * 100;
+    b.wtPct = ((b.DP * b.mw) / totalBlockMass) * 100;
   });
 
   const massX = nX_mol * mwX;
