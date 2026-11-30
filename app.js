@@ -2038,7 +2038,8 @@ function techniqueProcedureSteps(cfg, core, ctx, names, sec) {
         // Use the temperature and time entered for the living-chain estimate, so the
         // procedure and the tile describe the same run.
         const ini = RADICAL_INITIATORS[Number(($("raft-cat-select") || {}).value)];
-        if (!sec || !isFinite(sec.tC)) return `Place in a bath preheated for the initiator, ${initiatorTempPhrase(ini)}, and stir.`;
+        // No initiator in the recipe (sec unset): don't quote the unused selection's range.
+        if (!sec || !isFinite(sec.tC)) return `Place in a bath preheated for the initiator, ${initiatorTempPhrase(sec ? ini : null)}, and stir.`;
         return `Place in a bath preheated to ${fmtNum(sec.tC)}&nbsp;&deg;C and stir${sec.hours > 0 ? ` for about ${fmtNum(sec.hours)} h` : ""}${ini && ini.t10 != null ? ` (${sec.initName}'s 10-hour half-life temperature is ${ini.t10}&nbsp;&deg;C)` : ""}.`;
       })(),
       monitorStep,
