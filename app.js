@@ -467,13 +467,17 @@ const panelAdvice = (panelId) => [...document.querySelectorAll(`#panel-${panelId
 // Copy a recipe and say whether it worked. The Clipboard API is missing on
 // older browsers and can refuse the write; a hidden textarea and execCommand
 // still copy there (as nav.js does for "Copy results").
+// Show a short result on a button ("Copied!", "Saved ✓"), then its label again. Live only while the
+// result shows, so a screen reader says the result but not the label coming back.
+function flashButton(btn, msg, ms = 1400) {
+  const label = btn.dataset.label || (btn.dataset.label = btn.textContent);
+  clearTimeout(btn._flashTimer);
+  btn.setAttribute("aria-live", "polite"); btn.textContent = msg;
+  btn._flashTimer = setTimeout(() => { btn.removeAttribute("aria-live"); btn.textContent = label; }, ms);
+}
+
 function copyWithFeedback(btn, text) {
-  const label = btn.textContent;
-  // Live only while the result shows, so a screen reader says "Copied!" but not the label coming back.
-  const flash = (msg) => {
-    btn.setAttribute("aria-live", "polite"); btn.textContent = msg;
-    setTimeout(() => { btn.removeAttribute("aria-live"); btn.textContent = label; }, 1400);
-  };
+  const flash = (msg) => flashButton(btn, msg);
   const legacy = () => {
     const ta = document.createElement("textarea");
     ta.value = text; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
@@ -1099,6 +1103,7 @@ function wirePresetBar(tabId, collectFn, applyFn) {
     refreshSelect();
     $(`${tabId}-preset-select`).value = name;
     nameInput.value = "";
+    flashButton($(`${tabId}-preset-save-btn`), "Saved ✓");
   });
   // Enter in the name box saves, as it would in any one-field form.
   $(`${tabId}-preset-name`).addEventListener("keydown", (e) => {
@@ -1109,7 +1114,7 @@ function wirePresetBar(tabId, collectFn, applyFn) {
     const name = $(`${tabId}-preset-select`).value;
     if (!name) return;
     const store = getStore();
-    if (store[name]) applyFn(store[name]);
+    if (store[name]) { applyFn(store[name]); flashButton($(`${tabId}-preset-load-btn`), "Loaded ✓"); }
   });
 
   $(`${tabId}-preset-delete-btn`).addEventListener("click", () => {
@@ -4920,10 +4925,7 @@ function init() {
     if (!reg) return;
     const payload = JSON.stringify({ t: tab, s: reg.collect() });
     const url = location.origin + location.pathname + "#r=" + btoa(unescape(encodeURIComponent(payload)));
-    const flash = (msg, ms) => { // live only while the result shows, as in copyWithFeedback
-      shareBtn.setAttribute("aria-live", "polite"); shareBtn.textContent = msg;
-      setTimeout(() => { shareBtn.removeAttribute("aria-live"); shareBtn.textContent = "Share"; }, ms);
-    };
+    const flash = (msg, ms) => flashButton(shareBtn, msg, ms);
     // No clipboard (older browser, permission refused): the button used to do
     // nothing at all. Put the link in the address bar to copy from there.
     const fallback = () => { history.replaceState(null, "", url); flash("Link in address bar", 2600); };
