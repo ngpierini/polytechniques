@@ -4110,12 +4110,14 @@ function renderBcpResults(res) {
     </div>
   `;
 
+  // Every block at full conversion: the set-conversion column would repeat the one before it.
+  const showConv = res.blockResults.some((b) => Math.abs(b.mnPredicted - b.mnAfterFull) > 1e-6 * b.mnAfterFull);
   const blockRows = res.blockResults.map((b) => `
     <tr>
       <td>Block ${b.index + 1}: ${nameBreaks(b.name)}</td>
       <td class="num">${fmtNum(b.DP)}</td>
       <td class="num" data-mn="${b.mnAfterFull}">${fmtNum(b.mnAfterFull)}</td>
-      <td class="num" data-mn="${b.mnPredicted}">${fmtNum(b.mnPredicted)}</td>
+      ${showConv ? `<td class="num" data-mn="${b.mnPredicted}">${fmtNum(b.mnPredicted)}</td>` : ""}
       <td class="num">${fmtNum(b.molPct)}</td>
       <td class="num">${fmtNum(b.wtPct)}</td>
     </tr>`).join("");
@@ -4183,7 +4185,7 @@ function renderBcpResults(res) {
     ${bcpMonomerNotes(res)}
     <div class="table-scroll">
     <table class="recipe recipe-data recipe-tight bcp-blocks">
-      <thead><tr><th>Block</th><th>DP added</th><th>Mₙ at 100% (g/mol)</th><th>Mₙ at set conv. (g/mol)</th><th>mol%</th><th>wt%</th></tr></thead>
+      <thead><tr><th>Block</th><th>DP added</th><th>Mₙ at 100% (g/mol)</th>${showConv ? "<th>Mₙ at set conv. (g/mol)</th>" : ""}<th>mol%</th><th>wt%</th></tr></thead>
       <tbody>${blockRows}</tbody>
     </table>
     </div>
