@@ -1812,12 +1812,32 @@ const summaryBar = (function () {
   return { refresh: refresh };
 })();
 
+// A catalyst, ligand, photocatalyst or initiator with no molecular weight or no
+// equivalents printed "0 µg" or "n/a" as an amount to weigh. Returns the fields
+// at fault, for the parts of the recipe that are switched on.
+const SECONDARY_INPUT_MSG = "Enter a molecular weight and an amount above zero for each catalyst, ligand or initiator in the recipe, or untick it to leave it out.";
+function secondaryInputErrors(prefix, secondary) {
+  const on = (s) => !!$(`${prefix}-${s}`) && $(`${prefix}-${s}`).checked;
+  let need = [];
+  if (secondary === "atrp" && on("cat-enable")) need = ["cat-mw", "cat-eq", "lig-mw", "lig-eq"];
+  else if (secondary === "raft" && on("pet-toggle")) need = ["pet-mw", "pet-ppm"];
+  else if (secondary === "raft" && on("cat-enable")) need = ["cat-mw"];
+  return need.filter((f) => !(parseFloat($(`${prefix}-${f}`).value) > 0)).map((f) => `${prefix}-${f}`);
+}
+
 function renderResults(cfg, core, ctx) {
   const id = cfg.id;
   const body = $(`${id}-results-body`);
 
   if (core.error) {
     body.innerHTML = `<div class="error-msg">${core.error}</div>`;
+    summaryBar.refresh();
+    return;
+  }
+  const secBad = secondaryInputErrors(id, cfg.secondary);
+  if (secBad.length) {
+    markInvalid($(`panel-${id}`), secBad.map((f) => [f, false]));
+    body.innerHTML = `<div class="error-msg">${SECONDARY_INPUT_MSG}</div>`;
     summaryBar.refresh();
     return;
   }
@@ -3773,6 +3793,9 @@ function computeBcp() {
   const fail = (error, ...fields) => ({ error, fields });
   if (!(mwX > 0)) return fail("Enter a valid agent / macroinitiator molecular weight.", macroMode ? "bcp-agent-macro-mn" : "bcp-agent-mw");
   const endX = endGroupMass(cfg, $("bcp-agent-select"), mwX, macroMode);   // what the agent leaves on the chain
+
+  const secBad = secondaryInputErrors("bcp", cfg.secondary);
+  if (secBad.length) return fail(SECONDARY_INPUT_MSG, ...secBad);
 
   const blockEls = Array.from(document.querySelectorAll("#bcp-blocks .bcp-block"));
   if (blockEls.length === 0) return { error: "Add at least one block." };
