@@ -92,6 +92,14 @@
       <button type="button" class="copy-btn" id="tg-unit-toggle" title="Switch between entering Tg values in Celsius and Kelvin">Enter T<sub>g</sub> in K</button>
     </div>
 
+    <div class="grid" id="tg-gt-wrap" style="margin-top:12px;">
+      <div class="field">
+        <label for="tg-gt-k">Gordon&ndash;Taylor k (optional)</label>
+        <input type="number" id="tg-gt-k" step="any" min="0" placeholder="e.g. fitted to your DSC data" aria-describedby="tg-gt-hint">
+      </div>
+    </div>
+    <p class="guide-note" id="tg-gt-hint" style="margin-top:6px;">For two components only. T<sub>g</sub> = (w<sub>1</sub>T<sub>g,1</sub> + k&thinsp;w<sub>2</sub>T<sub>g,2</sub>) &divide; (w<sub>1</sub> + k&thinsp;w<sub>2</sub>), with k weighting the second row. k = 1 is linear mixing, and k = T<sub>g,1</sub>/T<sub>g,2</sub> (in kelvin) reproduces Fox exactly, so a fitted k tells you which way, and how far, the real system departs from Fox.</p>
+
     <div class="stat-grid" id="tg-stats" style="margin-top:16px;"></div>
 
     <div class="table-scroll" id="tg-breakdown-wrap" style="margin-top:12px;">
@@ -292,6 +300,15 @@
       '<div class="stat stat--primary"><div class="label">Predicted T<sub>g</sub></div><div class="value">' + tgMixC.toFixed(1) + ' &deg;C</div><div class="sub">' + tgMixK.toFixed(1) + ' K</div></div>' +
       '<div class="stat"><div class="label">Components</div><div class="value">' + comps.length + '</div><div class="sub">' + normNote + '</div></div>';
 
+    // Gordon-Taylor, two components: k = Tg1/Tg2 (K) is Fox, so the sub-line shows the Fox-equivalent k.
+    var k = parseFloat($("tg-gt-k").value);
+    $("tg-gt-wrap").style.display = $("tg-gt-hint").style.display = comps.length === 2 ? "" : "none";
+    if (comps.length === 2 && isFinite(k) && k > 0) {
+      var a = comps[0], b = comps[1];
+      var gtK = (a.wi * a.tgK + k * b.wi * b.tgK) / (a.wi + k * b.wi);
+      stats.innerHTML += '<div class="stat"><div class="label">Gordon&ndash;Taylor T<sub>g</sub></div><div class="value">' + (gtK - 273.15).toFixed(1) + ' &deg;C</div><div class="sub">k = ' + k + '; Fox would be k = ' + (a.tgK / b.tgK).toFixed(2) + '</div></div>';
+    }
+
     breakdownWrap.style.display = "";
     breakdownBody.innerHTML = comps.map(function (c) {
       return "<tr><td>" + c.name + "</td><td class=\"num\">" + (c.wi * 100).toFixed(1) + "%</td><td class=\"num\">" + c.tgK.toFixed(1) + "</td><td class=\"num\">" + c.term.toExponential(3) + "</td></tr>";
@@ -305,6 +322,7 @@
   $("tg-rows").addEventListener("input", function (e) {
     if (e.target.matches("input")) recalc();
   });
+  $("tg-gt-k").addEventListener("input", recalc);
 
   function refreshUnitUi() {
     $("tg-unit-label").innerHTML = "Homopolymer T<sub>g</sub> (" + unitText() + ")";
