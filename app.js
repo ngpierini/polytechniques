@@ -4441,14 +4441,15 @@ function init() {
     const activeBtn = document.querySelector(".tab-btn.active");
     const tab = activeBtn && activeBtn.dataset.target;
     const reg = tab && STATE_REGISTRY[tab];
-    if (!reg || !navigator.clipboard) return;
+    if (!reg) return;
     const payload = JSON.stringify({ t: tab, s: reg.collect() });
     const url = location.origin + location.pathname + "#r=" + btoa(unescape(encodeURIComponent(payload)));
-    navigator.clipboard.writeText(url).then(() => {
-      const orig = shareBtn.textContent;
-      shareBtn.textContent = "Link copied ✓";
-      setTimeout(() => { shareBtn.textContent = orig; }, 1400);
-    }).catch(() => {});
+    const flash = (msg, ms) => { shareBtn.textContent = msg; setTimeout(() => { shareBtn.textContent = "Share"; }, ms); };
+    // No clipboard (older browser, permission refused): the button used to do
+    // nothing at all. Put the link in the address bar to copy from there.
+    const fallback = () => { history.replaceState(null, "", url); flash("Link in address bar", 2600); };
+    if (!navigator.clipboard) { fallback(); return; }
+    navigator.clipboard.writeText(url).then(() => flash("Link copied ✓", 1400), fallback);
   });
   tabTools.appendChild(shareBtn);
   tabsEl.querySelectorAll(".tab-btn[data-target]").forEach((b) => b.setAttribute("aria-pressed", String(b.classList.contains("active"))));
