@@ -3073,6 +3073,10 @@ input.input-invalid {
 }
 .mw-unit-toggle + .share-recipe-btn,
 .share-recipe-btn + .mw-unit-toggle { margin-left: 0; }
+/* The nine mechanism tabs fit one row at desktop widths with 13px sides
+   instead of 18px (~1,000px of a 1,032px row), so the two utilities above wrap
+   to their own right-aligned row instead of stranding one tab beside them. */
+@media (min-width: 768px) { .tabs .tab-btn[data-target] { padding-left: 13px; padding-right: 13px; } }
 
 /* ---------- Ctrl+K command palette (nav.js) ---------- */
 .cmdk-overlay {
