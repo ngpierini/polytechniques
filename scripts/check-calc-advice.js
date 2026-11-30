@@ -144,7 +144,8 @@ none(A.initiatorRateNote(A.RADICAL_INITIATORS.find((x) => x.name.includes("BPO")
 // Unit choice survives float round-off: 1 g of norbornene comes back from
 // (1/94.15) x 94.15 as 0.9999999999999999 g and must still read "1 g".
 [[A.chooseMassUnit((1 / 94.15) * 94.15), "g", 1], [A.chooseMassUnit(0.25), "mg", 250],
- [A.chooseMolUnit((1 / 49) * 49 / 1000), "mmol", 1], [A.chooseVolUnit(999.9999999999999), "L", 1]].forEach(([got, u, v], i) => {
+ [A.chooseMolUnit((1 / 49) * 49 / 1000), "mmol", 1], [A.chooseVolUnit(999.9999999999999), "L", 1],
+ [A.chooseMolUnit(2e-11), "pmol", 20], [A.chooseMolUnit(5e-8), "nmol", 50], [A.chooseMassUnit(5.6e-9), "ng", 5.6], [A.chooseVolUnit(0.05), "µL", 50], [A.chooseVolUnit(0.5), "mL", 0.5], [A.chooseMolUnit(0), "µmol", 0]].forEach(([got, u, v], i) => {
   if (got.u !== u || Math.abs(got.v - v) > 1e-9) errors.push("unit case " + i + ": got " + got.v + " " + got.u + ", want " + v + " " + u);
 });
 

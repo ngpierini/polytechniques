@@ -513,17 +513,23 @@ function chooseMolUnit(mol) {
   const abs = unitAbs(mol);
   if (abs >= 1) return { v: mol, u: "mol" };
   if (abs >= 1e-3) return { v: mol * 1e3, u: "mmol" };
-  return { v: mol * 1e6, u: "µmol" };
+  // Below a micromole the next unit down, not "2.000e-5 µmol".
+  if (abs >= 1e-6 || abs === 0) return { v: mol * 1e6, u: "µmol" };
+  if (abs >= 1e-9) return { v: mol * 1e9, u: "nmol" };
+  return { v: mol * 1e12, u: "pmol" };
 }
 function chooseMassUnit(g) {
   const abs = unitAbs(g);
   if (abs >= 1) return { v: g, u: "g" };
   if (abs >= 1e-3) return { v: g * 1e3, u: "mg" };
-  return { v: g * 1e6, u: "µg" };
+  if (abs >= 1e-6 || abs === 0) return { v: g * 1e6, u: "µg" };
+  return { v: g * 1e9, u: "ng" };
 }
 function chooseVolUnit(mL) {
   const abs = unitAbs(mL);
   if (abs >= 1000) return { v: mL / 1000, u: "L" };
+  // Under 0.1 mL is a microsyringe volume, read in microlitres.
+  if (abs < 0.1 && abs > 0) return { v: mL * 1000, u: "µL" };
   return { v: mL, u: "mL" };
 }
 // A no-break space keeps "143.4 mg" on one line in a narrow stat; it is a
