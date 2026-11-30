@@ -446,6 +446,9 @@ input[type="number"]:focus, input[type="text"]:focus, input[type="search"]:focus
    calculator results card so the other pages' stat grids are untouched.
    (.calc-output is display:contents below 1000px, so this still matches.) */
 .calc-output .stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+/* An odd last tile (RAFT living chains, ATRP Cu loading) spans the row rather
+   than sitting beside a hole; its explanatory subline gets the width too. */
+.calc-output .stat-grid > .stat:nth-child(odd):not(:first-child):not(:has(~ .stat)) { grid-column: 1 / -1; }
 /* Two levels in the calculator's results, not four: the answers (tinted, a
    primary hairline, no heavier leading rule) and everything else as context
    (no fill, a solid hairline - dashed read as an empty slot, not a value).
