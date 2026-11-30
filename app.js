@@ -575,7 +575,7 @@ function escapeHtml(s) {
 
 function optionsHTML(list, selectedIdx = 0) {
   return list
-    .map((item, i) => `<option value="${i}" ${i === selectedIdx ? "selected" : ""}>${item.name} (${item.mw} g/mol)</option>`)
+    .map((item, i) => `<option value="${i}" ${i === selectedIdx ? "selected" : ""}>${item.name}</option>`)
     .join("") + `<option value="custom">Custom…</option>`;
 }
 
@@ -763,7 +763,7 @@ function panelTemplate(cfg) {
         <input type="checkbox" id="${id}-agent-macro-toggle">
         Chain extend from an existing ${cfg.macroTerm} (block copolymer)
       </label>
-      <div id="${id}-agent-normal-fields" class="grid">
+      <div id="${id}-agent-normal-fields" class="grid grid-pick">
         <div class="field">
           <label>${cfg.agentLabel}</label>
           <select id="${id}-agent-select">${optionsHTML(cfg.agents)}</select>
@@ -3272,7 +3272,7 @@ function blockCopolymerTemplate() {
         <input type="checkbox" id="bcp-agent-macro-toggle">
         <span id="bcp-agent-macro-label">Chain extend from an existing macroinitiator (block copolymer)</span>
       </label>
-      <div id="bcp-agent-normal-fields" class="grid"></div>
+      <div id="bcp-agent-normal-fields" class="grid grid-pick"></div>
       <div id="bcp-agent-macro-fields" class="grid" style="display:none;">
         <div class="field">
           <label>Macroinitiator name (optional)</label>
