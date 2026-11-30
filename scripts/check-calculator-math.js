@@ -56,6 +56,21 @@ check("Fox, 70:30 styrene / ethyl acrylate", foxC(foxPair), 51.5, 0.05, "C");
 check("rule of mixtures, same feed", linearC(foxPair), 62.8, 0.05, "C");
 check("Fox vs linear gap", linearC(foxPair) - foxC(foxPair), 11.3, 0.05, "C");
 
+// The predictor's clickable reference list must quote the library's sourced Tg, by the
+// library's name; it had drifted on three polymers (PEA -22 vs -24, PVAc 32 vs 30, cis-PB -95 vs -100).
+{
+  const win = {};
+  new Function("window", fs.readFileSync(path.join(__dirname, "..", "polymer-data.js"), "utf8"))(win);
+  const tgHtml = fs.readFileSync(path.join(__dirname, "..", "tg-predictor.html"), "utf8");
+  const refBlock = tgHtml.match(/var REF = \[([\s\S]*?)\];/);
+  if (!refBlock) throw new Error("tg-predictor.html: var REF not found");
+  for (const m of refBlock[1].matchAll(/name: "([^"]+)", tg: (-?[\d.]+)/g)) {
+    const p = win.POLYMER_DB.find((q) => q.name === m[1]);
+    const lib = p && parseFloat(String(p.tg).replace("\u2212", "-"));
+    check("Tg predictor reference: " + m[1] + (p ? "" : " (not in library)"), parseFloat(m[2]), p ? lib : NaN, 0, "C");
+  }
+}
+
 // ---- Mayo-Lewis drift: copolymer-composition.html --------------------------
 // MMA / n-butyl acrylate, r1 = 2.2, r2 = 0.37. The page prints a table of
 // instantaneous and cumulative composition against conversion; every row of it
