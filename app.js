@@ -2834,9 +2834,10 @@ function emulsionTemplate() {
         <div class="field">
           <label for="em-sek">Smith-Ewart constant, k</label>
           <select id="em-sek">
-            <option value="0.53">0.53 (Case 2: micelles capture essentially all radicals)</option>
-            <option value="0.37">0.37 (radical capture shared with existing particles)</option>
+            <option value="0.53">0.53, upper bound</option>
+            <option value="0.37">0.37, lower bound</option>
           </select>
+          <span class="hint">Smith-Ewart limits: 0.53 if only micelles capture radicals, 0.37 if growing particles take their share</span>
         </div>
       </div>
       <div class="stat-grid" id="em-stats" style="margin-top:16px;"></div>
