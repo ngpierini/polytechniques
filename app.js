@@ -3052,7 +3052,7 @@ function blockCopolymerTemplate() {
           <li>All blocks share the same population of chains (moles of agent/macroinitiator, set by Block 1's scale), one chain per agent molecule, 100% efficiency assumed.</li>
           <li>Composition (mol%/wt%) is calculated from the target feed ratios, not measured values, and covers the blocks listed here: end groups and any macroinitiator are left out.</li>
           <li>Solvent/volume is computed for the initial (Block 1) charge only. Later block additions change the total volume but aren't rediluted automatically.</li>
-          <li><strong>Block order matters chemically</strong>, and this calculator doesn't check it. For RAFT (and analogously ATRP), the block whose propagating radical is the better homolytic leaving group must come first: methacrylates/methacrylamides before acrylates, styrenics, or acrylamides, and any of those before vinyl esters/amides. Reversing the order gives slow, incomplete reinitiation off the macro-agent. The RAFT tab's agent chooser flags this for specific pairings.</li>
+          <li><strong>Block order matters chemically</strong>; for ATRP and RAFT the results flag a sequence that works against it. For RAFT (and analogously ATRP), the block whose propagating radical is the better homolytic leaving group must come first: methacrylates/methacrylamides before acrylates, styrenics, or acrylamides, and any of those before vinyl esters/amides. Reversing the order gives slow, incomplete reinitiation off the macro-agent. The RAFT tab's agent chooser flags this for specific pairings.</li>
           <li>See the single technique tabs for assumptions specific to ATRP, RAFT, ROMP, and FRP.</li>
         </ul>
       </div>
@@ -3423,6 +3423,43 @@ function buildBcpRecipeText(res, secondary) {
   return lines.join("\n");
 }
 
+// Leaving-group family of a listed vinyl monomer, by name: methacrylates (3)
+// reinitiate from anything, acrylates/acrylamides/styrenics/AN (2) from each
+// other, vinyl esters (1) from nothing else. Same ranking as the RAFT chooser.
+function monomerFamily(name) {
+  const n = String(name).toLowerCase();
+  if (/vinyl acetate|vinyl ester/.test(n)) return { rank: 1, fam: "vinyl ester" };
+  if (/methacryl/.test(n)) return { rank: 3, fam: "methacrylate" };
+  if (/styrene|vinylpyridine/.test(n)) return { rank: 2, fam: "styrenic" };
+  if (/acrylamide/.test(n)) return { rank: 2, fam: "acrylamide" };
+  if (/acrylonitrile/.test(n)) return { rank: 2, fam: "acrylonitrile" };
+  if (/acryl/.test(n)) return { rank: 2, fam: "acrylate" };
+  return null;
+}
+
+// One note per problem pair, for the controlled radical methods only (ROMP
+// has its own monomers and FRP has no living chain end to extend).
+function blockOrderNotes(res) {
+  const tech = res.cfg.id;
+  if (tech !== "atrp" && tech !== "raft") return "";
+  const notes = [];
+  const an = (w) => (/^[aeiou]/i.test(w) ? "an " : "a ") + w;
+  res.blockResults.forEach((b, i) => {
+    if (i === 0) return;
+    const prev = monomerFamily(res.blockResults[i - 1].name);
+    const cur = monomerFamily(b.name);
+    if (!prev || !cur) return;
+    if (prev.rank >= 2 && cur.rank === 1) {
+      notes.push(`Block ${i + 1} (${cur.fam}) after ${an(prev.fam)} block: no conventional ${res.cfg.label} system controls both: one active enough for the ${prev.fam} block traps the vinyl ester radical and inhibits it, and one gentle enough for the vinyl ester leaves the ${prev.fam} uncontrolled.${tech === "raft" ? " A switchable dithiocarbamate is the usual route (see the RAFT tab's agent chooser)." : ""}`);
+    } else if (prev.rank === 1 && cur.rank >= 2) {
+      notes.push(`Block ${i + 1} (${cur.fam}) after a vinyl ester block: a vinyl-ester-ended macro-agent has a very low transfer constant toward ${an(cur.fam)}, so control is lost. Make the ${cur.fam} block first.`);
+    } else if (prev.rank < cur.rank) {
+      notes.push(`Block ${i + 1} (${cur.fam}) after ${an(prev.fam)} block: the ${prev.fam} chain end is a poorer leaving group than ${an(cur.fam)} radical needs, so reinitiation is slow and incomplete and leaves a dead-chain shoulder. Grow the ${cur.fam} block first${tech === "atrp" ? ", or switch to a CuCl catalyst for this step (halogen exchange)" : ""}.`);
+    }
+  });
+  return notes.map((t) => `<p class="guide-note"><strong>Block order:</strong> ${t}</p>`).join("");
+}
+
 function renderBcpResults(res) {
   const body = $("bcp-results-body");
   if (res.error) {
@@ -3515,6 +3552,7 @@ function renderBcpResults(res) {
 
   body.innerHTML = `
     ${statGrid}
+    ${blockOrderNotes(res)}
     <div class="table-scroll">
     <table class="recipe recipe-data">
       <thead><tr><th>Block</th><th>DP added</th><th>Cumulative Mₙ (full conv.)</th><th>Predicted Mₙ</th><th>mol%</th><th>wt%</th></tr></thead>
