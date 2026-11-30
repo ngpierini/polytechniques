@@ -83,6 +83,10 @@ has(A.raftAgentNote("Methyl methacrylate", cta("DDMAT")), "partial control", "RA
 has(A.raftAgentNote("n-Butyl acrylate", cta("CPADB")), "retard", "RAFT BA + CPADB");
 none(A.raftAgentNote("Styrene", cta("CPADB")), "RAFT St + CPADB");
 none(A.raftAgentNote("Methyl methacrylate", cta("CPDB")), "RAFT MMA + CPDB");
+none(A.raftAgentNote("Vinyl acetate", cta("Rhodixan")), "RAFT VAc + xanthate");
+has(A.raftAgentNote("Styrene", cta("Rhodixan")), "barely controls", "RAFT St + xanthate");
+has(A.raftAgentNote("Methyl methacrylate", cta("Rhodixan")), "barely controls", "RAFT MMA + xanthate");
+has(A.raftAgentNote("Vinyl acetate", cta("CPADB")), "Rhodixan A1", "RAFT VAc + CPADB points to the listed xanthate");
 
 // Catalysts.
 has(A.catalystNotes("atrp", "CuBr2"), "deactivator", "ATRP CuBr2");
@@ -185,7 +189,7 @@ const lists = [A.ROMP_CATALYSTS, A.ATRP_LIGANDS, A.RAFT_CTAS, A.RADICAL_INITIATO
 [["Grubbs 1st", "C43H72Cl2P2Ru"], ["Grubbs 2nd", "C46H65Cl2N2PRu"], ["Grubbs 3rd", "C38H42Cl2N4Ru"],
  ["Hoveyda-Grubbs 1st", "C28H45Cl2OPRu"], ["Hoveyda-Grubbs 2nd", "C31H38Cl2N2ORu"],
  ["Bipyridine", "C10H8N2"], ["PMDETA", "C9H23N3"], ["TPMA", "C18H18N4"], ["Me6TREN", "C12H30N4"], ["dNbpy", "C28H44N2"],
- ["CPADB", "C13H13NO2S2"], ["CPDB", "C11H11NS2"], ["DDMAT", "C17H32O2S3"], ["CDTPA", "C19H33NO2S3"], ["Cumyl dithiobenzoate", "C16H16S2"],
+ ["CPADB", "C13H13NO2S2"], ["CPDB", "C11H11NS2"], ["DDMAT", "C17H32O2S3"], ["CDTPA", "C19H33NO2S3"], ["Cumyl dithiobenzoate", "C16H16S2"], ["Rhodixan A1", "C7H12O3S2"],
  ["AIBN", "C8H12N4"], ["V-70", "C16H28N4O2"], ["V-501", "C12H16N4O4"], ["V-50", "C8H20Cl2N6"], ["(BPO)", "C14H10O4"], ["(KPS)", "K2S2O8"], ["(APS)", "H8N2O8S2"],
  ["CuBr", "CuBr"],
  ["(EBiB)", "C6H11BrO2"], ["(MBrP)", "C4H7BrO2"], ["(EBrP)", "C5H9BrO2"], ["(MBriB)", "C5H9BrO2"], ["1-Phenylethyl bromide", "C8H9Br"], ["Benzyl bromide", "C7H7Br"], ["Methyl 2-chloropropionate", "C4H7ClO2"],

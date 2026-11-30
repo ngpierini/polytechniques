@@ -100,6 +100,8 @@ const RAFT_CTAS = [
   { name: "DDMAT", mw: 364.63, z: "trithiocarbonate", carboxyR: true },
   { name: "Cumyl dithiobenzoate (CDB)", mw: 272.42, z: "dithiobenzoate" },
   { name: "CPDB (2-cyano-2-propyl benzodithioate)", mw: 221.34, z: "dithiobenzoate" },
+  // The industrial MADIX xanthate (Syensqo); for vinyl esters and other less-activated monomers.
+  { name: "Rhodixan A1 (O-ethyl S-(1-methoxycarbonyl)ethyl xanthate)", mw: 208.29, z: "xanthate" },
 ];
 
 // Catalyst choices that undercut the recipe: a Cu(II) halide alone is the ATRP
@@ -154,7 +156,10 @@ function raftAgentNote(monomerName, cta) {
   if (!fam || !cta || !cta.z) return "";
   let t = "";
   if (fam.rank === 1) {
-    t = `a ${cta.z} inhibits vinyl ester polymerization outright: the poorly stabilized radical adds and never fragments back out. None of the listed agents suits a vinyl ester; use a xanthate or a dithiocarbamate and enter its MW.`;
+    if (cta.z !== "xanthate") t = `a ${cta.z} inhibits vinyl ester polymerization outright: the poorly stabilized radical adds and never fragments back out. Use a xanthate (Rhodixan A1 in the list) or a dithiocarbamate.`;
+  } else if (cta.z === "xanthate" && fam.fam !== "acrylamide") {
+    // Chain-transfer constants of Rhodixan A1 to styrenics and acrylates are only ~1-4 (Molecules 2024, 29, 6004).
+    t = `a xanthate barely controls ${/^[aeiou]/.test(fam.fam) ? "an" : "a"} ${fam.fam}: its chain-transfer constant is too low to keep chains growing together, so dispersity stays broad. Use a trithiocarbonate (DDMAT or CDTPA) or a dithiobenzoate.`;
   } else if (fam.fam === "methacrylate" && cta.carboxyR) {
     t = "DDMAT's carboxy-tertiary R group gives only partial control over methacrylates; CPDB or CDTPA, with a cyanoalkyl R group, is the better match.";
   } else if (fam.fam === "acrylate" && cta.z === "dithiobenzoate") {
