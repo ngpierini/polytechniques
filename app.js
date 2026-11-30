@@ -1915,7 +1915,7 @@ function renderResults(cfg, core, ctx) {
       </div>
       <div class="stat stat--primary" data-bar="Ratio [M]:[X]">
         <div class="label">Target ratio [M]:[X]</div>
-        <div class="value">${fmtNum(core.R)} : 1</div>
+        <div class="value">${fmtNum(core.R)}&nbsp;:&nbsp;1</div>
         <div class="sub">${id === "frp" ? "DP only if each initiator made one chain" : "DP at full conversion"}</div>
       </div>
       ${/* at 100% conversion this repeats the tile above it, number for number */ core.conversion < 0.9995 ? `
@@ -2577,7 +2577,7 @@ function wirePolyurethanePanel() {
     const idealMn = polyolMn + f * (2 * eqIso);
 
     prepStats.innerHTML =
-      `<div class="stat stat--primary" data-bar="Diisocyanate"><div class="label">Diisocyanate to charge</div><div class="value">${puFmt(mIso, 2)} g</div><div class="sub">${puFmt(eqNCO * 1000, 1)} meq NCO at ${puFmt(ratio, 2)} : 1</div></div>` +
+      `<div class="stat stat--primary" data-bar="Diisocyanate"><div class="label">Diisocyanate to charge</div><div class="value">${puFmt(mIso, 2)} g</div><div class="sub">${puFmt(eqNCO * 1000, 1)} meq NCO at ${puFmt(ratio, 2)}&nbsp;:&nbsp;1</div></div>` +
       `<div class="stat"><div class="label">Polyol eq wt</div><div class="value">${puFmt(eqwtPolyol, 1)}</div><div class="sub">g/eq OH &middot; Mₙ &asymp; <span data-mn="${polyolMn}" data-mn-unit>${puFmt(polyolMn, 0)} g/mol</span> at f = ${puFmt(f, 2)}</div></div>` +
       `<div class="stat"><div class="label">OH equivalents</div><div class="value">${puFmt(eqOH * 1000, 1)}</div><div class="sub">meq, from ${puFmt(mPolyol, 1)} g polyol</div></div>` +
       (simple
@@ -2592,8 +2592,8 @@ function wirePolyurethanePanel() {
     if (f > 2) {
       const crit = f - 1;
       prepStats.innerHTML += `<p class="guide-note calc-advice" style="grid-column:1/-1;">${ratio <= crit
-        ? `<strong>Gel risk:</strong> at polyol functionality ${puFmt(f, 2)} the prepolymer itself reaches its gel point by full OH conversion unless NCO:OH is above ${puFmt(crit, 2)} : 1 (Flory&ndash;Stockmayer); ${puFmt(ratio, 2)} : 1 is not. Raise the ratio.`
-        : `<strong>Network former:</strong> polyol functionality ${puFmt(f, 2)} is above 2, so the chain-extended product crosslinks into a thermoset rather than a melt-processable elastomer. The prepolymer stays below its gel point at this ratio (it needs NCO:OH above ${puFmt(crit, 2)} : 1).`}</p>`;
+        ? `<strong>Gel risk:</strong> at polyol functionality ${puFmt(f, 2)} the prepolymer itself reaches its gel point by full OH conversion unless NCO:OH is above ${puFmt(crit, 2)}&nbsp;:&nbsp;1 (Flory&ndash;Stockmayer); ${puFmt(ratio, 2)}&nbsp;:&nbsp;1 is not. Raise the ratio.`
+        : `<strong>Network former:</strong> polyol functionality ${puFmt(f, 2)} is above 2, so the chain-extended product crosslinks into a thermoset rather than a melt-processable elastomer. The prepolymer stays below its gel point at this ratio (it needs NCO:OH above ${puFmt(crit, 2)}&nbsp;:&nbsp;1).`}</p>`;
     }
 
     // Keep step 2's default mass in sync until the user edits it
@@ -3129,7 +3129,7 @@ function wireEmulsionPanel() {
       const mnFull = targetDP * monomerMw + ctaMw;
       const mnPred = targetDP * (base.conversion / 100) * monomerMw + ctaMw;
       mediatorStats.innerHTML =
-        `<div class="stat"><div class="label">${escapeHtml(ctaName)} to charge</div><div class="value">${emFmt(mCta, 3)} g</div><div class="sub">${emFmt(nMediator * 1000, 3)} mmol${base.molInit > 0 ? `, ${emFmt(nMediator / base.molInit, 1)} : 1 vs. ${escapeHtml(base.initName)} (typical 5&ndash;10 : 1${nMediator / base.molInit < 5 ? "; lower starts more chains from initiator, without a RAFT end" : nMediator / base.molInit > 10 ? "; higher slows the polymerization" : ""})` : ""}</div></div>` +
+        `<div class="stat"><div class="label">${escapeHtml(ctaName)} to charge</div><div class="value">${emFmt(mCta, 3)} g</div><div class="sub">${emFmt(nMediator * 1000, 3)} mmol${base.molInit > 0 ? `, ${emFmt(nMediator / base.molInit, 1)}&nbsp;:&nbsp;1 vs. ${escapeHtml(base.initName)} (typical 5&ndash;10 : 1${nMediator / base.molInit < 5 ? "; lower starts more chains from initiator, without a RAFT end" : nMediator / base.molInit > 10 ? "; higher slows the polymerization" : ""})` : ""}</div></div>` +
         `<div class="stat"><div class="label">Target Mₙ, full conversion</div><div class="value">${fmtNum(mnFull)}</div><div class="sub">g/mol</div></div>` +
         `<div class="stat"><div class="label">Predicted Mₙ at ${emFmt(base.conversion, 1)}%</div><div class="value">${fmtNum(mnPred)}</div><div class="sub">g/mol</div></div>`;
       return { type, name: ctaName, mass: mCta };
@@ -3151,8 +3151,8 @@ function wireEmulsionPanel() {
     const mnPred = targetDP * (base.conversion / 100) * monomerMw + initMw;
     mediatorStats.innerHTML =
       `<div class="stat"><div class="label">${escapeHtml(initName)} to charge</div><div class="value">${emFmt(mInitiator, 3)} g</div><div class="sub">${emFmt(nMediator * 1000, 3)} mmol</div></div>` +
-      `<div class="stat"><div class="label">${escapeHtml(cuName)} to charge</div><div class="value">${emFmt(mCu, 3)} g</div><div class="sub">at ${emFmt(cuEq, 2)} : 1 vs. initiator</div></div>` +
-      `<div class="stat"><div class="label">${escapeHtml(ligName)} to charge</div><div class="value">${emFmt(mLig, 3)} g</div><div class="sub">at ${emFmt(ligEq, 2)} : 1 vs. Cu</div></div>` +
+      `<div class="stat"><div class="label">${escapeHtml(cuName)} to charge</div><div class="value">${emFmt(mCu, 3)} g</div><div class="sub">at ${emFmt(cuEq, 2)}&nbsp;:&nbsp;1 vs. initiator</div></div>` +
+      `<div class="stat"><div class="label">${escapeHtml(ligName)} to charge</div><div class="value">${emFmt(mLig, 3)} g</div><div class="sub">at ${emFmt(ligEq, 2)}&nbsp;:&nbsp;1 vs. Cu</div></div>` +
       `<div class="stat"><div class="label">Target Mₙ, full conversion</div><div class="value">${fmtNum(mnFull)}</div><div class="sub">g/mol</div></div>` +
       `<div class="stat"><div class="label">Predicted Mₙ at ${emFmt(base.conversion, 1)}%</div><div class="value">${fmtNum(mnPred)}</div><div class="sub">g/mol</div></div>`;
     return { type, name: initName, mass: mInitiator };
