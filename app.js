@@ -2356,7 +2356,7 @@ function polyurethaneTemplate() {
         <table class="recipe">
           <thead><tr><th>Diisocyanate</th><th>Eq wt (g/eq)</th><th>%NCO</th><th>Notes</th></tr></thead>
           <tbody>${PU_DIISOS.filter((d) => d.eq).map((d) =>
-            `<tr><td>${d.name}</td><td class="num">${d.eq}</td><td class="num">${d.nco}</td><td>${d.note}</td></tr>`).join("")}
+            `<tr><td>${d.name}</td><td class="num">${d.eq.toFixed(2)}</td><td class="num">${d.nco.toFixed(1)}</td><td>${d.note}</td></tr>`).join("")}
           </tbody>
         </table>
       </div>
@@ -2364,7 +2364,7 @@ function polyurethaneTemplate() {
         <table class="recipe">
           <thead><tr><th>Extender</th><th>Eq wt (g/eq)</th><th>Type</th><th>Notes</th></tr></thead>
           <tbody>${PU_EXTENDERS.filter((e) => e.eq).map((e) =>
-            `<tr><td>${e.name}</td><td class="num">${e.eq}</td><td>${e.type}</td><td>${e.note}</td></tr>`).join("")}
+            `<tr><td>${e.name}</td><td class="num">${e.eq.toFixed(2)}</td><td>${e.type}</td><td>${e.note}</td></tr>`).join("")}
           </tbody>
         </table>
       </div>
@@ -2385,7 +2385,7 @@ function polyurethaneTemplate() {
         <table class="recipe">
           <thead><tr><th>Diisocyanate</th><th>MW (g/mol)</th><th>Notes</th></tr></thead>
           <tbody>${PU_DIISOS.filter((d) => d.mw).map((d) =>
-            `<tr><td>${d.name}</td><td class="num">${d.mw}</td><td>${d.note}</td></tr>`).join("")}
+            `<tr><td>${d.name}</td><td class="num">${d.mw.toFixed(2)}</td><td>${d.note}</td></tr>`).join("")}
           </tbody>
         </table>
       </div>
@@ -2393,7 +2393,7 @@ function polyurethaneTemplate() {
         <table class="recipe">
           <thead><tr><th>Diol extender</th><th>MW (g/mol)</th><th>Notes</th></tr></thead>
           <tbody>${PU_EXTENDERS.filter((e) => e.mw && e.type === "diol").map((e) =>
-            `<tr><td>${e.name}</td><td class="num">${e.mw}</td><td>${e.note}</td></tr>`).join("")}
+            `<tr><td>${e.name}</td><td class="num">${e.mw.toFixed(2)}</td><td>${e.note}</td></tr>`).join("")}
           </tbody>
         </table>
       </div>
