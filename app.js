@@ -4613,6 +4613,8 @@ function wireStepGrowthPanel() {
     // The ladder is the point: the last fraction of a percent does the work.
     const ladder = [0.90, 0.95, 0.98, 0.99, 0.995, 0.999, 0.9999];
     wrap.style.display = "";
+    // No unit mass, no Mₙ: drop the column rather than show seven dashes.
+    $("sg-table").classList.toggle("sg-no-mn", !(m0 > 0));
     body.innerHTML = ladder.map((pp) => {
       const x = carothersXn(r, pp);
       const cls = Math.abs(pp - p) < 1e-9 ? ' class="sg-current"' : "";
