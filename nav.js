@@ -652,6 +652,30 @@
   // again, and so a calculator added later gets them for free. The hook is a
   // .stat-grid, which is what every calculator on this site renders its answers
   // into - no page needs to opt in.
+  // On the calculator, subscripts and superscripts survive the copy where Unicode
+  // has the character (Xₙ, kₚ, Rᵢ); anything else falls back to plain letters.
+  // Pairs of source character and its sub/superscript form.
+  var SUB_CH = "0₀1₁2₂3₃4₄5₅6₆7₇8₈9₉aₐeₑhₕiᵢkₖlₗmₘnₙoₒpₚrᵣsₛtₜuᵤvᵥxₓ+₊-₋(₍)₎";
+  var SUP_CH = "0⁰1¹2²3³4⁴5⁵6⁶7⁷8⁸9⁹nⁿiⁱ+⁺-⁻−⁻(⁽)⁾";
+  function scriptChars(text, table) {
+    var out = "";
+    for (var i = 0; i < text.length; i++) {
+      var j = table.indexOf(text.charAt(i));
+      if (j < 0 || j % 2) return null;
+      out += table.charAt(j + 1);
+    }
+    return out;
+  }
+  function copyText(el, dropLinks) {
+    var c = el.cloneNode(true);
+    if (dropLinks) c.querySelectorAll("a").forEach(function (l) { l.remove(); });
+    if (el.closest(".panel")) c.querySelectorAll("sub, sup").forEach(function (s) {
+      var u = scriptChars(s.textContent, s.tagName === "SUB" ? SUB_CH : SUP_CH);
+      if (u !== null) s.textContent = u;
+    });
+    return c.textContent;
+  }
+
   function resultsAsText() {
     var out = [];
     // The calculator holds nine tools in one page: name the one being copied.
@@ -665,13 +689,8 @@
       if (!label || !value) return;
       // A link in a sub line ("Refine in the dispersity predictor") is
       // navigation, not part of the result, so it stays out of the notebook.
-      var subText = "";
-      if (sub) {
-        var subCopy = sub.cloneNode(true);
-        subCopy.querySelectorAll("a").forEach(function (l) { l.remove(); });
-        subText = subCopy.textContent.trim();
-      }
-      out.push(label.textContent.trim() + ": " + value.textContent.trim() +
+      var subText = sub ? copyText(sub, true).trim() : "";
+      out.push(copyText(label).trim() + ": " + copyText(value).trim() +
         (subText ? " (" + subText + ")" : ""));
     });
     // The tables carry the working, which is usually the half worth pasting
@@ -687,7 +706,7 @@
         var cells = [];
         // soft hyphens are display-only break points (calculator reagent names)
         // a column the page has hidden (display:none) is not part of the result
-        tr.querySelectorAll("th, td").forEach(function (c) { if (getComputedStyle(c).display === "none" && !c.hasAttribute("data-stack-skip")) return; cells.push(c.textContent.replace(/\u00ad/g, "").trim()); });
+        tr.querySelectorAll("th, td").forEach(function (c) { if (getComputedStyle(c).display === "none" && !c.hasAttribute("data-stack-skip")) return; cells.push(copyText(c).replace(/\u00ad/g, "").trim()); });
         if (cells.join("").length) out.push(cells.join("\t"));
       });
     });
@@ -698,7 +717,7 @@
       function (p) { return p.getClientRects().length > 0; });
     if (advice.length) {
       out.push("");
-      advice.forEach(function (p) { out.push(p.textContent.trim()); });
+      advice.forEach(function (p) { out.push(copyText(p).trim()); });
     }
     out.push("");
     out.push(location.href);
