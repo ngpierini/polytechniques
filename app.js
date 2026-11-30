@@ -3950,7 +3950,7 @@ function renderBcpResults(res) {
   const bcpSteps = (function () {
     const first = res.blockResults[0];
     const steps = [
-      `Set up Block 1 exactly as a normal ${res.cfg.label} run: charge ${fmtMass(res.massX)} of ${res.agentName} plus the catalyst/initiator system from the recipe table, then ${fmtMass(first.massM)}${first.volM != null ? ` (${fmtVol(first.volM)})` : ""} of ${first.name} (inhibitor removed).${res.volTotalL != null ? ` Add solvent to roughly ${fmtVol(res.volTotalL * 1000)}.` : ""}`,
+      `Set up Block 1 exactly as a normal ${res.cfg.label} run: charge ${fmtMass(res.massX)} of ${res.agentName}${secondary.masses.length ? " plus the catalyst/initiator system from the recipe table" : ""}, then ${fmtMass(first.massM)}${first.volM != null ? ` (${fmtVol(first.volM)})` : ""} of ${first.name} (inhibitor removed).${res.volTotalL != null ? ` Add solvent to roughly ${fmtVol(res.volTotalL * 1000)}.` : ""}`,
       `Degas thoroughly (see the <a href="air-free-technique.html">air-free guide</a>) and run at ${(() => {
         // The RAFT card now asks for a temperature; use it, so the steps and the living-chain tile agree.
         const tC = res.cfg.secondary === "raft" && $("bcp-cat-enable") && $("bcp-cat-enable").checked ? parseFloat($("bcp-cat-temp").value) : NaN;
@@ -3967,14 +3967,18 @@ function renderBcpResults(res) {
         `When Block ${i + 1} reaches its target conversion, pull a sample for GPC/NMR, then add ${fmtMass(b.massM)}${b.volM != null ? ` (${fmtVol(b.volM)})` : ""} of degassed ${b.name} directly to the living reaction. (Alternatively, isolate and purify the intermediate as a ${res.cfg.macroTerm} and start a fresh polymerization: cleaner blocks, but more work.)`
       );
     });
+    // One block from a small-molecule agent is an ordinary run, not a chain extension.
+    const extension = res.blockResults.length > 1 || res.macroMode;
     steps.push(
-      `Chain-end fidelity is everything in sequential addition. Keep conversions per block in the range where the chain ends stay living for your technique, and keep everything rigorously degassed between additions.`,
+      extension ? `Chain-end fidelity is everything in sequential addition. Keep conversions per block in the range where the chain ends stay living for your technique, and keep everything rigorously degassed between additions.` : "",
       `After the final block, ${res.cfg.id === "romp" && res.nX_mol > 0
         ? `quench with about ${fmtVol(+(res.nX_mol * 100 * 72.11 / 0.753).toPrecision(2))} of ethyl vinyl ether (roughly 100 equivalents versus catalyst) for 15&ndash;30 min`
         : `quench as usual for ${res.cfg.label}`}, precipitate into a suitable non-solvent, filter, and dry under vacuum.`,
-      `Characterize each stage: a clean shift of the whole GPC trace to higher molecular weight after each block, without a residual low-MW shoulder, is the signature of successful chain extension.`
+      extension
+        ? `Characterize each stage: a clean shift of the whole GPC trace to higher molecular weight after each block, without a residual low-MW shoulder, is the signature of successful chain extension.`
+        : `Characterize: M<sub>n</sub> and &#272; by GPC, composition and end groups by NMR.`
     );
-    return steps;
+    return steps.filter(Boolean);
   })();
 
   body.innerHTML = `
