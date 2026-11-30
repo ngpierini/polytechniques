@@ -395,6 +395,16 @@ function predictDispersityFloor(id, R, conv) {
 // A chemical name breaks only where its punctuation allows, and there is no
 // break after ")" - so "4-Cyano-4-(phenylcarbonothioylthio)pentanoic acid"
 // split as "...pe / ntanoic". <wbr> adds that break without entering copied text.
+// The warning notes as plain lines for a copied recipe, so a pasted recipe for a
+// combination that will not work still says so.
+function adviceText(notesHTML) {
+  if (!notesHTML) return "";
+  const box = document.createElement("div");
+  box.innerHTML = notesHTML;
+  const lines = [...box.querySelectorAll("p")].map((p) => p.textContent.trim()).filter(Boolean);
+  return lines.length ? "\n\n" + lines.join("\n") : "";
+}
+
 const nameBreaks = (s) => String(s).replace(/\)(?=[A-Za-z])/g, ")<wbr>");
 
 function fmtNum(num, sig = 4) {
@@ -1810,7 +1820,7 @@ function renderResults(cfg, core, ctx) {
 
   const copyBtn = $(`${id}-copy-btn`);
   copyBtn.addEventListener("click", () => {
-    navigator.clipboard.writeText(recipeText).then(() => {
+    navigator.clipboard.writeText(recipeText + adviceText(agentNote)).then(() => {
       copyBtn.textContent = "Copied!";
       setTimeout(() => (copyBtn.textContent = "Copy recipe as text"), 1400);
     });
@@ -3670,7 +3680,7 @@ function renderBcpResults(res) {
 
   const copyBtn = $("bcp-copy-btn");
   copyBtn.addEventListener("click", () => {
-    const text = buildBcpRecipeText(res, secondary);
+    const text = buildBcpRecipeText(res, secondary) + adviceText(blockOrderNotes(res));
     navigator.clipboard.writeText(text).then(() => {
       copyBtn.textContent = "Copied!";
       setTimeout(() => (copyBtn.textContent = "Copy recipe as text"), 1400);
