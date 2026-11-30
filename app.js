@@ -2462,7 +2462,7 @@ function polyurethaneTemplate() {
       <div id="pu-procedure"></div>
     </div>
 
-    <div class="card pu-advanced-only">
+    <div class="card pu-advanced-only reference-card">
       <h3>Reference data</h3>
       <p class="guide-note">Typical values for common building blocks. Always use the certificate of analysis for your actual lot, since OH number and %NCO vary batch to batch, and that variation is exactly why measured %NCO beats theoretical for the extension step.</p>
       <div class="table-scroll">
@@ -2491,7 +2491,7 @@ function polyurethaneTemplate() {
       </div>
     </div>
 
-    <div class="card pu-simple-only">
+    <div class="card pu-simple-only reference-card">
       <h3>Reference data</h3>
       <p class="guide-note">Typical molecular weights for common building blocks. Always use the certificate of analysis for your actual lot.</p>
       <div class="table-scroll">
@@ -2993,7 +2993,7 @@ function emulsionTemplate() {
       <div id="em-procedure"></div>
     </div>
 
-    <div class="card">
+    <div class="card reference-card">
       <h3>Reference data</h3>
       <p class="guide-note">Typical literature values. Always verify against your reagent's COA and your own kinetic data where it exists. Half-life values are approximate order-of-magnitude figures, not certified constants. &phi;<sub>sat</sub> is the saturation monomer concentration in homopolymer latex particles at 50&nbsp;&deg;C (Maxwell, Verdurmen &amp; German, <i>Makromol. Chem.</i> 1992, 193, 2677) expressed as a volume fraction. k<sub>p</sub> comes from the IUPAC benchmark Arrhenius fits (Hutchinson &amp; Beuermann, <i>Pure Appl. Chem.</i> 2019, 91, 1883; &plusmn;10%, &plusmn;15% for vinyl acetate) and is evaluated at your reaction temperature. For butyl acrylate above about 60&nbsp;&deg;C, backbiting makes the effective rate lower than this chain-end value.</p>
       <div class="table-scroll">
