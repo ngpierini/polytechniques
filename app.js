@@ -1957,7 +1957,8 @@ function renderResults(cfg, core, ctx) {
   const rompCat = id === "romp" && !ctx.macroMode && agentSel ? cfg.agents[Number(agentSel.value)] : null;
   const catNote = catalystNotes(id, cuSel && (ATRP_CU_SOURCES[Number(cuSel.value)] || {}).name, rompCat && rompCat.name);
   const agentNote = (id === "raft" && !ctx.macroMode && agentSel ? raftAgentNote(monomerName, cfg.agents[Number(agentSel.value)]) : "") +
-    techniqueMonomerNote(id, monomerName) + catNote;
+    techniqueMonomerNote(id, monomerName) + catNote +
+    (id === "frp" && /persulfate/i.test(agentName) ? `<p class="guide-note calc-advice"><strong>Initiator note:</strong> ${escapeHtml(agentName)} dissolves in water, not in organic monomers or solvents. Use it for aqueous solution polymerization of a water-soluble monomer; for a water-insoluble one such as styrene, that is an emulsion, which the <a href="#em">Emulsion tab</a> plans.</p>` : "");
 
   body.innerHTML = `
     ${statGrid}
