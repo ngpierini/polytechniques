@@ -706,10 +706,15 @@ function $(id) { return document.getElementById(id); }
    for=, so screen readers announced an unnamed field and a click on the label
    did nothing. Link each one to its field's control here, once for all tabs and
    for cloned block-copolymer rows (which have no ids, so they get aria-label).
-   Radio groups are skipped: their label names the group, not the first radio. */
+   A radio row's label names the group, so the row becomes a named radiogroup. */
 function linkFieldLabels(root) {
   root.querySelectorAll(".field > label:not([for])").forEach((lab) => {
     const ctl = lab.parentElement.querySelector("input, select, textarea");
+    const row = ctl && ctl.type === "radio" ? ctl.closest(".radio-row") : null;
+    if (row && !row.hasAttribute("role")) {
+      row.setAttribute("role", "radiogroup");
+      row.setAttribute("aria-label", lab.textContent.trim());
+    }
     if (!ctl || ctl.type === "radio" || ctl.type === "checkbox" || lab.contains(ctl)) return;
     if (ctl.id) lab.htmlFor = ctl.id;
     else if (!ctl.hasAttribute("aria-label")) ctl.setAttribute("aria-label", lab.textContent.trim());
