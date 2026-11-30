@@ -4980,9 +4980,14 @@ function wireStepGrowthPanel() {
     const stats = $("sg-gel-stats"), detail = $("sg-gel-detail");
     if (!stats) return;
     const comps = [];
+    // A row with a bad value is left out of the sum, so the value is marked
+    // rather than dropped silently; a still-empty field is not an error.
+    const checks = [];
     document.querySelectorAll(".sg-gel-row").forEach((row) => {
-      const mol = parseFloat(row.querySelector(".sg-g-mol").value);
-      const f = parseFloat(row.querySelector(".sg-g-f").value);
+      const molEl = row.querySelector(".sg-g-mol"), fEl = row.querySelector(".sg-g-f");
+      const mol = parseFloat(molEl.value);
+      const f = parseFloat(fEl.value);
+      checks.push([molEl, molEl.value === "" || mol > 0], [fEl, fEl.value === "" || f >= 1]);
       if (!isFinite(mol) || !isFinite(f) || mol <= 0 || f < 1) return;
       comps.push({
         name: row.querySelector(".sg-g-name").value || "component",
@@ -4991,6 +4996,9 @@ function wireStepGrowthPanel() {
       });
     });
 
+    const noPair = comps.length >= 2 && (!comps.some((c) => c.type === "A") || !comps.some((c) => c.type === "B"));
+    if (noPair) document.querySelectorAll(".sg-gel-row .sg-g-type").forEach((t) => checks.push([t, false]));
+    markInvalid(stats.closest(".card"), checks);
     if (comps.length < 2) {
       stats.innerHTML = '<div class="error-msg">Add at least two components with moles and a functionality.</div>';
       detail.innerHTML = ""; return;
