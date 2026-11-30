@@ -1860,10 +1860,10 @@ function renderResults(cfg, core, ctx) {
       const tC = parseFloat($(`${id}-cat-temp`).value), hours = parseFloat($(`${id}-cat-time`).value);
       Object.assign(sec, { tC, hours });
       const live = raftLivingFraction(RADICAL_INITIATORS[Number($(`${id}-cat-select`).value)], tC, hours, ratio);
-      if (live) secondaryStats += initiatorRateNote(RADICAL_INITIATORS[Number($(`${id}-cat-select`).value)], initName, tC, hours, live.spent);
       secondaryStats += live
         ? `<div class="stat"><div class="label">Living chains (est.)</div><div class="value">${(live.living * 100).toFixed(live.living > 0.995 ? 1 : 0)}%</div><div class="sub">${(live.spent * 100).toFixed(0)}% of the initiator spent after ${fmtNum(hours)} h at ${fmtNum(tC)}&nbsp;&deg;C; f = 0.5, worst-case termination</div></div>`
         : `<div class="stat"><div class="label">Living chains (est.)</div><div class="value">&mdash;</div><div class="sub">needs an initiator with a known decomposition rate, a temperature and a time</div></div>`;
+      if (live) secondaryStats += initiatorRateNote(RADICAL_INITIATORS[Number($(`${id}-cat-select`).value)], initName, tC, hours, live.spent);
       stockComponents.push({ name: initName, massG: mInit });
     }
   } else if (cfg.secondary === "romp") {
