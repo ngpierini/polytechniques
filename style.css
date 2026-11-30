@@ -1712,7 +1712,7 @@ h4.guide-subhead { margin: 14px 0 8px; font-size: var(--fs-sm); }
   flex-wrap: wrap;
   align-items: center;
 }
-.preset-row + .preset-row { margin-top: 10px; }
+.preset-row:not([hidden]) + .preset-row { margin-top: 10px; }
 .preset-select {
   flex: 1;
   min-width: 160px;

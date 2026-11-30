@@ -794,6 +794,8 @@ function wirePresetBar(tabId, collectFn, applyFn) {
     if (names.includes(current)) select.value = current;
     const count = $(`${tabId}-preset-count`);
     if (count) count.textContent = names.length ? `${names.length} saved` : "none yet";
+    // Nothing to load or delete yet: show only the save row.
+    select.closest(".preset-row").hidden = !names.length;
   }
   refreshSelect();
 
@@ -823,6 +825,8 @@ function wirePresetBar(tabId, collectFn, applyFn) {
     delete store[name];
     setStore(store);
     refreshSelect();
+    // Deleting the last one hides this button; keep keyboard focus in the card.
+    if (!Object.keys(store).length) $(`${tabId}-preset-name`).focus();
   });
 }
 
@@ -1070,8 +1074,8 @@ function wirePanel(cfg) {
     if (force || document.activeElement !== input) {
       input.value = vals.map((v) => fmtRatio(v)).join(" : ");
     }
-    el("ratio-hint").innerHTML = parts.map((p) => p.label).join(" : ") +
-      " &mdash; edit to set them all at once";
+    el("ratio-hint").innerHTML = "In the order " + parts.map((p) => p.label).join(" : ") +
+      ". Edit to set them all at once.";
   }
 
   function applyRatioField() {
