@@ -1978,9 +1978,9 @@ function renderResults(cfg, core, ctx) {
 function buildRecipeText(cfg, core, ctx, monomerName, agentName, secondaryRowsHTML, stockComponents, stockPrefs) {
   const lines = [];
   lines.push(`${cfg.label} recipe, target Mₙ ${fmtNum(core.theoreticalMnFull)} g/mol (ratio ${fmtNum(core.R)}:1)`);
-  lines.push(cfg.id === "frp"
-    ? `Feed-ratio Mₙ estimate at ${fmtNum(core.conversion * 100)}% conversion: ${fmtNum(core.predictedMn)} g/mol (one chain per initiator; real FRP Mₙ is set by kinetics)`
-    : `Predicted Mₙ at ${fmtNum(core.conversion * 100)}% conversion: ${fmtNum(core.predictedMn)} g/mol`);
+  if (cfg.id === "frp") lines.push(`Feed-ratio Mₙ estimate at ${fmtNum(core.conversion * 100)}% conversion: ${fmtNum(core.predictedMn)} g/mol (one chain per initiator; real FRP Mₙ is set by kinetics)`);
+  // at full conversion this repeats the target in the line above, as on screen
+  else if (core.conversion < 0.9995) lines.push(`Predicted Mₙ at ${fmtNum(core.conversion * 100)}% conversion: ${fmtNum(core.predictedMn)} g/mol`);
   lines.push("");
   lines.push(`${monomerName}: ${fmtMol(core.nM_mol)}, ${fmtMass(core.massM_g)}${ctx.densityM ? `, ${fmtVol(core.massM_g / ctx.densityM)}` : ""}`);
   lines.push(`${agentName}: ${fmtMol(core.nX_mol)}, ${fmtMass(core.massX_g)}`);
