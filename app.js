@@ -476,6 +476,10 @@ function flashButton(btn, msg, ms = 1400) {
   btn._flashTimer = setTimeout(() => { btn.removeAttribute("aria-live"); btn.textContent = label; }, ms);
 }
 
+// Scripted scrolls honour reduced motion. "instant", not "auto": auto defers to the site-wide
+// html { scroll-behavior: smooth }.
+const scrollMotion = () => (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth");
+
 function copyWithFeedback(btn, text) {
   const flash = (msg) => flashButton(btn, msg);
   const legacy = () => {
@@ -1872,7 +1876,7 @@ const summaryBar = (function () {
       // below both steps the jump goes back to Step 2, not all the way to Step 1.
       const next = cards.find((c) => c.getBoundingClientRect().top > 0) || cards[cards.length - 1];
       if (!next) return;
-      next.scrollIntoView({ behavior: "smooth", block: "start" });
+      next.scrollIntoView({ behavior: scrollMotion(), block: "start" });
       // Bring keyboard and screen-reader focus along, so Tab continues from the results, not the bar.
       if (!next.hasAttribute("tabindex")) next.setAttribute("tabindex", "-1");
       next.focus({ preventScroll: true });
@@ -4908,7 +4912,7 @@ function init() {
     const msg = e.target.closest(".error-msg");
     const field = msg && msg.closest(".panel") && msg.closest(".panel").querySelector('[aria-invalid="true"]');
     if (!field) return;
-    field.scrollIntoView({ block: "center", behavior: "smooth" });
+    field.scrollIntoView({ block: "center", behavior: scrollMotion() });
     field.focus({ preventScroll: true });
   });
   glueUnits(appEl);
