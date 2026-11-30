@@ -663,8 +663,16 @@
       var value = stat.querySelector(".value");
       var sub = stat.querySelector(".sub");
       if (!label || !value) return;
+      // A link in a sub line ("Refine in the dispersity predictor") is
+      // navigation, not part of the result, so it stays out of the notebook.
+      var subText = "";
+      if (sub) {
+        var subCopy = sub.cloneNode(true);
+        subCopy.querySelectorAll("a").forEach(function (l) { l.remove(); });
+        subText = subCopy.textContent.trim();
+      }
       out.push(label.textContent.trim() + ": " + value.textContent.trim() +
-        (sub && sub.textContent.trim() ? " (" + sub.textContent.trim() + ")" : ""));
+        (subText ? " (" + subText + ")" : ""));
     });
     // The tables carry the working, which is usually the half worth pasting
     // into a notebook - a list of quantities rather than one headline number.
