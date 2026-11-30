@@ -34,6 +34,12 @@ near(r.massX_g, (1 / 94.15) / r.R * 822.96, 1e-12, "ROMP catalyst weighed at its
 r = computeCore(Object.assign({}, base, { mwM: 94.15, mwX: 822.96 }));
 near(r.R, (20000 - 822.96) / 94.15, 1e-9, "fallback to agent MW without endMass");
 
+// Conversion outside (0, 100] is rejected rather than extrapolated.
+for (const c of [0, 150, NaN]) {
+  r = computeCore(Object.assign({}, base, { mwM: 104.15, mwX: 195.05, conversionPct: c }));
+  if (!r.error) errors.push("conversion " + c + "% should be rejected");
+}
+
 if (errors.length) {
   console.error("check-calc-core: " + errors.length + " failure(s)\n  " + errors.join("\n  "));
   process.exit(1);

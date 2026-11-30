@@ -36,6 +36,9 @@
     if (!isFinite(R) || R <= 0) {
       return { error: "Target Mₙ must be greater than the controlling agent's molecular weight (or choose a positive target DP)." };
     }
+    if (!(p.conversionPct > 0 && p.conversionPct <= 100)) {
+      return { error: "Conversion must be above 0 and at most 100%." };
+    }
     if (!(p.mwM > 0) || !(p.mwX > 0)) {
       return { error: "Molecular weights must be greater than zero." };
     }
