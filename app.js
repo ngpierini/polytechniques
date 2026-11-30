@@ -768,7 +768,7 @@ function panelTemplate(cfg) {
     <div class="card">
       <h3>${cfg.monomerLabel}</h3>
       <div class="grid">
-        <div class="field">
+        <div class="field field-wide">
           <label>${cfg.monomerLabel}</label>
           <select id="${id}-monomer-select">${optionsHTML(cfg.monomers)}</select>
         </div>
@@ -3601,7 +3601,7 @@ function blockCardHTML(idx, monomerSet, isFirst, mn0) {
         ${isFirst ? "" : `<button type="button" class="copy-btn bcp-remove-block">Remove block</button>`}
       </div>
       <div class="grid">
-        <div class="field">
+        <div class="field field-wide">
           <label>Monomer</label>
           <select class="block-monomer-select">${optionsHTML(monomerSet)}</select>
         </div>
