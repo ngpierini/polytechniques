@@ -4725,7 +4725,9 @@ function wireStepGrowthPanel() {
     const fwA = fw("A"), fwB = fw("B");
     const r = Math.min(eqA, eqB) / Math.max(eqA, eqB);
     const prod = (fwA - 1) * (fwB - 1);
-    const branched = comps.some((c) => c.f >= 3);
+    // f > 2, not f >= 3: a commercial polyol's average functionality (HTPB at
+    // 2.4) branches too, and Stockmayer's weight averages take it as it is.
+    const branched = comps.some((c) => c.f > 2);
     const p = branched && prod > 0 ? 1 / Math.sqrt(r * prod) : Infinity;
     return { eqA, eqB, fwA, fwB, r, branched, limitType: eqA <= eqB ? "A" : "B", pFS: p <= 1 ? p : null };
   }
@@ -4736,7 +4738,7 @@ function wireStepGrowthPanel() {
     row.innerHTML =
       '<input type="text" class="sg-g-name" placeholder="Component" aria-label="Component name" value="' + (name || "") + '">' +
       '<input type="number" class="sg-g-mol" placeholder="Moles" aria-label="Moles" step="any" min="0" value="' + (mol != null ? mol : "") + '">' +
-      '<input type="number" class="sg-g-f" placeholder="f" aria-label="Functionality, reactive groups per molecule" step="1" min="1" value="' + (f != null ? f : "") + '">' +
+      '<input type="number" class="sg-g-f" placeholder="f" aria-label="Functionality, reactive groups per molecule" step="any" min="1" value="' + (f != null ? f : "") + '">' +
       '<select class="sg-g-type" aria-label="Functional group type"><option value="A">A</option><option value="B">B</option></select>' +
       '<button type="button" class="dyn-row-remove" aria-label="Remove component">&times;</button>';
     row.querySelector(".sg-g-type").value = group || "A";
@@ -4759,7 +4761,7 @@ function wireStepGrowthPanel() {
       if (!isFinite(mol) || !isFinite(f) || mol <= 0 || f < 1) return;
       comps.push({
         name: row.querySelector(".sg-g-name").value || "component",
-        mol: mol, f: Math.round(f),
+        mol: mol, f: f,
         type: row.querySelector(".sg-g-type").value
       });
     });
@@ -4785,7 +4787,7 @@ function wireStepGrowthPanel() {
     const pC = fAvg > 0 ? 2 / fAvg : Infinity;
 
     const fsNote = !g.branched
-      ? "no component carries three or more groups, so no gel forms &mdash; this is a linear system"
+      ? "no component carries more than two groups, so no gel forms &mdash; this is a linear system"
       : (pFS == null ? "the Flory&ndash;Stockmayer conversion exceeds 1, so this mixture cannot gel at any conversion" : "");
 
     stats.innerHTML =
