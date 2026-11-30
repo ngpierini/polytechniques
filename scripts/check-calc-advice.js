@@ -37,9 +37,9 @@ function arraySource(name) {
 const ctx = {};
 vm.createContext(ctx);
 vm.runInContext(
-  ["VINYL_MONOMERS", "RAFT_CTAS", "ATRP_CU_SOURCES", "EM_MONOMERS", "RADICAL_INITIATORS", "ROMP_CATALYSTS", "ATRP_LIGANDS"].map(arraySource).join("\n") + "\n" + lineSource("emKpAt") + "\n" + lineSource("unitAbs") + "\n" +
+  ["VINYL_MONOMERS", "CYCLIC_MONOMERS", "ATRP_INITIATORS", "RAFT_CTAS", "ATRP_CU_SOURCES", "EM_MONOMERS", "RADICAL_INITIATORS", "ROMP_CATALYSTS", "ATRP_LIGANDS"].map(arraySource).join("\n") + "\n" + lineSource("emKpAt") + "\n" + lineSource("unitAbs") + "\n" +
   ["monomerFamily", "techniqueMonomerNote", "raftAgentNote", "catalystNotes", "blockOrderNotes", "gelPoint", "raftLivingFraction", "chooseMassUnit", "chooseMolUnit", "chooseVolUnit"].map(fnSource).join("\n") +
-  "\nthis.api = { RADICAL_INITIATORS, ROMP_CATALYSTS, ATRP_LIGANDS, ATRP_CU_SOURCES, EM_MONOMERS, emKpAt, VINYL_MONOMERS, RAFT_CTAS, monomerFamily, techniqueMonomerNote, raftAgentNote, catalystNotes, blockOrderNotes, gelPoint, raftLivingFraction, chooseMassUnit, chooseMolUnit, chooseVolUnit };",
+  "\nthis.api = { CYCLIC_MONOMERS, ATRP_INITIATORS, RADICAL_INITIATORS, ROMP_CATALYSTS, ATRP_LIGANDS, ATRP_CU_SOURCES, EM_MONOMERS, emKpAt, VINYL_MONOMERS, RAFT_CTAS, monomerFamily, techniqueMonomerNote, raftAgentNote, catalystNotes, blockOrderNotes, gelPoint, raftLivingFraction, chooseMassUnit, chooseMolUnit, chooseVolUnit };",
   ctx);
 const A = ctx.api;
 
@@ -147,15 +147,21 @@ const emK = (name, t) => A.emKpAt(A.EM_MONOMERS.find((m) => m.name.startsWith(na
 });
 
 // Reagent molecular weights match their formulas (IUPAC atomic weights).
-const AW = { C: 12.011, H: 1.008, N: 14.007, O: 15.999, S: 32.06, Cl: 35.45, P: 30.974, Ru: 101.07, Br: 79.904, Cu: 63.546 };
+const AW = { C: 12.011, H: 1.008, N: 14.007, O: 15.999, S: 32.06, Cl: 35.45, P: 30.974, Ru: 101.07, Br: 79.904, Cu: 63.546, K: 39.098 };
 const fw = (formula) => [...formula.matchAll(/([A-Z][a-z]?)(\d*)/g)].reduce((t, [, el, n]) => t + (el ? AW[el] * (Number(n) || 1) : 0), 0);
-const lists = [A.ROMP_CATALYSTS, A.ATRP_LIGANDS, A.RAFT_CTAS, A.RADICAL_INITIATORS, A.ATRP_CU_SOURCES];
+const lists = [A.ROMP_CATALYSTS, A.ATRP_LIGANDS, A.RAFT_CTAS, A.RADICAL_INITIATORS, A.ATRP_CU_SOURCES, A.ATRP_INITIATORS, A.VINYL_MONOMERS, A.CYCLIC_MONOMERS];
 [["Grubbs 1st", "C43H72Cl2P2Ru"], ["Grubbs 2nd", "C46H65Cl2N2PRu"], ["Grubbs 3rd", "C38H42Cl2N4Ru"],
  ["Hoveyda-Grubbs 1st", "C28H45Cl2OPRu"], ["Hoveyda-Grubbs 2nd", "C31H38Cl2N2ORu"],
- ["Bipyridine", "C10H8N2"], ["PMDETA", "C9H23N3"], ["TPMA", "C18H18N4"], ["Me6TREN", "C12H30N4"],
- ["CPADB", "C13H13NO2S2"], ["CPDB", "C11H11NS2"], ["DDMAT", "C17H32O2S3"],
- ["AIBN", "C8H12N4"], ["V-70", "C16H28N4O2"], ["CuBr", "CuBr"]].forEach(([n, formula]) => {
-  const item = lists.flat().find((x) => x.name.includes(n));
+ ["Bipyridine", "C10H8N2"], ["PMDETA", "C9H23N3"], ["TPMA", "C18H18N4"], ["Me6TREN", "C12H30N4"], ["dNbpy", "C28H44N2"],
+ ["CPADB", "C13H13NO2S2"], ["CPDB", "C11H11NS2"], ["DDMAT", "C17H32O2S3"], ["CDTPA", "C19H33NO2S3"], ["Cumyl dithiobenzoate", "C16H16S2"],
+ ["AIBN", "C8H12N4"], ["V-70", "C16H28N4O2"], ["V-501", "C12H16N4O4"], ["V-50", "C8H20Cl2N6"], ["(BPO)", "C14H10O4"], ["(KPS)", "K2S2O8"], ["(APS)", "H8N2O8S2"],
+ ["CuBr", "CuBr"],
+ ["(EBiB)", "C6H11BrO2"], ["(MBrP)", "C4H7BrO2"], ["(EBrP)", "C5H9BrO2"], ["(MBriB)", "C5H9BrO2"], ["1-Phenylethyl bromide", "C8H9Br"], ["Benzyl bromide", "C7H7Br"], ["Methyl 2-chloropropionate", "C4H7ClO2"],
+ ["Styrene", "C8H8"], ["(MMA)", "C5H8O2"], ["(MA)", "C4H6O2"], ["(EA)", "C5H8O2"], ["(BA)", "C7H12O2"], ["(BMA)", "C8H14O2"], ["(HEMA)", "C6H10O3"], ["(HEA)", "C5H8O3"], ["(GMA)", "C7H10O3"],
+ ["(NIPAM)", "C6H11NO"], ["Acrylamide", "C3H5NO"], ["(DMA)", "C5H9NO"], ["(AA)", "C3H4O2"], ["(MAA)", "C4H6O2"], ["(tBA)", "C7H12O2"], ["(tBMA)", "C8H14O2"], ["(VAc)", "C4H6O2"], ["(4VP)", "C7H7N"], ["(AN)", "C3H3N"], ["(DMAEMA)", "C8H15NO2"],
+ ["Norbornene", "C7H10"], ["Dicyclopentadiene", "C10H12"], ["1,5-Cyclooctadiene", "C8H12"], ["Cyclopentene", "C5H8"], ["Cyclooctene", "C8H14"]].forEach(([n, formula]) => {
+  // Exact name first: "V-50" must not land on "V-501".
+  const item = lists.flat().find((x) => x.name === n) || lists.flat().find((x) => x.name.includes(n));
   if (!item) { errors.push("no listed reagent matching " + n); return; }
   const want = fw(formula);
   if (Math.abs(item.mw - want) > 0.05) errors.push("MW " + item.name + ": listed " + item.mw + ", " + formula + " gives " + want.toFixed(2));
