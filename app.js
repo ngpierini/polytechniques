@@ -543,11 +543,12 @@ function applyMwUnitDisplay() {
       if (swapped !== unitNode.data) unitNode.data = swapped;
     }
   });
-  // Mₙ table cells (block copolymer stages, step-growth ladder) carry their
-  // g/mol value in data-mn; the column heading names the unit.
-  document.querySelectorAll("#app td[data-mn]").forEach((td) => {
+  // Mₙ table cells (block copolymer stages, step-growth ladder) and inline
+  // "Mₙ ≈" figures carry their g/mol value in data-mn. A cell's column
+  // heading names the unit; an inline figure (data-mn-unit) carries its own.
+  document.querySelectorAll("#app [data-mn]").forEach((td) => {
     if (!td.dataset.origVal) td.dataset.origVal = td.textContent;
-    const v = pref === "kg" ? fmtNum(+td.dataset.mn / 1000) : td.dataset.origVal;
+    const v = pref === "kg" && isFinite(+td.dataset.mn) ? fmtNum(+td.dataset.mn / 1000) +("mnUnit" in td.dataset ? " kg/mol" : "") : td.dataset.origVal;
     if (td.textContent !== v) td.textContent = v;
     // nav.js copies the heading into data-label for the stacked phone layout.
     const label = td.dataset.label && td.dataset.label.replace(/\(k?g\/mol\)/, pref === "kg" ? "(kg/mol)" : "(g/mol)");
@@ -2527,7 +2528,7 @@ function wirePolyurethanePanel() {
     const idealMn = polyolMn + f * (2 * eqIso);
 
     prepStats.innerHTML =
-      `<div class="stat"><div class="label">Polyol eq wt</div><div class="value">${puFmt(eqwtPolyol, 1)}</div><div class="sub">g/eq OH &middot; Mₙ &asymp; ${puFmt(polyolMn, 0)} g/mol at f = ${puFmt(f, 2)}</div></div>` +
+      `<div class="stat"><div class="label">Polyol eq wt</div><div class="value">${puFmt(eqwtPolyol, 1)}</div><div class="sub">g/eq OH &middot; Mₙ &asymp; <span data-mn="${polyolMn}" data-mn-unit>${puFmt(polyolMn, 0)} g/mol</span> at f = ${puFmt(f, 2)}</div></div>` +
       `<div class="stat"><div class="label">OH equivalents</div><div class="value">${puFmt(eqOH * 1000, 1)}</div><div class="sub">meq, from ${puFmt(mPolyol, 1)} g polyol</div></div>` +
       `<div class="stat stat--primary"><div class="label">Diisocyanate to charge</div><div class="value">${puFmt(mIso, 2)} g</div><div class="sub">${puFmt(eqNCO * 1000, 1)} meq NCO at ${puFmt(ratio, 2)} : 1</div></div>` +
       (simple
@@ -4747,7 +4748,7 @@ function wireStepGrowthPanel() {
     stats.innerHTML =
       '<div class="stat stat--primary" data-bar="Xₙ"><div class="label">X<sub>n</sub> at p = ' + p + '</div><div class="value">' +
         (isFinite(xn) ? xn.toFixed(1) : "&infin;") + '</div><div class="sub">' +
-        (mn ? "M<sub>n</sub> &asymp; " + Math.round(mn).toLocaleString() + " g/mol" : "enter a unit mass for M<sub>n</sub>") + '</div></div>' +
+        (mn ? "M<sub>n</sub> &asymp; <span data-mn=\"" + mn + "\" data-mn-unit>" + Math.round(mn).toLocaleString() + " g/mol</span>" :"enter a unit mass for M<sub>n</sub>") + '</div></div>' +
       '<div class="stat"><div class="label">Stoichiometric ratio r</div><div class="value">' + r.toFixed(4) +
         '</div><div class="sub">' + note + '</div></div>' +
       '<div class="stat"><div class="label">Ceiling at p = 1</div><div class="value">' +
