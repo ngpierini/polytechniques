@@ -1,0 +1,90 @@
+// Locks down the calculator's chemistry warnings (app.js): which monomer,
+// agent, catalyst and block-order combinations get a note, and which do not.
+// The functions are lifted out of app.js and run as they are, so this tests
+// the shipped rules rather than a copy of them.
+"use strict";
+
+const fs = require("fs");
+const path = require("path");
+const vm = require("vm");
+
+const src = fs.readFileSync(path.join(__dirname, "..", "app.js"), "utf8").replace(/\r\n/g, "\n");
+
+// Source of `function name(...) { ... }`, by brace matching.
+function fnSource(name) {
+  const start = src.indexOf("function " + name + "(");
+  if (start < 0) throw new Error("app.js has no function " + name);
+  let i = src.indexOf("{", start), depth = 0;
+  for (; i < src.length; i++) {
+    if (src[i] === "{") depth++;
+    else if (src[i] === "}" && --depth === 0) break;
+  }
+  return src.slice(start, i + 1);
+}
+// Source of `const NAME = [ ... ];`.
+function arraySource(name) {
+  const m = src.match(new RegExp("const " + name + " = \\[[\\s\\S]*?\\n\\];"));
+  if (!m) throw new Error("app.js has no array " + name);
+  return m[0];
+}
+
+const ctx = {};
+vm.createContext(ctx);
+vm.runInContext(
+  ["VINYL_MONOMERS", "RAFT_CTAS", "ATRP_CU_SOURCES"].map(arraySource).join("\n") + "\n" +
+  ["monomerFamily", "techniqueMonomerNote", "raftAgentNote", "catalystNotes", "blockOrderNotes"].map(fnSource).join("\n") +
+  "\nthis.api = { VINYL_MONOMERS, RAFT_CTAS, monomerFamily, techniqueMonomerNote, raftAgentNote, catalystNotes, blockOrderNotes };",
+  ctx);
+const A = ctx.api;
+
+const errors = [];
+const has = (got, frag, what) => { if (!String(got).includes(frag)) errors.push(what + ": expected a note containing \"" + frag + "\", got " + JSON.stringify(String(got).slice(0, 80))); };
+const none = (got, what) => { if (got) errors.push(what + ": expected no note, got " + JSON.stringify(String(got).slice(0, 80))); };
+const cta = (abbr) => A.RAFT_CTAS.find((c) => c.name.includes(abbr));
+
+// Every listed vinyl monomer belongs to a family; spot-check the ranking.
+A.VINYL_MONOMERS.forEach((m) => { if (!A.monomerFamily(m.name)) errors.push("no family for " + m.name); });
+const rank = (n) => (A.monomerFamily(n) || {}).rank;
+if (rank("Methyl methacrylate (MMA)") !== 3) errors.push("MMA should rank 3");
+if (rank("n-Butyl acrylate (BA)") !== 2) errors.push("BA should rank 2");
+if (rank("N,N-Dimethylacrylamide (DMA)") !== 2) errors.push("DMA should rank 2 (not a methacrylate)");
+if (rank("Vinyl acetate (VAc)") !== 1) errors.push("VAc should rank 1");
+
+// Monomers a method handles badly.
+has(A.techniqueMonomerNote("atrp", "Vinyl acetate"), "not polymerized in a controlled way", "ATRP + VAc");
+has(A.techniqueMonomerNote("atrp", "Acrylic acid"), "tert-butyl ester", "ATRP + AA");
+has(A.techniqueMonomerNote("atrp", "4-Vinylpyridine"), "chloride", "ATRP + 4VP");
+has(A.techniqueMonomerNote("romp", "Cyclopentene"), "equilibrium", "ROMP + cyclopentene");
+has(A.techniqueMonomerNote("romp", "Dicyclopentadiene"), "crosslink", "ROMP + DCPD");
+has(A.techniqueMonomerNote("romp", "1,5-Cyclooctadiene"), "secondary metathesis", "ROMP + COD");
+none(A.techniqueMonomerNote("atrp", "Styrene"), "ATRP + styrene");
+none(A.techniqueMonomerNote("romp", "Norbornene"), "ROMP + norbornene");
+none(A.techniqueMonomerNote("frp", "Vinyl acetate"), "FRP + VAc");
+
+// RAFT agent match.
+has(A.raftAgentNote("Vinyl acetate", cta("CPADB")), "inhibits", "RAFT VAc + CPADB");
+has(A.raftAgentNote("Methyl methacrylate", cta("DDMAT")), "partial control", "RAFT MMA + DDMAT");
+has(A.raftAgentNote("n-Butyl acrylate", cta("CPADB")), "retard", "RAFT BA + CPADB");
+none(A.raftAgentNote("Styrene", cta("CPADB")), "RAFT St + CPADB");
+none(A.raftAgentNote("Methyl methacrylate", cta("CPDB")), "RAFT MMA + CPDB");
+
+// Catalysts.
+has(A.catalystNotes("atrp", "CuBr2"), "deactivator", "ATRP CuBr2");
+none(A.catalystNotes("atrp", "CuBr"), "ATRP CuBr");
+has(A.catalystNotes("romp", null, "Grubbs 2nd Generation"), "initiates more slowly", "ROMP G2");
+has(A.catalystNotes("romp", null, "Hoveyda-Grubbs 1st Generation"), "initiates more slowly", "ROMP HG1");
+none(A.catalystNotes("romp", null, "Grubbs 1st Generation"), "ROMP G1");
+none(A.catalystNotes("romp", null, "Grubbs 3rd Generation (bispyridine)"), "ROMP G3");
+
+// Block order.
+const bcp = (tech, names) => A.blockOrderNotes({ cfg: { id: tech, label: tech.toUpperCase() }, blockResults: names.map((name) => ({ name })) });
+has(bcp("atrp", ["Styrene", "Methyl methacrylate"]), "Block 2 (methacrylate)", "ATRP St -> MMA");
+has(bcp("raft", ["n-Butyl acrylate", "Vinyl acetate"]), "an acrylate", "RAFT BA -> VAc");
+none(bcp("atrp", ["Methyl methacrylate", "Styrene"]), "ATRP MMA -> St");
+none(bcp("frp", ["Styrene", "Methyl methacrylate"]), "FRP St -> MMA");
+
+if (errors.length) {
+  console.error("check-calc-advice: " + errors.length + " failure(s)\n  " + errors.join("\n  "));
+  process.exit(1);
+}
+console.log("check-calc-advice: monomer, agent, catalyst and block-order warnings fire exactly where expected.");
