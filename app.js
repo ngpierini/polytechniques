@@ -2553,12 +2553,16 @@ function wirePolyurethanePanel() {
     const mPolyol = parseFloat($("pu-polyol-mass").value);
     const ratio = parseFloat($("pu-ratio").value);
     const prepStats = $("pu-prep-stats");
+    // These messages list several fields; marking the failing ones says which to fix.
+    document.querySelectorAll("#panel-pu [aria-invalid]").forEach((e) => e.removeAttribute("aria-invalid"));
+    const mark = (checks) => checks.forEach(([id, ok]) => { if (!ok) $(id).setAttribute("aria-invalid", "true"); });
 
     let f, eqwtPolyol;
     if (simple) {
       f = 2;
       const mn = parseFloat($("pu-mn").value);
       if (!(mn > 0)) {
+        mark([["pu-mn", false]]);
         prepStats.innerHTML = '<div class="error-msg">Enter a polyol Mₙ, polyol mass, diisocyanate MW, and an NCO:OH ratio &ge; 1.</div>';
         $("pu-ext-stats").innerHTML = ""; $("pu-procedure").innerHTML = "";
         return;
@@ -2568,6 +2572,7 @@ function wirePolyurethanePanel() {
       const ohn = parseFloat($("pu-ohn").value);
       f = parseFloat($("pu-f").value);
       if (!(ohn > 0) || !(f >= 1)) {
+        mark([["pu-ohn", ohn > 0], ["pu-f", f >= 1]]);
         prepStats.innerHTML = '<div class="error-msg">Enter an OH number, functionality &ge; 1, polyol mass, diisocyanate eq wt, and an NCO:OH ratio &ge; 1.</div>';
         $("pu-ext-stats").innerHTML = ""; $("pu-procedure").innerHTML = "";
         return;
@@ -2578,6 +2583,7 @@ function wirePolyurethanePanel() {
     const eqIso = simple ? parseFloat($("pu-iso-mw").value) / 2 : parseFloat($("pu-iso-eq").value);
 
     if (!(mPolyol > 0) || !(eqIso > 0) || !(ratio >= 1)) {
+      mark([["pu-polyol-mass", mPolyol > 0], [simple ? "pu-iso-mw" : "pu-iso-eq", eqIso > 0], ["pu-ratio", ratio >= 1]]);
       prepStats.innerHTML = `<div class="error-msg">Enter a polyol mass, diisocyanate ${simple ? "MW" : "eq wt"}, and an NCO:OH ratio &ge; 1.</div>`;
       $("pu-ext-stats").innerHTML = ""; $("pu-procedure").innerHTML = "";
       return;
@@ -2633,6 +2639,7 @@ function wirePolyurethanePanel() {
     const extSel = PU_EXTENDERS[parseInt($("pu-ext-select").value, 10)] || PU_EXTENDERS[0];
 
     if (!(mPre > 0) || !(eqExt > 0) || !(index > 0) || (!simple && !(pctNCO > 0))) {
+      mark([["pu-prepoly-mass", mPre > 0], [simple ? "pu-ext-mw" : "pu-ext-eq", eqExt > 0], ["pu-index", index > 0], ["pu-nco-measured", simple || pctNCO > 0]]);
       extStats.innerHTML = `<div class="error-msg">Enter a prepolymer mass, an extender ${simple ? "MW" : "eq wt"}, and an index${simple ? "" : ", plus a %NCO &gt; 0"}.</div>`;
       $("pu-procedure").innerHTML = "";
       return;
