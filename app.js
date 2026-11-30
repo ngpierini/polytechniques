@@ -438,7 +438,12 @@ function adviceText(notesHTML) {
   return lines.length ? "\n\n" + lines.join("\n") : "";
 }
 
-const nameBreaks = (s) => String(s).replace(/\)(?=[A-Za-z])/g, ")<wbr>");
+// Break points for long reagent names in the narrow recipe columns: after a
+// closing bracket, and a soft hyphen at common name-part joins, so
+// "2-bromoisobutyrate" wraps as "bromo-isobutyrate" rather than at an
+// arbitrary letter (the browser may have no hyphenation dictionary).
+const NAME_PARTS = /(?<=[a-z]{3})(?=bromo|chloro|iso|butyr|propion|carbon|thio|sulfanyl|phenyl|dodecyl|pyridyl|cyano|amino)/g;
+const nameBreaks = (s) => String(s).replace(/\)(?=[A-Za-z])/g, ")<wbr>").replace(NAME_PARTS, "­");
 
 function fmtNum(num, sig = 4) {
   if (num === null || num === undefined || !isFinite(num)) return "n/a";
@@ -1857,7 +1862,7 @@ function renderResults(cfg, core, ctx) {
     <table class="recipe recipe-data">
       <thead><tr><th>Component</th><th>Amount</th><th>Mass</th><th>Volume</th></tr></thead>
       <tbody>
-        <tr><td>${monomerName}</td><td class="num">${fmtMol(core.nM_mol)}</td><td class="num">${fmtMass(core.massM_g)}</td>${monomerVolRow}</tr>
+        <tr><td>${nameBreaks(monomerName)}</td><td class="num">${fmtMol(core.nM_mol)}</td><td class="num">${fmtMass(core.massM_g)}</td>${monomerVolRow}</tr>
         <tr><td>${nameBreaks(agentName)}</td><td class="num">${fmtMol(core.nX_mol)}</td><td class="num">${fmtMass(core.massX_g)}</td><td class="num"></td></tr>
         ${secondaryRows}
         ${volumeRows}

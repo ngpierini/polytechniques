@@ -682,7 +682,8 @@
       out.push("");
       rows.forEach(function (tr) {
         var cells = [];
-        tr.querySelectorAll("th, td").forEach(function (c) { cells.push(c.textContent.trim()); });
+        // soft hyphens are display-only break points (calculator reagent names)
+        tr.querySelectorAll("th, td").forEach(function (c) { cells.push(c.textContent.replace(/­/g, "").trim()); });
         if (cells.join("").length) out.push(cells.join("\t"));
       });
     });
