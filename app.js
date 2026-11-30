@@ -5215,7 +5215,14 @@ function wireStepGrowthPanel() {
     row.querySelector(".sg-g-type").value = group || "A";
     // Name the button after its row ("Remove Triol (A₃)"): several identical "Remove component" buttons read the same.
     const rm = row.querySelector(".dyn-row-remove"), nameIn = row.querySelector(".sg-g-name");
-    const nameRm = () => rm.setAttribute("aria-label", "Remove " + (nameIn.value.trim() || "component"));
+    const nameRm = () => {
+      const n = nameIn.value.trim();
+      rm.setAttribute("aria-label", "Remove " + (n || "component"));
+      // The row inputs share one visual header; say whose value each one is.
+      row.querySelector(".sg-g-mol").setAttribute("aria-label", n ? "Moles of " + n : "Moles");
+      row.querySelector(".sg-g-f").setAttribute("aria-label", "Functionality, reactive groups per molecule" + (n ? ", of " + n : ""));
+      row.querySelector(".sg-g-type").setAttribute("aria-label", "Functional group type" + (n ? " of " + n : ""));
+    };
     nameRm();
     nameIn.addEventListener("input", nameRm);
     rm.addEventListener("click", () => { row.remove(); recalcGel(); $("sg-gel-add").focus(); });
