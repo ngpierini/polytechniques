@@ -689,7 +689,9 @@
     });
     // A warning about the chosen combination belongs with the recipe it qualifies.
     // .calc-advice exists only on the calculator, so other pages are unchanged.
-    var advice = document.querySelectorAll(".panel.active .calc-advice");
+    // Only notes on screen: some sit in sections the user has switched off.
+    var advice = Array.prototype.filter.call(document.querySelectorAll(".panel.active .calc-advice"),
+      function (p) { return p.getClientRects().length > 0; });
     if (advice.length) {
       out.push("");
       advice.forEach(function (p) { out.push(p.textContent.trim()); });
