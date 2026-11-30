@@ -1825,7 +1825,7 @@ function techniqueProcedureSteps(cfg, core, ctx, names, sec) {
   const convTarget = fmtNum(core.conversion * 100);
   const monitorStep = `Pull small aliquots periodically and track conversion against an internal standard (see <a href="conversion-monitoring.html">monitoring conversion</a>); this recipe assumes stopping near ${convTarget}% conversion.`;
   const workupStep = `Precipitate the polymer into a suitable non-solvent, filter or decant, and dry to constant mass under vacuum.`;
-  const charStep = `Characterize: M<sub>n</sub> and &ETH; by GPC, composition and end groups by NMR.`;
+  const charStep = `Characterize: M<sub>n</sub> and Đ by GPC, composition and end groups by NMR.`;
 
   if (cfg.id === "atrp") {
     return [
