@@ -1754,7 +1754,10 @@ const summaryBar = (function () {
     card = shown[0].closest(".card");
     cards = shown.map((t) => t.closest(".card")).filter(Boolean);
     bar.querySelector(".csb-jump").addEventListener("click", () => {
-      if (card) card.scrollIntoView({ behavior: "smooth", block: "start" });
+      // The next answer card down the page, else the nearest one above: on PU,
+      // below both steps the jump goes back to Step 2, not all the way to Step 1.
+      const next = cards.find((c) => c.getBoundingClientRect().top > 0) || cards[cards.length - 1];
+      if (next) next.scrollIntoView({ behavior: "smooth", block: "start" });
     });
 
     hookScroll();
