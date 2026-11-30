@@ -686,6 +686,13 @@
         if (cells.join("").length) out.push(cells.join("\t"));
       });
     });
+    // A warning about the chosen combination belongs with the recipe it qualifies.
+    // .calc-advice exists only on the calculator, so other pages are unchanged.
+    var advice = document.querySelectorAll(".panel.active .calc-advice");
+    if (advice.length) {
+      out.push("");
+      advice.forEach(function (p) { out.push(p.textContent.trim()); });
+    }
     out.push("");
     out.push(location.href);
     return out.join("\n");
