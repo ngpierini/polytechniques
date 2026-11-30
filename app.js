@@ -1846,6 +1846,15 @@ function renderResults(cfg, core, ctx) {
       const tC = parseFloat($(`${id}-cat-temp`).value), hours = parseFloat($(`${id}-cat-time`).value);
       Object.assign(sec, { tC, hours });
       const live = raftLivingFraction(RADICAL_INITIATORS[Number($(`${id}-cat-select`).value)], tC, hours, ratio);
+      // Say when the initiator is badly matched to the temperature: spent in the
+      // first tenth of the run (conversion stalls), or barely decomposing.
+      const ini = RADICAL_INITIATORS[Number($(`${id}-cat-select`).value)];
+      if (live && ini && ini.t10 != null) {
+        const halfH = Math.LN2 / (Math.LN2 / 36000 * Math.exp(ini.ea * 1000 / 8.314 * (1 / (ini.t10 + 273.15) - 1 / (tC + 273.15)))) / 3600;
+        const t = halfH < 1 ? `${fmtNum(+(halfH * 60).toPrecision(2))} min` : `${fmtNum(+halfH.toPrecision(2))} h`;
+        if (halfH < hours / 10) secondaryStats += `<p class="guide-note calc-advice" style="grid-column:1/-1;"><strong>Initiator note:</strong> ${initName} has a half-life of about ${t} at ${fmtNum(tC)}&nbsp;&deg;C, so it is spent early in the run: radical generation stops and conversion stalls with monomer left. Run nearer its 10-hour half-life temperature (${ini.t10}&nbsp;&deg;C).</p>`;
+        else if (live.spent < 0.1) secondaryStats += `<p class="guide-note calc-advice" style="grid-column:1/-1;"><strong>Initiator note:</strong> ${initName} barely decomposes at ${fmtNum(tC)}&nbsp;&deg;C (${(live.spent * 100).toFixed(1)}% in ${fmtNum(hours)} h; half-life about ${t}), so the polymerization will be very slow. Heat toward its 10-hour half-life temperature (${ini.t10}&nbsp;&deg;C).</p>`;
+      }
       secondaryStats += live
         ? `<div class="stat"><div class="label">Living chains (est.)</div><div class="value">${(live.living * 100).toFixed(live.living > 0.995 ? 1 : 0)}%</div><div class="sub">${(live.spent * 100).toFixed(0)}% of the initiator spent after ${fmtNum(hours)} h at ${fmtNum(tC)}&nbsp;&deg;C; f = 0.5, worst-case termination</div></div>`
         : `<div class="stat"><div class="label">Living chains (est.)</div><div class="value">&mdash;</div><div class="sub">needs an initiator with a known decomposition rate, a temperature and a time</div></div>`;
