@@ -1333,7 +1333,7 @@ function wirePanel(cfg) {
     const btn = document.getElementById(`${id}-paste-btn`);
     if (!box || pasteInFlight) return;
     const text = box.value.trim();
-    if (!text) { pasteStatus(""); return; }
+    if (!text) { pasteStatus("Paste a procedure paragraph into the box first."); box.focus(); return; }
 
     pasteInFlight = true;
     if (btn) btn.disabled = true;
