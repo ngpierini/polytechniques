@@ -2179,6 +2179,9 @@ h4.guide-subhead { margin: 14px 0 8px; font-size: var(--fs-sm); }
   .topbar, .tabs, .footer, .home-footnote,
   .preset-bar, .guide-links, .theme-toggle-btn, .theme-toggle-fixed,
   .copy-btn, #bcp-add-block, .bcp-remove-block,
+  /* A printed page is narrower than the 1000px at which the fixed bar hides,
+     so without this it repeated over the foot of every page. */
+  .calc-summary-bar,
   .hero, .home-body, .hot-papers {
     display: none !important;
   }
