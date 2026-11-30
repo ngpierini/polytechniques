@@ -125,12 +125,12 @@ const ini = (n) => A.RADICAL_INITIATORS.find((x) => x.name === n);
   const got = A.raftLivingFraction(ini(n), t, h, k);
   if (!got || Math.abs(got.living - want) > 5e-4) errors.push("RAFT living " + n + " " + t + " °C " + h + " h: got " + (got && got.living) + ", want " + want);
 });
-[["AIBN", 132.4, 36.30], ["V-70", 109.2, 32.47], ["V-50", 123.4, 34.23]].forEach(([n, ea, lnA]) => {
+[["AIBN", 132.4, 36.30], ["V-70", 109.2, 32.47], ["V-50", 123.4, 34.23], ["Benzoyl peroxide", 122.35, 31.87]].forEach(([n, ea, lnA]) => {
   const i = ini(n) || A.RADICAL_INITIATORS.find((x) => x.name.startsWith(n));
   const halfH = Math.LN2 / Math.exp(lnA - ea * 1000 / (8.314 * (i.t10 + 273.15))) / 3600;
   if (i.ea !== ea || Math.abs(halfH - 10) > 1) errors.push("initiator " + n + ": Ea " + i.ea + " with ln A " + lnA + " gives t1/2 " + halfH.toFixed(1) + " h at t10");
 });
-if (A.raftLivingFraction(A.RADICAL_INITIATORS.find((x) => x.name.includes("BPO")), 70, 8, 5) !== null) errors.push("BPO has no rate data: expected no estimate");
+if (A.raftLivingFraction(A.RADICAL_INITIATORS.find((x) => x.name.includes("KPS")), 70, 8, 5) !== null) errors.push("KPS has no rate data: expected no estimate");
 
 // Initiator matched to the temperature, or not: V-70 at 70 C is spent in
 // minutes, AIBN at 30 C barely moves, and the matched pairs stay quiet.
@@ -139,7 +139,10 @@ has(rate("V-70", 70, 8), "spent early", "rate V-70 at 70 C");
 has(rate("AIBN", 30, 8), "barely decomposes", "rate AIBN at 30 C");
 none(rate("AIBN", 70, 8), "rate AIBN at 70 C");
 none(rate("V-70", 30, 8), "rate V-70 at 30 C");
-none(A.initiatorRateNote(A.RADICAL_INITIATORS.find((x) => x.name.includes("BPO")), "BPO", 70, 8, 0.5), "rate BPO (no data)");
+none(A.initiatorRateNote(A.RADICAL_INITIATORS.find((x) => x.name.includes("KPS")), "KPS", 70, 8, 0.5), "rate KPS (no data)");
+// BPO (Nouryon: t1/2 1 h at 91 C) is spent early in an 8 h run at 110 C, and matched at 75 C.
+has(rate("Benzoyl peroxide", 110, 8), "spent early", "rate BPO at 110 C");
+none(rate("Benzoyl peroxide", 75, 8), "rate BPO at 75 C");
 
 // Unit choice survives float round-off: 1 g of norbornene comes back from
 // (1/94.15) x 94.15 as 0.9999999999999999 g and must still read "1 g".
