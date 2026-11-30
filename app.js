@@ -4688,8 +4688,12 @@ function init() {
   const unitBtn = document.createElement("button");
   unitBtn.className = "tab-btn mw-unit-toggle";
   unitBtn.title = "Toggle how molecular weights are displayed (calculations are unchanged)";
+  // Both units on the button, the one in use set apart: "Mₙ in kg/mol" read as
+  // either the current state or the action, and the page could not say which.
   const refreshUnitBtn = () => {
-    unitBtn.textContent = "Mₙ in " + (mwUnitPref() === "kg" ? "kg/mol" : "g/mol");
+    const kg = mwUnitPref() === "kg";
+    unitBtn.innerHTML = `Mₙ <span class="mw-opt${kg ? "" : " is-on"}">g/mol</span><span class="mw-opt${kg ? " is-on" : ""}">kg/mol</span>`;
+    unitBtn.setAttribute("aria-label", `Molecular weights in ${kg ? "kg/mol" : "g/mol"}; switch to ${kg ? "g/mol" : "kg/mol"}`);
   };
   refreshUnitBtn();
   unitBtn.addEventListener("click", () => {
