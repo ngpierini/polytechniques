@@ -1054,12 +1054,15 @@ function wirePresetBar(tabId, collectFn, applyFn) {
   let resetArmed = null;
   if (resetBtn) resetBtn.addEventListener("click", () => {
     if (!resetArmed) {
+      // Live while armed, so a screen reader hears that a second press is needed.
+      resetBtn.setAttribute("aria-live", "polite");
       resetBtn.textContent = "Confirm reset";
-      resetArmed = setTimeout(() => { resetArmed = null; resetBtn.textContent = "Reset to defaults"; }, 3000);
+      resetArmed = setTimeout(() => { resetArmed = null; resetBtn.removeAttribute("aria-live"); resetBtn.textContent = "Reset to defaults"; }, 3000);
       return;
     }
     clearTimeout(resetArmed); resetArmed = null;
     applyFn(defaults);
+    resetBtn.removeAttribute("aria-live");
     resetBtn.textContent = "Reset to defaults";
     resetBtn.dispatchEvent(new Event("change", { bubbles: true }));   // updates the session draft
   });
