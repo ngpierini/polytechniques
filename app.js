@@ -1787,8 +1787,15 @@ function renderResults(cfg, core, ctx) {
   const cuIINote = catOn && catSel && /^Cu(Br|Cl)2$/.test((ATRP_CU_SOURCES[Number(catSel.value)] || {}).name || "")
     ? `<p class="guide-note calc-advice"><strong>Catalyst note:</strong> ${ATRP_CU_SOURCES[Number(catSel.value)].name.replace("2", "₂")} is the deactivator, so on its own it will not start a normal ATRP. Add a reducing agent (ARGET: ascorbic acid or tin(II) 2-ethylhexanoate) or a small amount of conventional radical initiator (ICAR or reverse ATRP), or use the Cu(I) halide instead.</p>`
     : "";
+  // The ideal-floor tile assumes every chain starts at once. Grubbs 2nd
+  // generation and the chelated Hoveyda-Grubbs catalysts initiate slowly against
+  // propagation; Grubbs 1st (norbornenes) and 3rd generation behave far better.
+  const rompCat = id === "romp" && !ctx.macroMode && agentSel ? cfg.agents[Number(agentSel.value)] : null;
+  const slowInitNote = rompCat && /2nd Generation|Hoveyda/.test(rompCat.name)
+    ? `<p class="guide-note calc-advice"><strong>Catalyst note:</strong> ${rompCat.name} initiates more slowly than it propagates, so chains start at different times and Đ runs well above the ideal floor shown. The 3rd-generation bispyridine catalyst initiates fast enough to approach it.</p>`
+    : "";
   const agentNote = (id === "raft" && !ctx.macroMode && agentSel ? raftAgentNote(monomerName, cfg.agents[Number(agentSel.value)]) : "") +
-    techniqueMonomerNote(id, monomerName) + cuIINote;
+    techniqueMonomerNote(id, monomerName) + cuIINote + slowInitNote;
 
   body.innerHTML = `
     ${statGrid}
