@@ -677,6 +677,9 @@
     // The tables carry the working, which is usually the half worth pasting
     // into a notebook - a list of quantities rather than one headline number.
     document.querySelectorAll(".panel.active table.recipe, #guide table.recipe").forEach(function (table) {
+      // On the calculator, a Reference data table (every listed reagent) is not the
+      // result, and a table the open mode hides is not on the page at all.
+      if (table.closest(".panel") && (table.closest(".reference-card") || !table.getClientRects().length)) return;
       var rows = table.querySelectorAll("tr");
       if (!rows.length) return;
       out.push("");
