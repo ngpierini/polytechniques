@@ -3670,11 +3670,11 @@ function computeBcp() {
   if (blockEls.length === 0) return { error: "Add at least one block." };
 
   const b1 = readBlockInputs(blockEls[0]);
-  if (!(b1.mw > 0)) return { error: "Block 1 monomer MW must be greater than zero." };
+  if (!(b1.mw > 0)) return { error: "Block 1: monomer MW must be greater than zero." };
 
   const DP1 = b1.targetMode === "mn" ? (b1.targetValue - endX) / b1.mw : b1.targetValue;
   if (!isFinite(DP1) || DP1 <= 0) {
-    return { error: "Block 1 target Mₙ must exceed the agent/macroinitiator Mₙ (or choose a positive DP)." };
+    return { error: "Block 1: target Mₙ must exceed the agent/macroinitiator Mₙ (or choose a positive DP)." };
   }
 
   const scaleMode = document.querySelector('input[name="bcp-scale-mode"]:checked').value;

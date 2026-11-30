@@ -27,6 +27,11 @@
     // its alkylidene, so the caller may pass endMass; weighing still uses mwX.
     const endMass = p.endMass > 0 ? p.endMass : p.mwX;
 
+    // Before the ratio: a zero monomer MW makes R infinite, which would report
+    // as a bad target rather than as the molecular weight it is.
+    if (!(p.mwM > 0) || !(p.mwX > 0)) {
+      return { error: "Molecular weights must be greater than zero." };
+    }
     let R;
     if (p.targetMode === "mn") {
       R = (p.targetValue - endMass) / p.mwM;
@@ -38,9 +43,6 @@
     }
     if (!(p.conversionPct > 0 && p.conversionPct <= 100)) {
       return { error: "Conversion must be above 0 and at most 100%." };
-    }
-    if (!(p.mwM > 0) || !(p.mwX > 0)) {
-      return { error: "Molecular weights must be greater than zero." };
     }
 
     let nM_mol;
