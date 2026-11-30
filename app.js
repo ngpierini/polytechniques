@@ -1534,8 +1534,8 @@ function renderResults(cfg, core, ctx) {
       const mCat = nCat * catMw;
       const nLig = core.nX_mol * ligEq;
       const mLig = nLig * ligMw;
-      secondaryRows += `<tr><td>${catName}</td><td class="num">${fmtMol(nCat)}</td><td class="num">${fmtMass(mCat)}</td><td class="num">n/a</td></tr>`;
-      secondaryRows += `<tr><td>${ligName}</td><td class="num">${fmtMol(nLig)}</td><td class="num">${fmtMass(mLig)}</td><td class="num">n/a</td></tr>`;
+      secondaryRows += `<tr><td>${catName}</td><td class="num">${fmtMol(nCat)}</td><td class="num">${fmtMass(mCat)}</td><td class="num"></td></tr>`;
+      secondaryRows += `<tr><td>${ligName}</td><td class="num">${fmtMol(nLig)}</td><td class="num">${fmtMass(mLig)}</td><td class="num"></td></tr>`;
       sec = { catName, mCat, ligName, mLig };
       stockComponents.push({ name: catName, massG: mCat }, { name: ligName, massG: mLig });
     }
@@ -1549,7 +1549,7 @@ function renderResults(cfg, core, ctx) {
       const petName = $(`${id}-pet-select`).options[$(`${id}-pet-select`).selectedIndex].text.split(" (")[0];
       const nPet = core.nM_mol * ppm / 1e6;
       const mPet = nPet * petMw;
-      secondaryRows += `<tr><td>${petName} (photocatalyst)</td><td class="num">${fmtMol(nPet)}</td><td class="num">${fmtMass(mPet)}</td><td class="num">n/a</td></tr>`;
+      secondaryRows += `<tr><td>${petName} (photocatalyst)</td><td class="num">${fmtMol(nPet)}</td><td class="num">${fmtMass(mPet)}</td><td class="num"></td></tr>`;
       sec = {
         petName, mPet, petPpm: ppm,
         petLight: petItem ? petItem.light : "an appropriate visible LED",
@@ -1562,7 +1562,7 @@ function renderResults(cfg, core, ctx) {
       const initName = $(`${id}-cat-select`).options[$(`${id}-cat-select`).selectedIndex].text.split(" (")[0];
       const nInit = core.nX_mol / ratio;
       const mInit = nInit * initMw;
-      secondaryRows += `<tr><td>${initName}</td><td class="num">${fmtMol(nInit)}</td><td class="num">${fmtMass(mInit)}</td><td class="num">n/a</td></tr>`;
+      secondaryRows += `<tr><td>${initName}</td><td class="num">${fmtMol(nInit)}</td><td class="num">${fmtMass(mInit)}</td><td class="num"></td></tr>`;
       sec = { initName, mInit };
       stockComponents.push({ name: initName, massG: mInit });
     }
@@ -1583,7 +1583,7 @@ function renderResults(cfg, core, ctx) {
 
   const monomerVolRow = ctx.densityM
     ? `<td class="num">${fmtVol((core.massM_g / ctx.densityM))}</td>`
-    : `<td class="num">n/a</td>`;
+    : `<td class="num"></td>`;
 
   // Predicted Đ tile. Controlled mechanisms get a live ideal-floor estimate
   // and a deep link that prefills the target DP and conversion in the full
@@ -1644,14 +1644,14 @@ function renderResults(cfg, core, ctx) {
   const volumeRows = core.volTotalL != null ? `
     <tr>
       <td>Solvent (to volume)</td>
-      <td class="num">n/a</td>
-      <td class="num">n/a</td>
+      <td class="num"></td>
+      <td class="num"></td>
       <td class="num">${fmtVol(core.solventVolumeML)}</td>
     </tr>
     <tr>
       <td><strong>Total reaction volume</strong></td>
-      <td class="num">n/a</td>
-      <td class="num">n/a</td>
+      <td class="num"></td>
+      <td class="num"></td>
       <td class="num"><strong>${fmtVol(core.volTotalL * 1000)}</strong></td>
     </tr>
   ` : "";
@@ -1680,7 +1680,7 @@ function renderResults(cfg, core, ctx) {
       <thead><tr><th>Component</th><th>Amount</th><th>Mass</th><th>Volume</th></tr></thead>
       <tbody>
         <tr><td>${monomerName}</td><td class="num">${fmtMol(core.nM_mol)}</td><td class="num">${fmtMass(core.massM_g)}</td>${monomerVolRow}</tr>
-        <tr><td>${agentName}</td><td class="num">${fmtMol(core.nX_mol)}</td><td class="num">${fmtMass(core.massX_g)}</td><td class="num">n/a</td></tr>
+        <tr><td>${agentName}</td><td class="num">${fmtMol(core.nX_mol)}</td><td class="num">${fmtMass(core.massX_g)}</td><td class="num"></td></tr>
         ${secondaryRows}
         ${volumeRows}
       </tbody>
@@ -3229,8 +3229,8 @@ function computeBcpSecondary(res) {
       const mCat = nCat * catMw;
       const nLig = res.nX_mol * ligEq;
       const mLig = nLig * ligMw;
-      rowsHTML += `<tr><td>${catName}</td><td class="num">${fmtMol(nCat)}</td><td class="num">${fmtMass(mCat)}</td><td class="num">n/a</td></tr>`;
-      rowsHTML += `<tr><td>${ligName}</td><td class="num">${fmtMol(nLig)}</td><td class="num">${fmtMass(mLig)}</td><td class="num">n/a</td></tr>`;
+      rowsHTML += `<tr><td>${catName}</td><td class="num">${fmtMol(nCat)}</td><td class="num">${fmtMass(mCat)}</td><td class="num"></td></tr>`;
+      rowsHTML += `<tr><td>${ligName}</td><td class="num">${fmtMol(nLig)}</td><td class="num">${fmtMass(mLig)}</td><td class="num"></td></tr>`;
       lines.push(`${catName}: ${fmtMol(nCat)}, ${fmtMass(mCat)}`);
       lines.push(`${ligName}: ${fmtMol(nLig)}, ${fmtMass(mLig)}`);
     }
@@ -3241,7 +3241,7 @@ function computeBcpSecondary(res) {
       const initName = $("bcp-cat-select").options[$("bcp-cat-select").selectedIndex].text.split(" (")[0];
       const nInit = res.nX_mol / ratio;
       const mInit = nInit * initMw;
-      rowsHTML += `<tr><td>${initName}</td><td class="num">${fmtMol(nInit)}</td><td class="num">${fmtMass(mInit)}</td><td class="num">n/a</td></tr>`;
+      rowsHTML += `<tr><td>${initName}</td><td class="num">${fmtMol(nInit)}</td><td class="num">${fmtMass(mInit)}</td><td class="num"></td></tr>`;
       lines.push(`${initName}: ${fmtMol(nInit)}, ${fmtMass(mInit)}`);
     }
   }
@@ -3418,18 +3418,18 @@ function renderBcpResults(res) {
       <td>Block ${b.index + 1} monomer, ${b.name}${i > 0 ? ` (add after Block ${i} reaches target conversion)` : ""}</td>
       <td class="num">${fmtMol(b.nM)}</td>
       <td class="num">${fmtMass(b.massM)}</td>
-      <td class="num">${b.volM != null ? fmtVol(b.volM) : "n/a"}</td>
+      <td class="num">${b.volM != null ? fmtVol(b.volM) : ""}</td>
     </tr>`).join("");
 
   const volumeRows = res.volTotalL != null ? `
     <tr>
       <td>Solvent (to initial volume, Block 1 charge)</td>
-      <td class="num">n/a</td><td class="num">n/a</td>
+      <td class="num"></td><td class="num"></td>
       <td class="num">${fmtVol(res.solventVolumeML)}</td>
     </tr>
     <tr>
       <td><strong>Initial reaction volume (Block 1)</strong></td>
-      <td class="num">n/a</td><td class="num">n/a</td>
+      <td class="num"></td><td class="num"></td>
       <td class="num"><strong>${fmtVol(res.volTotalL * 1000)}</strong></td>
     </tr>
   ` : "";
@@ -3466,7 +3466,7 @@ function renderBcpResults(res) {
     <table class="recipe recipe-data">
       <thead><tr><th>Component</th><th>Amount</th><th>Mass</th><th>Volume</th></tr></thead>
       <tbody>
-        <tr><td>${res.agentName}</td><td class="num">${fmtMol(res.nX_mol)}</td><td class="num">${fmtMass(res.massX)}</td><td class="num">n/a</td></tr>
+        <tr><td>${res.agentName}</td><td class="num">${fmtMol(res.nX_mol)}</td><td class="num">${fmtMass(res.massX)}</td><td class="num"></td></tr>
         ${secondary.rowsHTML}
         ${monomerRows}
         ${volumeRows}

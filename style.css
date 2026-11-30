@@ -548,6 +548,12 @@ table.recipe th, table.recipe td { text-align: left; padding: 8px 10px; border-b
 table.recipe th { color: var(--text-dim); font-weight: 600; font-size: var(--fs-xs); text-transform: uppercase; }
 /* In the calculator's results, column heads in sentence case like the tile labels above them. */
 .calc-output table.recipe th { text-transform: none; }
+/* The sticky results column is under 480px wide on 1000-1130px screens; the
+   480px floor hid the Volume column behind a sideways scroll. Long names wrap instead. */
+.calc-output table.recipe.recipe-data { min-width: 0; }
+.calc-output table.recipe.recipe-data th:not(:first-child) { white-space: normal; }
+/* "4-Cyano-4-(phenylcarbonothioylthio)pentanoic acid" has no break point narrow enough otherwise. */
+.calc-output table.recipe.recipe-data td:first-child { overflow-wrap: anywhere; }
 table.recipe tr:last-child td { border-bottom: none; }
 /* Right-aligned tabular figures put decimal points in a line, which is the
    reason to tabulate numbers at all. Scoped to cells the author marked .num,
