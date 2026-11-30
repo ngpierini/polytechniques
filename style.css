@@ -318,7 +318,7 @@ body {
 
 .panel-head { margin-bottom: -4px; display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 .panel-head h2 { margin: 0 0 2px; font-size: 1.15rem; }
-.panel-head p { margin: 0; color: var(--text-dim); font-size: var(--fs-sm); }
+.panel-head p { margin: 0; color: var(--text-dim); font-size: var(--fs-sm); max-width: 72ch; }
 /* A long subtitle wraps beside the tab's actions instead of pushing them to a row of their own. */
 #app .panel-head > div:first-child { flex: 1 1 22rem; min-width: 0; }
 .print-btn { flex-shrink: 0; }
@@ -3371,6 +3371,8 @@ input.input-invalid {
   gap: 7px;
 }
 .procedure-steps li { line-height: 1.45; }
+/* Single-column tabs (stock solutions) gave the steps the full card: 134 characters a line. */
+#app .procedure-steps { max-width: 70ch; }
 .procedure-disclaimer {
   font-size: var(--fs-xs);
   line-height: 1.45;
