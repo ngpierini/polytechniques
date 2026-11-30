@@ -131,6 +131,11 @@ const ini = (n) => A.RADICAL_INITIATORS.find((x) => x.name === n);
   if (i.ea !== ea || Math.abs(halfH - 10) > 1) errors.push("initiator " + n + ": Ea " + i.ea + " with ln A " + lnA + " gives t1/2 " + halfH.toFixed(1) + " h at t10");
 });
 if (A.raftLivingFraction(A.RADICAL_INITIATORS.find((x) => x.name.includes("KPS")), 70, 8, 5) !== null) errors.push("KPS has no rate data: expected no estimate");
+// Azo initiators leave MW - N2 on the chain; the others leave their whole MW (no `end`).
+A.RADICAL_INITIATORS.forEach((i) => {
+  const azo = i.t10 != null && !/peroxide/i.test(i.name);
+  if (azo ? Math.abs(i.end - (i.mw - 28.01)) > 0.006 : i.end != null) errors.push("initiator end group " + i.name + ": " + i.end);
+});
 
 // Initiator matched to the temperature, or not: V-70 at 70 C is spent in
 // minutes, AIBN at 30 C barely moves, and the matched pairs stay quiet.
