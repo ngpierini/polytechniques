@@ -647,7 +647,7 @@ function panelTemplate(cfg) {
         </label>
         <div id="${id}-cat-fields" class="subsection">
           <div class="grid">
-            <div class="field">
+            <div class="field field-wide">
               <label>Cu source</label>
               <select id="${id}-cat-select">${optionsHTML(ATRP_CU_SOURCES)}</select>
             </div>
@@ -661,7 +661,7 @@ function panelTemplate(cfg) {
             </div>
           </div>
           <div class="grid" style="margin-top:12px;">
-            <div class="field">
+            <div class="field field-wide">
               <label>Ligand</label>
               <select id="${id}-lig-select">${optionsHTML(ATRP_LIGANDS)}</select>
             </div>
@@ -692,7 +692,7 @@ function panelTemplate(cfg) {
           </label>
           <div id="${id}-cat-fields" class="subsection">
             <div class="grid">
-              <div class="field">
+              <div class="field field-wide">
                 <label>Initiator</label>
                 <select id="${id}-cat-select">${optionsHTML(RADICAL_INITIATORS)}</select>
               </div>
@@ -718,7 +718,7 @@ function panelTemplate(cfg) {
         </div>
         <div id="${id}-pet-fields" class="subsection" style="display:none;">
           <div class="grid">
-            <div class="field">
+            <div class="field field-wide">
               <label>Photocatalyst</label>
               <select id="${id}-pet-select">${optionsHTML(PET_PHOTOCATALYSTS)}</select>
             </div>
@@ -3741,7 +3741,7 @@ function renderAgentSection(techniqueId) {
       </label>
       <div id="bcp-cat-fields" class="subsection">
         <div class="grid">
-          <div class="field">
+          <div class="field field-wide">
             <label>Cu source</label>
             <select id="bcp-cat-select">${optionsHTML(ATRP_CU_SOURCES)}</select>
           </div>
@@ -3755,7 +3755,7 @@ function renderAgentSection(techniqueId) {
           </div>
         </div>
         <div class="grid" style="margin-top:12px;">
-          <div class="field">
+          <div class="field field-wide">
             <label>Ligand</label>
             <select id="bcp-lig-select">${optionsHTML(ATRP_LIGANDS)}</select>
           </div>
@@ -3792,7 +3792,7 @@ function renderAgentSection(techniqueId) {
       </label>
       <div id="bcp-cat-fields" class="subsection">
         <div class="grid">
-          <div class="field">
+          <div class="field field-wide">
             <label>Initiator</label>
             <select id="bcp-cat-select">${optionsHTML(RADICAL_INITIATORS)}</select>
           </div>

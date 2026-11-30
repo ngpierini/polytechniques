@@ -353,7 +353,7 @@ body {
 /* A reagent picker beside its MW field: the long name gets the room, the
    six-digit MW keeps enough for itself, and the pair still wraps on a phone. */
 .grid-pick { display: flex; flex-wrap: wrap; }
-/* A monomer picker takes its own row, with MW and density paired beneath it:
+/* A monomer or reagent picker takes its own row, with MW and the rest paired beneath it:
    names such as 2-(dimethylamino)ethyl methacrylate need the whole width. */
 .grid > .field-wide { grid-column: 1 / -1; }
 .grid-pick > .field { flex: 1 1 110px; min-width: 0; }
