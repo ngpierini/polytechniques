@@ -1943,6 +1943,14 @@ function renderResults(cfg, core, ctx) {
 
   const recipeText = buildRecipeText(cfg, core, ctx, monomerName, agentName, secondaryRows, stockComponents, stockPrefs);
   const procedureSteps = techniqueProcedureSteps(cfg, core, ctx, { monomer: monomerName, agent: agentName }, sec);
+  // The steps quote masses, some too small to weigh; point at the stock plan
+  // that already covers them (same rule as stockSolutionsHTML).
+  const stocked = stockComponents.filter((c) => !(stockPrefs.mode === "all" && c.neatVolML != null) &&
+    planStockSolution(c.massG, stockPrefs, stockPrefs.mode === "all")).map((c) => c.name);
+  if (stocked.length) {
+    const names = stocked.length > 1 ? `${stocked.slice(0, -1).join(", ")} and ${stocked[stocked.length - 1]}` : stocked[0];
+    procedureSteps.unshift(`Make up the stock solutions listed above for ${names}; each mass below is what its aliquot delivers.`);
+  }
 
   const agentSel = $(`${id}-agent-select`);
   const cuSel = id === "atrp" && $(`${id}-cat-enable`) && $(`${id}-cat-enable`).checked ? $(`${id}-cat-select`) : null;
