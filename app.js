@@ -4602,7 +4602,7 @@ function stepGrowthTemplate() {
     <div class="card">
       <h3>Gel point</h3>
       <p class="guide-note">
-        Add a monomer with three or more reactive groups and the chains stop being chains. Branches join branches, and at a well-defined conversion one molecule spans the whole vessel: the mixture stops flowing and cannot be recovered.
+        Add a monomer with three or more reactive groups, or a polyol whose average functionality is above two (HTPB at about 2.4), and the chains stop being chains. Branches join branches, and at a well-defined conversion one molecule spans the whole vessel: the mixture stops flowing and cannot be recovered.
       </p>
       <p class="guide-note">
         Two models, and the disagreement is the lesson. <strong>Carothers</strong> asks when the number-average chain length becomes infinite, which is necessarily <em>after</em> the first infinite molecule appears, so it predicts gelation <strong>late</strong>. <strong>Flory&ndash;Stockmayer</strong> asks when the first infinite network appears but assumes every reaction is intermolecular; real systems waste conversion on intramolecular loops that build no network, so it predicts gelation <strong>early</strong>. The true gel point sits between them, usually nearer Flory&ndash;Stockmayer.
