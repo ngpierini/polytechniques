@@ -81,7 +81,7 @@ function techniqueMonomerNote(id, monomerName) {
   let t = "";
   if (id === "atrp") {
     if (/vinyl acetate/.test(n)) t = "vinyl acetate is not polymerized in a controlled way by ATRP: its dormant carbon-halogen bond is too strong to reactivate. Use RAFT with a xanthate instead.";
-    else if (/^(meth)?acrylic acid/.test(n)) t = "a free carboxylic acid protonates the amine ligand and binds the copper, so direct ATRP of the acid fails. Polymerize the tert-butyl ester (tBA or tBMA) and hydrolyze it afterwards, or use RAFT.";
+    else if (/^(meth)?acrylic acid/.test(n)) t = "a free carboxylic acid protonates the amine ligand and binds the copper, so a standard ATRP recipe gives poor control. The usual route is to polymerize the tert-butyl ester (tBA or tBMA) and hydrolyze it afterwards, or to use RAFT; direct ATRP of the acid has been done in water with acid-stable catalysts and electrochemical or light activation, but needs those specialist conditions.";
     else if (/vinylpyridine/.test(n)) t = "4-vinylpyridine competes with the ligand for copper. Use a strongly binding ligand (TPMA or Me6TREN) and a chloride initiating system.";
   } else if (id === "romp") {
     if (/^cyclopentene/.test(n)) t = "cyclopentene has little ring strain, so its ROMP is an equilibrium: conversion levels off at the equilibrium monomer concentration instead of reaching 100%. Run concentrated and cold.";
