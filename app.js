@@ -2201,7 +2201,7 @@ function puFmt(n, digits) {
   if (n === 0) return "0";
   const abs = Math.abs(n);
   if (abs >= 10000) return n.toFixed(0);
-  if (abs >= 100) return n.toFixed(1);
+  if (abs >= 100) return n.toFixed(digits === 0 ? 0 : 1);
   if (abs >= 1) return n.toFixed(digits == null ? 2 : digits);
   return n.toFixed(3);
 }
