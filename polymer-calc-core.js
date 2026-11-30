@@ -30,7 +30,7 @@
     // Before the ratio: a zero monomer MW makes R infinite, which would report
     // as a bad target rather than as the molecular weight it is.
     if (!(p.mwM > 0) || !(p.mwX > 0)) {
-      return { error: "Molecular weights must be greater than zero." };
+      return { error: "Molecular weights must be greater than zero.", fields: [!(p.mwM > 0) && "mwM", !(p.mwX > 0) && "mwX"].filter(Boolean) };
     }
     let R;
     if (p.targetMode === "mn") {
@@ -39,24 +39,24 @@
       R = p.targetValue;
     }
     if (!isFinite(R) || R <= 0) {
-      return { error: "Target Mₙ must be greater than the controlling agent's molecular weight (or choose a positive target DP)." };
+      return { error: "Target Mₙ must be greater than the controlling agent's molecular weight (or choose a positive target DP).", fields: ["targetValue"] };
     }
     if (!(p.conversionPct > 0 && p.conversionPct <= 100)) {
-      return { error: "Conversion must be above 0 and at most 100%." };
+      return { error: "Conversion must be above 0 and at most 100%.", fields: ["conversionPct"] };
     }
 
     let nM_mol;
     let volTotalL = null;
 
     if (p.scaleMode === "mass") {
-      if (!(p.scaleValue > 0)) return { error: "Enter a monomer mass above zero." };
+      if (!(p.scaleValue > 0)) return { error: "Enter a monomer mass above zero.", fields: ["scaleValue"] };
       nM_mol = p.scaleValue / p.mwM;
     } else if (p.scaleMode === "moles") {
-      if (!(p.scaleValue > 0)) return { error: "Enter a monomer amount above zero." };
+      if (!(p.scaleValue > 0)) return { error: "Enter a monomer amount above zero.", fields: ["scaleValue"] };
       nM_mol = p.scaleValue / 1000;
     } else {
       if (!(p.targetConc > 0) || !(p.totalVolumeML > 0)) {
-        return { error: "Enter a target concentration and a total volume above zero." };
+        return { error: "Enter a target concentration and a total volume above zero.", fields: [!(p.targetConc > 0) && "targetConc", !(p.totalVolumeML > 0) && "totalVolumeML"].filter(Boolean) };
       }
       nM_mol = (p.targetConc * p.totalVolumeML) / 1000;
       volTotalL = p.totalVolumeML / 1000;

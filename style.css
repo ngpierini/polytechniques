@@ -720,6 +720,7 @@ table.recipe.recipe-data td:not(:first-child), table.recipe.recipe-data th:not(:
   table.recipe.recipe-stackable tbody td:first-child::before { display: none; }
 }
 
+#app input[aria-invalid="true"] { border-color: var(--danger); box-shadow: 0 0 0 1px var(--danger); }
 .error-msg {
   color: var(--danger);
   font-size: var(--fs-sm);

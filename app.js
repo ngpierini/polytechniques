@@ -1376,6 +1376,12 @@ function wirePanel(cfg) {
       endMass: endGroupMass(cfg, el("agent-select"), mwX, macroMode),
     });
 
+    // The field an error names is marked invalid, so the eye (and a screen
+    // reader) lands on what to fix, not only on the message under Results.
+    const fieldIds = { mwM: "monomer-mw", mwX: macroMode ? "agent-macro-mn" : "agent-mw", targetValue: "target-value", conversionPct: "conversion",
+      scaleValue: scaleMode === "mass" ? "scale-mass" : "scale-moles", targetConc: "target-conc", totalVolumeML: "scale-volume" };
+    document.querySelectorAll(`#panel-${id} [aria-invalid]`).forEach((f) => f.removeAttribute("aria-invalid"));
+    (core.fields || []).forEach((f) => { const input = el(fieldIds[f]); if (input) input.setAttribute("aria-invalid", "true"); });
     renderResults(cfg, core, { mwM, densityM, mwX, macroMode });
     syncRatioField();
   }
