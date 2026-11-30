@@ -958,6 +958,9 @@ function presetBarHTML(tabId) {
         <input type="text" id="${tabId}-preset-name" class="preset-name-input" placeholder="Name this recipe…" aria-label="Name for this recipe">
         <button type="button" class="copy-btn" id="${tabId}-preset-save-btn">Save</button>
       </div>
+      <div class="preset-row">
+        <button type="button" class="copy-btn" id="${tabId}-preset-reset-btn">Reset to defaults</button>
+      </div>
     </details>
   `;
 }
@@ -1017,6 +1020,23 @@ const STATE_REGISTRY = {};
 
 function wirePresetBar(tabId, collectFn, applyFn) {
   STATE_REGISTRY[tabId] = { collect: collectFn, apply: applyFn };
+  // Captured as the tab is built, before a session draft or shared link is applied.
+  const defaults = collectFn();
+  // Typed values survive a reload now, so there is a way back to the start. Two
+  // clicks, since one discards everything entered on the tab.
+  const resetBtn = $(`${tabId}-preset-reset-btn`);
+  let resetArmed = null;
+  if (resetBtn) resetBtn.addEventListener("click", () => {
+    if (!resetArmed) {
+      resetBtn.textContent = "Click again to reset";
+      resetArmed = setTimeout(() => { resetArmed = null; resetBtn.textContent = "Reset to defaults"; }, 3000);
+      return;
+    }
+    clearTimeout(resetArmed); resetArmed = null;
+    applyFn(defaults);
+    resetBtn.textContent = "Reset to defaults";
+    resetBtn.dispatchEvent(new Event("change", { bubbles: true }));   // updates the session draft
+  });
   const storageKey = "polytechniques_presets_" + tabId;
 
   function getStore() {
