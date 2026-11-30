@@ -207,7 +207,7 @@ const lists = [A.ROMP_CATALYSTS, A.ATRP_LIGANDS, A.RAFT_CTAS, A.RADICAL_INITIATO
 const glued = (a, b) => a + String.fromCharCode(160) + b;
 [["25.03 g", glued("25.03", "g")], ["80–100 °C under", glued("80–100", "°C under")], ["2–3 h (aliphatic", glued("2–3", "h (aliphatic")],
  ["0.1 mol/L", glued("0.1", "mol/L")], ["162.23 g/mol", glued("162.23", "g/mol")], ["9 % of", glued("9", "% of")], ["15–30 min", glued("15–30", "min")],
- ["Block 1 charge", "Block 1 charge"], ["roughly 100 equivalents", "roughly 100 equivalents"], ["1 hour", "1 hour"], ["56100 ÷ OH#", "56100 ÷ OH#"]].forEach(([inp, want]) => {
+ ["f = 0.5, worst", "f" + String.fromCharCode(160) + "=" + String.fromCharCode(160) + "0.5, worst"], ["Block 1 charge", "Block 1 charge"], ["roughly 100 equivalents", "roughly 100 equivalents"], ["1 hour", "1 hour"], ["56100 ÷ OH#", "56100 ÷ OH#"]].forEach(([inp, want]) => {
   const got = A.glueUnitText(inp);
   if (got !== want) errors.push("glueUnitText(" + JSON.stringify(inp) + ") gave " + JSON.stringify(got));
 });
