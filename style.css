@@ -492,6 +492,9 @@ input[type="number"]:focus, input[type="text"]:focus, input[type="search"]:focus
 @media (max-width: 430px) {
   .calc-output .stat-grid { grid-template-columns: 1fr; }
   .stat--primary .value { font-size: 1.5rem; }
+  /* 28px sides left 269px of a 375px phone for tables and tiles; 18px gives them 289px. */
+  #app .card { padding: 22px 18px; }
+  #app .calc-output > details.assumptions { padding-inline: 19px; }
 }
 
 /* ---------- Mobile results summary bar ----------
