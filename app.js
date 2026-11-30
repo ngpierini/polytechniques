@@ -4140,7 +4140,7 @@ function recalcStockPrepare() {
       `Tare a weighing vessel and weigh out ${fmtMass(massG)} of ${escapeHtml(name)}.`,
       `Dissolve in roughly 80% of the final solvent volume, stirring until fully dissolved.`,
       flaskStep(volL * 1000, massG, name),
-      `Fill to the mark with solvent, cap, and invert several times to mix.`,
+      `Make up to ${fmtVol(volL * 1000)} with solvent (to the mark, in a flask), cap, and invert several times to mix.`,
       `Label with contents, concentration (${fmtNum(concM)} mol/L), solvent, date, and your initials.`,
     ], true)}
   `;
