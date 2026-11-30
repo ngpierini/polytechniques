@@ -508,7 +508,7 @@ function panelTemplate(cfg) {
         <h2>${cfg.label}</h2>
         <p>${cfg.full}</p>
       </div>
-      <button type="button" class="copy-btn print-btn" onclick="window.print()">&#128424; Print recipe</button>
+      <button type="button" class="copy-btn print-btn" onclick="window.print()">Print recipe</button>
     </div>
 
     ${presetBarHTML(id)}
@@ -1967,7 +1967,7 @@ function polyurethaneTemplate() {
         <h2>Polyurethane</h2>
         <p>Two-step prepolymer route: cap a polyol with excess diisocyanate, then chain extend the prepolymer.</p>
       </div>
-      <button type="button" class="copy-btn print-btn" onclick="window.print()">&#128424; Print recipe</button>
+      <button type="button" class="copy-btn print-btn" onclick="window.print()">Print recipe</button>
     </div>
 
     ${presetBarHTML("pu")}
@@ -2438,7 +2438,7 @@ function emulsionTemplate() {
         <h2>Emulsion polymerization</h2>
         <p>Micellar (Smith-Ewart) nucleation with SDS and KPS: predicted particle number and size, with an advanced option for a RAFT or ATRP mediator.</p>
       </div>
-      <button type="button" class="copy-btn print-btn" onclick="window.print()">&#128424; Print recipe</button>
+      <button type="button" class="copy-btn print-btn" onclick="window.print()">Print recipe</button>
     </div>
 
     ${presetBarHTML("em")}
@@ -2918,7 +2918,7 @@ function blockCopolymerTemplate() {
         <h2>Block copolymer</h2>
         <p>Design sequential addition block copolymers (diblock, triblock, ...) for ATRP, RAFT, ROMP, or FRP.</p>
       </div>
-      <button type="button" class="copy-btn print-btn" onclick="window.print()">&#128424; Print recipe</button>
+      <button type="button" class="copy-btn print-btn" onclick="window.print()">Print recipe</button>
     </div>
 
     ${presetBarHTML("bcp")}
@@ -3689,7 +3689,7 @@ function stockSolutionsTemplate() {
         <h2>Stock solutions</h2>
         <p>Prepare, dilute, and dispense stock solutions for any reagent</p>
       </div>
-      <button type="button" class="copy-btn print-btn" onclick="window.print()">&#128424; Print</button>
+      <button type="button" class="copy-btn print-btn" onclick="window.print()">Print</button>
     </div>
 
     ${presetBarHTML("stock")}
@@ -4049,7 +4049,7 @@ function init() {
   // object the preset system uses.
   const shareBtn = document.createElement("button");
   shareBtn.className = "tab-btn share-recipe-btn";
-  shareBtn.textContent = "🔗 Share";
+  shareBtn.textContent = "Share";
   shareBtn.title = "Copy a link that reopens the calculator with your current inputs";
   shareBtn.addEventListener("click", () => {
     const activeBtn = document.querySelector(".tab-btn.active");
