@@ -180,11 +180,13 @@ const RADICAL_INITIATORS = [
    (Xu, Shanmugam, Duong, Boyer, Polym. Chem. 2015, 6, 5615). Each entry
    carries the light source it responds to for the generated procedure. */
 const PET_PHOTOCATALYSTS = [
-  { name: "Eosin Y", mw: 647.89, ppm: 50, light: "green (~530 nm) or blue LED" },
+  { name: "Eosin Y, free acid", mw: 647.89, ppm: 50, light: "green (~530 nm) or blue LED" },
   { name: "Fluorescein", mw: 332.31, ppm: 50, light: "blue (~460 nm) LED" },
   { name: "Ru(bpy)₃Cl₂·6H₂O", mw: 748.62, ppm: 5, light: "blue (~460 nm) LED" },
   { name: "fac-Ir(ppy)₃", mw: 654.78, ppm: 2, light: "blue (~435 nm) LED" },
   { name: "Zinc tetraphenylporphyrin (ZnTPP)", mw: 678.12, ppm: 100, light: "red (~635 nm) LED" },
+  // Appended, not placed beside the free acid: saved recipes store the list index.
+  { name: "Eosin Y, disodium salt", mw: 691.85, ppm: 50, light: "green (~530 nm) or blue LED" },
 ];
 
 // `end` is the mass the catalyst leaves on the chain, not the catalyst: its
