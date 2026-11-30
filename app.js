@@ -2085,7 +2085,7 @@ function techniqueProcedureSteps(cfg, core, ctx, names, sec) {
     solventStep,
     `Degas by sparging with nitrogen or argon for 15&ndash;30 min (freeze-pump-thaw for more rigor).`,
     `Heat with stirring to ${initiatorTempPhrase(ctx.macroMode ? null : RADICAL_INITIATORS[Number(($("frp-agent-select") || {}).value)])}.`,
-    monitorStep + ` Watch the exotherm in bulk or concentrated runs, since conventional FRP can autoaccelerate (Trommsdorff effect).`,
+    monitorStep + ` Watch the exotherm in bulk or concentrated runs, since conventional FRP can autoaccelerate (Trommsdorff effect). A plateau short of the target has two usual causes: the initiator is spent (dead-end polymerization; use a longer-lived initiator or add a second charge), or, in bulk below the polymer's T<sub>g</sub>, the mixture has vitrified.`,
     `Stop by cooling and exposing to air.`,
     workupStep,
     charStep,
