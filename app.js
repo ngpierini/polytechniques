@@ -4421,8 +4421,8 @@ function stepGrowthTemplate() {
       <div class="calc-grid">
         <label>Target
           <select id="sg-t-mode">
-            <option value="xn">Degree of polymerization X<sub>n</sub></option>
-            <option value="mn">Number-average molar mass M<sub>n</sub></option>
+            <option value="xn">Degree of polymerization Xₙ</option>
+            <option value="mn">Number-average molar mass Mₙ</option>
           </select>
         </label>
         <label>Target value
@@ -4832,7 +4832,12 @@ function wireStepGrowthPanel() {
     if (el) el.addEventListener("input", () => { recalcDP(); recalcTarget(); drawCurve(); });
   });
   ["sg-t-val"].forEach((id) => { const el = $(id); if (el) el.addEventListener("input", recalcTarget); });
-  $("sg-t-mode").addEventListener("change", recalcTarget);
+  $("sg-t-mode").addEventListener("change", () => {
+    // Carry the target across units, so switching to Mₙ does not leave "100 g/mol".
+    const v = num("sg-t-val"), m0 = num("sg-m0");
+    if (v > 0 && m0 > 0) $("sg-t-val").value = +($("sg-t-mode").value === "mn" ? v * m0 : v / m0).toPrecision(4);
+    recalcTarget();
+  });
   $("sg-gel-add").addEventListener("click", () => addGelRow("", null, null, "A"));
   $("sg-gel-demo").addEventListener("click", () => {
     $("sg-gel-rows").innerHTML = "";
