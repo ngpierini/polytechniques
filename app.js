@@ -386,7 +386,7 @@ const TYPES = [
     typicalDj: "1.5 to 2.5+",
     dispersityNote: "No dormant/active equilibrium limits chain growth, so Đ approaches 1.5 (combination termination) to 2.0+ (disproportionation/transfer dominated), sometimes much higher.",
     assumptions: [
-      "Free radical polymerization is not a living/controlled process: the true number average degree of polymerization depends on kinetics (kp, kt, initiator decomposition rate, temperature, chain transfer), not simply on the monomer/initiator feed ratio.",
+      "Free-radical polymerization is not a living/controlled process: the true number average degree of polymerization depends on kinetics (kp, kt, initiator decomposition rate, temperature, chain transfer), not simply on the monomer/initiator feed ratio.",
       "This calculator gives a simplified theoretical estimate only, treating the feed ratio the same way as a controlled polymerization (one chain per initiator molecule at the stated conversion). Real Mₙ in FRP is usually set by the kinetic chain length and can differ substantially from this estimate.",
       "Use this as a rough starting point recipe, not a predictive model. Verify Mₙ experimentally (e.g. by GPC/SEC).",
       "True macroinitiator based block synthesis (e.g. polymeric azo or peroxide initiators) is possible in FRP but inefficient and nonquantitative; treat any macroinitiator based estimate here as a rough approximation only.",
