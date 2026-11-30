@@ -2489,6 +2489,17 @@ function wirePolyurethanePanel() {
         : `<div class="stat"><div class="label">Theoretical %NCO</div><div class="value">${puFmt(theoNCO, 2)}%</div><div class="sub">of ${puFmt(mPrepTotal, 1)} g prepolymer at 100% OH conversion &middot; confirm by dibutylamine back-titration (ASTM D2572) or in-line IR</div></div>`) +
       `<div class="stat"><div class="label">Idealized capped adduct Mₙ</div><div class="value">${puFmt(idealMn, 0)}</div><div class="sub">g/mol${ratio < 2 ? " &middot; ratio &lt; 2: real Mₙ runs higher from chain coupling" : " &middot; real prepolymer also contains free diisocyanate"}</div></div>`;
 
+    // A polyol above f = 2 branches. With every OH reacted, Flory-Stockmayer
+    // (r = OH/NCO, f_NCO = 2) puts the prepolymer at its gel point when
+    // NCO:OH = f - 1: 1.4 for HTPB at 2.4, 2 for a triol. Past capping, the
+    // extended product is a network either way.
+    if (f > 2) {
+      const crit = f - 1;
+      prepStats.innerHTML += `<p class="guide-note calc-advice" style="grid-column:1/-1;">${ratio <= crit
+        ? `<strong>Gel risk:</strong> at polyol functionality ${puFmt(f, 2)} the prepolymer itself reaches its gel point by full OH conversion unless NCO:OH is above ${puFmt(crit, 2)} : 1 (Flory&ndash;Stockmayer); ${puFmt(ratio, 2)} : 1 is not. Raise the ratio.`
+        : `<strong>Network former:</strong> polyol functionality ${puFmt(f, 2)} is above 2, so the chain-extended product crosslinks into a thermoset rather than a melt-processable elastomer. The prepolymer stays below its gel point at this ratio (it needs NCO:OH above ${puFmt(crit, 2)} : 1).`}</p>`;
+    }
+
     // Keep step 2's default mass in sync until the user edits it
     if (!prepolyMassDirty) $("pu-prepoly-mass").value = puFmt(mPrepTotal, 2);
     if (!simple) $("pu-nco-measured").placeholder = `${puFmt(theoNCO, 2)} (theoretical)`;
