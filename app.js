@@ -2593,7 +2593,7 @@ function wirePolyurethanePanel() {
       // Chemistry warnings as advice notes (amber, copied with the recipe) rather
       // than tiles, which read as results.
       (!simple && extSel.type === "amine" ? `<p class="guide-note calc-advice" style="grid-column:1/-1;"><strong>Urea hard segments:</strong> an amine curative gives a urethane-urea, with faster reaction, shorter pot life and a harder product.</p>` : "") +
-      (!simple && extSel.type === "triol" ? `<p class="guide-note calc-advice" style="grid-column:1/-1;"><strong>Crosslinked network:</strong> an f = 3 curative makes this a thermoset formulation, not a linear TPU.</p>` : "") +
+      (!simple && extSel.type === "triol" ? `<p class="guide-note calc-advice" style="grid-column:1/-1;"><strong>Crosslinked network:</strong> an f = 3 curative makes this a thermoset, not a linear TPU.</p>` : "") +
       // Excess OH: Carothers with r = 1/index caps how many units can couple.
       (index > 1 ? `<p class="guide-note calc-advice" style="grid-column:1/-1;"><strong>OH-terminated chains:</strong> excess OH caps growth at X<sub>n</sub> &asymp; ${puFmt((1 + 1 / index) / (1 - 1 / index), 0)} units (Carothers, r = 1/index); stay at or below 1.00 for a high-M<sub>n</sub> elastomer.</p>` : "");
 
@@ -4143,7 +4143,7 @@ function stockSolutionsTemplate() {
     <div class="panel-head">
       <div>
         <h2>Stock solutions</h2>
-        <p>Prepare, dilute, and dispense stock solutions for any reagent</p>
+        <p>Prepare, dilute and dispense stock solutions for any reagent.</p>
       </div>
       <button type="button" class="copy-btn print-btn" onclick="window.print()">Print</button>
     </div>
@@ -4601,7 +4601,7 @@ function stepGrowthTemplate() {
     <div class="panel-head">
       <div>
         <h2>Step-growth &amp; gel point</h2>
-        <p>Degree of polymerization from conversion and stoichiometric imbalance, and the conversion at which a multifunctional formulation gels.</p>
+        <p>Degree of polymerization from conversion and stoichiometric imbalance, and the conversion at which a multifunctional mixture gels.</p>
       </div>
       <button type="button" class="copy-btn print-btn" onclick="window.print()">Print</button>
     </div>
