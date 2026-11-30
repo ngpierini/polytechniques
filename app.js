@@ -100,6 +100,21 @@ const RAFT_CTAS = [
   { name: "2-Cyano-2-propyl benzodithioate (CPDB)", mw: 221.34, z: "dithiobenzoate" },
 ];
 
+// Catalyst choices that undercut the recipe: a Cu(II) halide alone is the ATRP
+// deactivator, and Grubbs 2nd generation and the chelated Hoveyda-Grubbs
+// catalysts initiate slowly against propagation (Grubbs 1st on norbornenes and
+// the 3rd-generation bispyridine catalyst behave far better).
+function catalystNotes(tech, cuName, rompCatName) {
+  let html = "";
+  if (tech === "atrp" && /^Cu(Br|Cl)2$/.test(cuName || "")) {
+    html += `<p class="guide-note calc-advice"><strong>Catalyst note:</strong> ${cuName.replace("2", "₂")} is the deactivator, so on its own it will not start a normal ATRP. Add a reducing agent (ARGET: ascorbic acid or tin(II) 2-ethylhexanoate) or a small amount of conventional radical initiator (ICAR or reverse ATRP), or use the Cu(I) halide instead.</p>`;
+  }
+  if (tech === "romp" && /2nd Generation|Hoveyda/.test(rompCatName || "")) {
+    html += `<p class="guide-note calc-advice"><strong>Catalyst note:</strong> ${rompCatName} initiates more slowly than it propagates, so chains start at different times and Đ runs well above the ideal floor shown. The 3rd-generation bispyridine catalyst initiates fast enough to approach it.</p>`;
+  }
+  return html;
+}
+
 // Listed monomers a method handles badly, with the standard way round it.
 function techniqueMonomerNote(id, monomerName) {
   const n = String(monomerName).toLowerCase();
@@ -1783,21 +1798,11 @@ function renderResults(cfg, core, ctx) {
   const procedureSteps = techniqueProcedureSteps(cfg, core, ctx, { monomer: monomerName, agent: agentName }, sec);
 
   const agentSel = $(`${id}-agent-select`);
-  // A Cu(II) halide alone is the deactivator: the recipe needs a way to make Cu(I).
-  const catSel = id === "atrp" ? $(`${id}-cat-select`) : null;
-  const catOn = id === "atrp" && $(`${id}-cat-enable`) && $(`${id}-cat-enable`).checked;
-  const cuIINote = catOn && catSel && /^Cu(Br|Cl)2$/.test((ATRP_CU_SOURCES[Number(catSel.value)] || {}).name || "")
-    ? `<p class="guide-note calc-advice"><strong>Catalyst note:</strong> ${ATRP_CU_SOURCES[Number(catSel.value)].name.replace("2", "₂")} is the deactivator, so on its own it will not start a normal ATRP. Add a reducing agent (ARGET: ascorbic acid or tin(II) 2-ethylhexanoate) or a small amount of conventional radical initiator (ICAR or reverse ATRP), or use the Cu(I) halide instead.</p>`
-    : "";
-  // The ideal-floor tile assumes every chain starts at once. Grubbs 2nd
-  // generation and the chelated Hoveyda-Grubbs catalysts initiate slowly against
-  // propagation; Grubbs 1st (norbornenes) and 3rd generation behave far better.
+  const cuSel = id === "atrp" && $(`${id}-cat-enable`) && $(`${id}-cat-enable`).checked ? $(`${id}-cat-select`) : null;
   const rompCat = id === "romp" && !ctx.macroMode && agentSel ? cfg.agents[Number(agentSel.value)] : null;
-  const slowInitNote = rompCat && /2nd Generation|Hoveyda/.test(rompCat.name)
-    ? `<p class="guide-note calc-advice"><strong>Catalyst note:</strong> ${rompCat.name} initiates more slowly than it propagates, so chains start at different times and Đ runs well above the ideal floor shown. The 3rd-generation bispyridine catalyst initiates fast enough to approach it.</p>`
-    : "";
+  const catNote = catalystNotes(id, cuSel && (ATRP_CU_SOURCES[Number(cuSel.value)] || {}).name, rompCat && rompCat.name);
   const agentNote = (id === "raft" && !ctx.macroMode && agentSel ? raftAgentNote(monomerName, cfg.agents[Number(agentSel.value)]) : "") +
-    techniqueMonomerNote(id, monomerName) + cuIINote + slowInitNote;
+    techniqueMonomerNote(id, monomerName) + catNote;
 
   body.innerHTML = `
     ${statGrid}
@@ -3574,6 +3579,11 @@ function blockOrderNotes(res) {
 // monomer once), labelled with the block they concern.
 function bcpMonomerNotes(res) {
   const tech = res.cfg.id;
+  const cuOn = tech === "atrp" && $("bcp-cat-enable") && $("bcp-cat-enable").checked && $("bcp-cat-select");
+  const agentSelBcp = $("bcp-agent-select");
+  const macroBcp = $("bcp-agent-macro-toggle") && $("bcp-agent-macro-toggle").checked;
+  const rompCat = tech === "romp" && agentSelBcp && !macroBcp ? res.cfg.agents[Number(agentSelBcp.value)] : null;
+  const catHtml = catalystNotes(tech, cuOn && (ATRP_CU_SOURCES[Number($("bcp-cat-select").value)] || {}).name, rompCat && rompCat.name);
   const sel = $("bcp-agent-select");
   const macro = $("bcp-agent-macro-toggle") && $("bcp-agent-macro-toggle").checked;
   const cta = tech === "raft" && sel && !macro ? res.cfg.agents[Number(sel.value)] : null;
@@ -3586,7 +3596,7 @@ function bcpMonomerNotes(res) {
     html += techniqueMonomerNote(tech, b.name).replace("Monomer note:</strong>", `Monomer note${tag}:</strong>`);
     if (cta) html += raftAgentNote(b.name, cta).replace("Agent match:</strong>", `Agent match${tag}:</strong>`);
   });
-  return html;
+  return html + catHtml;
 }
 
 function renderBcpResults(res) {
