@@ -421,11 +421,6 @@ function predictDispersityFloor(id, R, conv) {
    Formatting helpers
 --------------------------------------------------------------------- */
 
-// A chemical name breaks only where its punctuation allows, and there is no
-// break after ")" - so "4-Cyano-4-(phenylcarbonothioylthio)pentanoic acid"
-// split as "...pe / ntanoic". <wbr> adds that break without entering copied text.
-// The warning notes as plain lines for a copied recipe, so a pasted recipe for a
-// combination that will not work still says so.
 // Every advice note showing in a panel, read at copy time so a note added
 // anywhere in the results (the stock-solution card's Cu(I) note) is not missed.
 const panelAdvice = (panelId) => [...document.querySelectorAll(`#panel-${panelId} .calc-advice`)]
@@ -450,6 +445,8 @@ function copyWithFeedback(btn, text) {
   else legacy();
 }
 
+// The warning notes as plain lines for a copied recipe, so a pasted recipe for a
+// combination that will not work still says so.
 function adviceText(notesHTML) {
   if (!notesHTML) return "";
   const box = document.createElement("div");
@@ -458,8 +455,11 @@ function adviceText(notesHTML) {
   return lines.length ? "\n\n" + lines.join("\n") : "";
 }
 
-// Break points for long reagent names in the narrow recipe columns: after a
-// closing bracket, and a soft hyphen at common name-part joins, so
+// Break points for long reagent names in the narrow recipe columns. A name
+// breaks only where its punctuation allows, and there is none after ")", so
+// "...(phenylcarbonothioylthio)pentanoic acid" split as "...pe / ntanoic"; <wbr>
+// adds that break without entering copied text. Plus a soft hyphen at common
+// name-part joins, so
 // "2-bromoisobutyrate" wraps as "bromo-isobutyrate" rather than at an
 // arbitrary letter (the browser may have no hyphenation dictionary).
 const NAME_PARTS = /(?<=[a-z]{3})(?=bromo|chloro|iso|butyr|propion|carbon|thio|sulfanyl|phenyl|dodecyl|pyridyl|cyano|amino)/g;
