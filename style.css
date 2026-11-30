@@ -2173,6 +2173,9 @@ h4.guide-subhead { margin: 14px 0 8px; font-size: var(--fs-sm); }
     --accent: #0e7a54;
     --danger: #b3261e;
     --shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+    /* The dark theme's pale amber printed the warning-note labels at ~2:1 on paper. */
+    --amber-ink: #88672a;
+    --on-primary: #ffffff;
   }
   body { background: #fff; }
 
