@@ -75,6 +75,20 @@ const RAFT_CTAS = [
   { name: "2-Cyano-2-propyl benzodithioate (CPDB)", mw: 221.34, z: "dithiobenzoate" },
 ];
 
+// Listed monomers a method handles badly, with the standard way round it.
+function techniqueMonomerNote(id, monomerName) {
+  const n = String(monomerName).toLowerCase();
+  let t = "";
+  if (id === "atrp") {
+    if (/vinyl acetate/.test(n)) t = "vinyl acetate is not polymerized in a controlled way by ATRP: its dormant carbon-halogen bond is too strong to reactivate. Use RAFT with a xanthate instead.";
+    else if (/^(meth)?acrylic acid/.test(n)) t = "a free carboxylic acid protonates the amine ligand and binds the copper, so direct ATRP of the acid fails. Polymerize the tert-butyl ester (tBA or tBMA) and hydrolyze it afterwards, or use RAFT.";
+    else if (/vinylpyridine/.test(n)) t = "4-vinylpyridine competes with the ligand for copper. Use a strongly binding ligand (TPMA or Me6TREN) and a chloride initiating system.";
+  } else if (id === "romp") {
+    if (/^cyclopentene/.test(n)) t = "cyclopentene has little ring strain, so its ROMP is an equilibrium: conversion levels off at the equilibrium monomer concentration instead of reaching 100%. Run concentrated and cold.";
+  }
+  return t ? `<p class="guide-note"><strong>Monomer note:</strong> ${t}</p>` : "";
+}
+
 // The agent chooser's advice, applied to the monomer and agent actually picked.
 // Only the clear-cut mismatches; anything else stays with the chooser.
 function raftAgentNote(monomerName, cta) {
@@ -1715,7 +1729,8 @@ function renderResults(cfg, core, ctx) {
   const procedureSteps = techniqueProcedureSteps(cfg, core, ctx, { monomer: monomerName, agent: agentName }, sec);
 
   const agentSel = $(`${id}-agent-select`);
-  const agentNote = id === "raft" && !ctx.macroMode && agentSel ? raftAgentNote(monomerName, cfg.agents[Number(agentSel.value)]) : "";
+  const agentNote = (id === "raft" && !ctx.macroMode && agentSel ? raftAgentNote(monomerName, cfg.agents[Number(agentSel.value)]) : "") +
+    techniqueMonomerNote(id, monomerName);
 
   body.innerHTML = `
     ${statGrid}
