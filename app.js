@@ -187,13 +187,28 @@ const PET_PHOTOCATALYSTS = [
   { name: "Zinc tetraphenylporphyrin (ZnTPP)", mw: 678.12, ppm: 100, light: "red (~635 nm) LED" },
 ];
 
+// `end` is the mass the catalyst leaves on the chain, not the catalyst: its
+// alkylidene starts the chain and an ethyl vinyl ether quench caps the other end
+// with =CH2, while the Ru centre and its ligands leave. Benzylidene catalysts:
+// PhCH= (C7H6, 90.125) + =CH2 (14.027) = 104.15. Hoveyda-Grubbs:
+// 2-iPrO-C6H4-CH= (C10H12O, 148.205) + =CH2 = 162.23. Counting the whole
+// catalyst instead added ~720 g/mol to every Grubbs-1 Mn and cost ~4% of DP.
 const ROMP_CATALYSTS = [
-  { name: "Grubbs 1st Generation", mw: 822.96 },
-  { name: "Grubbs 2nd Generation", mw: 848.97 },
-  { name: "Grubbs 3rd Generation (bispyridine)", mw: 726.76 },
-  { name: "Hoveyda-Grubbs 1st Generation", mw: 596.52 },
-  { name: "Hoveyda-Grubbs 2nd Generation", mw: 626.61 },
+  { name: "Grubbs 1st Generation", mw: 822.96, end: 104.15 },
+  { name: "Grubbs 2nd Generation", mw: 848.97, end: 104.15 },
+  { name: "Grubbs 3rd Generation (bispyridine)", mw: 726.76, end: 104.15 },
+  { name: "Hoveyda-Grubbs 1st Generation", mw: 596.52, end: 162.23 },
+  { name: "Hoveyda-Grubbs 2nd Generation", mw: 626.61, end: 162.23 },
 ];
+
+// End-group mass for the Mn relation: the listed agent's `end` where it has one
+// (ROMP catalysts), else the agent's own MW. A custom agent or a macroinitiator
+// keeps its MW, as before.
+function endGroupMass(cfg, selectEl, mwX, macroMode) {
+  if (macroMode || !selectEl) return mwX;
+  const item = cfg.agents[Number(selectEl.value)];
+  return item && item.end > 0 ? item.end : mwX;
+}
 
 /* ---------------------------------------------------------------------
    Tab configuration
@@ -253,7 +268,7 @@ const TYPES = [
     typicalDj: "1.05 to 1.20",
     dispersityNote: "Narrowest with fast initiating catalysts (Grubbs 3rd gen) where initiation outpaces propagation. Slow initiating catalysts broaden this.",
     assumptions: [
-      "Theoretical Mn = ([M]₀/[cat]₀) × conversion × MW(monomer) + MW(catalyst derived end group, approximated here by catalyst MW).",
+      "Theoretical Mn = ([M]₀/[cat]₀) × conversion × MW(monomer) + MW(end groups). The catalyst is not in the chain: its alkylidene starts it and an ethyl vinyl ether quench caps the other end with =CH₂, so the end groups weigh 104.15 g/mol for the benzylidene Grubbs catalysts and 162.23 g/mol for Hoveyda-Grubbs. A custom catalyst falls back to its own MW; correct it if you know the alkylidene.",
       "Assumes fast, quantitative initiation relative to propagation (living ROMP behavior), one chain per catalyst molecule, and negligible chain transfer.",
       "Catalyst loading is commonly reported in mol% relative to monomer, equal to 100 / target DP.",
       "Chain extending from a preformed macroinitiator (an isolated living chain end) is uncommon for ROMP. Most ROMP block copolymers are made by sequential monomer addition to the same living catalyst without isolating an intermediate. The Block Copolymer tab models that sequential addition case directly.",
@@ -1023,7 +1038,7 @@ function wirePanel(cfg) {
     const macroMode = el("agent-macro-toggle").checked;
     const mwX = macroMode ? parseFloat(el("agent-macro-mn").value) : parseFloat(el("agent-mw").value);
     if (!isFinite(mwM) || mwM <= 0 || !isFinite(mwX)) return null;
-    return (v - mwX) / mwM;
+    return (v - endGroupMass(cfg, el("agent-select"), mwX, macroMode)) / mwM;
   }
 
   // Writing a DP back switches the basis to DP rather than solving for the Mn
@@ -1103,6 +1118,7 @@ function wirePanel(cfg) {
     const core = computeCore({
       mwM, densityM, mwX, targetMode, targetValue, conversionPct,
       scaleMode, scaleValue, targetConc, totalVolumeML,
+      endMass: endGroupMass(cfg, el("agent-select"), mwX, macroMode),
     });
 
     renderResults(cfg, core, { mwM, densityM, mwX, macroMode });
@@ -3238,6 +3254,7 @@ function computeBcp() {
     : $("bcp-agent-select").options[$("bcp-agent-select").selectedIndex].text.split(" (")[0];
 
   if (!(mwX > 0)) return { error: "Enter a valid agent / macroinitiator molecular weight." };
+  const endX = endGroupMass(cfg, $("bcp-agent-select"), mwX, macroMode);   // what the agent leaves on the chain
 
   const blockEls = Array.from(document.querySelectorAll("#bcp-blocks .bcp-block"));
   if (blockEls.length === 0) return { error: "Add at least one block." };
@@ -3245,7 +3262,7 @@ function computeBcp() {
   const b1 = readBlockInputs(blockEls[0]);
   if (!(b1.mw > 0)) return { error: "Block 1 monomer MW must be greater than zero." };
 
-  const DP1 = b1.targetMode === "mn" ? (b1.targetValue - mwX) / b1.mw : b1.targetValue;
+  const DP1 = b1.targetMode === "mn" ? (b1.targetValue - endX) / b1.mw : b1.targetValue;
   if (!isFinite(DP1) || DP1 <= 0) {
     return { error: "Block 1 target Mₙ must exceed the agent/macroinitiator Mₙ (or choose a positive DP)." };
   }
@@ -3275,7 +3292,7 @@ function computeBcp() {
     if (targetConcRaw > 0) volTotalL = nM1 / targetConcRaw;
   }
 
-  let cumulativeMnFull = mwX;
+  let cumulativeMnFull = endX;
   const blockResults = [];
   for (let i = 0; i < blockEls.length; i++) {
     const b = readBlockInputs(blockEls[i]);

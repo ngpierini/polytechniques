@@ -25,6 +25,7 @@ on:
       - 'structure-map.js'
       - 'scripts/**'
       - 'app.js'
+      - 'polymer-calc-core.js'
       - 'nav.js'
       - '*.html'
       - 'style.css'
@@ -42,6 +43,7 @@ on:
       - 'structure-map.js'
       - 'scripts/**'
       - 'app.js'
+      - 'polymer-calc-core.js'
       - 'nav.js'
       - '*.html'
       - 'style.css'
@@ -163,6 +165,9 @@ jobs:
 
       # Backstop for the pre-commit hook, which lives only in a local clone.
       - run: node scripts/check-no-energetic.js
+
+      # The calculator's feed-ratio maths against hand-worked ATRP and ROMP cases.
+      - run: node scripts/check-calc-core.js
 
       # Fails if search-index.json wasn't regenerated after a data change.
       - run: npm run check-index
