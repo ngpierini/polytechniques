@@ -4201,7 +4201,7 @@ function recalcStockDispense() {
 
   const volL = molesTarget / conc;
   out.innerHTML = `
-    <div class="stat stat--primary"><div class="label">Volume to dispense</div><div class="value">${fmtVol(volL * 1000)}</div></div>
+    <div class="stat stat--primary"><div class="label">Volume to dispense</div><div class="value">${fmtUL(volL * 1e6)}</div>${volL > 0 && volL * 1e6 < 20 ? `<div class="sub">below what a pipette delivers reliably (about 20&nbsp;µL); dilute the stock ${Math.pow(10, Math.ceil(Math.log10(20 / (volL * 1e6))))}-fold first</div>` : ""}</div>
     <div class="stat"><div class="label">Moles delivered</div><div class="value">${fmtMol(molesTarget)}</div></div>
   `;
 }
