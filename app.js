@@ -1598,11 +1598,12 @@ function renderResults(cfg, core, ctx) {
         <div class="value">${fmtNum(core.R)} : 1</div>
         <div class="sub">DP at full conversion</div>
       </div>
+      ${/* at 100% conversion this repeats the tile above it, number for number */ core.conversion < 0.9995 ? `
       <div class="stat">
         <div class="label">Mₙ at full conversion</div>
         <div class="value">${fmtNum(core.theoreticalMnFull)}</div>
         <div class="sub">g/mol</div>
-      </div>
+      </div>` : ""}
       ${ctx.macroMode ? `
       <div class="stat">
         <div class="label">New block Mₙ added</div>
