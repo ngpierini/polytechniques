@@ -428,7 +428,8 @@ function predictDispersityFloor(id, R, conv) {
 // combination that will not work still says so.
 // Every advice note showing in a panel, read at copy time so a note added
 // anywhere in the results (the stock-solution card's Cu(I) note) is not missed.
-const panelAdvice = (panelId) => [...document.querySelectorAll(`#panel-${panelId} .calc-advice`)].map((n) => n.outerHTML).join("");
+const panelAdvice = (panelId) => [...document.querySelectorAll(`#panel-${panelId} .calc-advice`)]
+  .filter((n) => n.getClientRects().length > 0).map((n) => n.outerHTML).join("");
 
 function adviceText(notesHTML) {
   if (!notesHTML) return "";
@@ -2784,6 +2785,7 @@ function emulsionTemplate() {
             <label for="em-cta-mw">CTA MW (g/mol)</label>
             <input type="number" id="em-cta-mw" value="${RAFT_CTAS[0].mw}" step="any">
           </div>
+          <p class="guide-note calc-advice" style="grid-column:1/-1; margin:0;"><strong>Small CTA in ab initio emulsion:</strong> a low-molecular-weight, water-insoluble RAFT agent like these often gives a red oily layer or coagulum, retardation and lost control, because it partitions poorly between water, droplets and particles. The established route is a water-soluble macro-RAFT agent that grows into amphiphilic blocks and self-assembles into the particles (Ferguson et al., <em>Macromolecules</em> 2005, 38, 2191); miniemulsion, with the CTA in the droplets from the start, is the other.</p>
         </div>
 
         <div class="grid em-mediator-atrp" style="margin-top:12px;">
