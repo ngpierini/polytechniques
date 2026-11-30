@@ -4523,6 +4523,7 @@ function stepGrowthTemplate() {
         <h2>Step-growth &amp; gel point</h2>
         <p>Degree of polymerization from conversion and stoichiometric imbalance, and the conversion at which a multifunctional formulation gels.</p>
       </div>
+      <button type="button" class="copy-btn print-btn" onclick="window.print()">Print</button>
     </div>
 
     ${presetBarHTML("sg")}
