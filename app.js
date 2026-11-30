@@ -2896,47 +2896,7 @@ function emulsionTemplate() {
 
     ${presetBarHTML("em")}
 
-    <div class="card">
-      <h3>How this works</h3>
-      <p class="guide-note">
-        Surfactant (SDS) above its critical micelle concentration (CMC) self-assembles into micelles; a
-        water-soluble initiator (KPS, potassium persulfate) decomposes thermally in the aqueous phase to generate
-        sulfate radical anions. Each adds a few monomer units in the water until the oligoradical is surface-active enough to enter a micelle, which nucleates a particle (Smith-Ewart Interval I).
-        Monomer diffuses from larger, surfactant-stabilized droplets through the water phase to feed the growing
-        particles (Interval II) until the droplets are exhausted (Interval III). Particle number is set almost
-        entirely during nucleation and stays roughly constant afterward, so the final particle size is just the
-        total polymer volume divided among however many particles nucleated. Because each particle propagates in
-        near isolation between radical entries, that same particle number also sets the chain length, not just the
-        rate: more particles means less termination and higher molecular weight. That is why emulsion can deliver
-        high rate and high molecular weight at once, and why adding surfactant (more, smaller particles) lifts both,
-        whereas more initiator raises the rate but lowers molecular weight, as in a bulk polymerization.
-      </p>
-      <div class="guide-formula">
-        <span class="eq">N &asymp; k (R<sub>i</sub> &divide; &mu;)<sup>0.4</sup> (a<sub>s</sub> &middot; [S])<sup>0.6</sup></span> <span class="eq">(Smith-Ewart, particles per volume of water)</span>
-      </div>
-      <p class="guide-note" style="margin-top:8px;">
-        This is a textbook scaling estimate, not a validated simulation. Treat it as order-of-magnitude and
-        useful for trends (more surfactant &rarr; smaller particles, more initiator &rarr; more particles), not as
-        an exact prediction. Real particle size depends on agitation, addition method (batch vs. monomer-starved
-        feed), electrolyte, trace metals, and impurities, none of which are captured here. Every reference constant
-        below (a<sub>s</sub>, k<sub>p</sub>, &phi;<sub>sat</sub>, the initiator half-life) is editable, so use
-        your own literature or supplier data where you have it.
-      </p>
-      <p class="guide-note" style="margin-top:8px;">
-        The 0.6 (3/5) power on surfactant is the ideal Smith-Ewart limit, not a fixed law. Once particles nucleate
-        and then coagulate, the observed surfactant exponent slides from about 1.2 at low surfactant down to 0.4 at
-        high surfactant, one more reason to read this as order-of-magnitude. Styrene, with little radical desorption,
-        tracks the ideal 0.6 (and 0.4 on R<sub>i</sub>) dependence most closely; more water-soluble monomers deviate more.
-      </p>
-      <p class="guide-note" style="margin-top:8px;">
-        The Smith-Ewart picture also assumes radicals are captured by micelles, which holds best for styrene (water
-        solubility ~0.07 g/L). Well above the CMC even methyl methacrylate (~16 g/L) still nucleates &gt;99%
-        micellarly, but nearer the CMC, and for the more water-soluble vinyl acetate, a real fraction of particles
-        nucleate homogeneously in the water phase, so treat the predicted particle number and size for those cases
-        as a rougher, lower-confidence estimate.
-      </p>
-    </div>
-
+    <div class="calc-inputs">
     <div class="card">
       <h3>Recipe</h3>
       <div class="grid">
@@ -2997,7 +2957,6 @@ function emulsionTemplate() {
           <span class="hint">Smith-Ewart limits: 0.53 if only micelles capture radicals, 0.37 if growing particles take their share</span>
         </div>
       </div>
-      <div class="stat-grid" id="em-stats" style="margin-top:16px;"></div>
     </div>
 
     <div class="card">
@@ -3067,13 +3026,63 @@ function emulsionTemplate() {
             <input type="number" id="em-lig-eq" value="1.1" step="any" min="0">
           </div>
         </div>
-
-        <div class="stat-grid" id="em-mediator-stats" style="margin-top:16px;"></div>
       </div>
+    </div>
+    </div><!-- /.calc-inputs -->
+
+    <div class="calc-output">
+    <div class="card" id="em-results">
+      <h3>Results</h3>
+      <div class="stat-grid" id="em-stats"></div>
+      <div class="stat-grid" id="em-mediator-stats" style="margin-top:16px;"></div>
     </div>
 
     <div class="card">
       <div id="em-procedure"></div>
+    </div>
+    </div><!-- /.calc-output -->
+
+    <!-- Reading matter spans both columns under the calculator. -->
+    <div class="calc-after">
+    <div class="card">
+      <h3>How this works</h3>
+      <p class="guide-note">
+        Surfactant (SDS) above its critical micelle concentration (CMC) self-assembles into micelles; a
+        water-soluble initiator (KPS, potassium persulfate) decomposes thermally in the aqueous phase to generate
+        sulfate radical anions. Each adds a few monomer units in the water until the oligoradical is surface-active enough to enter a micelle, which nucleates a particle (Smith-Ewart Interval I).
+        Monomer diffuses from larger, surfactant-stabilized droplets through the water phase to feed the growing
+        particles (Interval II) until the droplets are exhausted (Interval III). Particle number is set almost
+        entirely during nucleation and stays roughly constant afterward, so the final particle size is just the
+        total polymer volume divided among however many particles nucleated. Because each particle propagates in
+        near isolation between radical entries, that same particle number also sets the chain length, not just the
+        rate: more particles means less termination and higher molecular weight. That is why emulsion can deliver
+        high rate and high molecular weight at once, and why adding surfactant (more, smaller particles) lifts both,
+        whereas more initiator raises the rate but lowers molecular weight, as in a bulk polymerization.
+      </p>
+      <div class="guide-formula">
+        <span class="eq">N &asymp; k (R<sub>i</sub> &divide; &mu;)<sup>0.4</sup> (a<sub>s</sub> &middot; [S])<sup>0.6</sup></span> <span class="eq">(Smith-Ewart, particles per volume of water)</span>
+      </div>
+      <p class="guide-note" style="margin-top:8px;">
+        This is a textbook scaling estimate, not a validated simulation. Treat it as order-of-magnitude and
+        useful for trends (more surfactant &rarr; smaller particles, more initiator &rarr; more particles), not as
+        an exact prediction. Real particle size depends on agitation, addition method (batch vs. monomer-starved
+        feed), electrolyte, trace metals, and impurities, none of which are captured here. Every reference constant
+        below (a<sub>s</sub>, k<sub>p</sub>, &phi;<sub>sat</sub>, the initiator half-life) is editable, so use
+        your own literature or supplier data where you have it.
+      </p>
+      <p class="guide-note" style="margin-top:8px;">
+        The 0.6 (3/5) power on surfactant is the ideal Smith-Ewart limit, not a fixed law. Once particles nucleate
+        and then coagulate, the observed surfactant exponent slides from about 1.2 at low surfactant down to 0.4 at
+        high surfactant, one more reason to read this as order-of-magnitude. Styrene, with little radical desorption,
+        tracks the ideal 0.6 (and 0.4 on R<sub>i</sub>) dependence most closely; more water-soluble monomers deviate more.
+      </p>
+      <p class="guide-note" style="margin-top:8px;">
+        The Smith-Ewart picture also assumes radicals are captured by micelles, which holds best for styrene (water
+        solubility ~0.07 g/L). Well above the CMC even methyl methacrylate (~16 g/L) still nucleates &gt;99%
+        micellarly, but nearer the CMC, and for the more water-soluble vinyl acetate, a real fraction of particles
+        nucleate homogeneously in the water phase, so treat the predicted particle number and size for those cases
+        as a rougher, lower-confidence estimate.
+      </p>
     </div>
 
     <div class="card reference-card">
@@ -3096,6 +3105,7 @@ function emulsionTemplate() {
         </table>
       </div>
     </div>
+    </div><!-- /.calc-after -->
   `;
 }
 
@@ -3233,7 +3243,7 @@ function wireEmulsionPanel() {
     const targetDP = parseFloat($("em-target-dp").value);
     const monomerMw = parseFloat($("em-monomer-mw").value);
     // A zero or blank agent MW charged "0 g" or "n/a g"; say which field instead.
-    const medCard = mediatorStats.closest(".card");
+    const medCard = $("em-mediator-body").closest(".card");
     const medError = (msg, ids) => { markInvalid(medCard, ids.map((i) => [i, false])); mediatorStats.innerHTML = `<div class="error-msg">${msg}</div>`; return null; };
     if (!(targetDP > 0) || !isFinite(monomerMw)) return medError("Enter a target DP.", ["em-target-dp"]);
 
@@ -3426,7 +3436,7 @@ function wireEmulsionPanel() {
       <div class="field"><label for="em-init-mw">Initiator MW (g/mol)</label><input type="number" id="em-init-mw" value="${EM_INITIATORS[0].mw}" step="any"></div>
     </div>
   `;
-  $("em-monomer-select").closest(".card").querySelector(".stat-grid").insertAdjacentHTML("beforebegin", hiddenFieldsHtml);
+  $("em-monomer-select").closest(".card").insertAdjacentHTML("beforeend", hiddenFieldsHtml);
 
   ["em-monomer-mass", "em-water-mass", "em-conversion", "em-surf-mass", "em-init-mass",
    "em-half-life", "em-f", "em-monomer-mw", "em-monomer-density", "em-poly-density",
