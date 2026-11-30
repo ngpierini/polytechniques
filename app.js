@@ -3634,6 +3634,7 @@ function computeBcpSecondary(res) {
   const cfg = res.cfg;
   let rowsHTML = "";
   const lines = [];
+  const masses = [];   // name and grams, for the procedure's too-small-to-weigh check
   if (cfg.secondary === "atrp") {
     if ($("bcp-cat-enable").checked) {
       const catMw = parseFloat($("bcp-cat-mw").value);
@@ -3650,6 +3651,7 @@ function computeBcpSecondary(res) {
       rowsHTML += `<tr><td>${ligName}</td><td class="num">${fmtMol(nLig)}</td><td class="num">${fmtMass(mLig)}</td><td class="num"></td></tr>`;
       lines.push(`${catName}: ${fmtMol(nCat)}, ${fmtMass(mCat)}`);
       lines.push(`${ligName}: ${fmtMol(nLig)}, ${fmtMass(mLig)}`);
+      masses.push({ name: catName, g: mCat }, { name: ligName, g: mLig });
     }
   } else if (cfg.secondary === "raft") {
     if ($("bcp-cat-enable").checked) {
@@ -3660,9 +3662,10 @@ function computeBcpSecondary(res) {
       const mInit = nInit * initMw;
       rowsHTML += `<tr><td>${initName}</td><td class="num">${fmtMol(nInit)}</td><td class="num">${fmtMass(mInit)}</td><td class="num"></td></tr>`;
       lines.push(`${initName}: ${fmtMol(nInit)}, ${fmtMass(mInit)}`);
+      masses.push({ name: initName, g: mInit });
     }
   }
-  return { rowsHTML, lines };
+  return { rowsHTML, lines, masses };
 }
 
 function computeBcp() {
@@ -3929,6 +3932,11 @@ function renderBcpResults(res) {
         return isFinite(tC) ? `${fmtNum(tC)}&nbsp;&deg;C` : "your chosen temperature";
       })()}, tracking conversion by aliquot (see <a href="conversion-monitoring.html">monitoring conversion</a>).`,
     ];
+    // This tab has no stock planner of its own; send anything too small to
+    // weigh to the Stock solutions tab, against the same weighing floor.
+    const minG = getStockPrefs().minWeighMg / 1000;
+    const small = (res.macroMode ? [] : [{ name: res.agentName, g: res.massX }]).concat(secondary.masses).filter((m) => m.g > 0 && m.g < minG).map((m) => m.name);
+    if (small.length) steps.unshift(`Dose ${small.length > 1 ? `${small.slice(0, -1).join(", ")} and ${small[small.length - 1]}` : small[0]} from stock solutions: ${small.length > 1 ? "each is" : "it is"} under ${fmtNum(minG * 1000)}&nbsp;mg, and the <a href="#stock">Stock solutions tab</a> plans one.`);
     res.blockResults.slice(1).forEach((b, i) => {
       steps.push(
         `When Block ${i + 1} reaches its target conversion, pull a sample for GPC/NMR, then add ${fmtMass(b.massM)}${b.volM != null ? ` (${fmtVol(b.volM)})` : ""} of degassed ${b.name} directly to the living reaction. (Alternatively, isolate and purify the intermediate as a ${res.cfg.macroTerm} and start a fresh polymerization: cleaner blocks, but more work.)`
