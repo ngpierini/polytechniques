@@ -3570,6 +3570,25 @@ function blockOrderNotes(res) {
   return notes.map((t) => `<p class="guide-note calc-advice"><strong>Block order:</strong> ${t}</p>`).join("");
 }
 
+// The single-technique tabs' monomer and agent-match notes, per block (each
+// monomer once), labelled with the block they concern.
+function bcpMonomerNotes(res) {
+  const tech = res.cfg.id;
+  const sel = $("bcp-agent-select");
+  const macro = $("bcp-agent-macro-toggle") && $("bcp-agent-macro-toggle").checked;
+  const cta = tech === "raft" && sel && !macro ? res.cfg.agents[Number(sel.value)] : null;
+  const seen = new Set();
+  let html = "";
+  res.blockResults.forEach((b) => {
+    if (seen.has(b.name)) return;
+    seen.add(b.name);
+    const tag = ` (Block ${b.index + 1})`;
+    html += techniqueMonomerNote(tech, b.name).replace("Monomer note:</strong>", `Monomer note${tag}:</strong>`);
+    if (cta) html += raftAgentNote(b.name, cta).replace("Agent match:</strong>", `Agent match${tag}:</strong>`);
+  });
+  return html;
+}
+
 function renderBcpResults(res) {
   const body = $("bcp-results-body");
   if (res.error) {
@@ -3663,6 +3682,7 @@ function renderBcpResults(res) {
   body.innerHTML = `
     ${statGrid}
     ${blockOrderNotes(res)}
+    ${bcpMonomerNotes(res)}
     <div class="table-scroll">
     <table class="recipe recipe-data">
       <thead><tr><th>Block</th><th>DP added</th><th>Cumulative Mₙ, full conv. (g/mol)</th><th>Predicted Mₙ (g/mol)</th><th>mol%</th><th>wt%</th></tr></thead>
@@ -3689,7 +3709,7 @@ function renderBcpResults(res) {
 
   const copyBtn = $("bcp-copy-btn");
   copyBtn.addEventListener("click", () => {
-    const text = buildBcpRecipeText(res, secondary) + adviceText(blockOrderNotes(res));
+    const text = buildBcpRecipeText(res, secondary) + adviceText(blockOrderNotes(res) + bcpMonomerNotes(res));
     navigator.clipboard.writeText(text).then(() => {
       copyBtn.textContent = "Copied!";
       setTimeout(() => (copyBtn.textContent = "Copy recipe as text"), 1400);
