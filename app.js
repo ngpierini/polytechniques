@@ -3866,6 +3866,11 @@ function bcpMonomerNotes(res) {
     html += techniqueMonomerNote(tech, b.name).replace("Monomer note:</strong>", `Monomer note${tag}:</strong>`);
     if (cta) html += raftAgentNote(b.name, cta).replace("Agent match:</strong>", `Agent match${tag}:</strong>`);
   });
+  // The small-molecule initiator starts only Block 1; later blocks grow from
+  // the previous chain end, which blockOrderNotes judges.
+  if (tech === "atrp" && !macro && res.blockResults[0]) {
+    html += atrpInitiatorNote(res.blockResults[0].name, res.agentName).replace("Initiator note:</strong>", "Initiator note (Block 1):</strong>");
+  }
   return html + catHtml;
 }
 
