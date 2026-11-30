@@ -3438,10 +3438,21 @@ function renumberBlocks() {
   });
 }
 
-function resetBlocksToOne(techniqueId) {
+// Open on a diblock, so the tab shows what it is for: PMMA then styrene, the
+// order in which ATRP and RAFT both reinitiate cleanly, with no caution
+// showing. ROMP stays one block: every second monomer in its list draws a
+// caution, and the starting example should not open on one.
+function resetBlocks(techniqueId) {
   const monomerSet = techniqueId === "romp" ? CYCLIC_MONOMERS : VINYL_MONOMERS;
   $("bcp-blocks").innerHTML = "";
-  addBlock(monomerSet, true);
+  const sel = addBlock(monomerSet, true).querySelector(".block-monomer-select");
+  if (techniqueId === "romp") return;
+  const mma = monomerSet.findIndex((m) => /^Methyl methacrylate/.test(m.name));
+  if (mma >= 0) {
+    sel.value = String(mma);
+    sel.dispatchEvent(new Event("change"));
+  }
+  addBlock(monomerSet, false); // the list's first entry, styrene
 }
 
 function readBlockInputs(blockEl) {
@@ -4055,19 +4066,19 @@ function applyBcpState(state) {
     blockEl.querySelector(".block-target-value").value = blockState.targetValue;
     blockEl.querySelector(".block-conversion").value = blockState.conversion;
   });
-  if (!state.blocks || !state.blocks.length) resetBlocksToOne(state.technique);
+  if (!state.blocks || !state.blocks.length) resetBlocks(state.technique);
 
   recalcBcp();
 }
 
 function wireBlockCopolymerPanel() {
   renderAgentSection("atrp");
-  resetBlocksToOne("atrp");
+  resetBlocks("atrp");
 
   $("bcp-technique").addEventListener("change", () => {
     const t = $("bcp-technique").value;
     renderAgentSection(t);
-    resetBlocksToOne(t);
+    resetBlocks(t);
     recalcBcp();
   });
 
