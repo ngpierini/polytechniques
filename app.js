@@ -1717,6 +1717,7 @@ function renderResults(cfg, core, ctx) {
       secondaryRows += `<tr><td>${initName}</td><td class="num">${fmtMol(nInit)}</td><td class="num">${fmtMass(mInit)}</td><td class="num"></td></tr>`;
       sec = { initName, mInit };
       const tC = parseFloat($(`${id}-cat-temp`).value), hours = parseFloat($(`${id}-cat-time`).value);
+      Object.assign(sec, { tC, hours });
       const live = raftLivingFraction(RADICAL_INITIATORS[Number($(`${id}-cat-select`).value)], tC, hours, ratio);
       secondaryStats += live
         ? `<div class="stat"><div class="label">Living chains (est.)</div><div class="value">${(live.living * 100).toFixed(live.living > 0.995 ? 1 : 0)}%</div><div class="sub">${(live.spent * 100).toFixed(0)}% of the initiator spent after ${fmtNum(hours)} h at ${fmtNum(tC)}&nbsp;&deg;C; f = 0.5, worst-case termination</div></div>`
@@ -2033,7 +2034,13 @@ function techniqueProcedureSteps(cfg, core, ctx, names, sec) {
       `Add ${monomerAmt} (inhibitor removal recommended). Avoid primary amines anywhere in the system (monomer functionality, solvent, additives): they cleave the CTA chain end by aminolysis.`,
       solventStep,
       `Degas: sparge with nitrogen or argon for 20&ndash;30 min, or freeze-pump-thaw for more rigor (see the <a href="air-free-technique.html">air-free guide</a>).`,
-      `Place in a bath preheated for the initiator, ${initiatorTempPhrase(RADICAL_INITIATORS[Number(($("raft-cat-select") || {}).value)])}, and stir.`,
+      (() => {
+        // Use the temperature and time entered for the living-chain estimate, so the
+        // procedure and the tile describe the same run.
+        const ini = RADICAL_INITIATORS[Number(($("raft-cat-select") || {}).value)];
+        if (!sec || !isFinite(sec.tC)) return `Place in a bath preheated for the initiator, ${initiatorTempPhrase(ini)}, and stir.`;
+        return `Place in a bath preheated to ${fmtNum(sec.tC)}&nbsp;&deg;C and stir${sec.hours > 0 ? ` for about ${fmtNum(sec.hours)} h` : ""}${ini && ini.t10 != null ? ` (${sec.initName}'s 10-hour half-life temperature is ${ini.t10}&nbsp;&deg;C)` : ""}.`;
+      })(),
       monitorStep,
       `Stop by cooling and exposing to air. Don't leave the reaction hot long after conversion plateaus; continued radical generation with no monomer left degrades the thiocarbonylthio end groups and accumulates dead chains.`,
       workupStep + ` A retained thiocarbonylthio end group usually leaves the polymer pale yellow to pink, which is normal.`,
