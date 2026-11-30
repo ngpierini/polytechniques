@@ -4165,7 +4165,7 @@ function stepGrowthTemplate() {
 
       <div class="table-scroll" id="sg-table-wrap" style="margin-top:12px;">
         <table class="recipe" id="sg-table">
-          <thead><tr><th>Conversion p</th><th>X<sub>n</sub></th><th>M<sub>n</sub> (g/mol)</th></tr></thead>
+          <thead><tr><th>Conversion p</th><th>Xₙ</th><th>Mₙ (g/mol)</th></tr></thead>
           <tbody></tbody>
         </table>
       </div>
