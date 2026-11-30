@@ -3200,11 +3200,9 @@ input.input-invalid {
 .procedure-title {
   margin: 0 0 10px;
   font-size: var(--fs-base);
-  text-transform: uppercase;
-  letter-spacing: 0.03em;
   color: var(--text-dim);
 }
-.procedure-note { text-transform: none; letter-spacing: 0; font-weight: 400; }
+.procedure-note { font-weight: 400; }
 .procedure-fold > summary {
   cursor: pointer;
   list-style: none;
