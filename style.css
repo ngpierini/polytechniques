@@ -735,6 +735,16 @@ details.assumptions ul { margin: 6px 0; padding-left: 20px; }
   font-size: var(--fs-sm);
   color: var(--text-dim);
 }
+/* A calculator warning about the chosen combination (agent match, monomer,
+   catalyst, block order): set apart from explanatory notes so it is not skimmed past. */
+.guide-note.calc-advice {
+  color: var(--text);
+  padding: 7px 10px;
+  border-left: 3px solid var(--amber-ink);
+  border-radius: 0 6px 6px 0;
+  background: color-mix(in srgb, #f2b84b 10%, transparent);
+}
+.guide-note.calc-advice > strong:first-child { color: var(--amber-ink); }
 /* The search's status line is its answer ("Exact match found", "Those are
    styrene and butadiene..."), so it reads as lead text, not a dim aside. */
 #mol-status { font-size: var(--fs-base); color: var(--text); line-height: 1.55; max-width: 75ch; }

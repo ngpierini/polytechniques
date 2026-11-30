@@ -111,7 +111,7 @@ function techniqueMonomerNote(id, monomerName) {
   } else if (id === "romp") {
     if (/^cyclopentene/.test(n)) t = "cyclopentene has little ring strain, so its ROMP is an equilibrium: conversion levels off at the equilibrium monomer concentration instead of reaching 100%. Run concentrated and cold.";
   }
-  return t ? `<p class="guide-note"><strong>Monomer note:</strong> ${t}</p>` : "";
+  return t ? `<p class="guide-note calc-advice"><strong>Monomer note:</strong> ${t}</p>` : "";
 }
 
 // The agent chooser's advice, applied to the monomer and agent actually picked.
@@ -127,7 +127,7 @@ function raftAgentNote(monomerName, cta) {
   } else if (fam.fam === "acrylate" && cta.z === "dithiobenzoate") {
     t = "dithiobenzoates retard acrylates at low temperature or high agent concentration; a trithiocarbonate (DDMAT or CDTPA) gives cleaner kinetics.";
   }
-  return t ? `<p class="guide-note"><strong>Agent match:</strong> ${t}</p>` : "";
+  return t ? `<p class="guide-note calc-advice"><strong>Agent match:</strong> ${t}</p>` : "";
 }
 
 /* ---------------------------------------------------------------------
@@ -1775,7 +1775,7 @@ function renderResults(cfg, core, ctx) {
   const catSel = id === "atrp" ? $(`${id}-cat-select`) : null;
   const catOn = id === "atrp" && $(`${id}-cat-enable`) && $(`${id}-cat-enable`).checked;
   const cuIINote = catOn && catSel && /^Cu(Br|Cl)2$/.test((ATRP_CU_SOURCES[Number(catSel.value)] || {}).name || "")
-    ? `<p class="guide-note"><strong>Catalyst note:</strong> ${ATRP_CU_SOURCES[Number(catSel.value)].name.replace("2", "₂")} is the deactivator, so on its own it will not start a normal ATRP. Add a reducing agent (ARGET: ascorbic acid or tin(II) 2-ethylhexanoate) or a small amount of conventional radical initiator (ICAR or reverse ATRP), or use the Cu(I) halide instead.</p>`
+    ? `<p class="guide-note calc-advice"><strong>Catalyst note:</strong> ${ATRP_CU_SOURCES[Number(catSel.value)].name.replace("2", "₂")} is the deactivator, so on its own it will not start a normal ATRP. Add a reducing agent (ARGET: ascorbic acid or tin(II) 2-ethylhexanoate) or a small amount of conventional radical initiator (ICAR or reverse ATRP), or use the Cu(I) halide instead.</p>`
     : "";
   const agentNote = (id === "raft" && !ctx.macroMode && agentSel ? raftAgentNote(monomerName, cfg.agents[Number(agentSel.value)]) : "") +
     techniqueMonomerNote(id, monomerName) + cuIINote;
@@ -3547,7 +3547,7 @@ function blockOrderNotes(res) {
       notes.push(`Block ${i + 1} (${cur.fam}) after ${an(prev.fam)} block: the ${prev.fam} chain end is a poorer leaving group than ${an(cur.fam)} radical needs, so reinitiation is slow and incomplete and leaves a dead-chain shoulder. Grow the ${cur.fam} block first${tech === "atrp" ? ", or switch to a CuCl catalyst for this step (halogen exchange)" : ""}.`);
     }
   });
-  return notes.map((t) => `<p class="guide-note"><strong>Block order:</strong> ${t}</p>`).join("");
+  return notes.map((t) => `<p class="guide-note calc-advice"><strong>Block order:</strong> ${t}</p>`).join("");
 }
 
 function renderBcpResults(res) {
