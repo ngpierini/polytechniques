@@ -5302,11 +5302,11 @@ function wireStepGrowthPanel() {
       parts.push('<line x1="' + SGV.l + '" y1="' + y + '" x2="' + (SGV.w - SGV.r) + '" y2="' + y +
         '" stroke="var(--border)" stroke-width="1" opacity="0.7"/>');
       // plain values rather than exponent notation: at four decades the
-      // numbers are short enough to read directly, and 10,000 says more to
+      // numbers are short enough to read directly, and 10000 says more to
       // someone sizing a polyester than 10^4 does
       parts.push('<text x="' + (SGV.l - 8) + '" y="' + (y + 4) +
         '" text-anchor="end" font-size="12" fill="var(--text-dim)">' +
-        Math.pow(10, d).toLocaleString() + "</text>");
+        String(Math.pow(10, d)) + "</text>");
     }
     // x ticks
     [0, 0.2, 0.4, 0.6, 0.8, 1].forEach((tp) => {
