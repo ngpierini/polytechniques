@@ -2940,6 +2940,9 @@ function wireEmulsionPanel() {
       [f > 0 && f <= 1, "Initiator efficiency f must be above 0 and at most 1."],
       [phiSat > 0 && phiSat < 1, "Saturation swelling &phi;<sub>sat</sub> is a volume fraction, so it must be between 0 and 1."],
       [kp > 0, "k<sub>p</sub> must be greater than zero."],
+      [monomerMw > 0 && surfMw > 0 && initMw > 0, "Molecular weights must be greater than zero."],
+      [monomerDensity > 0 && polyDensity > 0, "Monomer and polymer densities must be greater than zero."],
+      [area > 0, "The surfactant area per molecule must be greater than zero."],
       [mInit > 0, "Add initiator: with none there are no radicals to nucleate particles."],
     ].find(([ok]) => !ok);
     if (outOfRange) {
