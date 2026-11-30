@@ -95,7 +95,10 @@ const C = (mol, fn, type) => ({ mol, f: fn, type });
 [["A3 + B2 balanced", [C(1, 3, "A"), C(1.5, 2, "B")], 0.70711],
  ["mixed triol/diol + B2", [C(2, 3, "A"), C(1, 2, "A"), C(4, 2, "B")], 0.7559],
  ["A3 + B2 at r = 0.5", [C(1, 3, "A"), C(3, 2, "B")], 1],
- ["glycerol in excess OH", [C(2, 3, "A"), C(2, 2, "B")], 0.86603]].forEach(([what, comps, want]) => {
+ ["glycerol in excess OH", [C(2, 3, "A"), C(2, 2, "B")], 0.86603],
+ // HTPB at f = 2.4 with a diisocyanate, balanced: 1/sqrt(1.4) - an average
+ // functionality above 2 branches; it was once rounded to 2 and called linear.
+ ["HTPB (f 2.4) + diisocyanate", [C(1, 2.4, "A"), C(1.2, 2, "B")], 0.84515]].forEach(([what, comps, want]) => {
   const got = A.gelPoint(comps).pFS;
   if (got == null || Math.abs(got - want) > 1e-4) errors.push("gel point " + what + ": got " + got + ", want " + want);
 });
