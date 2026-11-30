@@ -514,7 +514,15 @@ input[type="number"]:focus, input[type="text"]:focus, input[type="search"]:focus
   .recipe-paste,
   .recipe-paste-status,
   ins.adsbygoogle,
-  .adsbygoogle { display: none !important; }
+  .adsbygoogle,
+  #calc-guide { display: none !important; }
+
+  /* "Print recipe" should put the recipe on page one: the results card goes
+     straight under the tab heading, the inputs follow as the record of the
+     conditions. (.calc-output is display:contents in print, so its cards are
+     items of the flex-column panel.) */
+  .panel > .panel-head { order: -2; }
+  .calc-output > .card:first-child { order: -1; }
 
   /* A disclosure the reader left closed still holds content they may want on
      paper, and paper has no way to open one. */
