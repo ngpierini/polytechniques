@@ -38,8 +38,8 @@ const ctx = {};
 vm.createContext(ctx);
 vm.runInContext(
   ["VINYL_MONOMERS", "CYCLIC_MONOMERS", "ATRP_INITIATORS", "PET_PHOTOCATALYSTS", "EM_SURFACTANTS", "PU_DIISOS", "PU_EXTENDERS", "RAFT_CTAS", "ATRP_CU_SOURCES", "EM_MONOMERS", "RADICAL_INITIATORS", "ROMP_CATALYSTS", "ATRP_LIGANDS"].map(arraySource).join("\n") + "\n" + lineSource("emKpAt") + "\n" + lineSource("unitAbs") + "\n" +
-  ["monomerFamily", "techniqueMonomerNote", "raftAgentNote", "catalystNotes", "blockOrderNotes", "gelPoint", "raftLivingFraction", "chooseMassUnit", "chooseMolUnit", "chooseVolUnit"].map(fnSource).join("\n") +
-  "\nthis.api = { PET_PHOTOCATALYSTS, EM_SURFACTANTS, PU_DIISOS, PU_EXTENDERS, CYCLIC_MONOMERS, ATRP_INITIATORS, RADICAL_INITIATORS, ROMP_CATALYSTS, ATRP_LIGANDS, ATRP_CU_SOURCES, EM_MONOMERS, emKpAt, VINYL_MONOMERS, RAFT_CTAS, monomerFamily, techniqueMonomerNote, raftAgentNote, catalystNotes, blockOrderNotes, gelPoint, raftLivingFraction, chooseMassUnit, chooseMolUnit, chooseVolUnit };",
+  ["monomerFamily", "techniqueMonomerNote", "atrpInitiatorNote", "raftAgentNote", "catalystNotes", "blockOrderNotes", "gelPoint", "raftLivingFraction", "chooseMassUnit", "chooseMolUnit", "chooseVolUnit"].map(fnSource).join("\n") +
+  "\nthis.api = { PET_PHOTOCATALYSTS, EM_SURFACTANTS, PU_DIISOS, PU_EXTENDERS, CYCLIC_MONOMERS, ATRP_INITIATORS, RADICAL_INITIATORS, ROMP_CATALYSTS, ATRP_LIGANDS, ATRP_CU_SOURCES, EM_MONOMERS, emKpAt, VINYL_MONOMERS, RAFT_CTAS, monomerFamily, techniqueMonomerNote, atrpInitiatorNote, raftAgentNote, catalystNotes, blockOrderNotes, gelPoint, raftLivingFraction, chooseMassUnit, chooseMolUnit, chooseVolUnit };",
   ctx);
 const A = ctx.api;
 
@@ -66,6 +66,16 @@ has(A.techniqueMonomerNote("romp", "1,5-Cyclooctadiene"), "secondary metathesis"
 none(A.techniqueMonomerNote("atrp", "Styrene"), "ATRP + styrene");
 none(A.techniqueMonomerNote("romp", "Norbornene"), "ROMP + norbornene");
 none(A.techniqueMonomerNote("frp", "Vinyl acetate"), "FRP + VAc");
+has(A.techniqueMonomerNote("atrp", "N-Isopropylacrylamide (NIPAM)"), "binds the copper", "ATRP + NIPAM");
+
+// ATRP initiator vs the dormant chain end it makes.
+none(A.atrpInitiatorNote("Methyl methacrylate", "Ethyl 2-bromoisobutyrate"), "ATRP MMA + EBiB");
+has(A.atrpInitiatorNote("Methyl methacrylate", "Methyl 2-bromopropionate"), "secondary halide", "ATRP MMA + MBrP");
+has(A.atrpInitiatorNote("n-Butyl methacrylate", "1-Phenylethyl bromide"), "tertiary methacrylate", "ATRP BMA + PEBr");
+has(A.atrpInitiatorNote("Methyl methacrylate", "Benzyl bromide"), "primary halide", "ATRP MMA + BzBr");
+has(A.atrpInitiatorNote("Styrene", "Benzyl bromide"), "1-Phenylethyl bromide matches styrene", "ATRP St + BzBr");
+none(A.atrpInitiatorNote("Styrene", "1-Phenylethyl bromide"), "ATRP St + PEBr");
+none(A.atrpInitiatorNote("n-Butyl acrylate", "Methyl 2-bromopropionate"), "ATRP BA + MBrP");
 
 // RAFT agent match.
 has(A.raftAgentNote("Vinyl acetate", cta("CPADB")), "inhibits", "RAFT VAc + CPADB");
