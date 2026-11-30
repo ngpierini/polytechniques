@@ -4758,6 +4758,28 @@ function init() {
   placeTabTools();
   tabsEl.querySelectorAll(".tab-btn[data-target]").forEach((b) => b.setAttribute("aria-pressed", String(b.classList.contains("active"))));
 
+  // A reload, or Back from a linked page, keeps what was typed: each tab's inputs
+  // are kept for this browser session only, so a new visit still starts from the
+  // defaults. Restored before a shared recipe, which then wins for its own tab.
+  const DRAFT_KEY = "polytechniques_calc_drafts";
+  let drafts = {};
+  try { drafts = JSON.parse(sessionStorage.getItem(DRAFT_KEY)) || {}; } catch (e) { drafts = {}; }
+  Object.keys(drafts).forEach((t) => {
+    if (STATE_REGISTRY[t]) { try { STATE_REGISTRY[t].apply(drafts[t]); } catch (e) { /* stale draft - skip */ } }
+  });
+  const draftTimers = {};   // one per tab, so editing a second tab cannot cancel the first's save
+  const saveDraft = (e) => {
+    const panel = e.target.closest && e.target.closest(".panel");
+    const t = panel && panel.id.replace("panel-", "");
+    if (!t || !STATE_REGISTRY[t]) return;
+    clearTimeout(draftTimers[t]);
+    draftTimers[t] = setTimeout(() => {
+      try { drafts[t] = STATE_REGISTRY[t].collect(); sessionStorage.setItem(DRAFT_KEY, JSON.stringify(drafts)); } catch (err) { /* storage blocked */ }
+    }, 400);
+  };
+  document.getElementById("app").addEventListener("input", saveDraft);
+  document.getElementById("app").addEventListener("change", saveDraft);
+
   // Restore a shared recipe from the URL hash; wins over the last-used tab
   let restoredFromHash = false;
   if (location.hash.indexOf("#r=") === 0) {
