@@ -241,7 +241,7 @@ const TYPES = [
     full: "Reversible Addition Fragmentation chain Transfer polymerization",
     monomers: VINYL_MONOMERS,
     monomerLabel: "Monomer",
-    agentLabel: "Chain Transfer Agent (CTA)",
+    agentLabel: "Chain transfer agent (CTA)",
     agents: RAFT_CTAS,
     secondary: "raft",
     macroTerm: "macro CTA",
@@ -2435,7 +2435,7 @@ function emulsionTemplate() {
   return `
     <div class="panel-head">
       <div>
-        <h2>Emulsion Polymerization</h2>
+        <h2>Emulsion polymerization</h2>
         <p>Micellar (Smith-Ewart) nucleation with SDS and KPS: predicted particle number and size, with an advanced option for a RAFT or ATRP mediator.</p>
       </div>
       <button type="button" class="copy-btn print-btn" onclick="window.print()">&#128424; Print recipe</button>
@@ -2915,7 +2915,7 @@ function blockCopolymerTemplate() {
   return `
     <div class="panel-head">
       <div>
-        <h2>Block Copolymer</h2>
+        <h2>Block copolymer</h2>
         <p>Design sequential addition block copolymers (diblock, triblock, ...) for ATRP, RAFT, ROMP, or FRP.</p>
       </div>
       <button type="button" class="copy-btn print-btn" onclick="window.print()">&#128424; Print recipe</button>
@@ -3683,7 +3683,7 @@ function stockSolutionsTemplate() {
   return `
     <div class="panel-head">
       <div>
-        <h2>Stock Solutions</h2>
+        <h2>Stock solutions</h2>
         <p>Prepare, dilute, and dispense stock solutions for any reagent</p>
       </div>
       <button type="button" class="copy-btn print-btn" onclick="window.print()">&#128424; Print</button>
@@ -3692,7 +3692,7 @@ function stockSolutionsTemplate() {
     ${presetBarHTML("stock")}
 
     <div class="card">
-      <h3>Prepare a Stock Solution</h3>
+      <h3>Prepare a stock solution</h3>
       <div class="grid">
         <div class="field">
           <label>Solute name</label>
@@ -3729,7 +3729,7 @@ function stockSolutionsTemplate() {
     </div>
 
     <div class="card">
-      <h3>Dilute a Stock <span style="font-weight:400; color:var(--text-dim); font-size:0.8em;">(C&#8321;V&#8321; = C&#8322;V&#8322;)</span></h3>
+      <h3>Dilute a stock <span style="font-weight:400; color:var(--text-dim); font-size:0.8em;">(C&#8321;V&#8321; = C&#8322;V&#8322;)</span></h3>
       <div class="grid">
         <div class="field">
           <label>Stock concentration, C&#8321; (mol/L)</label>
@@ -3748,7 +3748,7 @@ function stockSolutionsTemplate() {
     </div>
 
     <div class="card">
-      <h3>Dispense a Stock for a Target Amount</h3>
+      <h3>Dispense a stock for a target amount</h3>
       <div class="grid">
         <div class="field">
           <label>Stock concentration (mol/L)</label>
@@ -3977,7 +3977,7 @@ function init() {
 
   const bcpBtn = document.createElement("button");
   bcpBtn.className = "tab-btn";
-  bcpBtn.textContent = "Block Copolymer";
+  bcpBtn.textContent = "Block copolymer";
   bcpBtn.dataset.target = "bcp";
   bcpBtn.addEventListener("click", () => switchTab("bcp"));
   tabsEl.appendChild(bcpBtn);
@@ -3992,7 +3992,7 @@ function init() {
 
   const stockBtn = document.createElement("button");
   stockBtn.className = "tab-btn";
-  stockBtn.textContent = "Stock Solutions";
+  stockBtn.textContent = "Stock solutions";
   stockBtn.dataset.target = "stock";
   stockBtn.addEventListener("click", () => switchTab("stock"));
   tabsEl.appendChild(stockBtn);
@@ -4007,7 +4007,7 @@ function init() {
 
   const sgBtn = document.createElement("button");
   sgBtn.className = "tab-btn";
-  sgBtn.textContent = "Step-Growth";
+  sgBtn.textContent = "Step-growth";
   sgBtn.dataset.target = "sg";
   sgBtn.addEventListener("click", () => switchTab("sg"));
   tabsEl.appendChild(sgBtn);
@@ -4114,7 +4114,7 @@ function stepGrowthTemplate() {
   return `
     <div class="panel-head">
       <div>
-        <h2>Step-Growth &amp; Gel Point</h2>
+        <h2>Step-growth &amp; gel point</h2>
         <p>Degree of polymerization from conversion and stoichiometric imbalance, and the conversion at which a multifunctional formulation gels.</p>
       </div>
     </div>
