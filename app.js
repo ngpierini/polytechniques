@@ -2091,7 +2091,8 @@ function techniqueProcedureSteps(cfg, core, ctx, names, sec) {
       `Separately dissolve ${agentAmt} in a small amount of the same dry, degassed solvent.`,
       `Add the catalyst solution to the stirred monomer solution in one quick portion at room temperature.`,
       `Monitor conversion. ROMP of strained monomers is often complete within minutes to an hour (see <a href="conversion-monitoring.html">monitoring conversion</a>).`,
-      `Quench with a large excess of ethyl vinyl ether (roughly 100 equivalents versus catalyst) and stir 15&ndash;30 min to cap the chain ends.`,
+      // Ethyl vinyl ether: 72.11 g/mol, 0.753 g/mL.
+      `Quench with a large excess of ethyl vinyl ether (roughly 100 equivalents versus catalyst${core.nX_mol > 0 ? `, about ${fmtVol(+(core.nX_mol * 100 * 72.11 / 0.753).toPrecision(2))}` : ""}) and stir 15&ndash;30 min to cap the chain ends.`,
       workupStep,
       charStep,
     ];
