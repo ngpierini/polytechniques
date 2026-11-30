@@ -454,9 +454,11 @@ function chooseVolUnit(mL) {
   if (abs >= 1000) return { v: mL / 1000, u: "L" };
   return { v: mL, u: "mL" };
 }
-function fmtMol(mol) { const u = chooseMolUnit(mol); return `${fmtNum(u.v)} ${u.u}`; }
-function fmtMass(g) { const u = chooseMassUnit(g); return `${fmtNum(u.v)} ${u.u}`; }
-function fmtVol(mL) { const u = chooseVolUnit(mL); return `${fmtNum(u.v)} ${u.u}`; }
+// A no-break space keeps "143.4 mg" on one line in a narrow stat; it is a
+// character, not &nbsp;, because these also feed the plain-text recipe copy.
+function fmtMol(mol) { const u = chooseMolUnit(mol); return `${fmtNum(u.v)} ${u.u}`; }
+function fmtMass(g) { const u = chooseMassUnit(g); return `${fmtNum(u.v)} ${u.u}`; }
+function fmtVol(mL) { const u = chooseVolUnit(mL); return `${fmtNum(u.v)} ${u.u}`; }
 
 /* Molecular weight display units: g/mol (as computed) or kg/mol.
    Display-layer only - every calculation stays in g/mol. Stats keep their
