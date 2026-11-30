@@ -3,135 +3,18 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Calculator (fresh): PolyTechniques</title>
-<meta name="description" content="Target molecular weight, degree of polymerization, or concentration across ATRP, RAFT, ROMP, and FRP. Includes macroinitiators and a block copolymer recipe builder.">
+<title>Calculator: PolyTechniques</title>
+<!-- /calc was a duplicate of the Calculator, published in July 2026 at a fresh
+     path to get past a stale proxy copy on locked-down networks. That need is
+     gone, and the duplicate had frozen on old code (missing later science
+     fixes), so it now forwards to the one live Calculator. The hash is kept, so
+     an old #tab or #r= share link still opens the right tab or recipe. -->
 <link rel="canonical" href="https://getpolytechniques.com/calculator.html">
 <meta name="robots" content="noindex">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="PolyTechniques">
-<meta property="og:title" content="Calculator: PolyTechniques">
-<meta property="og:description" content="Target molecular weight, degree of polymerization, or concentration across ATRP, RAFT, ROMP, and FRP. Includes macroinitiators and a block copolymer recipe builder.">
-<meta property="og:url" content="https://getpolytechniques.com/calculator.html">
-<meta property="og:image" content="https://getpolytechniques.com/og/site.png?v=2">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="628">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Calculator: PolyTechniques">
-<meta name="twitter:description" content="Target Mn, DP, or concentration across ATRP, RAFT, ROMP, and FRP. Macroinitiators and block copolymer builder included.">
-<meta name="twitter:image" content="https://getpolytechniques.com/og/site.png?v=2">
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "WebApplication",
-  "name": "Polymer Synthesis Calculator",
-  "url": "https://getpolytechniques.com/calculator.html",
-  "description": "Target molecular weight, degree of polymerization, or concentration across ATRP, RAFT, ROMP, and FRP. Includes macroinitiators and a block copolymer recipe builder.",
-  "applicationCategory": "ScienceApplication",
-  "operatingSystem": "Any (web-based)",
-  "isAccessibleForFree": true,
-  "publisher": { "@type": "Person", "name": "Nicholas Pierini" }
-}
-</script>
-<script src="theme.js?v=1"></script>
-<script src="nav.js?v=40" defer></script>
-<link rel="icon" type="image/svg+xml" href="favicon.svg">
-<link rel="icon" type="image/png" sizes="32x32" href="brand/favicon-32.png">
-<link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#f5f6f8" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#16151a" media="(prefers-color-scheme: dark)">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="stylesheet" href="style.css?v=134">
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9553775926809206" crossorigin="anonymous"></script>
+<meta http-equiv="refresh" content="0; url=calculator.html">
+<script>location.replace("calculator.html" + location.hash);</script>
 </head>
 <body>
-
-<!-- Self-report if app.js fails to build the calculator (e.g. a syntax/runtime
-     error on a specific locked browser). Registered before the deferred app.js
-     so it catches parse and runtime errors; ES5-safe so it runs anywhere. -->
-<script>
-(function () {
-  window.__calcErrs = [];
-  window.addEventListener("error", function (e) {
-    try {
-      var m = (e && (e.message || (e.error && e.error.message))) || "script error";
-      var f = (e && e.filename) ? (" [" + e.filename.split("/").pop() + ":" + (e.lineno || "?") + ":" + (e.colno || "?") + "]") : "";
-      window.__calcErrs.push(m + f);
-    } catch (_) {}
-  });
-  window.addEventListener("unhandledrejection", function (e) {
-    try {
-      var r = e && e.reason;
-      var m = (r && (r.message || (r.toString && r.toString()))) || "unhandled promise rejection";
-      window.__calcErrs.push("[promise] " + m);
-    } catch (_) {}
-  });
-  function esc(s) { return String(s).replace(/[<>&]/g, function (c) { return c === "<" ? "&lt;" : c === ">" ? "&gt;" : "&amp;"; }); }
-  function showCalcError() {
-    var tabs = document.getElementById("tabs");
-    var app = document.getElementById("app");
-    var built = tabs && tabs.children.length > 0;
-    var hasResults = !!document.querySelector("#app .stat");   // the initial calculation ran
-    var errs = window.__calcErrs;
-    // The monomer dropdown is never disabled by this site's code. If it (or most
-    // dropdowns) are disabled, something on the computer is disabling form fields.
-    var selects = document.querySelectorAll("#app select");
-    var disabledCount = 0, i;
-    for (i = 0; i < selects.length; i++) { if (selects[i].disabled) disabledCount++; }
-    var monomer = document.getElementById("atrp-monomer-select");
-    var externallyDisabled = (monomer && monomer.disabled) || (selects.length > 4 && disabledCount >= selects.length - 3);
-    if (built && hasResults && errs.length === 0 && !externallyDisabled) return true;   // fully working
-    if (document.getElementById("calc-err-banner")) return false;
-    // Pick the message that matches how far the code got.
-    var msg;
-    if (externallyDisabled && errs.length === 0) msg = "The calculator loaded correctly, but its dropdowns and fields have been disabled by something on this computer — not by the site (" + disabledCount + " of " + selects.length + " dropdowns are locked, including ones this site never disables). This is almost always endpoint-security or data-loss-prevention (DLP) software, or a browser policy, that blocks typing/selecting on sites it doesn't recognize. The fix is to have your IT team allow getpolytechniques.com. Please send them this note and the browser line below:";
-    else if (errs.length) msg = "The calculator hit an error, which is likely why the controls don't respond. Copy this whole message to the site owner:";
-    else if (built) msg = "The calculator drew its controls but did not finish starting up (they won't respond), and no error was thrown. Please send the site owner this note and the browser line below:";
-    else msg = "The calculator's code did not run at all. Please send the site owner the browser line below:";
-    var b = document.createElement("div");
-    b.id = "calc-err-banner";
-    b.style.cssText = "position:fixed;top:0;left:0;right:0;z-index:2147483647;margin:0;padding:14px 18px;" +
-      "background:#fff5f5;color:#2a0a0a;border-bottom:4px solid #d64545;box-shadow:0 3px 12px rgba(0,0,0,0.28);" +
-      "font-family:-apple-system,Segoe UI,Roboto,Arial,sans-serif;font-size:var(--fs-base);line-height:1.4;max-height:80vh;overflow:auto;";
-    b.innerHTML = "<strong>" + msg + "</strong>" +
-      (errs.length ? '<code style="display:block;white-space:pre-wrap;margin-top:6px;color:#b00020;font-size:var(--fs-sm);">' + esc(errs.join("\n")) + "</code>" : "") +
-      '<div style="margin-top:6px;font-size:var(--fs-xs);color:#555;">' + esc(navigator.userAgent) + "</div>" +
-      '<div style="margin-top:4px;font-size:var(--fs-xs);">The other tools are on the <a href="/">home page</a>.</div>';
-    document.body.insertBefore(b, document.body.firstChild);
-    return false;
-  }
-  // Run on a plain timer, NOT window.load: on a network that blackholes an
-  // external resource (e.g. the analytics script), the load event can be
-  // delayed for minutes, which kept this reporter from ever running and hid the
-  // real error. These fire relative to page parse, after app.js's
-  // DOMContentLoaded init has run (or thrown).
-  setTimeout(showCalcError, 2500);
-  setTimeout(showCalcError, 6000);   // re-check: a rejection or late error can arrive after the first pass
-})();
-</script>
-
-<header class="topbar">
-  <div class="topbar-inner topbar-row">
-    <div>
-      <h1>Calculator</h1>
-      <p class="subtitle">Target Mn, target concentrations, and lab recipes for ATRP, RAFT, ROMP &amp; free radical polymerization</p>
-    </div>
-  </div>
-</header>
-
-<nav class="tabs" id="tabs" role="tablist"></nav>
-
-<main id="app"></main>
-
-<footer class="footer">
-  <p>Reagent molecular weights are reference values for convenience. Always verify against your reagent's certificate of analysis before weighing out a real reaction.</p>
-</footer>
-
-<script src="polymer-calc-core.js?v=1" defer></script>
-<script src="app.js?v=56" defer></script>
-<script>
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }); });
-}
-</script>
+<p>The Calculator has moved to <a href="calculator.html">calculator.html</a>.</p>
 </body>
 </html>
