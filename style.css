@@ -294,7 +294,9 @@ body {
     column-gap: 20px;
   }
   body.calc-wide .panel.active > .panel-head,
-  body.calc-wide .panel.active > .preset-bar { grid-column: 1 / -1; }
+  body.calc-wide .panel.active > .preset-bar,
+  body.calc-wide .panel.active > .calc-after { grid-column: 1 / -1; }
+  .calc-after { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
   .calc-inputs,
   .calc-output { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
   .calc-output {
@@ -310,7 +312,8 @@ body {
    as they did before. */
 @media screen and (max-width: 999px), print {
   .calc-inputs,
-  .calc-output { display: contents; }
+  .calc-output,
+  .calc-after { display: contents; }
 }
 
 .panel-head { margin-bottom: -4px; display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
@@ -472,6 +475,8 @@ input[type="number"]:focus, input[type="text"]:focus, input[type="search"]:focus
    calculator results card so the other pages' stat grids are untouched.
    (.calc-output is display:contents below 1000px, so this still matches.) */
 .calc-output .stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+/* The emulsion mediator grid is empty until the RAFT/ATRP option is on. */
+#em-mediator-stats:empty { display: none; }
 /* An odd last tile (RAFT living chains, ATRP Cu loading) spans the row rather
    than sitting beside a hole; its explanatory subline gets the width too. */
 .calc-output .stat-grid > .stat:nth-child(odd):not(:first-child):not(:has(~ .stat)) { grid-column: 1 / -1; }
