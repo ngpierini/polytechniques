@@ -512,7 +512,7 @@ input[type="number"]:focus, input[type="text"]:focus, input[type="search"]:focus
 .calc-summary-bar .csb-item { flex: 1; min-width: 0; }
 .calc-summary-bar .csb-label {
   font-size: var(--fs-4xs); color: var(--text-dim); font-weight: 600;
-  text-transform: uppercase; letter-spacing: 0.02em;
+  /* sentence case, as on the tiles it repeats: capitals made "PREDICTED Mₙ" and ran wider */
   /* room for the descender on subscripts like Mₙ, which overflow:hidden clips */
   line-height: 1.6;
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
