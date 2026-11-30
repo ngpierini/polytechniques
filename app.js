@@ -458,20 +458,23 @@ function fmtNum(num, sig = 4) {
   return rounded.toString();
 }
 
+// Thresholds compare a 9-digit rounding, so 1 g that comes back from
+// moles x MW as 0.9999999999 g still reads "1 g", not "1000 mg".
+const unitAbs = (x) => +Math.abs(x).toPrecision(9);
 function chooseMolUnit(mol) {
-  const abs = Math.abs(mol);
+  const abs = unitAbs(mol);
   if (abs >= 1) return { v: mol, u: "mol" };
   if (abs >= 1e-3) return { v: mol * 1e3, u: "mmol" };
   return { v: mol * 1e6, u: "µmol" };
 }
 function chooseMassUnit(g) {
-  const abs = Math.abs(g);
+  const abs = unitAbs(g);
   if (abs >= 1) return { v: g, u: "g" };
   if (abs >= 1e-3) return { v: g * 1e3, u: "mg" };
   return { v: g * 1e6, u: "µg" };
 }
 function chooseVolUnit(mL) {
-  const abs = Math.abs(mL);
+  const abs = unitAbs(mL);
   if (abs >= 1000) return { v: mL / 1000, u: "L" };
   return { v: mL, u: "mL" };
 }
