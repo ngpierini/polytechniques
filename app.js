@@ -2523,7 +2523,7 @@ function emulsionTemplate() {
       <p class="guide-note">
         Surfactant (SDS) above its critical micelle concentration (CMC) self-assembles into micelles; a
         water-soluble initiator (KPS, potassium persulfate) decomposes thermally in the aqueous phase to generate
-        sulfate radical anions, which are captured by micelles to nucleate particles (Smith-Ewart Interval I).
+        sulfate radical anions. Each adds a few monomer units in the water until the oligoradical is surface-active enough to enter a micelle, which nucleates a particle (Smith-Ewart Interval I).
         Monomer diffuses from larger, surfactant-stabilized droplets through the water phase to feed the growing
         particles (Interval II) until the droplets are exhausted (Interval III). Particle number is set almost
         entirely during nucleation and stays roughly constant afterward, so the final particle size is just the
