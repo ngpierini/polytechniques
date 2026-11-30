@@ -529,7 +529,8 @@ function applyMwUnitDisplay() {
     let targetVal;
     if (pref === "kg") {
       const n = parseFloat(val.dataset.origVal);
-      if (!isFinite(n)) return;
+      // parseFloat reads "2.11 × 10⁴" as 2.11; leave scientific notation alone.
+      if (!isFinite(n) || /×/.test(val.dataset.origVal)) return;
       targetVal = fmtNum(n / 1000);
     } else {
       targetVal = val.dataset.origVal;
@@ -3085,8 +3086,8 @@ function wireEmulsionPanel() {
       const mnPred = targetDP * (base.conversion / 100) * monomerMw + ctaMw;
       mediatorStats.innerHTML =
         `<div class="stat"><div class="label">${escapeHtml(ctaName)} to charge</div><div class="value">${emFmt(mCta, 3)} g</div><div class="sub">${emFmt(nMediator * 1000, 3)} mmol${base.molInit > 0 ? `, ${emFmt(nMediator / base.molInit, 1)} : 1 vs. ${escapeHtml(base.initName)} (5&ndash;10 : 1 typical)` : ""}</div></div>` +
-        `<div class="stat"><div class="label">Target Mₙ, full conversion</div><div class="value">${emFmt(mnFull, 0)}</div><div class="sub">g/mol</div></div>` +
-        `<div class="stat"><div class="label">Predicted Mₙ at ${emFmt(base.conversion, 1)}%</div><div class="value">${emFmt(mnPred, 0)}</div><div class="sub">g/mol</div></div>`;
+        `<div class="stat"><div class="label">Target Mₙ, full conversion</div><div class="value">${fmtNum(mnFull)}</div><div class="sub">g/mol</div></div>` +
+        `<div class="stat"><div class="label">Predicted Mₙ at ${emFmt(base.conversion, 1)}%</div><div class="value">${fmtNum(mnPred)}</div><div class="sub">g/mol</div></div>`;
       return { type, name: ctaName, mass: mCta };
     }
 
@@ -3108,8 +3109,8 @@ function wireEmulsionPanel() {
       `<div class="stat"><div class="label">${escapeHtml(initName)} to charge</div><div class="value">${emFmt(mInitiator, 3)} g</div><div class="sub">${emFmt(nMediator * 1000, 3)} mmol</div></div>` +
       `<div class="stat"><div class="label">${escapeHtml(cuName)} to charge</div><div class="value">${emFmt(mCu, 3)} g</div><div class="sub">at ${emFmt(cuEq, 2)} : 1 vs. initiator</div></div>` +
       `<div class="stat"><div class="label">${escapeHtml(ligName)} to charge</div><div class="value">${emFmt(mLig, 3)} g</div><div class="sub">at ${emFmt(ligEq, 2)} : 1 vs. Cu</div></div>` +
-      `<div class="stat"><div class="label">Target Mₙ, full conversion</div><div class="value">${emFmt(mnFull, 0)}</div><div class="sub">g/mol</div></div>` +
-      `<div class="stat"><div class="label">Predicted Mₙ at ${emFmt(base.conversion, 1)}%</div><div class="value">${emFmt(mnPred, 0)}</div><div class="sub">g/mol</div></div>`;
+      `<div class="stat"><div class="label">Target Mₙ, full conversion</div><div class="value">${fmtNum(mnFull)}</div><div class="sub">g/mol</div></div>` +
+      `<div class="stat"><div class="label">Predicted Mₙ at ${emFmt(base.conversion, 1)}%</div><div class="value">${fmtNum(mnPred)}</div><div class="sub">g/mol</div></div>`;
     return { type, name: initName, mass: mInitiator };
   }
 
