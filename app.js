@@ -1574,7 +1574,7 @@ function renderResults(cfg, core, ctx) {
       <div class="stat stat--muted" title="${escapeHtml("Ideal lower bound from the exchange model. Real Đ usually runs higher (typically " + cfg.typicalDj + "). " + cfg.dispersityNote)}">
         <div class="label">Predicted Đ (ideal floor)</div>
         <div class="value">&asymp; ${Dfloor < 1.1 ? Dfloor.toFixed(3) : Dfloor.toFixed(2)}</div>
-        <div class="sub"><a href="dispersity-predictor.html?mech=${DISP_MECH[id]}&dp=${Math.round(core.R)}&conv=${core.conversion.toFixed(2)}">refine for your agent &rarr;</a></div>
+        <div class="sub"><a href="dispersity-predictor.html?mech=${DISP_MECH[id]}&dp=${Math.round(core.R)}&conv=${core.conversion.toFixed(2)}">Refine in the dispersity predictor</a></div>
       </div>`
     : `
       <div class="stat stat--muted" title="${escapeHtml(cfg.dispersityNote)}">
