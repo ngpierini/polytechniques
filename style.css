@@ -558,10 +558,12 @@ table.recipe th { color: var(--text-dim); font-weight: 600; font-size: var(--fs-
    cell padding and the break-anywhere rule above, "Block 1: Styrene" was
    squeezed to 32px and split "Bloc|k 1:|Styre|ne". Tighter padding (and the %
    left to the mol%/wt% heads) gives the name its words back and still fits a
-   DMAEMA block in 380px. Desktop only: the stacked phone layout has its own. */
+   DMAEMA block in 380px. The stock table (four columns inside a card, 321px)
+   overflowed by 8px on its header widths alone and gets the same padding.
+   Desktop only: the stacked phone layout has its own. */
 @media (min-width: 601px) {
-  .calc-output table.recipe.bcp-blocks th,
-  .calc-output table.recipe.bcp-blocks td { padding-left: 6px; padding-right: 6px; }
+  .calc-output table.recipe.recipe-tight th,
+  .calc-output table.recipe.recipe-tight td { padding-left: 6px; padding-right: 6px; }
   .calc-output table.recipe.bcp-blocks td:first-child { overflow-wrap: break-word; }
 }
 /* Stock table: the concentration to write on the vial, under the mass and volume that make it. */

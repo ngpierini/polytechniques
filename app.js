@@ -1560,7 +1560,7 @@ function stockSolutionsHTML(panelId, components, prefs, volTotalL) {
       <p class="guide-note">${lead}${volNote}</p>
       ${cuNote}
       <div class="table-scroll">
-        <table class="recipe recipe-data">
+        <table class="recipe recipe-data recipe-tight">
           <thead><tr><th>Component</th><th>Needed</th><th>Stock to make</th><th>Deliver</th></tr></thead>
           <tbody>${rows}</tbody>
         </table>
@@ -3766,7 +3766,7 @@ function renderBcpResults(res) {
     ${blockOrderNotes(res)}
     ${bcpMonomerNotes(res)}
     <div class="table-scroll">
-    <table class="recipe recipe-data bcp-blocks">
+    <table class="recipe recipe-data recipe-tight bcp-blocks">
       <thead><tr><th>Block</th><th>DP added</th><th>Cumulative Mₙ, full conv. (g/mol)</th><th>Predicted Mₙ (g/mol)</th><th>mol%</th><th>wt%</th></tr></thead>
       <tbody>${blockRows}</tbody>
     </table>
