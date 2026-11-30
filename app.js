@@ -1380,8 +1380,7 @@ function wirePanel(cfg) {
     // reader) lands on what to fix, not only on the message under Results.
     const fieldIds = { mwM: "monomer-mw", mwX: macroMode ? "agent-macro-mn" : "agent-mw", targetValue: "target-value", conversionPct: "conversion",
       scaleValue: scaleMode === "mass" ? "scale-mass" : "scale-moles", targetConc: "target-conc", totalVolumeML: "scale-volume" };
-    document.querySelectorAll(`#panel-${id} [aria-invalid]`).forEach((f) => f.removeAttribute("aria-invalid"));
-    (core.fields || []).forEach((f) => { const input = el(fieldIds[f]); if (input) input.setAttribute("aria-invalid", "true"); });
+    markInvalid($(`panel-${id}`), (core.fields || []).map((f) => [`${id}-${fieldIds[f]}`, false]));
     renderResults(cfg, core, { mwM, densityM, mwX, macroMode });
     syncRatioField();
   }
@@ -2554,8 +2553,8 @@ function wirePolyurethanePanel() {
     const ratio = parseFloat($("pu-ratio").value);
     const prepStats = $("pu-prep-stats");
     // These messages list several fields; marking the failing ones says which to fix.
-    document.querySelectorAll("#panel-pu [aria-invalid]").forEach((e) => e.removeAttribute("aria-invalid"));
-    const mark = (checks) => checks.forEach(([id, ok]) => { if (!ok) $(id).setAttribute("aria-invalid", "true"); });
+    const mark = (checks) => markInvalid($("panel-pu"), checks);
+    mark([]);
 
     let f, eqwtPolyol;
     if (simple) {
@@ -3053,15 +3052,12 @@ function wireEmulsionPanel() {
     const vals = { "em-monomer-mass": mMonomer, "em-water-mass": mWater, "em-conversion": conversion, "em-surf-mass": mSurf, "em-init-mass": mInit,
       "em-half-life": halfLifeH, "em-f": f, "em-monomer-mw": monomerMw, "em-monomer-density": monomerDensity, "em-poly-density": polyDensity,
       "em-phi-sat": phiSat, "em-kp": kp, "em-surf-mw": surfMw, "em-cmc": cmc, "em-area": area, "em-init-mw": initMw };
-    const markInvalid = (ids) => {
-      document.querySelectorAll("#panel-em [aria-invalid]").forEach((e) => e.removeAttribute("aria-invalid"));
-      ids.forEach((i) => $(i).setAttribute("aria-invalid", "true"));
-    };
+    const markIds = (ids) => markInvalid($("panel-em"), ids.map((i) => [i, false]));
     const bad = [mMonomer, mWater, conversion, mSurf, mInit, halfLifeH, f, k,
       monomerMw, monomerDensity, polyDensity, phiSat, kp, surfMw, cmc, area, initMw]
       .some((v) => !isFinite(v));
     if (bad || mMonomer <= 0 || mWater <= 0 || halfLifeH <= 0) {
-      markInvalid(Object.keys(vals).filter((i) => !isFinite(vals[i]) || (/monomer-mass|water-mass|half-life/.test(i) && vals[i] <= 0)));
+      markIds(Object.keys(vals).filter((i) => !isFinite(vals[i]) || (/monomer-mass|water-mass|half-life/.test(i) && vals[i] <= 0)));
       stats.innerHTML = '<div class="error-msg">Fill in every field (use "Custom" and enter your own values if a reagent isn\'t listed).</div>';
       $("em-procedure").innerHTML = "";
       return null;
@@ -3078,7 +3074,7 @@ function wireEmulsionPanel() {
       [mInit > 0, "Add initiator: with none there are no radicals to nucleate particles.", ["em-init-mass"]],
     ].find(([ok]) => !ok);
     const ids = outOfRange ? outOfRange[2] : [];
-    markInvalid(ids.length > 1 ? ids.filter((i) => !(vals[i] > 0)) : ids);
+    markIds(ids.length > 1 ? ids.filter((i) => !(vals[i] > 0)) : ids);
     if (outOfRange) {
       stats.innerHTML = `<div class="error-msg">${outOfRange[1]}</div>`;
       $("em-procedure").innerHTML = "";
@@ -4383,7 +4379,7 @@ function applyStockDispenseMode() {
 // The inputs an error names get aria-invalid (red border); each recalc clears its own section first.
 function markInvalid(scope, checks) {
   scope.querySelectorAll("[aria-invalid]").forEach((e) => e.removeAttribute("aria-invalid"));
-  checks.forEach(([id, ok]) => { if (!ok) $(id).setAttribute("aria-invalid", "true"); });
+  checks.forEach(([id, ok]) => { const input = $(id); if (!ok && input) input.setAttribute("aria-invalid", "true"); });
 }
 
 function recalcStockPrepare() {
