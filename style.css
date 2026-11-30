@@ -811,6 +811,12 @@ details.assumptions ul { margin: 6px 0; padding-left: 20px; }
   overflow-x: auto;
   font-variant-numeric: tabular-nums;
 }
+/* The calculator's explanations ran 120-150 characters a line across a full
+   card. Capped and led like #mol-status above so long reading stays easy; the
+   equations keep to the same column. Boxed warnings (calc-advice) stay full width. */
+#app .card p.guide-note:not(.calc-advice), #calc-guide .card p.guide-note,
+#app .card .guide-formula, #calc-guide .card .guide-formula { max-width: 66ch; }
+#app .card p.guide-note:not(.calc-advice), #calc-guide .card p.guide-note { line-height: 1.55; }
 h4.guide-subhead { margin: 14px 0 8px; font-size: var(--fs-sm); }
 
 /* Running DSC, TGA and DMA: step lists for TRIOS and STARe side by side, with
