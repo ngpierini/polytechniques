@@ -1688,9 +1688,37 @@ const summaryBar = (function () {
     });
   }
 
+  // The Mₙ tile keeps its unit in the sub line, which the bar does not show.
+  function tileUnit(t) {
+    const m = (t.querySelector(".sub") || { textContent: "" }).textContent.match(/^k?g\/mol/);
+    return m ? m[0] : "";
+  }
+
+  // Screen readers hear the headline answer once typing pauses for a second;
+  // a live results card would read the whole card on every keystroke.
+  // Armed by the first input or click, so the renders on page load stay silent.
+  let live = null, liveTimer = 0, lastSaid = null, armed = false;
+  ["input", "click"].forEach((ev) => document.addEventListener(ev, () => { armed = true; }, true));
+  function announce(tile) {
+    clearTimeout(liveTimer);
+    if (!live) {
+      live = document.createElement("div");
+      live.className = "sr-only";
+      live.setAttribute("role", "status");
+      document.body.appendChild(live);
+    }
+    if (!tile) return;
+    const v = tile.querySelector(".value");
+    const text = `${tile.dataset.bar}: ${v ? v.textContent : ""} ${tileUnit(tile)}`.trim();
+    if (!armed) { lastSaid = text; return; }
+    if (text === lastSaid) return;
+    liveTimer = setTimeout(() => { live.textContent = text; lastSaid = text; }, 1000);
+  }
+
   function refresh() {
     const panel = document.querySelector(".panel.active");
     const tiles = panel ? panel.querySelectorAll(".stat--primary[data-bar]") : [];
+    announce(tiles[0]);
     if (!tiles.length || window.matchMedia("(min-width: 1000px)").matches) {
       card = null;
       setVisible(false);
@@ -1708,11 +1736,10 @@ const summaryBar = (function () {
     bar.innerHTML =
       shown.map((t) => {
         const v = t.querySelector(".value");
-        // The Mₙ tile keeps its unit in the sub line, which the bar does not show.
-        const unit = (t.querySelector(".sub") || { textContent: "" }).textContent.match(/^k?g\/mol/);
+        const unit = tileUnit(t);
         return `<div class="csb-item">
             <div class="csb-label">${escapeHtml(t.dataset.bar)}</div>
-            <div class="csb-value">${escapeHtml(v ? v.textContent : "")}${unit ? `<span class="csb-unit">&nbsp;${unit[0]}</span>` : ""}</div>
+            <div class="csb-value">${escapeHtml(v ? v.textContent : "")}${unit ? `<span class="csb-unit">&nbsp;${unit}</span>` : ""}</div>
           </div>`;
       }).join("") +
       `<button type="button" class="csb-jump">Results</button>`;
