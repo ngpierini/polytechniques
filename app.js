@@ -255,15 +255,17 @@ function raftChooserAdvice(monoKey, blockKey) {
 // t10: 10-hour half-life temperature, deg C (FUJIFILM Wako catalog: AIBN and
 // V-70 in toluene, V-501 and V-50 in water; BPO: Nouryon Perkadox L-W75 data
 // sheet, chlorobenzene, Ea 122.35 kJ/mol). temp: a typical working range
-// where no supplier t10 was checked.
+// where no supplier t10 was checked. end: what one initiator leaves on the
+// chain (FRP and macroinitiator-free block Mn); an azo compound loses N2
+// (28.01) on decomposing, so its two fragments weigh MW - 28.01.
 const RADICAL_INITIATORS = [
-  { name: "AIBN", mw: 164.21, t10: 65, ea: 132.4 },
-  { name: "ACVA (V-501, 4,4'-azobis(4-cyanovaleric acid))", mw: 280.28, t10: 69, ea: 134.0 },
+  { name: "AIBN", mw: 164.21, t10: 65, ea: 132.4, end: 136.20 },
+  { name: "ACVA (V-501, 4,4'-azobis(4-cyanovaleric acid))", mw: 280.28, t10: 69, ea: 134.0, end: 252.27 },
   { name: "Benzoyl peroxide (BPO)", mw: 242.23, t10: 71, ea: 122.35 },
-  { name: "V-70", mw: 308.42, t10: 30, ea: 109.2 },
+  { name: "V-70", mw: 308.42, t10: 30, ea: 109.2, end: 280.41 },
   { name: "Potassium persulfate (KPS)", mw: 270.32, temp: "60&ndash;80&nbsp;&deg;C in water" },
   { name: "Ammonium persulfate (APS)", mw: 228.20, temp: "60&ndash;80&nbsp;&deg;C in water" },
-  { name: "V-50", mw: 271.19, t10: 56, ea: 123.4 },
+  { name: "V-50", mw: 271.19, t10: 56, ea: 123.4, end: 243.18 },
 ];
 
 // Fraction of RAFT chains still carrying the CTA end group (Moad; Perrier,
