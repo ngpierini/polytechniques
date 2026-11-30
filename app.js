@@ -3456,6 +3456,15 @@ function renderAgentSection(techniqueId) {
             <input type="number" id="bcp-cat-ratio" value="5" step="any" min="0.01">
             <span class="hint">Typically 5 to 10</span>
           </div>
+          <div class="field">
+            <label>Reaction temperature (&deg;C)</label>
+            <input type="number" id="bcp-cat-temp" value="70" step="any">
+          </div>
+          <div class="field">
+            <label>Time per block (h)</label>
+            <input type="number" id="bcp-cat-time" value="8" step="any" min="0">
+            <span class="hint">Initiator charged once, at the start</span>
+          </div>
         </div>
       </div>`;
     bindDbSelect($("bcp-cat-select"), $("bcp-cat-mw"), null, RADICAL_INITIATORS, recalcBcp);
@@ -3469,6 +3478,22 @@ function renderAgentSection(techniqueId) {
     secCard.style.display = "none";
     secCard.innerHTML = "";
   }
+}
+
+// Sequential RAFT: the initiator is charged once, so chains keep dying block
+// after block, and every chain dead before the next addition is homopolymer in
+// the product. Same estimate as the RAFT tab, evaluated at the end of each block.
+function bcpLivingTile(res) {
+  if (res.cfg.secondary !== "raft" || !$("bcp-cat-enable") || !$("bcp-cat-enable").checked) return "";
+  const ini = RADICAL_INITIATORS[Number($("bcp-cat-select").value)];
+  const tC = parseFloat($("bcp-cat-temp").value), hours = parseFloat($("bcp-cat-time").value);
+  const ratio = parseFloat($("bcp-cat-ratio").value) || 1;
+  const n = res.blockResults.length;
+  const ends = res.blockResults.map((b, i) => raftLivingFraction(ini, tC, hours * (i + 1), ratio));
+  if (!ends[0]) return `<div class="stat"><div class="label">Living chains (est.)</div><div class="value">&mdash;</div><div class="sub">needs an initiator with a known decomposition rate, a temperature and a time</div></div>`;
+  const pct = (x) => (x.living * 100).toFixed(x.living > 0.995 ? 1 : 0) + "%";
+  const trail = n > 1 ? ends.map((e, i) => `block ${i + 1}: ${pct(e)}`).join(", ") : `${(ends[0].spent * 100).toFixed(0)}% of the initiator spent`;
+  return `<div class="stat"><div class="label">Living chains after block ${n} (est.)</div><div class="value">${pct(ends[n - 1])}</div><div class="sub">${trail}; ${fmtNum(hours)} h per block at ${fmtNum(tC)}&nbsp;&deg;C, f = 0.5, worst-case termination</div></div>`;
 }
 
 function computeBcpSecondary(res) {
@@ -3721,6 +3746,7 @@ function renderBcpResults(res) {
         <div class="value">${fmtNum(res.actualConc)}</div>
         <div class="sub">mol/L</div>
       </div>` : ""}
+      ${bcpLivingTile(res)}
     </div>
   `;
 
@@ -3841,6 +3867,8 @@ function collectBcpState() {
       state.ligEq = $("bcp-lig-eq").value;
     } else {
       state.ctaRatio = $("bcp-cat-ratio").value;
+      state.ctaTemp = $("bcp-cat-temp").value;
+      state.ctaTime = $("bcp-cat-time").value;
     }
   }
 
@@ -3892,6 +3920,8 @@ function applyBcpState(state) {
     if (state.ctaRatio !== undefined) {
       $("bcp-cat-ratio").value = state.ctaRatio;
     }
+    if (state.ctaTemp !== undefined) $("bcp-cat-temp").value = state.ctaTemp;
+    if (state.ctaTime !== undefined) $("bcp-cat-time").value = state.ctaTime;
   }
 
   const scaleRadio = document.querySelector(`input[name="bcp-scale-mode"][value="${state.scaleMode}"]`);
