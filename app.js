@@ -1648,6 +1648,7 @@ function wireStockPrefInputs(panelId, onChange) {
 const summaryBar = (function () {
   let bar = null;
   let card = null;      // the Results card the bar is standing in for
+  let cards = [];       // every card holding a shown answer (PU splits its two over steps)
   let scrollHooked = false;
   let queued = false;
 
@@ -1664,8 +1665,10 @@ const summaryBar = (function () {
   // the rect is cheap and always tells the truth.
   function resultsOnScreen() {
     if (!card) return false;
-    const r = card.getBoundingClientRect();
-    return r.bottom > 0 && r.top < window.innerHeight;
+    return cards.some((c) => {
+      const r = c.getBoundingClientRect();
+      return r.bottom > 0 && r.top < window.innerHeight;
+    });
   }
 
   function apply() {
@@ -1746,6 +1749,7 @@ const summaryBar = (function () {
       `<button type="button" class="csb-jump">Results</button>`;
 
     card = shown[0].closest(".card");
+    cards = shown.map((t) => t.closest(".card")).filter(Boolean);
     bar.querySelector(".csb-jump").addEventListener("click", () => {
       if (card) card.scrollIntoView({ behavior: "smooth", block: "start" });
     });
