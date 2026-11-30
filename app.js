@@ -4751,7 +4751,7 @@ function stepGrowthTemplate() {
       </div>
       <p class="guide-note" style="margin-top:8px;">
         The endcapper is taken to carry the group in excess, or group B if the two are balanced. Leave the unit mass blank for X<sub>n</sub> alone.
-        For a diacid with a diol or diamine (water lost), the unit mass is the mean of the two residues, (M<sub>AA</sub> + M<sub>BB</sub> &minus; 2 &times; 18.02) &divide; 2: 113.16 for nylon-6,6, 96.08 for PET.
+        For a diacid with a diol or diamine (water lost), the unit mass is the mean of the two residues, (M<sub>AA</sub>&nbsp;+&nbsp;M<sub>BB</sub>&nbsp;&minus;&nbsp;2&nbsp;&times;&nbsp;18.02)&nbsp;&divide;&nbsp;2: 113.16 for nylon-6,6, 96.08 for PET.
       </p>
       <div class="stat-grid" id="sg-stats" style="margin-top:16px;"></div>
       <svg id="sg-curve" class="sg-curve" viewBox="0 0 720 320" preserveAspectRatio="xMidYMid meet"
