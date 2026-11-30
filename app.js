@@ -2859,7 +2859,7 @@ function emulsionTemplate() {
         <div class="field">
           <label for="em-half-life">Initiator half-life at this temperature (h)</label>
           <input type="number" id="em-half-life" value="5" step="any" min="0.01">
-          <span class="hint">From your supplier/literature data at your actual temperature and pH. This varies a lot and matters a lot</span>
+          <span class="hint">From your supplier/literature data at your actual temperature and pH; this varies a lot and matters a lot. For a persulfate it rescales when you change the temperature (E<sub>a</sub> about 140 kJ/mol)</span>
         </div>
         <div class="field">
           <label for="em-f">Initiator efficiency, f</label>
@@ -3197,7 +3197,24 @@ function wireEmulsionPanel() {
     syncKp();
     recalcAll();
   });
-  $("em-temp").addEventListener("input", () => { syncKp(); recalcAll(); });
+  // A persulfate half-life follows the temperature: rescale it by Arrhenius
+  // (Ea about 140 kJ/mol, Kolthoff and Miller 1951) from the values on screen
+  // when the field gains focus, so a half-life the user typed is kept as the
+  // anchor and a restored recipe is never touched. A custom initiator has no
+  // known Ea and keeps whatever was entered.
+  let hlAnchor = null;
+  $("em-temp").addEventListener("focus", () => {
+    hlAnchor = { t: parseFloat($("em-temp").value), h: parseFloat($("em-half-life").value) };
+  });
+  $("em-temp").addEventListener("input", () => {
+    const init = EM_INITIATORS[parseInt($("em-init-select").value, 10)];
+    const t = parseFloat($("em-temp").value);
+    if (hlAnchor && init && /persulfate/i.test(init.name) && isFinite(t) && isFinite(hlAnchor.t) && hlAnchor.h > 0) {
+      const h = hlAnchor.h * Math.exp((140000 / 8.314) * (1 / (t + 273.15) - 1 / (hlAnchor.t + 273.15)));
+      $("em-half-life").value = +h.toPrecision(3);
+    }
+    syncKp(); recalcAll();
+  });
   $("em-surf-select").addEventListener("change", function () {
     const s = EM_SURFACTANTS[parseInt(this.value, 10)];
     if (s && s.mw != null) { $("em-surf-mw").value = s.mw; $("em-cmc").value = s.cmc; $("em-area").value = s.area; }
