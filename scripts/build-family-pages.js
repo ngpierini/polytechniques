@@ -404,7 +404,7 @@ function pageHtml(fam, entries) {
     publisher: { "@type": "Organization", name: "PolyTechniques" },
   }, null, 2) + "\n<\/script>\n";
   h += '<script src="theme.js?v=1"><\/script>\n';
-  h += '<script src="nav.js?v=51" defer><\/script>\n';
+  h += '<script src="nav.js?v=52" defer><\/script>\n';
   h += '<link rel="icon" type="image/svg+xml" href="favicon.svg">\n<link rel="icon" type="image/png" sizes="32x32" href="brand/favicon-32.png">\n';
   h += '<link rel="manifest" href="manifest.json">\n';
   h += '<meta name="theme-color" content="#f5f6f8" media="(prefers-color-scheme: light)">\n';
@@ -517,7 +517,7 @@ function hubHtml(groups) {
   h += '<meta name="twitter:image" content="' + SITE + 'og/' + url.replace(SITE, "").replace(/\.html$/, "") + '.png?v=2">\n';
   h += '<script src="structure-map.js?v=4" defer><\/script>\n';
   h += '<script src="theme.js?v=1"><\/script>\n';
-  h += '<script src="nav.js?v=51" defer><\/script>\n';
+  h += '<script src="nav.js?v=52" defer><\/script>\n';
   h += '<link rel="icon" type="image/svg+xml" href="favicon.svg">\n';
   h += '<link rel="icon" type="image/png" sizes="32x32" href="brand/favicon-32.png">\n';
   h += '<link rel="manifest" href="manifest.json">\n';
