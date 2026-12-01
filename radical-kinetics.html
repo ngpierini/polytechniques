@@ -338,10 +338,30 @@
         (1 / state.dp0).toExponential(3) + '</div></div>';
   }
 
-  ["rk-kp", "rk-kt", "rk-kd", "rk-f", "rk-i", "rk-m", "rk-mw"].forEach(function (id) {
-    $(id).addEventListener("input", recalc);
-  });
-  $("rk-term").addEventListener("change", recalc);
+  // Share links carry the constants, so a rate or chain length can be sent as a URL.
+  // nav.js loads deferred, after this script, so wire once the document is ready.
+  function wireInputs() {
+    var share = window.PolyTechniques && window.PolyTechniques.shareState;
+    if (share) {
+      share([
+        { key: "kp", id: "rk-kp", min: 0 },
+        { key: "kt", id: "rk-kt", min: 0 },
+        { key: "kd", id: "rk-kd", min: 0 },
+        { key: "f", id: "rk-f", min: 0, max: 1 },
+        { key: "i", id: "rk-i", min: 0 },
+        { key: "m", id: "rk-m", min: 0 },
+        { key: "mw", id: "rk-mw", min: 0 },
+        { key: "term", id: "rk-term", kind: "select" }
+      ], recalc);
+    } else {
+      ["rk-kp", "rk-kt", "rk-kd", "rk-f", "rk-i", "rk-m", "rk-mw"].forEach(function (id) {
+        $(id).addEventListener("input", recalc);
+      });
+      $("rk-term").addEventListener("change", recalc);
+    }
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", wireInputs);
+  else wireInputs();
   $("rk-cta-add").addEventListener("click", function () {
     $("rk-cta-rows").appendChild(makeCtaRow("", null, null));
   });
