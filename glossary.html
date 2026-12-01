@@ -270,6 +270,45 @@
   </div>
 
   <div class="card">
+    <h3>Structure&ndash;property relationships</h3>
+    <dl class="glossary-dl">
+      <dt>Flory&ndash;Fox equation (T<sub>g</sub> and molar mass)</dt>
+      <dd>T<sub>g</sub> = T<sub>g,&infin;</sub> &minus; K&nbsp;&divide;&nbsp;M<sub>n</sub>. Each chain end carries extra free volume, so short chains have a lower T<sub>g</sub>, and T<sub>g</sub> levels off once chains are long. For polystyrene, T<sub>g,&infin;</sub> = 373&nbsp;K and K = 1.0&nbsp;&times;&nbsp;10<sup>5</sup>&nbsp;K&nbsp;g/mol, so a 10&nbsp;kg/mol sample sits about 10&nbsp;K below the high-molar-mass value and a 100&nbsp;kg/mol sample about 1&nbsp;K below. Not to be confused with the Fox equation for copolymers and blends. See the <a href="tg-predictor.html">Tg Predictor</a>.</dd>
+
+      <dt>Free volume</dt>
+      <dd>The space between chains that is not occupied by the chains themselves. Segmental motion needs it, and in the WLF picture the glass forms when the fractional free volume falls to about 2.5%. Anything that adds free volume lowers T<sub>g</sub>: chain ends, flexible side chains, plasticizers. Anything that removes it raises T<sub>g</sub>: crosslinks, stiff backbones, bulky groups that pack the chain in place.</dd>
+
+      <dt>Plasticization</dt>
+      <dd>Lowering T<sub>g</sub> by dissolving a small, miscible molecule in a polymer, which adds free volume and dilutes chain&ndash;chain contacts. The Fox or Gordon&ndash;Taylor rule estimates the shift by treating the small molecule as a second component with a very low T<sub>g</sub>. Absorbed water plasticizes polyamides and other hydrophilic polymers, so their measured T<sub>g</sub> and modulus depend on humidity, and a sample should be dried or conditioned before it is compared.</dd>
+
+      <dt>Carothers equation</dt>
+      <dd>The number-average degree of polymerization of a step-growth polymer at extent of reaction p: X<sub>n</sub> = 1&nbsp;&divide;&nbsp;(1&nbsp;&minus;&nbsp;p) for exactly balanced functional groups, or (1&nbsp;+&nbsp;r)&nbsp;&divide;&nbsp;(1&nbsp;+&nbsp;r&nbsp;&minus;&nbsp;2rp) for a group ratio r &le; 1. Reaching X<sub>n</sub> = 100 needs p = 0.99, which is why step-growth demands pure monomers, accurate weighing and near-complete conversion. See the <a href="calculator.html#sg">step-growth calculator</a>.</dd>
+
+      <dt>Gel point</dt>
+      <dd>The conversion at which a step-growth network first spans the sample, and a gel fraction that no solvent can dissolve appears. For a balanced A<sub>2</sub>&nbsp;+&nbsp;B<sub>3</sub> system, Flory&ndash;Stockmayer statistics give p<sub>c</sub> = 1&nbsp;&divide;&nbsp;&radic;2 = 0.707 and Carothers&rsquo; average-functionality estimate gives 2&nbsp;&divide;&nbsp;2.4 = 0.833. Measured gel points fall between, closer to the statistical value, because intramolecular loops waste some bonds. See <a href="network-formation.html">Network Formation</a>.</dd>
+
+      <dt>Degree of crystallinity</dt>
+      <dd>The mass fraction of a semicrystalline polymer that is crystalline, read by DSC as the melting enthalpy divided by the enthalpy of fusion of a 100% crystalline sample (with any cold crystallization on the same heating subtracted first). Crystallizing needs a regular chain: isotactic polypropylene crystallizes and atactic polystyrene cannot. Crystallinity raises modulus, barrier and solvent resistance, and it means the upper use temperature is set by T<sub>m</sub>, not T<sub>g</sub>. See <a href="thermal-analysis.html">Thermal Analysis</a>.</dd>
+
+      <dt>Gibbs&ndash;Thomson equation (lamellar thickness and T<sub>m</sub>)</dt>
+      <dd>T<sub>m</sub> = T<sub>m</sub><sup>0</sup>&thinsp;[1 &minus; 2&sigma;<sub>e</sub>&nbsp;&divide;&nbsp;(&Delta;H<sub>v</sub>&thinsp;l)], where l is the lamellar thickness, &sigma;<sub>e</sub> the fold-surface free energy and &Delta;H<sub>v</sub> the heat of fusion per unit volume. Thin crystals melt below the equilibrium T<sub>m</sub><sup>0</sup>, which is why a sample quenched from the melt melts lower than one crystallized slowly or annealed, and why a DSC trace can show more than one melting peak.</dd>
+
+      <dt>Avrami equation</dt>
+      <dd>The crystallized fraction during isothermal crystallization: X(t) = 1 &minus; exp(&minus;k&thinsp;t<sup>n</sup>). The exponent n reflects how crystals nucleate and grow, typically 2 to 4 (about 3 for spherulites growing from nuclei that are all present at the start, about 4 when nuclei keep appearing). It describes primary crystallization; the slow secondary crystallization that follows usually deviates from it.</dd>
+
+      <dt>Physical aging</dt>
+      <dd>The slow drift of a glass toward equilibrium when it is held below T<sub>g</sub>: volume and enthalpy decrease, and the material grows stiffer and more brittle over days to years. On reheating in DSC, the enthalpy lost during aging comes back as an endothermic peak at the glass transition, which can be mistaken for melting. Heating above T<sub>g</sub> erases it, so the second DSC heat is the one to compare between samples.</dd>
+
+      <dt>Rouse model and reptation</dt>
+      <dd>Two pictures of how a chain moves in a melt. Below the critical molar mass the chain is unentangled and behaves as a Rouse chain of beads and springs, so zero-shear viscosity rises in proportion to M. Above it, each chain is confined to a tube formed by its neighbours and escapes by sliding along it (de Gennes&rsquo; reptation), which predicts viscosity rising as M<sup>3</sup>. The measured M<sup>3.4</sup> comes from tube-length fluctuations and the neighbours themselves moving.</dd>
+
+      <dt>LCST and UCST</dt>
+      <dd>The lower and upper critical solution temperatures of a polymer solution or blend. Above an LCST the mixture separates on heating, as poly(N-isopropylacrylamide) does in water at about 32&nbsp;&deg;C; below a UCST it separates on cooling. A UCST follows from a Flory&ndash;Huggins &chi; that falls as temperature rises. An LCST needs effects the simple lattice model leaves out, such as hydrogen bonding to the solvent or the free-volume difference between the components. See <a href="flory-huggins.html">Flory&ndash;Huggins</a>.</dd>
+
+    </dl>
+  </div>
+
+  <div class="card">
     <h3>Chain dimensions, solutions &amp; melts</h3>
     <dl class="glossary-dl">
       <dt>Characteristic ratio (C<sub>&infin;</sub>)</dt>
