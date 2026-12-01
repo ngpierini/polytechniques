@@ -26,7 +26,7 @@ const ROOT = path.join(__dirname, "..");
 
 const BLUE = "var(--primary, #5b8def)";
 const GREEN = "var(--accent, #0b7954)";
-const VIOLET = "#b07bd0";
+const VIOLET = "var(--violet, #b07bd0)";
 const DIM = "var(--text-dim)";
 const BORDER = "var(--border)";
 

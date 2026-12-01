@@ -36,6 +36,7 @@
      that clear 4.55:1 on every background each one lands on. The dark
      palette below is untouched: it was already 7.81 and 6.25:1. */
   --accent: #0b7954;
+  --violet: #8a4fb0;   /* diagram series; #b07bd0 read 2.95:1 as text here */
   --danger: #b83b3b;
   --radius: 16px;
   /* Near-flat. A hairline border already separates a card from the ground;
@@ -56,6 +57,7 @@
   --amber-ink: #f2b84b;
     --primary-dim: #232130;
     --accent: #37c98f;
+    --violet: #b07bd0;
     --danger: #ef6a6a;
     --shadow: 0 1px 2px rgba(0, 0, 0, 0.03);   /* flat in both themes; the border separates */
   }
@@ -73,6 +75,7 @@
   --amber-ink: #f2b84b;
   --primary-dim: #232130;
   --accent: #37c98f;
+    --violet: #b07bd0;
   --danger: #ef6a6a;
   --shadow: 0 1px 2px rgba(0, 0, 0, 0.03);   /* flat in both themes; the border separates */
 }
@@ -91,6 +94,7 @@
   --amber-ink: #88672a;
   --primary-dim: #f0f4fd;
   --accent: #0b7954;
+  --violet: #8a4fb0;   /* diagram series; #b07bd0 read 2.95:1 as text here */
   --danger: #b83b3b;
   --shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
 }

@@ -39,7 +39,7 @@
 <meta name="theme-color" content="#f5f6f8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#16151a" media="(prefers-color-scheme: dark)">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="stylesheet" href="style.css?v=215">
+<link rel="stylesheet" href="style.css?v=216">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9553775926809206" crossorigin="anonymous"></script>
 </head>
 <body>
@@ -107,13 +107,13 @@
         <text x="288" y="62" class="small dim">later</text>
 
         <!-- Tg: climbs with conversion; DiBenedetto maps it back -->
-        <text x="498" y="24" font-size="12" font-weight="600" fill="#b07bd0">T<tspan font-size="9" dy="3">g</tspan></text>
+        <text x="498" y="24" font-size="12" font-weight="600" fill="var(--violet, #b07bd0)">T<tspan font-size="9" dy="3">g</tspan></text>
         <line x1="498" y1="120" x2="666" y2="120" stroke="var(--border)" stroke-width="1.2"/>
         <line x1="498" y1="34" x2="498" y2="120" stroke="var(--border)" stroke-width="1.2"/>
-        <path d="M498,116 C560,112 616,92 660,36" fill="none" stroke="#b07bd0" stroke-width="2.2"/>
+        <path d="M498,116 C560,112 616,92 660,36" fill="none" stroke="var(--violet, #b07bd0)" stroke-width="2.2"/>
         <line x1="498" y1="84" x2="618" y2="84" stroke="var(--text-dim)" stroke-width="1" stroke-dasharray="3 3"/>
         <line x1="618" y1="84" x2="618" y2="120" stroke="var(--text-dim)" stroke-width="1" stroke-dasharray="3 3"/>
-        <circle cx="618" cy="84" r="3.8" fill="#b07bd0"/>
+        <circle cx="618" cy="84" r="3.8" fill="var(--violet, #b07bd0)"/>
         <text x="505" y="80" class="small dim">measured</text>
         <text x="618" y="133" text-anchor="middle" class="small dim">&alpha;</text>
         <text x="582" y="133" text-anchor="end" class="small dim">conversion</text>
@@ -509,7 +509,7 @@
   }
 
   // ---- plot -------------------------------------------------------------
-  var SERIES_COLOUR = ["var(--primary, #5b8def)", "var(--accent, #0e9f6e)", "#b07bd0", "#d08a3a"];
+  var SERIES_COLOUR = ["var(--primary, #5b8def)", "var(--accent, #0e9f6e)", "var(--violet, #b07bd0)", "#d08a3a"];
   function plot(groups, r, aGel, aMax, target) {
     var W = 680, H = 320, Mg = { left: 54, right: 14, top: 14, bottom: 44 };
     var pw = W - Mg.left - Mg.right, ph = H - Mg.top - Mg.bottom;
