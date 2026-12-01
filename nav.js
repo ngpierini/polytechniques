@@ -225,7 +225,7 @@
     ["crosslink-density.html", "Crosslink Density", "flory rehner swelling mc molar mass between crosslinks network rubber elasticity plateau modulus chi swelling ratio affine phantom entanglement"],
     ["hydrogel-mesh-size.html", "Hydrogel Mesh Size", "hydrogel mesh size correlation length peppas merrill canal peppas swelling ratio solute diffusion release drug delivery pore size exclusion mc water content v2s"],
     ["radical-kinetics.html", "Free-Radical Kinetics", "rp rate of polymerization kinetic chain length dpn kp kt kd initiator efficiency chain transfer mayo trommsdorff half life"],
-    ["glossary.html", "Glossary", "terms definitions dispersity dp cta entanglement kuhn theta chi free volume plasticizer plasticization reptation rouse crystallinity avrami gibbs-thomson lamellar physical aging lcst ucst carothers flory-fox"],
+    ["glossary.html", "Glossary", "terms definitions dispersity dp cta entanglement kuhn theta chi free volume plasticizer plasticization reptation rouse crystallinity avrami gibbs-thomson lamellar physical aging lcst ucst carothers flory-fox beaman boyer packing length tacticity isotactic syndiotactic"],
     ["polymer-families.html", "Polymer Families", "library browse classes chemistry families"],
     ["acrylate-polymers.html", "Acrylate Polymers", "acrylate poly(butyl acrylate) pba pea 2-ethylhexyl adhesive"],
     ["methacrylate-polymers.html", "Methacrylate Polymers", "methacrylate pmma hema acrylic glass"],
