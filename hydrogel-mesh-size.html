@@ -113,7 +113,8 @@
         </div>
         <div class="field">
           <label for="hg-rhop">Polymer density (g/cm&sup3;)</label>
-          <input type="number" id="hg-rhop" value="1.20" step="any" min="0">
+          <input type="number" id="hg-rhop" value="1.12" step="any" min="0">
+          <p class="hint">Amorphous density. A swollen gel is amorphous, so for poly(ethylene glycol) use 1.12 (specific volume 0.893&nbsp;cm&sup3;/g, the value PEG hydrogel papers use), not the denser crystalline powder.</p>
         </div>
         <div class="field">
           <label for="hg-rhos">Water density (g/cm&sup3;)</label>
@@ -133,8 +134,8 @@
         </div>
         <div class="field">
           <label for="hg-chi">Polymer-water interaction parameter &chi;</label>
-          <input type="number" id="hg-chi" value="0.45" step="any">
-          <p class="hint">Belongs to the polymer and water together, not to the polymer. See <a href="flory-huggins.html">Flory&ndash;Huggins</a>. Above 0.5 water is a poor solvent and the gel will not swell much whatever its crosslink density.</p>
+          <input type="number" id="hg-chi" value="0.426" step="any">
+          <p class="hint">Belongs to the polymer and water together, not to the polymer. 0.426 is the value conventionally used for poly(ethylene glycol) hydrogels (e.g. Nguyen et&nbsp;al., <i>Biomaterials</i> 33 (2012) 6682), so results compare with published PEG mesh sizes. See <a href="flory-huggins.html">Flory&ndash;Huggins</a>. Above 0.5 water is a poor solvent and the gel will not swell much whatever its crosslink density.</p>
         </div>
         <div class="field">
           <label for="hg-rs">Solute radius (nm), optional</label>
@@ -175,7 +176,7 @@
       <strong>The chain-end correction assumes you know M&#8345;.</strong> It is the molar mass of the precursor before crosslinking, not of the network, which has none. If the gel was made by copolymerising monomer with a crosslinker rather than by tying together preformed chains, there is no precursor M&#8345; to use and the term should be dropped.
     </p>
     <p class="guide-note">
-      <strong>&chi; carries the same weight here as on the <a href="crosslink-density.html">crosslink density</a> page.</strong> It sits against a logarithm, and moving it from 0.45 to 0.55 can change M<sub>c</sub> by a factor of two with nothing about the sample changing. If &chi; is a guess, &xi; is an order of magnitude.
+      <strong>&chi; carries the same weight here as on the <a href="crosslink-density.html">crosslink density</a> page.</strong> It sits against a logarithm: for the default gel, moving it from 0.426 to 0.48 roughly doubles M<sub>c</sub> with nothing about the sample changing, and by 0.55 there is no answer at all, because the measured swelling is more than any network could reach in so poor a solvent. If &chi; is a guess, &xi; is an order of magnitude.
     </p>
     <p class="guide-note">
       <strong>Ionic gels are outside this model.</strong> A polyelectrolyte network swells because counterions are trapped inside it and pull water in osmotically, and that term is not in the expression above at all. For a charged hydrogel this page gives a lower bound on the swelling and therefore the wrong mesh size; the ionic contribution has to be added separately, and it moves with pH and ionic strength.

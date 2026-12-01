@@ -1418,24 +1418,33 @@ const hgXi = (Mc, v2s, perRepeat, M0, bond, cInf) =>
   Math.pow(v2s, -1 / 3) * bond * Math.sqrt(cInf * (perRepeat * Mc / M0));
 
 // The page's defaults: PEG crosslinked at 10% polymer, 0.100 g dry to 1.000 g
-// swollen, and the poly(ethylene oxide) geometry out of chain-data.js.
-const HG = { md: 0.100, ms: 1.000, rhoP: 1.20, rhoS: 0.997, v2r: 0.10, chi: 0.45, Mn: 50000 };
+// swollen, and the poly(ethylene oxide) geometry out of chain-data.js. Density and chi
+// are the PEG hydrogel convention (0.893 cm3/g amorphous, chi 0.426; Nguyen et al.,
+// Biomaterials 33 (2012) 6682), and the page's defaults must stay equal to these.
+const HG = { md: 0.100, ms: 1.000, rhoP: 1.12, rhoS: 0.997, v2r: 0.10, chi: 0.426, Mn: 50000 };
+for (const [id, v] of [["hg-rhop", HG.rhoP], ["hg-chi", HG.chi], ["hg-v2r", HG.v2r], ["hg-mn", HG.Mn]]) {
+  const m = hgHtml.match(new RegExp('id="' + id + '" value="([^"]+)"'));
+  check("hydrogel page default " + id, m ? parseFloat(m[1]) : NaN, v, 1e-12, "");
+}
 const PEO = { perRepeat: 3, M0: 44.05, bond: 0.147, cInf: 4 };
 {
   const v2s = hgV2s(HG.md, HG.ms, HG.rhoP, HG.rhoS);
   const Mc = hgMc(v2s, HG.v2r, HG.chi, HG.rhoP, HG.Mn);
   const xi = hgXi(Mc, v2s, PEO.perRepeat, PEO.M0, PEO.bond, PEO.cInf);
-  check("hydrogel default v2s", v2s, 0.0845, 5e-4, "");
-  check("hydrogel default swelling ratio Q", 1 / v2s, 11.8, 0.05, "x");
-  check("hydrogel default Mc", Mc, 1835, 5, "g/mol");
-  check("hydrogel default mesh size", xi, 7.49, 0.02, "nm");
-  check("hydrogel default strand length", PEO.perRepeat * Mc / PEO.M0, 125, 1, "bonds");
+  check("hydrogel default v2s", v2s, 0.0900, 5e-4, "");
+  check("hydrogel default swelling ratio Q", 1 / v2s, 11.1, 0.05, "x");
+  check("hydrogel default Mc", Mc, 1155, 5, "g/mol");
+  check("hydrogel default mesh size", xi, 5.82, 0.02, "nm");
+  check("hydrogel default strand length", PEO.perRepeat * Mc / PEO.M0, 79, 1, "bonds");
+  // The page's chi warning: 0.426 -> 0.48 roughly doubles Mc, and 0.55 has no solution.
+  check("hydrogel Mc(chi 0.48) / Mc(chi 0.426)", hgMc(v2s, HG.v2r, 0.48, HG.rhoP, HG.Mn) / Mc, 1.94, 0.02, "x");
+  check("hydrogel chi 0.55 has no positive Mc", hgMc(v2s, HG.v2r, 0.55, HG.rhoP, HG.Mn) < 0 ? 1 : 0, 1, 0, "");
 
   // Lustig-Peppas: obstruction times free volume, with Y = 1.
   const rs = 1.8;
   const obstruction = 1 - rs / xi;
   const freeVol = Math.exp(-1 * v2s / (1 - v2s));
-  check("hydrogel default solute hindrance", obstruction * freeVol, 0.693, 2e-3, "Dgel/Dwater");
+  check("hydrogel default solute hindrance", obstruction * freeVol, 0.626, 2e-3, "Dgel/Dwater");
   check("...and it is strictly the product of the two terms",
     obstruction * freeVol - (1 - rs / xi) * Math.exp(-v2s / (1 - v2s)), 0, 1e-12, "");
 }
