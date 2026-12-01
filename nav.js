@@ -397,6 +397,34 @@
       line.style.cssText += "text-align:center;padding:24px 16px;";
       document.body.appendChild(line);
     }
+    addCitation(line);
+  }
+
+  // "Cite this page" for theses and papers, APA 7 style for an undated page
+  // that changes: author, (n.d.), title in italics, site, retrieval date, URL.
+  // Built with textContent because the title comes from the page.
+  function addCitation(after) {
+    var canon = document.querySelector('link[rel="canonical"]');
+    if (!canon || document.querySelector('meta[name="robots"][content*="noindex"]')) return;
+    var title = document.title.replace(/\s*:\s*PolyTechniques\s*$/, "");
+    var date = new Date().toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
+    var box = document.createElement("details");
+    box.className = "footer-cite";
+    box.style.cssText = "font-size:var(--fs-xs);opacity:0.8;margin-top:6px;" + (after.parentNode === document.body ? "text-align:center;padding:0 16px 24px;" : "");
+    var sum = document.createElement("summary");
+    sum.textContent = "Cite this page";
+    sum.style.cursor = "pointer";
+    var p = document.createElement("p");
+    p.style.cssText = "margin:6px 0 0;user-select:all;";
+    var em = document.createElement("i");
+    em.textContent = title;
+    p.appendChild(document.createTextNode("Pierini, N. (n.d.). "));
+    p.appendChild(em);
+    p.appendChild(document.createTextNode(". " + (title === "PolyTechniques" ? "" : "PolyTechniques. ") +
+      "Retrieved " + date + ", from " + canon.href));
+    box.appendChild(sum);
+    box.appendChild(p);
+    after.parentNode.insertBefore(box, after.nextSibling);
   }
 
   var palette = null;
