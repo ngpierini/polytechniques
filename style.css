@@ -3439,7 +3439,7 @@ input.input-invalid {
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--text-dim);
-  opacity: 0.65;
+  /* No opacity: an ad disclosure must stay legible (same contrast reasoning as .smap-count). */
   margin-bottom: 6px;
 }
 .ad-slot [data-ea-publisher] { display: inline-block; max-width: 100%; }
@@ -3981,7 +3981,8 @@ p, li, .guide-note, .hint {
    rather than turning into an unlabelled row of greyed pills. */
 .smap-key-item.is-off { opacity: 0.4; text-decoration: line-through; }
 .smap-dot { width: 9px; height: 9px; border-radius: 50%; flex: 0 0 auto; }
-.smap-count { font-variant-numeric: tabular-nums; opacity: 0.7; }
+/* No opacity: on top of the already-dim label it measured 3.10:1 (light), under AA for 12px text. */
+.smap-count { font-variant-numeric: tabular-nums; }
 @media (pointer: coarse) { .smap-key-item { min-height: 44px; } }
 
 /* Form controls on a touch screen. Measured at 375px with pointer: coarse
