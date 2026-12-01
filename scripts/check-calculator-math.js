@@ -55,6 +55,8 @@ const foxPair = [[0.70, 100], [0.30, -24]];
 check("Fox, 70:30 styrene / ethyl acrylate", foxC(foxPair), 51.5, 0.05, "C");
 check("rule of mixtures, same feed", linearC(foxPair), 62.8, 0.05, "C");
 check("Fox vs linear gap", linearC(foxPair) - foxC(foxPair), 11.3, 0.05, "C");
+// The low-molecular-weight note: Fox-Flory for polystyrene, Tg = Tg_inf - K/Mn, K = 1.0e5 K g/mol.
+[[100000, 1], [20000, 5], [5000, 20]].forEach(([Mn, dT]) => check("Fox-Flory PS depression at Mn " + Mn, 1.0e5 / Mn, dT, 1e-9, "K"));
 // The page's Gordon-Taylor note: k = Tg1/Tg2 in kelvin reproduces Fox, and k = 1 is linear mixing.
 function gordonTaylorC([[w1, t1], [w2, t2]], k) {
   const T1 = t1 + 273.15, T2 = t2 + 273.15;
