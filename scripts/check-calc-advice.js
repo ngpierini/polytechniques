@@ -37,11 +37,16 @@ function arraySource(name) {
 const ctx = {};
 vm.createContext(ctx);
 vm.runInContext(
-  ["VINYL_MONOMERS", "CYCLIC_MONOMERS", "ATRP_INITIATORS", "PET_PHOTOCATALYSTS", "EM_SURFACTANTS", "PU_DIISOS", "PU_EXTENDERS", "RAFT_CTAS", "ATRP_CU_SOURCES", "EM_MONOMERS", "RADICAL_INITIATORS", "ROMP_CATALYSTS", "ATRP_LIGANDS"].map(arraySource).join("\n") + "\n" + lineSource("emKpAt") + "\n" + lineSource("unitAbs") + "\n" + lineSource("glueUnitText") + "\n" +
+  ["VINYL_MONOMERS", "CYCLIC_MONOMERS", "ATRP_INITIATORS", "PET_PHOTOCATALYSTS", "EM_SURFACTANTS", "PU_DIISOS", "PU_EXTENDERS", "RAFT_CTAS", "ATRP_CU_SOURCES", "EM_MONOMERS", "RADICAL_INITIATORS", "ROMP_CATALYSTS", "ATRP_LIGANDS"].map(arraySource).join("\n") + "\n" + lineSource("emKpAt") + "\n" + lineSource("unitAbs") + "\n" + lineSource("glueUnitText") + "\n" + lineSource("safeName") + "\n" +
   ["monomerFamily", "techniqueMonomerNote", "atrpInitiatorNote", "raftAgentNote", "catalystNotes", "blockOrderNotes", "gelPoint", "raftLivingFraction", "initiatorRateNote", "fmtNum", "chooseMassUnit", "chooseMolUnit", "chooseVolUnit", "prose"].map(fnSource).join("\n") +
-  "\nthis.api = { PET_PHOTOCATALYSTS, EM_SURFACTANTS, PU_DIISOS, PU_EXTENDERS, CYCLIC_MONOMERS, ATRP_INITIATORS, RADICAL_INITIATORS, ROMP_CATALYSTS, ATRP_LIGANDS, ATRP_CU_SOURCES, EM_MONOMERS, emKpAt, VINYL_MONOMERS, RAFT_CTAS, monomerFamily, techniqueMonomerNote, atrpInitiatorNote, raftAgentNote, catalystNotes, blockOrderNotes, gelPoint, raftLivingFraction, initiatorRateNote, chooseMassUnit, chooseMolUnit, chooseVolUnit, glueUnitText, prose, fmtNum };",
+  "\nthis.api = { PET_PHOTOCATALYSTS, EM_SURFACTANTS, PU_DIISOS, PU_EXTENDERS, CYCLIC_MONOMERS, ATRP_INITIATORS, RADICAL_INITIATORS, ROMP_CATALYSTS, ATRP_LIGANDS, ATRP_CU_SOURCES, EM_MONOMERS, emKpAt, VINYL_MONOMERS, RAFT_CTAS, monomerFamily, techniqueMonomerNote, atrpInitiatorNote, raftAgentNote, catalystNotes, blockOrderNotes, gelPoint, raftLivingFraction, initiatorRateNote, chooseMassUnit, chooseMolUnit, chooseVolUnit, glueUnitText, prose, fmtNum, safeName };",
   ctx);
 const A = ctx.api;
+
+// A typed macro-agent name can come from a share link and is written into the recipe as HTML.
+const crafted = A.safeName(' <img src=x onerror="alert(1)"> ');
+if (/[<>"'`]/.test(crafted)) errors.push("safeName left markup characters: " + JSON.stringify(crafted));
+if (A.safeName("PS-b-PMMA macro-CTA (Mn 5,000)") !== "PS-b-PMMA macro-CTA (Mn 5,000)") errors.push("safeName altered an ordinary name");
 
 const errors = [];
 const has = (got, frag, what) => { if (!String(got).includes(frag)) errors.push(what + ": expected a note containing \"" + frag + "\", got " + JSON.stringify(String(got).slice(0, 80))); };

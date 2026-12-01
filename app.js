@@ -513,6 +513,9 @@ function adviceText(notesHTML) {
 // "2-bromoisobutyrate" wraps as "bromo-isobutyrate" rather than at an
 // arbitrary letter (the browser may have no hyphenation dictionary).
 const NAME_PARTS = /(?<=[a-z]{3})(?=bromo|chloro|iso|butyr|propion|carbon|thio|sulfanyl|phenyl|dodecyl|pyridyl|cyano|amino)/g;
+// A typed reagent name can arrive from a share link (#r=) and is written into recipe tables, steps
+// and notes as HTML. Reagent names never need these characters, so drop them at the one source.
+const safeName = (s) => String(s).replace(/[<>"'`]/g, "").trim();
 const nameBreaks = (s) => String(s).replace(/\)(?=[A-Za-z])/g, ")<wbr>").replace(NAME_PARTS, "\u00ad");
 
 function fmtNum(num, sig = 4) {
@@ -1992,7 +1995,7 @@ function renderResults(cfg, core, ctx) {
 
   const monomerName = $(`${id}-monomer-select`).options[$(`${id}-monomer-select`).selectedIndex].text.split(" (")[0];
   const agentName = ctx.macroMode
-    ? ($(`${id}-agent-macro-name`).value.trim() || cap(cfg.macroTerm))
+    ? (safeName($(`${id}-agent-macro-name`).value) || cap(cfg.macroTerm))
     : $(`${id}-agent-select`).options[$(`${id}-agent-select`).selectedIndex].text.split(" (")[0];
 
   const monomerVolRow = ctx.densityM
@@ -3975,7 +3978,7 @@ function computeBcp() {
   const macroMode = $("bcp-agent-macro-toggle").checked;
   const mwX = macroMode ? parseFloat($("bcp-agent-macro-mn").value) : parseFloat($("bcp-agent-mw").value);
   const agentName = macroMode
-    ? ($("bcp-agent-macro-name").value.trim() || cap(cfg.macroTerm))
+    ? (safeName($("bcp-agent-macro-name").value) || cap(cfg.macroTerm))
     : $("bcp-agent-select").options[$("bcp-agent-select").selectedIndex].text.split(" (")[0];
 
   // Each error names its inputs (an id, or a block's own field) so the panel can mark them.
