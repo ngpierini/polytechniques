@@ -163,6 +163,15 @@ function mcFromModulus(G_Pa, rho_gcm3, T_K) {
 }
 check("Flory-Rehner Mc, PDMS/toluene v2 = 0.25", mcFromSwelling(0.25, 106.3, 0.465, 0.97), 6040, 10, "g/mol");
 check("modulus route Mc at G = 0.40 MPa", mcFromModulus(0.40e6, 0.97, 298.15), 6011, 5, "g/mol");
+// The calculator opens on that example, so its defaults must reproduce it.
+{
+  const xlHtml = fs.readFileSync(path.join(__dirname, "..", "crosslink-density.html"), "utf8");
+  const dv = (id) => { const m = xlHtml.match(new RegExp("id=\"" + id + "\"[^>]*value=\"([^\"]+)\"")); return m ? parseFloat(m[1]) : NaN; };
+  const md = dv("xl-mdry"), ms = dv("xl-mswell"), rp = dv("xl-rhop"), rs = dv("xl-rhos");
+  const v2d = (md / rp) / (md / rp + (ms - md) / rs);
+  check("crosslink-density defaults: swelling route Mc", mcFromSwelling(v2d, dv("xl-v1"), dv("xl-chi"), rp), 6040, 2, "g/mol");
+  check("crosslink-density defaults: modulus route Mc (E/3, 25 C)", mcFromModulus(dv("xl-mod") * 1e6 / 3, dv("xl-rhop2"), dv("xl-temp") + 273.15), 6011, 2, "g/mol");
+}
 // The chi sensitivity is the argument that page makes; pin both ends of it.
 check("Mc at chi = 0.415", mcFromSwelling(0.25, 106.3, 0.415, 0.97), 4430, 15, "g/mol");
 check("Mc at chi = 0.515", mcFromSwelling(0.25, 106.3, 0.515, 0.97), 9480, 20, "g/mol");
