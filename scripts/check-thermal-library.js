@@ -362,6 +362,15 @@ function main() {
     console.log("");
   }
 
+  // Pages quote the library size ("curves for 82 materials"); it read 70 for
+  // twelve additions before anyone noticed, so the count is checked here.
+  ["index.html", "thermal-instrument-guide.html", "scripts/build-diagrams.js"].forEach(function (f) {
+    const text = fs.readFileSync(path.join(__dirname, "..", f), "utf8");
+    for (const m of text.matchAll(/curves for (\d+) materials/g)) {
+      if (+m[1] !== lib.length) errors.push(f + " says " + m[1] + " materials; the library has " + lib.length);
+    }
+  });
+
   if (errors.length) {
     console.error("thermal-library.js failed integrity check (" + errors.length + " issue" + (errors.length === 1 ? "" : "s") + "):\n");
     errors.forEach(function (e) { console.error("  - " + e); });
