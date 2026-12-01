@@ -84,6 +84,12 @@ check("Gordon-Taylor, k = 1 equals linear", gordonTaylorC(foxPair, 1), linearC(f
 check("chi from delta gap 1 MPa^1/2, Vref 100, 298.15 K", 100 * 1 / (8.314462618 * 298.15), 0.0403, 0.0005, "");
 check("chi*N for N = 1000, as multiple of chiN_c = 2", 1000 * 100 / (8.314462618 * 298.15) / 2, 20.2, 0.1, "");
 
+// ---- Affine vs phantom: crosslink-density.html, "What to distrust" -----------
+// Phantom strands carry (1 - 2/f) of the affine force, so the same data imply more of them:
+// 2x from the modulus at f = 4, and ~1.7x from swelling at v2 = 0.2.
+check("phantom/affine nu from modulus, f = 4", 1 / (1 - 2 / 4), 2, 1e-12, "");
+check("phantom/affine nu from swelling, f = 4, v2 = 0.2", (Math.cbrt(0.2) - 0.2 / 2) / ((1 - 2 / 4) * Math.cbrt(0.2)), 1.7, 0.05, "");
+
 // ---- Mayo-Lewis drift: copolymer-composition.html --------------------------
 // MMA / n-butyl acrylate, r1 = 2.2, r2 = 0.37. The page prints a table of
 // instantaneous and cumulative composition against conversion; every row of it
