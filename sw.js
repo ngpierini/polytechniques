@@ -8,7 +8,7 @@
 // Either way the calculators still work with no connection. Bump CACHE_NAME
 // whenever the pre-cache list below changes so old clients pick up the new
 // set instead of serving stale files.
-const CACHE_NAME = "polytechniques-v747";
+const CACHE_NAME = "polytechniques-v748";
 
 const PRECACHE_URLS = [
   "index.html",
@@ -52,7 +52,7 @@ const PRECACHE_URLS = [
   "style.css",
   "fonts/space-grotesk-700.woff",
   "theme.js?v=1",
-  "nav.js?v=40",
+  "nav.js?v=49",
   "polymer-calc-core.js?v=9",
   "polymer-data.js",
   "polymer-xref.js?v=3",
@@ -63,7 +63,7 @@ const PRECACHE_URLS = [
   "superatoms.js?v=1",
   "ocr-decoders.js?v=1",
   "polymer-search.js",
-  "thermal-library.js?v=13",
+  "thermal-library.js?v=14",
   "chain-data.js?v=1",
   "search-index.json",
   "favicon.svg",
