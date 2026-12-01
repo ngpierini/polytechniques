@@ -39,12 +39,12 @@ window.CHAIN_DATA = [
     M0: 28.05, lm: 0.2553, cInf: 7.4,
     geom: { bond: 0.154, angle: 112, perRepeat: 2, simple: true },
     lp: [
-      { value: 0.57, solvent: "melt / unperturbed", T: 140, method: "SANS", conf: "high" },
+      { value: 0.70, solvent: "melt / unperturbed", T: 140, method: "Kuhn length b = 1.4 nm, lp = b/2 (Rubinstein & Colby, Polymer Physics, 2003, Table 2.1)", conf: "high" },
       { value: 0.69, solvent: "1-chloronaphthalene (theta)", T: 130, method: "intrinsic viscosity", conf: "medium" }
     ],
     note: "The reference flexible chain, and the one every model is calibrated against. Nothing in common use is more flexible except polydimethylsiloxane.",
     conf: "high",
-    src: "C_inf 6.7 to 7.4 depending on temperature and method; 7.4 is the value usually quoted near the melt. The two lp entries are not a contradiction - the melt value is the genuinely unperturbed one and the theta-solvent figure sits slightly higher, which is the normal size of the disagreement between the two routes. lm 0.2553 nm is two C-C bonds of 0.154 nm projected at the tetrahedral angle, 2 x 0.154 x cos(34 deg)."
+    src: "C_inf 6.7 to 7.4 depending on temperature and method; 7.4 is the value usually quoted near the melt, and Rubinstein & Colby (Polymer Physics, Table 2.1) pair it with a Kuhn length of 1.4 nm, so lp = 0.70 nm. The melt and theta-solvent entries agree, as they should for an unperturbed chain. (The melt entry previously read 0.57 nm, labelled SANS; no SANS measurement giving that figure could be found, and it contradicted this entry's own C_inf.) lm 0.2553 nm is two C-C bonds of 0.154 nm projected at the tetrahedral angle, 2 x 0.154 x cos(34 deg)."
   },
   {
     id: "pp", name: "Polypropylene (isotactic)", abbr: "iPP", cls: "flexible",
