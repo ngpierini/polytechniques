@@ -122,11 +122,11 @@ window.THERMAL_LIBRARY = [
   {
     id: "pom", name: "Polyoxymethylene (acetal)", abbr: "POM", cls: "thermoplastic",
     note: "Highly crystalline polyacetal for precision gears and springs; unzips to formaldehyde unless end-capped or copolymerized, so stabilization dominates its TGA.",
-    tg: -60, dCp: 0.1, tm: 178, dHm: 170, dHm0: 326, tcc: null,
+    tg: -83, dCp: 0.1, tm: 178, dHm: 170, dHm0: 326, tcc: null,
     decompT: null, decompH: null,
     tga: { steps: [{ t: 370, f: 0.99, l: "depolymerization (unzipping) to formaldehyde" }], charN2: 0.01, ashAir: 0, special: null },
     dma: { type: "semicrystalline", glassy: 4500000000, rubbery: 2800000000 },
-    conf: "medium", src: "CORRECTED: Tg was given as -83 C attributed to Odian Table 1-3; that attribution could not be confirmed and this site's own polymer database lists -60 C. The POM glass transition is genuinely contested - assignments run from about -85 C (low-temperature relaxation, ATHAS-type analysis) through -60 C to -30 C in supplier literature, because the transition is heavily masked by 50-70% crystallinity. -60 C is the middle-of-road choice and Tg should be treated as low confidence. Tm 175-181 C (commercial homopolymer 175-181 C, copolymer 165-175 C). dHm0 326 J/g (Wunderlich/ATHAS; some workers use 318 J/g); dHm 170 J/g = ~52% crystallinity. dCp is small because so little amorphous phase is present. TGA Tmax is highly stabilization-dependent: unstabilized homopolymer unzips from 250 C, well-stabilized copolymer peaks near 370-390 C in N2."
+    conf: "medium", src: "Tg -83 C per Odian, Principles of Polymerization, 4th ed., Table 1-3 (p. 31, Brandrup data), checked against the page image; this site's polymer database cites the same value. (An earlier note here replaced it with -60 C on the grounds that the Odian attribution could not be confirmed; it can, and the two libraries now agree.) The POM glass transition is genuinely contested - assignments run from about -85 C (low-temperature relaxation, ATHAS-type analysis) through -60 C to -30 C in supplier literature, because the transition is heavily masked by 50-70% crystallinity - so Tg should be treated as low confidence. Tm 175-181 C (commercial homopolymer 175-181 C, copolymer 165-175 C). dHm0 326 J/g (Wunderlich/ATHAS; some workers use 318 J/g); dHm 170 J/g = ~52% crystallinity. dCp is small because so little amorphous phase is present. TGA Tmax is highly stabilization-dependent: unstabilized homopolymer unzips from 250 C, well-stabilized copolymer peaks near 370-390 C in N2."
   },
   {
     id: "pp", name: "Polypropylene (isotactic)", abbr: "iPP", cls: "thermoplastic",
