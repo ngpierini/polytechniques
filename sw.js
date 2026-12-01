@@ -8,7 +8,7 @@
 // Either way the calculators still work with no connection. Bump CACHE_NAME
 // whenever the pre-cache list below changes so old clients pick up the new
 // set instead of serving stale files.
-const CACHE_NAME = "polytechniques-v754";
+const CACHE_NAME = "polytechniques-v755";
 
 const PRECACHE_URLS = [
   "index.html",
@@ -20,6 +20,14 @@ const PRECACHE_URLS = [
   "dispersity-predictor.html",
   "recipe-scaling.html",
   "mechanisms.html",
+  "flory-huggins.html",
+  "hydrogel-mesh-size.html",
+  "network-formation.html",
+  "tts-master-curve.html",
+  "isocyanate-cure.html",
+  "end-group-analysis.html",
+  "gpc-trace.html",
+  "mwd-simulator.html",
   "gpc-peak-interpretation.html",
   "thermal-analysis.html",
   "chain-dimensions.html",
