@@ -127,6 +127,32 @@
           <p class="hint">Give both and the page reports the temperature at which your composition reaches the binodal, the cloud point. B&nbsp;&gt;&nbsp;0 is ordinary UCST behaviour: cooling drives separation.</p>
         </div>
       </div>
+      <details class="assumptions" id="fh-delta">
+        <summary>No &chi; to hand? Estimate it from solubility parameters</summary>
+        <div class="body">
+          <div class="grid">
+            <div class="field">
+              <label for="fh-d1">&delta;&#8321; (MPa<sup>1/2</sup>)</label>
+              <input type="number" id="fh-d1" step="any" min="0" placeholder="component 1">
+            </div>
+            <div class="field">
+              <label for="fh-d2">&delta;&#8322; (MPa<sup>1/2</sup>)</label>
+              <input type="number" id="fh-d2" step="any" min="0" placeholder="component 2">
+            </div>
+            <div class="field">
+              <label for="fh-vref">V<sub>ref</sub> (cm&sup3;/mol)</label>
+              <input type="number" id="fh-vref" value="100" step="any" min="0">
+            </div>
+            <div class="field">
+              <label for="fh-temp">T (K)</label>
+              <input type="number" id="fh-temp" value="298.15" step="any" min="0">
+            </div>
+          </div>
+          <p class="hint" id="fh-delta-out" aria-live="polite"></p>
+          <button type="button" class="copy-btn" id="fh-delta-use" disabled>Use this &chi;</button>
+          <p class="hint">&chi; &asymp; V<sub>ref</sub>(&delta;&#8321; &minus; &delta;&#8322;)&sup2; / RT, the regular-solution estimate. MPa equals J/cm&sup3;, so the units cancel to a pure number. Use the same V<sub>ref</sub> that defines your N values. A gap of only 1&nbsp;MPa<sup>1/2</sup> already gives &chi; &asymp; 0.04 at room temperature, so &chi;N &asymp; 40 for two chains of N&nbsp;=&nbsp;1000, twenty times past the critical value of 2. The estimate can never be negative, so it cannot predict blends held together by hydrogen bonds or other specific interactions, and it is typically good only to a factor of two. When one component is a solvent (N&nbsp;=&nbsp;1), about 0.34 is added, the empirical entropic term for polymer solutions.</p>
+        </div>
+      </details>
     </div>
 
     <div id="fh-plot" class="chart-wrap"></div>
@@ -521,6 +547,32 @@
     ["fh-dn", "fh-dchi"].forEach(function (id) { $(id).addEventListener("input", diblock); });
   }
   }
+  // Solubility-parameter estimate of chi; "Use this" writes it into the chi field, so the
+  // diagram and a share link follow through the field's own input handler.
+  var deltaChi = null;
+  function deltaEstimate() {
+    var d1 = parseFloat($("fh-d1").value), d2 = parseFloat($("fh-d2").value);
+    var v = parseFloat($("fh-vref").value), T = parseFloat($("fh-temp").value);
+    var solvent = parseFloat($("fh-n1").value) === 1 || parseFloat($("fh-n2").value) === 1;
+    deltaChi = null;
+    if (isFinite(d1) && isFinite(d2) && v > 0 && T > 0) {
+      var chiH = v * (d1 - d2) * (d1 - d2) / (8.314462618 * T);
+      deltaChi = chiH + (solvent ? 0.34 : 0);
+      $("fh-delta-out").innerHTML = "&chi; &asymp; <strong>" + fmt(deltaChi, 4) + "</strong>" +
+        (solvent ? " (" + fmt(chiH, 4) + " enthalpic + 0.34 entropic, since one component is a solvent)" : " (enthalpic only)");
+    } else {
+      $("fh-delta-out").textContent = "Enter both solubility parameters.";
+    }
+    $("fh-delta-use").disabled = deltaChi === null;
+  }
+  ["fh-d1", "fh-d2", "fh-vref", "fh-temp", "fh-n1", "fh-n2"].forEach(function (id) { $(id).addEventListener("input", deltaEstimate); });
+  $("fh-delta-use").addEventListener("click", function () {
+    if (deltaChi === null) return;
+    $("fh-chi").value = Number(deltaChi.toPrecision(4));
+    $("fh-chi").dispatchEvent(new Event("input", { bubbles: true }));
+  });
+  deltaEstimate();
+
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", wireInputs);
   } else {

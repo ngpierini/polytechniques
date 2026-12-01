@@ -78,6 +78,12 @@ check("Gordon-Taylor, k = 1 equals linear", gordonTaylorC(foxPair, 1), linearC(f
   }
 }
 
+// ---- Solubility-parameter chi: flory-huggins.html ----------------------------
+// The page says a 1 MPa^1/2 gap with Vref = 100 cm3/mol at room temperature gives chi ~ 0.04,
+// so chi*N ~ 40 for N = 1000, twenty times the symmetric critical value of 2.
+check("chi from delta gap 1 MPa^1/2, Vref 100, 298.15 K", 100 * 1 / (8.314462618 * 298.15), 0.0403, 0.0005, "");
+check("chi*N for N = 1000, as multiple of chiN_c = 2", 1000 * 100 / (8.314462618 * 298.15) / 2, 20.2, 0.1, "");
+
 // ---- Mayo-Lewis drift: copolymer-composition.html --------------------------
 // MMA / n-butyl acrylate, r1 = 2.2, r2 = 0.37. The page prints a table of
 // instantaneous and cumulative composition against conversion; every row of it
