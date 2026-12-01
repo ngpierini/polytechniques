@@ -177,6 +177,8 @@
 <script>
 (function () {
   function $(id) { return document.getElementById(id); }
+  // Names can arrive from a share link, so they are escaped wherever they reach HTML.
+  function esc(t) { return String(t).replace(/[&<>"']/g, function (ch) { return "&#" + ch.charCodeAt(0) + ";"; }); }
 
   // Names and values are the library's (polymer-data.js), where each Tg carries its source;
   // scripts/check-calculator-math.js fails if this list drifts from it.
@@ -212,7 +214,7 @@
     var row = document.createElement("div");
     row.className = "dyn-row";
     row.innerHTML =
-      '<input type="text" class="tg-name" placeholder="Component name" aria-label="Component name" value="' + (name || "") + '">' +
+      '<input type="text" class="tg-name" placeholder="Component name" aria-label="Component name" value="' + esc(name || "") + '">' +
       '<input type="number" class="tg-tg" placeholder="Tg (' + unitText() + ')" aria-label="Tg in ' + unitText() + '" step="any" value="' + (tg != null ? tg : "") + '">' +
       '<input type="number" class="tg-wt" placeholder="Weight %" aria-label="Weight percent" step="any" min="0" value="' + (wt != null ? wt : "") + '">' +
       '<button type="button" class="dyn-row-remove" aria-label="Remove component">&times;</button>';
@@ -261,6 +263,7 @@
   }
 
   function recalc() {
+    writeUrl();   // every input path ends here, so the share link follows it
     var rows = Array.from(document.querySelectorAll("#tg-rows .dyn-row"));
     var comps = [];
     rows.forEach(function (row) {
@@ -311,7 +314,7 @@
 
     breakdownWrap.style.display = "";
     breakdownBody.innerHTML = comps.map(function (c) {
-      return "<tr><td>" + c.name + "</td><td class=\"num\">" + (c.wi * 100).toFixed(1) + "%</td><td class=\"num\">" + c.tgK.toFixed(1) + "</td><td class=\"num\">" + c.term.toExponential(3) + "</td></tr>";
+      return "<tr><td>" + esc(c.name) + "</td><td class=\"num\">" + (c.wi * 100).toFixed(1) + "%</td><td class=\"num\">" + c.tgK.toFixed(1) + "</td><td class=\"num\">" + c.term.toExponential(3) + "</td></tr>";
     }).join("");
   }
 
@@ -351,7 +354,42 @@
     recalc();
   });
 
-  DEMO.forEach(function (d) { addRow(d.name, refDisplay(d.tg), d.wt); });
+  // Share links: ?c=name~TgC~wt|... and &k=, always in Celsius. Values from the URL go in
+  // through .value, never through makeRow's HTML, so a crafted name cannot inject markup.
+  function rowsToParam() {
+    return Array.from(document.querySelectorAll("#tg-rows .dyn-row")).map(function (row) {
+      var tg = parseFloat(row.querySelector(".tg-tg").value);
+      var tgC = isFinite(tg) ? Number((tgUnit === "C" ? tg : tg - 273.15).toFixed(2)) : "";
+      return [row.querySelector(".tg-name").value.trim().replace(/[~|]/g, " "), tgC, row.querySelector(".tg-wt").value].join("~");
+    }).filter(function (r) { return r !== "~~"; }).join("|");
+  }
+  var demoParam = DEMO.map(function (d) { return [d.name, d.tg, d.wt].join("~"); }).join("|");
+  function writeUrl() {
+    try {
+      var q = new URLSearchParams(location.search), c = rowsToParam(), k = $("tg-gt-k").value;
+      if (c === demoParam) q.delete("c"); else q.set("c", c);
+      if (k) q.set("k", k); else q.delete("k");
+      var qs = q.toString();
+      history.replaceState(null, "", location.pathname + (qs ? "?" + qs : "") + location.hash);
+    } catch (e) {}
+  }
+  function readUrl() {
+    try {
+      var q = new URLSearchParams(location.search), c = q.get("c"), k = parseFloat(q.get("k"));
+      if (isFinite(k) && k > 0) $("tg-gt-k").value = k;
+      if (!c) return false;
+      c.split("|").slice(0, 12).forEach(function (part) {
+        var p = part.split("~"), row = addRow("", "", "");
+        var tgC = parseFloat(p[1]), wt = parseFloat(p[2]);
+        row.querySelector(".tg-name").value = (p[0] || "").slice(0, 80);
+        if (isFinite(tgC)) row.querySelector(".tg-tg").value = refDisplay(tgC);
+        if (isFinite(wt) && wt >= 0) row.querySelector(".tg-wt").value = wt;
+      });
+      return true;
+    } catch (e) { return false; }
+  }
+
+  if (!readUrl()) DEMO.forEach(function (d) { addRow(d.name, refDisplay(d.tg), d.wt); });
   fillRefTable();
   refreshUnitUi();
   recalc();
