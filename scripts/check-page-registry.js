@@ -32,8 +32,20 @@ for (const p of pages) {
   if (p !== "index.html" && !palette.has(p)) errors.push(p + " has no nav.js PALETTE_PAGES entry (Ctrl+K cannot find it)");
 }
 
+// Shared assets are cached immutable for a year at their ?v= URL, so every page
+// must ask for the same version, or browsers keep stale copies (PR #404: 45 pages
+// were left on style.css v134/150 and nav.js v40 while one page moved on).
+const allHtml = fs.readdirSync(ROOT).filter((f) => f.endsWith(".html")).map(read).join("\n") + read("scripts/build-family-pages.js");
+for (const asset of ["style.css", "nav.js"]) {
+  const re = new RegExp(asset.replace(".", "\\.") + "\\?v=(\\d+)", "g");
+  const versions = new Set([...allHtml.matchAll(re)].map((m) => m[1]));
+  if (versions.size > 1) errors.push(asset + " is referenced at more than one version: v" + [...versions].join(", v"));
+  const swv = sw.match(new RegExp('"' + asset.replace(".", "\\.") + "\\?v=(\\d+)\""));
+  if (swv && versions.size === 1 && !versions.has(swv[1])) errors.push("sw.js precaches " + asset + "?v=" + swv[1] + " but pages load v" + [...versions][0]);
+}
+
 if (errors.length) {
   console.error("check-page-registry: " + errors.length + " problem(s):\n  " + errors.join("\n  "));
   process.exit(1);
 }
-console.log("check-page-registry: all " + pages.length + " content pages are in the sitemap, the precache and the palette.");
+console.log("check-page-registry: all " + pages.length + " content pages are in the sitemap, the precache and the palette; style.css and nav.js are at one version each.");
