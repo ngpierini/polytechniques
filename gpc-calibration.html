@@ -441,6 +441,34 @@
   fillPicks();
   fillRefTable();
   recalc();
+
+  // Share links. A restored picker does not fire its change handler, so the restore
+  // callback re-reads both pickers into `picked` (which drives the eluent check) and
+  // their names before recalculating. nav.js loads deferred, so wire once ready.
+  function syncPicks() {
+    [["gpc-std-pick", "gpc-std-name", "std"], ["gpc-sample-pick", "gpc-sample-name", "sample"]].forEach(function (p) {
+      var idx = parseInt($(p[0]).value, 10);
+      picked[p[2]] = idx >= 0 ? REF[idx] : null;
+      if (idx >= 0) $(p[1]).value = REF[idx].name;
+    });
+    recalc();
+  }
+  function wireShare() {
+    var share = window.PolyTechniques && window.PolyTechniques.shareState;
+    if (!share) return;
+    share([
+      { key: "std", id: "gpc-std-pick", kind: "optionText" },
+      { key: "ks", id: "gpc-std-k", min: 0 },
+      { key: "as", id: "gpc-std-a", min: 0 },
+      { key: "sample", id: "gpc-sample-pick", kind: "optionText" },
+      { key: "kx", id: "gpc-sample-k", min: 0 },
+      { key: "ax", id: "gpc-sample-a", min: 0 },
+      { key: "mn", id: "gpc-mn", min: 0 },
+      { key: "mw", id: "gpc-mw", min: 0 }
+    ], syncPicks);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", wireShare);
+  else wireShare();
 })();
 </script>
 
