@@ -29,6 +29,8 @@ on:
       - 'nav.js'
       - '*.html'
       - 'style.css'
+      - 'sw.js'
+      - 'sitemap.xml'
   push:
     branches:
       - main
@@ -47,6 +49,8 @@ on:
       - 'nav.js'
       - '*.html'
       - 'style.css'
+      - 'sw.js'
+      - 'sitemap.xml'
   workflow_dispatch: {}
 
 jobs:
@@ -64,6 +68,9 @@ jobs:
       - run: node scripts/check-thermal-library.js
 
       - run: node scripts/check-chain-data.js
+
+      - name: Every content page is in the sitemap, the service-worker precache and the Ctrl+K palette
+        run: node scripts/check-page-registry.js
 
       - name: Cross-reference between the polymer, thermal and chain datasets is current
         run: node scripts/build-xref.js --check
