@@ -165,7 +165,7 @@
     </p>
 
     <p class="guide-note">
-      <strong>Band broadening multiplies &#272;.</strong> Convolving with a Gaussian in log molecular weight is exact for a log-normal distribution, and it gives a closed form: &#272;<sub>observed</sub>&nbsp;=&nbsp;&#272;<sub>true</sub>&nbsp;&middot;&nbsp;e<sup>&sigma;&sup2;</sup>, where &sigma; is the broadening width in ln&nbsp;M. The factor does not depend on the sample at all, which is why you can measure it once with a standard and apply it to everything. What it does to your conclusions, though, depends entirely on how narrow the sample is:
+      <strong>Band broadening multiplies &#272;.</strong> Convolving the weight distribution with a Gaussian of width &sigma; in ln&nbsp;M multiplies M<sub>w</sub> by e<sup>&sigma;&sup2;/2</sup> and divides M<sub>n</sub> by the same factor, whatever the distribution&rsquo;s shape, so &#272;<sub>observed</sub>&nbsp;=&nbsp;&#272;<sub>true</sub>&nbsp;&middot;&nbsp;e<sup>&sigma;&sup2;</sup> exactly. Only a log-normal also keeps its shape; any other distribution changes shape while its dispersity obeys the same factor. The factor does not depend on the sample at all, which is why you can measure it once with a standard and apply it to everything. What it does to your conclusions, though, depends entirely on how narrow the sample is:
     </p>
     <div class="table-scroll">
       <table class="recipe recipe-data">
@@ -279,9 +279,9 @@
   }
 
   // ---- Band broadening ------------------------------------------------------
-  // Gaussian convolution in ln M. For a log-normal this is exact and collapses
-  // to D_obs = D_true * exp(sigma^2); for anything else it is the same physics
-  // applied numerically.
+  // Gaussian convolution in ln M. D_obs = D_true * exp(sigma^2) holds for ANY
+  // distribution (Mw gains exp(sigma^2/2), Mn loses it; checked numerically on
+  // Schulz-Zimm k = 1, 2, 10); only the log-normal also keeps its shape.
   function broaden(w, sigma) {
     if (!(sigma > 0)) return w.slice();
     var half = Math.ceil(4 * sigma / DL), kern = [], ks = 0, i, j;

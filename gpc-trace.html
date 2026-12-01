@@ -589,7 +589,7 @@
   }
 
   // A Gaussian of width sigma in ln M multiplies dispersity by exp(sigma^2),
-  // which is exact for a log-normal and the same closed form the MWD simulator
+  // exactly and for any distribution shape - the same closed form the MWD simulator
   // uses. sigma itself is the volumetric broadening read through the slope.
   function broadening(N, B, Vr) {
     if (!(N > 0) || !(B > 0) || !(Vr > 0)) return null;
