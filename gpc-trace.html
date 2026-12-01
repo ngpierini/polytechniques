@@ -702,7 +702,7 @@
         xv.toFixed(2) + '</text>';
       var Mt = cal.M(xv);
       if (isFinite(Mt) && Mt > 0) {
-        s += '<text x="' + sx(xv) + '" y="' + (sy(0) + 29) + '" text-anchor="middle" font-size="9.5" fill="var(--text-dim)" opacity="0.75">' +
+        s += '<text x="' + sx(xv) + '" y="' + (sy(0) + 29) + '" text-anchor="middle" font-size="9.5" fill="var(--text-dim)">' +
           (Mt >= 1e6 ? (Mt / 1e6).toPrecision(2) + "M" : Mt >= 1000 ? Math.round(Mt / 1000) + "k" : Math.round(Mt)) + '</text>';
       }
     }
