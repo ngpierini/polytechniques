@@ -588,6 +588,10 @@ input[type="number"]:focus, input[type="text"]:focus, input[type="search"]:focus
   details > summary { list-style: none; font-weight: 600; }
   details[open] > summary { margin-bottom: 6px; }
   details > *:not(summary) { display: revert !important; }
+  /* Chrome 131+ hides closed content in a ::details-content slot with
+     content-visibility: hidden, which the rule above cannot reach. Kept as its
+     own rule so browsers without the pseudo-element drop only this line. */
+  details::details-content { content-visibility: visible; display: contents; }
 
   /* The existing block keeps a whole card off a page break. These are the
      finer-grained cases inside one: a single result tile, a table row, an
