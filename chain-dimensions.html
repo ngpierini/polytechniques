@@ -255,6 +255,26 @@
     return fallback;
   }
   var state = { id: deepLinkId("ps"), mIdx: 0, mass: 100000 };
+  // Share links: ?m= (material) was already read; the measurement (lp) and molar
+  // mass (M) now travel too, and render() writes all three back.
+  (function () {
+    try {
+      var q = new URLSearchParams(location.search);
+      var M = parseFloat(q.get("M")), lp = parseInt(q.get("lp"), 10);
+      if (isFinite(M) && M > 0) state.mass = M;
+      if (isFinite(lp) && lp > 0) state.mIdx = lp;
+    } catch (e) {}
+  })();
+  function writeUrl() {
+    try {
+      var q = new URLSearchParams(location.search);
+      if (state.id !== "ps") q.set("m", state.id); else q.delete("m");
+      if (state.mIdx) q.set("lp", state.mIdx); else q.delete("lp");
+      if (state.mass !== 100000) q.set("M", state.mass); else q.delete("M");
+      var qs = q.toString();
+      history.replaceState(null, "", location.pathname + (qs ? "?" + qs : "") + location.hash);
+    } catch (e) {}
+  }
 
   function fillMaterials() {
     var sel = $("cd-material"), html = "", c, i, group;
@@ -288,6 +308,7 @@
   function render() {
     var e = byId(state.id);
     if (!e) return;
+    writeUrl();
     var meas = e.lp[state.mIdx] || e.lp[0];
     var lp = meas.value, b = 2 * lp;
     var n = state.mass / e.M0;                 // repeat units
@@ -502,6 +523,7 @@
     $("cd-pred-table").querySelector("tbody").innerHTML = prows.join("");
   }
 
+  $("cd-mass").value = state.mass;
   fillMaterials();
   fillMeasurements();
   fillTables();
