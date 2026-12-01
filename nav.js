@@ -1188,7 +1188,11 @@
 
     function write() {
       try {
-        var q = new URLSearchParams();
+        // Start from the current query and replace only this group's keys: a page can
+        // call shareState more than once (two routes, or a blend and a diblock), and
+        // rebuilding from empty made each group erase the other's values.
+        var q = new URLSearchParams(location.search);
+        fields.forEach(function (f) { q.delete(f.key); });
         fields.forEach(function (f) {
           var e = el(f);
           if (!e) return;
