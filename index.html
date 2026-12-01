@@ -323,7 +323,7 @@
 
 <script>
 (function () {
-  var CACHE_KEY = 'polytechniques_hot_papers_v3';
+  var CACHE_KEY = 'polytechniques_hot_papers_v4';
   var PAGE_SIZE = 6;
   var CACHE_TTL_MS = 24 * 60 * 60 * 1000;
   // Accent class per card, cycled. The colours themselves live in style.css
@@ -390,7 +390,9 @@
       var it = items[i];
       var rawTitle = it.title && it.title[0];
       if (!rawTitle) continue;
-      var title = rawTitle.replace(/<\/?i>|<\/?sub>|<\/?sup>|<\/?b>/g, '').replace(/\s+/g, ' ').replace(/\s+([,.;:])/g, '$1').trim();
+      // Crossref titles carry JATS markup (<scp>, <i>, <sub>...) and entities. An inert parsed
+      // document drops every tag and decodes the entities without running anything.
+      var title = new DOMParser().parseFromString(rawTitle, 'text/html').body.textContent.replace(/\s+/g, ' ').replace(/\s+([,.;:])/g, '$1').trim();
       if (/^(outside front cover|front cover|back cover|cover feature|issue information|editorial board|contents)/i.test(title)) continue;
       var key = title.toLowerCase().slice(0, 60);
       if (seen[key]) continue;
