@@ -180,8 +180,10 @@
   // Names can arrive from a share link, so they are escaped wherever they reach HTML.
   function esc(t) { return String(t).replace(/[&<>"']/g, function (ch) { return "&#" + ch.charCodeAt(0) + ";"; }); }
 
-  // Names and values are the library's (polymer-data.js), where each Tg carries its source;
-  // scripts/check-calculator-math.js fails if this list drifts from it.
+  // Names and values are the library's (polymer-data.js); scripts/check-calculator-math.js
+  // fails if this list drifts from it. Six carry a tgSource there; poly(vinyl acetate),
+  // cis-polyisoprene, cis-polybutadiene and polyacrylonitrile are still legacy values on the
+  // check-polymer-data allowlist (Odian Table 8-1 gives cis-PB -95 and cis-PI -73 C).
   var REF = [
     { name: "Polystyrene", tg: 100 },
     { name: "Poly(methyl methacrylate)", tg: 105 },
