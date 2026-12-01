@@ -364,10 +364,11 @@ function main() {
 
   // Pages quote the library size ("curves for 82 materials"); it read 70 for
   // twelve additions before anyone noticed, so the count is checked here.
-  ["index.html", "thermal-instrument-guide.html", "scripts/build-diagrams.js"].forEach(function (f) {
+  ["index.html", "thermal-analysis.html", "thermal-instrument-guide.html", "scripts/build-diagrams.js"].forEach(function (f) {
     const text = fs.readFileSync(path.join(__dirname, "..", f), "utf8");
-    for (const m of text.matchAll(/curves for (\d+) materials/g)) {
-      if (+m[1] !== lib.length) errors.push(f + " says " + m[1] + " materials; the library has " + lib.length);
+    for (const m of text.matchAll(/curves for (\d+) materials|materials library<\/strong> of (\d+) entries/g)) {
+      const n = +(m[1] || m[2]);
+      if (n !== lib.length) errors.push(f + " says " + n + " materials; the library has " + lib.length);
     }
   });
 
