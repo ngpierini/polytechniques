@@ -2160,7 +2160,7 @@ const GALLERY = [
   ["hydrogel-mesh-size.html", "Hydrogel mesh size", "Mesh size, and what diffuses through it", "Networks &amp; gels", "hydrogel-mesh-size"],
   ["network-formation.html", "Network formation", "Gel point and sol fraction by Macosko&ndash;Miller", "Networks &amp; gels", "network-formation"],
   ["radical-kinetics.html", "Free-radical kinetics", "Rate and kinetic chain length from the constants", "Kinetics", "radical-kinetics"],
-  ["thermal-analysis.html", "Thermal analysis", "Live DSC, TGA and DMA curves for 70 materials", "Thermal analysis", "thermal-analysis"],
+  ["thermal-analysis.html", "Thermal analysis", "Live DSC, TGA and DMA curves for 82 materials", "Thermal analysis", "thermal-analysis"],
   ["thermal-instrument-guide.html", "Running DSC, TGA and DMA", "Standard methods in TRIOS and STARe", "Thermal analysis", "thermal-instrument-guide"],
   ["tts-master-curve.html", "Time&ndash;temperature superposition", "Master curves and WLF constants", "Rheology", "tts-master-curve"],
   ["gpc-calibration.html", "GPC calibration", "Polystyrene-equivalent to true molecular weight", "GPC / SEC", "gpc-calibration"],
