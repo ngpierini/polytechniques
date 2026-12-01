@@ -97,7 +97,7 @@ window.POLYMER_DB = [
     conditions: {
       summary: "suspension, monomer-soluble initiator, ~50 °C",
       process: "suspension, batch",
-      detail: "Most PVC is made by suspension polymerisation in a batch reactor. A typical charge is 180 parts water to 100 parts vinyl chloride, with under one part dispersant, a monomer-soluble initiator, and trichloroethylene as chain-transfer agent. The closed system is heated to about 50 °C and held there, the pressure rising to roughly 0.5 MPa; excess monomer is vented at about 0.05 MPa, corresponding to about 90% conversion.",
+      detail: "Most PVC is made by suspension polymerisation in a batch reactor. The monomer is dispersed as droplets in water with a small amount of dispersant, a monomer-soluble initiator, and trichloroethylene as chain-transfer agent. The closed system is heated to about 50 °C and held there, the pressure rising to roughly 0.5 MPa; excess monomer is vented at about 0.05 MPa, corresponding to about 90% conversion.",
       source: "Odian, Principles of Polymerization (4th ed.), §3-14c-1"
     },
     name: "Poly(vinyl chloride)", aka: ["PVC"], monomer: "Vinyl chloride", cls: "Addition (vinyl)",
@@ -6248,7 +6248,7 @@ window.POLYMER_DB = [
       source: "Huntsman, \"Epoxy formulations using JEFFAMINE polyetheramines\" technical bulletin, Table 3.1"
     },
     noScheme: "this is a commercial grade rather than a polymerisation product in its own right - the chain is built from propylene oxide and then the terminal hydroxyls are aminated, so closing the repeat unit would show propylene oxide and say nothing about the amine ends that define the material",
-    note: "A poly(propylene oxide) chain of one to two oxypropylene units capped at both ends with a primary amine. The amines sit on secondary carbons, so the pendant methyl sterically hinders the nitrogen and the reactivity is moderate rather than fast - which is the point in epoxy work, where it buys pot life. At an AHEW of 60, 32 parts cure 100 parts of an epoxy resin of EEW 185."
+    note: "A poly(propylene oxide) chain of one to two oxypropylene units capped at both ends with a primary amine. The amines sit on secondary carbons, so the pendant methyl sterically hinders the nitrogen and the reactivity is moderate rather than fast - which is the point in epoxy work, where it buys pot life."
   },
   {
     name: "JEFFAMINE D-400 polyetheramine", aka: ["JEFFAMINE D-400","D-400","polyetheramine D-400","Jeffamine D400"],
@@ -6435,7 +6435,7 @@ window.POLYMER_DB = [
       spec: "weight per epoxide 185-192 g/eq (ASTM D-1652)",
       source: "Westlake Epoxy, EPON Resin 828 technical data sheet, issue date 21 June 2021"
     },
-    note: "The undiluted difunctional liquid epoxy resin that most epoxy work starts from, and the other half of the stoichiometry the polyetheramines are sold against: at 188 g/eq against JEFFAMINE D-230's AHEW of 60, 32 parts of amine cure 100 parts of resin. Weight per epoxide is a specification, 185-192 g/eq, not a typical value - the batch-to-batch spread is why the ratio is calculated per lot rather than assumed. Not drawn: at n of about 0.14 the liquid resin is mostly the discrete difunctional molecule rather than a chain with a repeat unit, so there is nothing to bracket."
+    note: "The undiluted difunctional liquid epoxy resin that most epoxy work starts from, and the other half of the stoichiometry the polyetheramines are sold against. Weight per epoxide is a specification, 185-192 g/eq, not a typical value - the batch-to-batch spread is why the ratio is calculated per lot rather than assumed. Not drawn: at n of about 0.14 the liquid resin is mostly the discrete difunctional molecule rather than a chain with a repeat unit, so there is nothing to bracket."
   },
   {
     name: "Silanol-terminated poly(dimethylsiloxane), 1000 cSt", aka: ["DMS-S31","silanol-terminated PDMS","hydroxy-terminated PDMS","silanol terminated polydimethylsiloxane","OH-terminated silicone"],
