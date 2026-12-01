@@ -349,6 +349,18 @@
     cex: 30,
     c: 0.0001
   };
+  // What the page ships with; only values that differ are written to the share link.
+  var DEFAULTS = { mech: state.mech, dp: state.dp, mono: state.mono, conv: state.conv, cex: state.cex, c: state.c };
+  function writeUrl() {
+    try {
+      var q = new URLSearchParams(location.search);
+      Object.keys(DEFAULTS).forEach(function (k) {
+        if (state[k] !== DEFAULTS[k]) q.set(k, state[k]); else q.delete(k);
+      });
+      var qs = q.toString();
+      history.replaceState(null, "", location.pathname + (qs ? "?" + qs : "") + location.hash);
+    } catch (e) {}
+  }
 
   // ---- Core math ------------------------------------------------------
   function coeffC() {
@@ -546,6 +558,7 @@
 
   // ---- Recalc + wiring ------------------------------------------------
   function recalc() {
+    writeUrl();
     var C = coeffC();
     $("disp-conv-val").textContent = Math.round(state.conv * 100) + "%";
     $("disp-dpn-hint").innerHTML = "DP<sub>n</sub> now &asymp; " + Math.round(state.dp * state.conv) + " (of " + state.dp + " at full conversion).";
@@ -647,7 +660,8 @@
   });
 
   // Deep-link support: the calculator links here with ?mech=&dp=&conv= so a
-  // recipe's target DP and conversion carry straight into the predictor.
+  // recipe's target DP and conversion carry straight into the predictor. The
+  // page also writes its own state back (writeUrl), so a result can be shared.
   function applyParams() {
     try {
       var q = new URLSearchParams(location.search);
@@ -657,6 +671,13 @@
       if (isFinite(cv)) { cv = Math.max(0.02, Math.min(1, cv)); state.conv = cv; $("disp-conv").value = cv; }
       var m = (q.get("mech") || "").toLowerCase();
       if (["raft", "atrp", "nmp", "ideal"].indexOf(m) > -1) switchMech(m);
+      // After the mechanism: switching to ATRP/NMP loads a C preset that would overwrite c.
+      var mono = parseFloat(q.get("mono"));
+      if (isFinite(mono) && mono > 0) { state.mono = mono; $("disp-mono").value = mono; }
+      var cex = parseFloat(q.get("cex"));
+      if (isFinite(cex) && cex > 0) { state.cex = cex; $("disp-cex").value = cex; }
+      var c = parseFloat(q.get("c"));
+      if (isFinite(c) && c >= 0) { state.c = c; $("disp-c").value = c; }
     } catch (e) {}
   }
 
