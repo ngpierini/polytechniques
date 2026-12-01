@@ -417,6 +417,23 @@ if (!(dAlpha > 2 * dK)) {
     actual: (dAlpha / dK).toFixed(2), expected: "> 2", tol: 0, unit: "x" });
 }
 
+// ---- Glossary: Beaman-Boyer statistics from the library -------------------
+// The glossary quotes the Tg/Tm (K) ratio across polymer-data.js; recompute it
+// so the sentence cannot go stale the way a hand-typed count did (PR #445).
+{
+  const g = fs.readFileSync(path.join(__dirname, "..", "glossary.html"), "utf8");
+  const w = {};
+  new Function("window", fs.readFileSync(path.join(__dirname, "..", "polymer-data.js"), "utf8"))(w);
+  const num = (v) => { const m = /(-?\d+(?:\.\d+)?)/.exec(String(v == null ? "" : v).replace(/\u2212/g, "-")); return m ? +m[1] : null; };
+  const q = w.POLYMER_DB.map((p) => [num(p.tg), num(p.tm)]).filter(([a, b]) => a != null && b != null && b > a)
+    .map(([a, b]) => (a + 273.15) / (b + 273.15)).sort((x, y) => x - y);
+  const m = /The (\d+) polymers in this site&rsquo;s library that carry both values give ratios from ([\d.]+) to ([\d.]+), median ([\d.]+)/.exec(g);
+  check("Beaman-Boyer: polymers with both Tg and Tm", q.length, m ? +m[1] : NaN, 0, "");
+  check("Beaman-Boyer: lowest Tg/Tm", q[0], m ? +m[2] : NaN, 0.005, "");
+  check("Beaman-Boyer: highest Tg/Tm", q[q.length - 1], m ? +m[3] : NaN, 0.005, "");
+  check("Beaman-Boyer: median Tg/Tm", q[Math.floor(q.length / 2)], m ? +m[4] : NaN, 0.005, "");
+}
+
 // ---- Distribution simulator: mwd-simulator.html ----------------------------
 const mwdHtml = fs.readFileSync(path.join(__dirname, "..", "mwd-simulator.html"), "utf8");
 
