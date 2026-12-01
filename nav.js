@@ -615,9 +615,9 @@
       ctx.globalAlpha = 1;
     }
 
-    function nearest(mx, my) {
+    function nearest(mx, my, radius) {
       var box = { w: canvas.getBoundingClientRect().width, h: canvas.getBoundingClientRect().height };
-      var best = null, bestD = 14 * 14;
+      var best = null, bestD = (radius || 14) * (radius || 14);
       data.points.forEach(function (p) {
         if (p.f >= 0 && hidden[p.f]) return;
         var at = place(p, box);
@@ -627,28 +627,33 @@
       return best;
     }
 
-    canvas.addEventListener("mousemove", function (e) {
-      var r = canvas.getBoundingClientRect();
-      var p = nearest(e.clientX - r.left, e.clientY - r.top);
-      if (p === hover) return;
+    // A touch screen has no hover, so a tap would jump to a search for whichever point was
+    // nearest before its name was ever shown. There the first tap names the point and a
+    // second tap on the same point opens it, with a finger-sized hit radius.
+    var noHover = window.matchMedia && window.matchMedia("(hover: none)").matches;
+    var PROMPT = noHover ? "Tap a point to name it, then tap it again to search for it." : "Hover a point to name it. Click to search for it.";
+    function show(p) {
       hover = p;
       canvas.style.cursor = p ? "pointer" : "default";
       if (readout) {
         readout.textContent = p
-          ? p.n + (p.f >= 0 ? " — " + data.families[p.f] : "") + (p.t ? " — has a measured Tg" : "")
-          : "Hover a point to name it. Click to search for it.";
+          ? p.n + (p.f >= 0 ? " — " + data.families[p.f] : "") + (p.t ? " — has a measured Tg" : "") + (noHover ? " (tap again to search)" : "")
+          : PROMPT;
       }
       draw();
-    });
-    canvas.addEventListener("mouseleave", function () {
-      hover = null;
-      canvas.style.cursor = "default";
-      if (readout) readout.textContent = "Hover a point to name it. Click to search for it.";
-      draw();
-    });
-    canvas.addEventListener("click", function (e) {
+    }
+    if (readout) readout.textContent = PROMPT;
+    canvas.addEventListener("mousemove", function (e) {
       var r = canvas.getBoundingClientRect();
       var p = nearest(e.clientX - r.left, e.clientY - r.top);
+      if (p !== hover) show(p);
+    });
+    canvas.addEventListener("mouseleave", function () { show(null); });
+    canvas.addEventListener("click", function (e) {
+      var r = canvas.getBoundingClientRect();
+      var touch = e.pointerType === "touch" || e.pointerType === "pen";
+      var p = nearest(e.clientX - r.left, e.clientY - r.top, touch ? 24 : 14);
+      if (touch && p !== hover) { show(p); return; }
       if (p) window.location.href = "polymer-search.html?q=" + encodeURIComponent(p.n);
     });
 
