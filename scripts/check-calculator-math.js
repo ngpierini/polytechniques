@@ -128,6 +128,12 @@ published.forEach((p, i) => {
   check(`drift at ${Math.round(p.conv * 100)}% conversion, instantaneous F1`, r.inst, p.inst, 0.002);
   check(`drift at ${Math.round(p.conv * 100)}% conversion, cumulative F1`, r.cum, p.cum, 0.002);
 });
+// The table's Tg column: Fox Tg of the chains forming now, from the printed F1, with the
+// library's PMMA 105 C and PnBA -54 C and molar masses 100.12 (MMA) and 128.17 (nBA).
+[[0.700, 28], [0.683, 25], [0.651, 19], [0.569, 5], [0.401, -17], [0.178, -40]].forEach(([F, tg]) => {
+  const w1 = F * 100.12 / (F * 100.12 + (1 - F) * 128.17);
+  check(`Fox Tg of instantaneous MMA/nBA chains, F1 = ${F}`, foxC([[w1, 105], [1 - w1, -54]]), tg, 0.5, "C");
+});
 // Styrene / MMA has an azeotrope; MMA / nBA does not, and the page says so.
 const azeo = (r1, r2) => (1 - r2) / (2 - r1 - r2);
 check("styrene / MMA azeotrope", azeo(0.52, 0.46), 0.529, 0.001, "f1");
