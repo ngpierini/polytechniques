@@ -88,13 +88,13 @@
     <h3>Kinetics calculator</h3>
     <div class="calc-grid">
       <label>k<sub>p</sub> (L/mol&middot;s)
-        <input type="number" id="rk-kp" step="any" min="0" value="165">
+        <input type="number" id="rk-kp" step="any" min="0" value="341">
       </label>
       <label>k<sub>t</sub> (L/mol&middot;s)
         <input type="number" id="rk-kt" step="any" min="0" value="6.0e7">
       </label>
       <label>k<sub>d</sub> (s&#8315;&sup1;)
-        <input type="number" id="rk-kd" step="any" min="0" value="8.5e-6">
+        <input type="number" id="rk-kd" step="any" min="0" value="9.6e-6">
       </label>
       <label>Initiator efficiency f
         <input type="number" id="rk-f" step="any" min="0" max="1" value="0.6">
@@ -196,7 +196,7 @@
       <strong>f</strong> is typically 0.5&ndash;0.8 and is rarely measured for the system at hand. It appears under a square root, so an error of a factor of two in f moves R<sub>p</sub> by only 41% &mdash; the one forgiving parameter here.
     </p>
     <p class="guide-note">
-      Enter constants from a source for your monomer, solvent and temperature. The defaults loaded above are order-of-magnitude figures for styrene with AIBN near 60&nbsp;&deg;C, present so the page does something on arrival, not as reference data.
+      Enter constants from a source for your monomer, solvent and temperature. The defaults loaded above are the worked example&rsquo;s styrene with AIBN at 60&nbsp;&deg;C, so the page reproduces it on arrival; k<sub>p</sub> is the IUPAC pulsed-laser benchmark, but treat the rest as a starting point, not reference data for your system.
     </p>
   </div>
 

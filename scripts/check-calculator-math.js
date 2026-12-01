@@ -168,6 +168,14 @@ check("Mc at chi = 0.415", mcFromSwelling(0.25, 106.3, 0.415, 0.97), 4430, 15, "
 check("Mc at chi = 0.515", mcFromSwelling(0.25, 106.3, 0.515, 0.97), 9480, 20, "g/mol");
 
 // ---- Free-radical kinetics: radical-kinetics.html --------------------------
+// The calculator opens on the worked example, so its defaults must match it.
+{
+  const rkHtml = fs.readFileSync(path.join(__dirname, "..", "radical-kinetics.html"), "utf8");
+  for (const [id, v] of [["rk-kp", 341], ["rk-kt", 6.0e7], ["rk-kd", 9.6e-6], ["rk-f", 0.6], ["rk-i", 0.01], ["rk-m", 8.7]]) {
+    const m = rkHtml.match(new RegExp("id=\"" + id + "\"[^>]*value=\"([^\"]+)\""));
+    check("radical-kinetics default " + id + " matches the worked example", m ? parseFloat(m[1]) : NaN, v, 1e-12, "");
+  }
+}
 // Styrene with AIBN at 60 C. The published claim is not only the numbers but
 // the square-root law: 4x initiator gives exactly 2x rate and half the Mn.
 function frp(I, { kp = 341, kt = 6.0e7, kd = 9.63e-6, f = 0.6, M = 8.7, M0 = 104.15 } = {}) {
