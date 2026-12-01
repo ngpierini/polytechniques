@@ -246,6 +246,9 @@
       <dt>Fox equation</dt>
       <dd>An equation estimating a random copolymer or miscible blend's T<sub>g</sub> from the weight fraction and homopolymer T<sub>g</sub> of each component. Does not apply to block copolymers or phase separated blends, which usually show two separate glass transitions instead of one. Used in the <a href="tg-predictor.html">Tg Predictor</a>.</dd>
 
+      <dt>Gordon&ndash;Taylor equation</dt>
+      <dd>A two-component T<sub>g</sub> rule with one adjustable constant: T<sub>g</sub> = (w<sub>1</sub>T<sub>g,1</sub> + k&thinsp;w<sub>2</sub>T<sub>g,2</sub>) &divide; (w<sub>1</sub> + k&thinsp;w<sub>2</sub>). k = 1 is a straight weight average and k = T<sub>g,1</sub>/T<sub>g,2</sub> (in kelvin) reproduces Fox, so a k fitted to measured data says how far, and in which direction, a real copolymer or blend departs from Fox. Available in the <a href="tg-predictor.html">Tg Predictor</a>.</dd>
+
       <dt>DSC (Differential Scanning Calorimetry)</dt>
       <dd>Measures heat flow vs. temperature, reading a sample's thermal transitions: a heat capacity step at the glass transition, and enthalpic peaks for melting, crystallization, and cure. See <a href="thermal-analysis.html">Thermal Analysis</a>.</dd>
 
@@ -284,8 +287,14 @@
       <dt>Flory&ndash;Huggins parameter (&chi;)</dt>
       <dd>The dimensionless interaction energy per lattice site between two components, in units of kT. Positive &chi; opposes mixing; because the entropy of mixing two long chains is tiny, a symmetric blend of chains of length N demixes once &chi;N exceeds 2. Often written &chi; = A + B/T. See <a href="flory-huggins.html">Flory&ndash;Huggins</a>.</dd>
 
+      <dt>Solubility parameter (&delta;)</dt>
+      <dd>The square root of a material's cohesive energy density, in MPa<sup>1/2</sup>. Two components with similar &delta; tend to mix, and the regular-solution estimate &chi; &asymp; V<sub>ref</sub>(&delta;<sub>1</sub> &minus; &delta;<sub>2</sub>)<sup>2</sup>&nbsp;&divide;&nbsp;RT turns the difference into a Flory&ndash;Huggins parameter. It can never give a negative &chi;, so it misses mixing driven by hydrogen bonds or other specific interactions. See <a href="flory-huggins.html">Flory&ndash;Huggins</a>.</dd>
+
       <dt>Order&ndash;disorder transition (ODT)</dt>
       <dd>The point at which a block copolymer melt microphase-separates into lamellae, cylinders or spheres instead of demixing on a large scale, since its blocks are tied together. Mean-field theory puts it at &chi;N &asymp; 10.5 for a symmetric diblock, where N is the total chain length. See <a href="flory-huggins.html">Flory&ndash;Huggins</a>.</dd>
+
+      <dt>Affine and phantom networks</dt>
+      <dd>The two limiting models of rubber elasticity. In the affine model junctions move exactly as the bulk does, so G = &rho;RT&nbsp;&divide;&nbsp;M<sub>c</sub>; in the phantom model they fluctuate about their mean positions and each strand carries less load, so G = (1 &minus; 2/f)&rho;RT&nbsp;&divide;&nbsp;M<sub>c</sub> for junctions of functionality f. The same modulus or swelling therefore implies more strands, and a lower M<sub>c</sub>, under the phantom model. Real networks sit between the two. See <a href="crosslink-density.html">Crosslink Density</a>.</dd>
 
       <dt>Entanglement molecular weight (M<sub>e</sub>)</dt>
       <dd>The average molar mass of chain between topological entanglements in a melt, read from the rubbery plateau modulus of an uncrosslinked polymer: G<sub>N</sub><sup>0</sup> = &rho;RT&nbsp;&divide;&nbsp;M<sub>e</sub>. Some authors include a factor of 4/5, so check which convention a tabulated M<sub>e</sub> uses. Stiffer, bulkier chains entangle less and have a higher M<sub>e</sub>.</dd>
