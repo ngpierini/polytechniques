@@ -44,6 +44,15 @@ for (const asset of ["style.css", "nav.js"]) {
   if (swv && versions.size === 1 && !versions.has(swv[1])) errors.push("sw.js precaches " + asset + "?v=" + swv[1] + " but pages load v" + [...versions][0]);
 }
 
+// calculator.html#id opens the tab whose panel is panel-<id>; an unknown id falls
+// back silently to the last-used tab (PR #441: the block-copolymer page linked #block, the id is bcp).
+const app = read("app.js");
+const tabIds = new Set([...app.matchAll(/^\s+id: "([a-z]+)",/gm), ...app.matchAll(/dataset\.target = "([a-z]+)"/g)].map((m) => m[1]));
+for (const p of fs.readdirSync(ROOT).filter((x) => x.endsWith(".html")).concat("scripts/build-family-pages.js")) {
+  for (const m of read(p).matchAll(/calculator\.html#([a-z]+)\b/g)) {
+    if (!tabIds.has(m[1])) errors.push(p + " links calculator.html#" + m[1] + ", which is not a calculator tab (" + [...tabIds].join(", ") + ")");
+  }
+}
 if (errors.length) {
   console.error("check-page-registry: " + errors.length + " problem(s):\n  " + errors.join("\n  "));
   process.exit(1);
