@@ -5242,7 +5242,7 @@
         }
         draw();
         var editorCard = document.getElementById('mol-editor-card');
-        if (editorCard) editorCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        if (editorCard) editorCard.scrollIntoView({ behavior: (matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'), block: 'start' });
         if (hasDepiction) {
           // A depiction is a finished molecule with no open chain ends, so the
           // structure search - which needs exactly two - cannot match it, and
@@ -5398,7 +5398,7 @@
         draw();
         smilesNote('Loaded ' + entry.name + ' as a ' + blockCore.length + '-block copolymer. Press Search this structure.');
         var editorCard = document.getElementById('mol-editor-card');
-        if (editorCard) editorCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        if (editorCard) editorCard.scrollIntoView({ behavior: (matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'), block: 'start' });
         runStructureSearch();
       }).catch(function () {
         smilesNote('The chemistry engine could not load. Check your connection and try again.');
@@ -6519,7 +6519,7 @@
     }
     function scrollEditorIntoView() {
       var card = document.getElementById('mol-editor-card');
-      if (card && card.scrollIntoView) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (card && card.scrollIntoView) card.scrollIntoView({ behavior: (matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'), block: 'start' });
     }
 
     // Paint a soft band along each reaction-centre bond. `part` is the laid-out
@@ -7703,7 +7703,7 @@
       if (!card) return;
       var rect = card.getBoundingClientRect();
       if (rect.top > window.innerHeight - 120) {
-        card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        card.scrollIntoView({ behavior: (matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'), block: 'start' });
       }
     }
 
@@ -9673,7 +9673,7 @@
         apply(nowFolded, true);
         // Unfolding mid-page should bring the canvas into view rather than
         // leaving the reader looking at whatever was below it.
-        if (!nowFolded) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        if (!nowFolded) card.scrollIntoView({ behavior: (matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'), block: 'start' });
       });
     })();
 
