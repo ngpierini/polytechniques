@@ -119,11 +119,11 @@ window.CHAIN_DATA = [
     M0: 74.15, lm: 0.29, cInf: 6.8,
     geom: { bond: 0.164, angle: 143, perRepeat: 2, simple: false },
     lp: [
-      { value: 0.44, solvent: "melt / unperturbed", T: 25, method: "SANS", conf: "medium" }
+      { value: 0.57, solvent: "melt / unperturbed", T: 25, method: "Kuhn length b = 1.14 nm, lp = b/2, from melt <R^2>0/M = 0.422 A^2 mol/g (Fetters et al., Macromolecules 1994, 27, 4639; b as tabulated by Everaers et al., Macromolecules 2020, 53, 1901, Table 1)", conf: "medium" }
     ],
     note: "The most flexible common polymer, and the reason silicones stay rubbery to very low temperature. The Si-O-Si angle opens to about 143 degrees against 112 for carbon, and the barrier to rotation about Si-O is nearly absent.",
     conf: "medium",
-    src: "geom.simple is FALSE. The backbone alternates Si-O-Si near 143 degrees with O-Si-O near 110, so a single bond angle does not describe it and the C_inf route would need an averaged geometry it does not have. C_inf 6.8 is carried for reference but no prediction is offered; the 0.44 nm measured value is the number to use."
+    src: "geom.simple is FALSE. The backbone alternates Si-O-Si near 143 degrees with O-Si-O near 110, so a single bond angle does not describe it and the C_inf route would need an averaged geometry it does not have. C_inf 6.8 is carried for reference but no prediction is offered; the measured value is the number to use. It was 0.44 nm, unsourced, until 1 Dec 2026: that sat below every experimental melt Kuhn length (1.14 nm Fetters 298 K, 1.3 nm Rubinstein & Colby, 1.56 nm NIST SANS) and contradicted C_inf 6.8 with the 0.29 nm projected repeat, which gives b near 1.26 nm."
   },
 
   /* ---------------- aromatic backbones: model does not apply ---------------- */
