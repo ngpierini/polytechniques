@@ -465,6 +465,15 @@ function mwdMoments(w) {
   check("Flory most-probable (k=1) has D = 2", m.D, 2, 0.001, "");
   check("Flory most-probable (k=1) has Mz/Mw = 1.5", m.Mz / m.Mw, 1.5, 0.001, "");
 }
+// The prose pairs two routes to the same D: a lower C_ex, or 20% dead chains at
+// C_ex = 20 (the page computes 1.242 for the latter at its defaults, DP 200,
+// p 0.90). It said "about 4", which gives 1.311; the C_ex it quotes must land
+// within 0.02 of 1.242 under the page's own living-chain equation.
+{
+  const mm = /once by dropping C<sub>ex<\/sub> to about (\d+(?:\.\d+)?)/.exec(mwdHtml);
+  const cex = mm ? parseFloat(mm[1]) : NaN, dpn = 200 * 0.9, p = 0.9;
+  check("MWD prose: the quoted C_ex reproduces D ~ 1.24", 1 + 1 / dpn + (2 - p) / (p * cex), 1.242, 0.02, "");
+}
 
 // 2. Band broadening multiplies dispersity by exp(sigma^2), independent of the
 //    sample. That independence is the claim the page's table rests on, so it is
