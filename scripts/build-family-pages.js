@@ -254,7 +254,7 @@ const FAMILIES = [
     ],
     related: [
       ["ring-opening-polymers.html", "Ring-opening polymers &ndash; the living chemistry these are usually built with"],
-      ["calculator.html#block", "Block copolymer builder &ndash; design a two-block recipe"],
+      ["calculator.html#bcp", "Block copolymer builder &ndash; design a two-block recipe"],
       ["bottlebrush-polymers.html", "Bottlebrush polymers &ndash; the other architecture that changes properties without changing chemistry"],
     ],
   },
