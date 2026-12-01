@@ -383,7 +383,9 @@
     if (document.querySelector(".footer-legal")) return;
     var line = document.createElement("p");
     line.className = "footer-legal";
-    line.style.cssText = "font-size:var(--fs-xs);opacity:0.7;margin-top:8px;";
+    // No opacity: at 0.7 the line measured 2.96:1 on the light theme, under WCAG AA,
+    // and it carries the Amazon disclosure that must be shown "clearly and prominently".
+    line.style.cssText = "font-size:var(--fs-xs);margin-top:8px;";
     // Amazon requires this exact sentence "clearly and prominently" on the
     // site (Associates Operating Agreement, section 5). Putting it in the
     // injected legal line puts it on all 44 page footers from one place.
@@ -410,7 +412,7 @@
     var date = new Date().toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
     var box = document.createElement("details");
     box.className = "footer-cite";
-    box.style.cssText = "font-size:var(--fs-xs);opacity:0.8;margin-top:6px;" + (after.parentNode === document.body ? "text-align:center;padding:0 16px 24px;" : "");
+    box.style.cssText = "font-size:var(--fs-xs);margin-top:6px;" + (after.parentNode === document.body ? "text-align:center;padding:0 16px 24px;" : "");
     var sum = document.createElement("summary");
     sum.textContent = "Cite this page";
     sum.style.cursor = "pointer";
