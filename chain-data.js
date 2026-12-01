@@ -112,7 +112,7 @@ window.CHAIN_DATA = [
     ],
     note: "Among the most flexible chains in common use, because the ether oxygen removes a substituent and lowers the barrier to rotation. Its water solubility is a hydration effect, not a flexibility one.",
     conf: "medium",
-    src: "C_inf about 4.0, the lowest of the common carbon-backbone polymers. lm 0.278 nm per repeat is the crystallographic helical rise, NOT the all-trans projection of three bonds (0.366 nm): PEO crystallises in a 7/2 helix and the extended contour is correspondingly shorter, which matters because contour length feeds every downstream number on this page."
+    src: "C_inf about 4.0, the lowest of the common carbon-backbone polymers. That is the aqueous, theta-solvent value, matching the two water measurements here and the C_inf of 4 used in PEG hydrogel mesh-size calculations; the melt is stiffer, and Rubinstein & Colby (Polymer Physics, Table 2.1) list 6.7 for it, so do not mix the two. lm 0.278 nm per repeat is the crystallographic helical rise, NOT the all-trans projection of three bonds (0.366 nm): PEO crystallises in a 7/2 helix and the extended contour is correspondingly shorter, which matters because contour length feeds every downstream number on this page."
   },
   {
     id: "pdms", name: "Poly(dimethylsiloxane)", abbr: "PDMS", cls: "flexible",
