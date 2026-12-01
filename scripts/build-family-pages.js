@@ -550,6 +550,14 @@ function hubHtml(groups) {
   // until that has run.
   h += '  <div class="card">\n    <h3>The library as a map</h3>\n';
   h += '    <p>Every structure in the library placed next to the ones it chemically resembles. Nothing is predicted here and no property was used to build it: each repeat unit becomes thirty descriptors read straight off its atoms and bonds &ndash; what elements it contains, how branched it is, whether it is aromatic, what links its backbone &ndash; and those are projected onto two dimensions. Polymers that sit together sit together because they are built alike.</p>\n';
+  // The map only holds entries with a drawn repeat unit, so its key counts run below the
+  // family cards; say so, with the count read from the generated data so it cannot drift.
+  {
+    const w = {};
+    new Function("window", fs.readFileSync(path.join(__dirname, "..", "structure-map.js"), "utf8"))(w);
+    const nMap = w.STRUCTURE_MAP.points.length;
+    h += '    <p class="guide-note">It holds the ' + nMap.toLocaleString("en-US") + ' of the ' + total.toLocaleString("en-US") + ' polymers that have a drawn repeat unit; the rest, including every block copolymer, are described in words rather than drawn, which is why the counts in its key run below those on the family cards further down.</p>\n';
+  }
   h += '    <div class="smap-wrap">\n';
   h += '      <canvas id="smap" width="900" height="560" aria-label="A map of the polymer library, each point one structure, coloured by family"></canvas>\n';
   h += '      <p id="smap-readout" class="guide-note smap-readout" role="status" aria-live="polite">Hover a point to name it. Click to search for it.</p>\n';
