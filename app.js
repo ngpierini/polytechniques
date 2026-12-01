@@ -5119,7 +5119,7 @@ function stepGrowthTemplate() {
         Add a monomer with three or more reactive groups, or a polyol whose average functionality is above two (HTPB at about 2.4), and the chains stop being chains. Branches join branches, and at a well-defined conversion one molecule spans the whole vessel: the mixture stops flowing and cannot be recovered.
       </p>
       <p class="guide-note">
-        Two models, and the disagreement is the lesson. <strong>Carothers</strong> asks when the number-average chain length becomes infinite, which is necessarily <em>after</em> the first infinite molecule appears, so it predicts gelation <strong>late</strong>. <strong>Flory&ndash;Stockmayer</strong> asks when the first infinite network appears but assumes every reaction is intermolecular; real systems waste conversion on intramolecular loops that build no network, so it predicts gelation <strong>early</strong>. The true gel point sits between them, usually nearer Flory&ndash;Stockmayer.
+        Two models, and the disagreement is the lesson. <strong>Carothers</strong> asks when the number-average chain length becomes infinite, which is necessarily <em>after</em> the first infinite molecule appears, so it predicts gelation <strong>late</strong>. <strong>Flory&ndash;Stockmayer</strong> asks when the first infinite network appears but assumes every reaction is intermolecular; real systems waste conversion on intramolecular loops that build no network, and some groups react more slowly than others, so it predicts gelation <strong>early</strong>. The true gel point sits between them, a little under halfway up from Flory&ndash;Stockmayer: Flory&rsquo;s own measurements land 44&ndash;57% of the way (Odian, <i>Principles of Polymerization</i>, Table 2-9).
       </p>
       <div class="guide-formula">
         <span class="eq">Carothers: p<sub>gel</sub> = 2 &divide; f<sub>avg</sub></span> <span class="eq">Flory&ndash;Stockmayer: p<sub>gel</sub> = 1 &divide; &radic;[r (f<sub>w,A</sub> &minus; 1)(f<sub>w,B</sub> &minus; 1)]</span>
@@ -5347,7 +5347,7 @@ function wireStepGrowthPanel() {
         g.fwB.toFixed(3) + " for B (&Sigma;nf&sup2; &divide; &Sigma;nf), the average that sets how fast branches meet. p<sub>gel</sub> is the conversion of the limiting group, " + limitType + ".");
       if (pFS != null && isFinite(pC) && pC <= 1) {
         lines.push("<strong>Expect the real gel point between " + pFS.toFixed(3) + " and " + pC.toFixed(3) +
-          "</strong>, usually nearer the lower figure. Intramolecular loops consume conversion without building network, which pushes the measured value up from Flory&ndash;Stockmayer.");
+          "</strong>, typically a little under halfway up from the lower figure. Intramolecular loops consume conversion without building network, and unequal group reactivity delays it further, which pushes the measured value up from Flory&ndash;Stockmayer.");
       }
     }
     if (fsNote) lines.push("<strong>No gel:</strong> " + fsNote + ".");
