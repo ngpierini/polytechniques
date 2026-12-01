@@ -1051,7 +1051,7 @@
     btn.innerHTML = "&uarr;";
     btn.hidden = true;
     btn.addEventListener("click", function () {
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      window.scrollTo({ top: 0, behavior: (matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth") });
     });
     document.body.appendChild(btn);
 

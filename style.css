@@ -152,7 +152,8 @@
 
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+/* Smooth scrolling only for people who have not asked their system to reduce motion. */
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 
 body {
   margin: 0;
