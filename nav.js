@@ -225,7 +225,7 @@
     ["crosslink-density.html", "Crosslink Density", "flory rehner swelling mc molar mass between crosslinks network rubber elasticity plateau modulus chi swelling ratio affine phantom entanglement"],
     ["hydrogel-mesh-size.html", "Hydrogel Mesh Size", "hydrogel mesh size correlation length peppas merrill canal peppas swelling ratio solute diffusion release drug delivery pore size exclusion mc water content v2s"],
     ["radical-kinetics.html", "Free-Radical Kinetics", "rp rate of polymerization kinetic chain length dpn kp kt kd initiator efficiency chain transfer mayo trommsdorff half life"],
-    ["glossary.html", "Glossary", "terms definitions dispersity dp cta entanglement kuhn theta chi"],
+    ["glossary.html", "Glossary", "terms definitions dispersity dp cta entanglement kuhn theta chi free volume plasticizer plasticization reptation rouse crystallinity avrami gibbs-thomson lamellar physical aging lcst ucst carothers flory-fox"],
     ["polymer-families.html", "Polymer Families", "library browse classes chemistry families"],
     ["acrylate-polymers.html", "Acrylate Polymers", "acrylate poly(butyl acrylate) pba pea 2-ethylhexyl adhesive"],
     ["methacrylate-polymers.html", "Methacrylate Polymers", "methacrylate pmma hema acrylic glass"],
@@ -477,7 +477,8 @@
     var rows = [];
     PALETTE_PAGES.forEach(function (p) {
       if (!q || p[1].toLowerCase().indexOf(q) !== -1 || p[2].indexOf(q) !== -1) {
-        rows.push({ href: p[0], label: p[1], hint: "page" });
+        // A term matched on the glossary keywords should land on its definition, not the top.
+        rows.push({ href: p[0] === "glossary.html" && q ? "glossary.html?q=" + encodeURIComponent(q) : p[0], label: p[1], hint: "page" });
       }
     });
     if (q) {
@@ -490,7 +491,14 @@
       item.className = "cmdk-item";
       item.setAttribute("data-href", r.href);
       item.href = r.href;
-      item.innerHTML = "<span>" + r.label + "</span><span class='cmdk-hint'>" + r.hint + "</span>";
+      // textContent: the label can carry the typed query.
+      var label = document.createElement("span");
+      label.textContent = r.label;
+      var hint = document.createElement("span");
+      hint.className = "cmdk-hint";
+      hint.textContent = r.hint;
+      item.appendChild(label);
+      item.appendChild(hint);
       paletteList.appendChild(item);
     });
     paletteIndex = 0;
