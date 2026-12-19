@@ -564,6 +564,22 @@
     // per-card accent palette: these are categories, not brand colours.
     var COLOURS = ["#2563eb", "#7c3aed", "#0e9f6e", "#d97706", "#0891b2",
                    "#dc2626", "#4f46e5", "#65a30d", "#db2777", "#0d9488", "#9333ea"];
+    // Eleven hues cannot be told apart without full color vision, so the colorblind
+    // palette uses five colors checked against simulated color blindness, and shape.
+    var CVD = ["#1f5fc4", "#c23b00", "#5cc4e8", "#a0379b", "#e0a800"];
+    var SIDES = [0, 4, 3];                                            // circle, square, triangle
+    function cvd() { return document.documentElement.hasAttribute("data-cvd"); }
+    function colourOf(f) { return cvd() ? CVD[f % CVD.length] : COLOURS[f % COLOURS.length]; }
+    function trace(c, f, x, y, r) {
+      var n = cvd() && f >= 0 ? SIDES[Math.floor(f / CVD.length) % SIDES.length] : 0;
+      c.beginPath();
+      if (!n) { c.arc(x, y, r, 0, Math.PI * 2); return; }
+      for (var k = 0; k < n; k++) {
+        var a = -Math.PI / 2 + (n === 4 ? Math.PI / 4 : 0) + k * 2 * Math.PI / n;
+        c[k ? "lineTo" : "moveTo"](x + 1.35 * r * Math.cos(a), y + 1.35 * r * Math.sin(a));
+      }
+      c.closePath();
+    }
     var css = getComputedStyle(document.documentElement);
     var dim = (css.getPropertyValue("--text-dim") || "#666").trim();
     var border = (css.getPropertyValue("--border") || "#ccc").trim();
@@ -600,9 +616,8 @@
       data.points.forEach(function (p) {
         if (p.f >= 0 && hidden[p.f]) return;
         var at = place(p, box);
-        ctx.beginPath();
-        ctx.arc(at.x, at.y, hover === p ? 5.5 : 3, 0, Math.PI * 2);
-        ctx.fillStyle = p.f >= 0 ? COLOURS[p.f % COLOURS.length] : dim;
+        trace(ctx, p.f, at.x, at.y, hover === p ? 5.5 : 3);
+        ctx.fillStyle = p.f >= 0 ? colourOf(p.f) : dim;
         ctx.globalAlpha = hover && hover !== p ? 0.35 : 0.8;
         ctx.fill();
         if (hover === p) {
@@ -667,7 +682,7 @@
         var b = document.createElement("button");
         b.type = "button";
         b.className = "smap-key-item";
-        b.innerHTML = '<span class="smap-dot" style="background:' + COLOURS[i % COLOURS.length] + '"></span>' +
+        b.innerHTML = '<canvas class="smap-dot" width="27" height="27" data-f="' + i + '"></canvas>' +
           name + ' <span class="smap-count">' + counts[i] + "</span>";
         b.setAttribute("aria-pressed", "true");
         b.addEventListener("click", function () {
@@ -680,15 +695,26 @@
       });
     }
 
-    draw();
+    function paint() {
+      css = getComputedStyle(document.documentElement);
+      dim = (css.getPropertyValue("--text-dim") || "#666").trim();
+      border = (css.getPropertyValue("--border") || "#ccc").trim();
+      if (keyBox) keyBox.querySelectorAll(".smap-dot").forEach(function (d) {
+        var c = d.getContext("2d");
+        c.clearRect(0, 0, 27, 27);
+        trace(c, +d.dataset.f, 13.5, 13.5, cvd() ? 9.5 : 13);
+        c.fillStyle = colourOf(+d.dataset.f);
+        c.fill();
+      });
+      draw();
+    }
+    paint();
     window.addEventListener("resize", draw);
-    // The canvas inherits theme colours, so a theme flip has to redraw it.
+    // The canvas inherits theme colours, so a theme or palette flip has to redraw it.
+    new MutationObserver(paint).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme", "data-cvd"] });
     if (window.matchMedia) {
       var mq = window.matchMedia("(prefers-color-scheme: dark)");
-      if (mq.addEventListener) mq.addEventListener("change", function () {
-        css = getComputedStyle(document.documentElement);
-        draw();
-      });
+      if (mq.addEventListener) mq.addEventListener("change", paint);
     }
   }
 
@@ -970,6 +996,144 @@
     }).observe(document.body, { childList: true, subtree: true });
   }
 
+  // ---- Colorblind palette and read-aloud, two buttons beside the theme one ----
+  // theme.js sets data-cvd before first paint; here is only the button for it.
+  function roundButton(label, paths, isOn, toggle) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "theme-toggle-btn";
+    b.title = label;
+    b.setAttribute("aria-label", label);
+    b.setAttribute("aria-pressed", String(isOn()));
+    b.innerHTML = '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + paths + "</svg>";
+    b.addEventListener("click", function () { toggle(); b.setAttribute("aria-pressed", String(isOn())); });
+    return b;
+  }
+
+  function addAccessButtons(themeBtn) {
+    var made = [roundButton("Colorblind-friendly colors",
+      '<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><path d="M12 9a3 3 0 0 1 0 6z" fill="currentColor"/><circle cx="12" cy="12" r="3"/>',
+      function () { return document.documentElement.hasAttribute("data-cvd"); },
+      function () { if (typeof window.toggleCvdColors === "function") window.toggleCvdColors(); })];
+    if (synth) made.push(roundButton("Read selected text aloud",
+      '<path d="M11 5 6 9H2v6h4l5 4z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/>',
+      function () { return readOn; }, toggleReadAloud));
+    for (var i = made.length - 1; i >= 0; i--) themeBtn.parentNode.insertBefore(made[i], themeBtn.nextSibling);
+  }
+
+  // Reading aloud uses the browser's own speech engine, and an on-device voice
+  // whenever there is one, because online voices send the text to their maker.
+  var READ_KEY = "polytechniques_read_aloud";
+  var synth = window.speechSynthesis && window.SpeechSynthesisUtterance ? window.speechSynthesis : null;
+  var readOn = false, readDown = false, readTimer = 0, lastRead = "", queue = [], pill = null, pillTimer = 0;
+  try { readOn = !!synth && localStorage.getItem(READ_KEY) === "1"; } catch (e) { /* storage blocked: starts off */ }
+
+  // Symbols most speech engines skip or misread in this subject
+  var SPOKEN = [[/[ĐÐ]/g, "dispersity"], [/°C/g, " degrees Celsius"], [/°/g, " degrees"], [/Å/g, " angstroms"], [/±/g, " plus or minus "],
+    [/×/g, " times "], [/[→⟶]/g, " to "], [/[⇌⇄]/g, " in equilibrium with "], [/≈/g, " approximately "], [/≥/g, " at least "], [/≤/g, " at most "],
+    [/(\d)\s*[–—]\s*(?=\d)/g, "$1 to "], [/(^|[\s(=])[−–-](?=\d)/g, "$1minus "], [/−/g, " minus "], [/\bg\/mol\b/g, "grams per mole"], [/[\u00ad\u200b]/g, ""], [/[•·●]/g, " "]];
+
+  // The selection as it should be said. Selection.toString() glues sub- and
+  // superscripts on, so 10 to the minus 5 would be read as "10 minus 5".
+  function spokenSelection(sel) {
+    var out = "", lastBlock = null;
+    for (var r = 0; r < sel.rangeCount; r++) {
+      var range = sel.getRangeAt(r), root = range.commonAncestorContainer;
+      var nodes = [], n;
+      if (root.nodeType === 3) nodes.push(root);
+      else { var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); while ((n = w.nextNode())) if (range.intersectsNode(n)) nodes.push(n); }
+      nodes.forEach(function (node) {
+        var el = node.parentElement;
+        if (!el || el.closest("script, style, noscript, .read-pill") || !el.getClientRects().length) return;
+        var t = node.data.slice(node === range.startContainer ? range.startOffset : 0, node === range.endContainer ? range.endOffset : undefined).replace(/\s+/g, " ");
+        if (!t) return;
+        var block = el.closest("p, li, td, th, h1, h2, h3, h4, h5, h6, dt, dd, summary, figcaption, label, button, text, div");
+        if (lastBlock && block !== lastBlock) out += "\n";
+        lastBlock = block;
+        var power = el.closest("sup") && /[\w)\]]$/.test(out) && /^\s*([−–-]?)(\d+)\s*$/.exec(t);
+        if (power) out += " to the " + (power[1] ? "minus " : "") + power[2] + " ";
+        else out += (el.closest("sub") ? " " : "") + t;
+      });
+    }
+    SPOKEN.forEach(function (s) { out = out.replace(s[0], s[1]); });
+    return out.replace(/[ \t]+/g, " ").replace(/\s*\n\s*/g, "\n").trim();
+  }
+
+  function localVoice() {
+    var en = synth.getVoices().filter(function (v) { return /^en/i.test(v.lang); });
+    var own = en.filter(function (v) { return v.localService; });
+    return own.filter(function (v) { return v.default; })[0] || own[0] || en[0] || null;
+  }
+
+  function showPill(text, stoppable) {
+    if (!pill) {
+      pill = document.createElement("div");
+      pill.className = "read-pill";
+      pill.innerHTML = '<span role="status"></span><button type="button">Stop</button>';
+      pill.addEventListener("pointerdown", function (e) { e.preventDefault(); });    // keep the selection
+      pill.querySelector("button").addEventListener("click", stopReading);
+      document.body.appendChild(pill);
+    }
+    clearTimeout(pillTimer);
+    pill.hidden = false;
+    pill.firstChild.textContent = text;
+    pill.lastChild.hidden = !stoppable;
+  }
+
+  function stopReading() {
+    queue = [];
+    if (synth) synth.cancel();
+    if (pill) pill.hidden = true;
+  }
+
+  function speak(text) {
+    stopReading();
+    var voice = localVoice(), parts = [];
+    // one utterance per sentence: long ones are cut off by some engines
+    text.replace(/([.!?;:])\s+/g, "$1\n").split("\n").forEach(function (s) { parts = parts.concat(s.match(/.{1,240}(?:\s|$)|\S+/g) || []); });
+    var mine = queue = parts.map(function (p) {
+      var u = new SpeechSynthesisUtterance(p);
+      u.lang = voice ? voice.lang : "en-US";
+      if (voice) u.voice = voice;
+      return u;
+    });
+    if (!mine.length) return;
+    mine[mine.length - 1].onend = function () { if (queue === mine && pill) pill.hidden = true; };
+    mine[0].onerror = function (e) { if (queue === mine && e.error !== "canceled" && e.error !== "interrupted") { showPill("This browser could not start its voice.", false); pillTimer = setTimeout(stopReading, 5000); } };
+    mine.forEach(function (u) { synth.speak(u); });
+    showPill("Reading aloud", true);
+  }
+
+  function toggleReadAloud() {
+    readOn = !readOn;
+    try { localStorage.setItem(READ_KEY, readOn ? "1" : "0"); } catch (e) { /* storage blocked: lasts for this page only */ }
+    lastRead = "";
+    if (!readOn) { stopReading(); return; }
+    speak("Read aloud is on. Select any text to hear it.");
+    var v = localVoice();
+    showPill("Select any text to hear it." + (v && !v.localService ? " This browser's voices are online, so the text you select is sent to the voice's provider." : ""), true);
+  }
+
+  function readSelection() {
+    clearTimeout(readTimer);
+    if (!readOn) return;
+    readTimer = setTimeout(function () {
+      if (readDown) return;                       // still dragging; pointerup asks again
+      var sel = window.getSelection(), text = sel && !sel.isCollapsed ? spokenSelection(sel) : "";
+      if (text === lastRead) return;
+      lastRead = text;
+      if (text) speak(text); else stopReading();
+    }, 450);
+  }
+  if (synth) {
+    synth.getVoices();                            // some browsers fill the list only after a first ask
+    document.addEventListener("selectionchange", readSelection);
+    document.addEventListener("pointerdown", function () { readDown = true; }, true);
+    ["pointerup", "pointercancel"].forEach(function (t) { document.addEventListener(t, function () { readDown = false; readSelection(); }, true); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && queue.length) stopReading(); });
+    window.addEventListener("pagehide", stopReading);
+  }
+
   // ---- Shared topbar chrome (theme toggle + brand/home link) ----
   // This block was byte-identical in all 16 interior pages; it now lives here
   // as the single source. The per-page <h1>/subtitle stay in the HTML (they
@@ -998,6 +1162,7 @@
       LOGO_LOCKUP + '<sup class="brand-tm">&trade;</sup>';
 
     wrap.appendChild(btn);
+    addAccessButtons(btn);
     wrap.appendChild(a);
     inner.appendChild(wrap);
     if (typeof window.updateThemeToggleIcons === "function") window.updateThemeToggleIcons();
@@ -1008,6 +1173,17 @@
     addAdSlot();
     watchTables();
     buildSidebar(pageKey(location.pathname));
+
+    // the home page has no top bar: its theme button floats, so the other two join it there
+    var floating = document.querySelector(".theme-toggle-fixed");
+    if (floating) {
+      var box = document.createElement("div");
+      box.className = "theme-toggle-fixed";
+      floating.parentNode.insertBefore(box, floating);
+      floating.classList.remove("theme-toggle-fixed");
+      box.appendChild(floating);
+      addAccessButtons(floating);
+    }
 
     var topbar = document.querySelector("header.topbar");
     if (!topbar) return;
