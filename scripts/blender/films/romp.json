@@ -1,0 +1,104 @@
+{
+ "mechanism": "romp",
+ "title": "Ring-opening metathesis polymerization of norbornene",
+ "solvent": {
+  "name": "dichloromethane",
+  "smiles": [
+   "ClCCl"
+  ],
+  "fractions": [
+   1.0
+  ],
+  "basis": "Nikovia et al., Molecules 2015, 20, 15597 (PMC6331872, opened): ROMP of norbornene with the first-generation Grubbs initiator RuCl2(PCy3)2(=CHPh) in CH2Cl2, terminated with ethyl vinyl ether - the same catalyst, monomer and end-capping agent as the clips."
+ },
+ "intro": {
+  "text": "Norbornene in dichloromethane, with first-generation Grubbs catalyst.",
+  "slot": 6.6,
+  "speak": "Nor bor neen in dichloromethane, with first-generation Grubbs catalyst."
+ },
+ "steps": [
+  {
+   "clip": "romp-initiation-dissociation",
+   "label": "Phosphine dissociation",
+   "text": "One tricyclohexylphosphine leaves ruthenium.",
+   "slot": 5.9
+  },
+  {
+   "clip": "romp-cycloaddition",
+   "label": "[2+2] cycloaddition",
+   "text": "Norbornene binds in its place and forms a four-membered ruthenacyclobutane.",
+   "slot": 7.0,
+   "speak": "Nor bor neen binds in its place and forms a four-membered ruthenacyclobutane."
+  },
+  {
+   "clip": "romp-ring-opening",
+   "label": "Ring opening",
+   "text": "The metallacycle splits the other way, opening the ring and leaving a new ruthenium alkylidene.",
+   "slot": 7.7
+  },
+  {
+   "clip": "romp-propagation",
+   "label": "Propagation",
+   "text": "Each norbornene inserts the same way, leaving a double bond and a cyclopentane ring in every repeat unit.",
+   "slot": 9.7,
+   "speak": "Each nor bor neen inserts the same way, leaving a double bond and a cyclopentane ring in every repeat unit."
+  },
+  {
+   "clip": "romp-termination",
+   "label": "End-capping",
+   "text": "Ethyl vinyl ether caps the chain with a vinyl end, and ruthenium is left as a Fischer carbene.",
+   "slot": 9.1,
+   "lead": 1.2
+  },
+  {
+   "clip": "romp-end-group",
+   "label": "End groups",
+   "text": "The finished chain carries a styryl end from the catalyst and a vinyl end.",
+   "slot": 7.0
+  }
+ ],
+ "outro": {
+  "text": "Until capped, the chain end stays active, so a second monomer gives a block copolymer. The backbone double bonds allow sulfur vulcanization.",
+  "slot": 11.0
+ },
+ "look": {},
+ "_checks": [
+  {
+   "claim": "Grubbs ruthenium benzylidene initiator",
+   "where": "Odian, Principles of Polymerization 4th ed. sec. 7-8, p. 590 (line 20404: Grubbs initiators based on ruthenium)"
+  },
+  {
+   "claim": "PCy3 dissociates to open a site on Ru",
+   "where": "approved romp-initiation-dissociation caption; Nikovia et al. 2015 (one PCy3 reversibly dissociates to give the active site)"
+  },
+  {
+   "claim": "monomer coordinates and forms a four-membered metallacycle",
+   "where": "Odian, Principles of Polymerization 4th ed. sec. 7-8, p. 590 (line 20415: 4-membered metallocyclobutane intermediate); approved romp-cycloaddition caption"
+  },
+  {
+   "claim": "metallacycle splits the other way, opening the ring to a new Ru alkylidene at the chain end",
+   "where": "Odian, Principles of Polymerization 4th ed. sec. 7-8, p. 590 (line 20415); approved romp-ring-opening caption"
+  },
+  {
+   "claim": "metathesis leaves a double bond and a cyclopentane ring in every repeat unit",
+   "where": "Odian, Principles of Polymerization 4th ed. sec. 7-8, p. 591 (line 20444: poly(cyclopentane-1,3-diylethene-1,2-diyl)); line 20440: a double bond in the repeat unit"
+  },
+  {
+   "claim": "ethyl vinyl ether ends the chain, Fischer carbene on Ru, vinyl chain end",
+   "where": "approved romp-termination caption and basis (Bielawski & Grubbs 2007; Louie & Grubbs 2002 - not opened by me); Nikovia et al. 2015 (polymerization terminated by adding ethyl vinyl ether). Odian 7-8 describes an aldehyde Wittig-type end instead"
+  },
+  {
+   "claim": "styryl alpha end, vinyl omega end",
+   "where": "approved romp-end-group caption"
+  },
+  {
+   "claim": "chain end stays active until capped (living); block copolymers",
+   "where": "Odian, Principles of Polymerization 4th ed. sec. 7-8, p. 590 (line 20414: ROMP living for most metal-carbene initiators; narrow MWD and block copolymers)"
+  },
+  {
+   "claim": "polynorbornene is sulfur-vulcanized",
+   "where": "Odian, Principles of Polymerization 4th ed. sec. 9-2b, p. 738 (line 24713); specialty rubber sec. 7-8, p. 591 (line 20444)"
+  }
+ ],
+ "_total_seconds": 64.0
+}
