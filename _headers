@@ -104,6 +104,12 @@
   ! Cache-Control
   Cache-Control: public, max-age=31536000, immutable
 
+# The narrated mechanism films, their posters and captions. mechanisms.html
+# asks for each with ?v=N: replace a file here and its ?v= must go up too.
+/films/*
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable
+
 # The vendored RDKit build (6.9 MB of WebAssembly, the largest thing served
 # here) deliberately has NO rule, and inherits `no-cache` from /* above.
 #

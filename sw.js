@@ -8,7 +8,7 @@
 // Either way the calculators still work with no connection. Bump CACHE_NAME
 // whenever the pre-cache list below changes so old clients pick up the new
 // set instead of serving stale files.
-const CACHE_NAME = "polytechniques-v770";
+const CACHE_NAME = "polytechniques-v771";
 
 const PRECACHE_URLS = [
   "index.html",
@@ -144,6 +144,10 @@ self.addEventListener("fetch", function (event) {
   // Serverless endpoints are live data; caching them would serve stale
   // results and break the /api/health deployment check.
   if (url.pathname.indexOf("/api/") === 0) return;
+  // Films go straight to the browser: players seek with Range requests, which
+  // the cache-first branch below would answer with a whole 200 (Safari then
+  // refuses to play), and 10 to 20 MB files do not belong in this cache.
+  if (url.pathname.indexOf("/films/") === 0 || req.headers.has("range")) return;
 
   // HTML is the one thing here that carries no ?v= in its own URL, so a
   // cache-first hit serves the previous deploy's page, which then asks for
