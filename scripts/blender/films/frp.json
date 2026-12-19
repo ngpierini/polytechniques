@@ -1,0 +1,90 @@
+{
+ "mechanism": "frp",
+ "title": "Free-radical polymerization of styrene",
+ "solvent": {
+  "name": "ethylbenzene",
+  "smiles": [
+   "CCc1ccccc1"
+  ],
+  "fractions": [
+   1.0
+  ],
+  "basis": "Odian, Principles of Polymerization 4th ed. sec. 3-14b, p. 302 (odian.txt line 11110): the continuous solution polymerization of styrene is run with ethylbenzene as the solvent, used mainly for viscosity control. Industrial process; it is usually thermally initiated there, AIBN is the film's choice."
+ },
+ "intro": {
+  "text": "Styrene and AIBN in ethylbenzene. The magenta sphere marks the unpaired electron.",
+  "speak": "Styrene and A I B N in ethylbenzene. The magenta sphere marks the unpaired electron.",
+  "slot": 8.1
+ },
+ "steps": [
+  {
+   "clip": "frp-decomposition",
+   "label": "Initiator decomposition",
+   "text": "Heated, AIBN loses a molecule of nitrogen, giving two 2-cyano-2-propyl radicals.",
+   "speak": "Heated, A I B N loses a molecule of nitrogen, giving two two-cyano-two-propyl radicals.",
+   "slot": 10.3,
+   "activation": "thermal"
+  },
+  {
+   "clip": "frp-initiation",
+   "label": "Initiation",
+   "text": "A radical adds to the methylene end of styrene, leaving a benzylic radical.",
+   "slot": 6.6,
+   "lead": 1.2
+  },
+  {
+   "clip": "frp-propagation",
+   "label": "Propagation",
+   "text": "Each styrene adds head to tail, and the radical moves to the newest benzylic carbon.",
+   "slot": 7.7
+  },
+  {
+   "clip": "frp-termination-disproportionation",
+   "label": "Termination by disproportionation",
+   "text": "Two radicals can react by disproportionation, shown here for methyl methacrylate, leaving one saturated and one unsaturated chain end.",
+   "slot": 11.0
+  },
+  {
+   "clip": "frp-termination-combination",
+   "label": "Termination by combination",
+   "text": "Polystyrene terminates mainly by combination: two radicals pair up, joining the chains head to head.",
+   "slot": 8.0
+  }
+ ],
+ "outro": {
+  "text": "Each chain grows and dies within about a second, so the product is dead chains with a broad spread of lengths.",
+  "slot": 9.8
+ },
+ "look": {},
+ "_checks": [
+  {
+   "claim": "AIBN loses a molecule of N2 on heating to give two 2-cyano-2-propyl radicals",
+   "where": "Odian, Principles of Polymerization 4th ed. sec. 3-4a-1, p. 211 (line 7335: homolysis driven by forming N2); approved frp-decomposition caption"
+  },
+  {
+   "claim": "primary radical adds to the CH2 (tail) end of styrene",
+   "where": "Odian, Principles of Polymerization 4th ed. sec. 3-4h, p. 235 (line 8319: tail addition exclusive in AIBN-initiated styrene); approved frp-initiation caption"
+  },
+  {
+   "claim": "head-to-tail propagation through the benzylic radical",
+   "where": "approved frp-propagation caption and basis (Odian sec. 3-2, 3-4h); resonance-stabilized benzylic radical also Odian sec. 3-6, line 8804"
+  },
+  {
+   "claim": "polystyrene terminates almost entirely by coupling, giving a head-to-head link",
+   "where": "Odian, Principles of Polymerization 4th ed. sec. 3-5b, p. 237 (line 8392: 'almost exclusively by coupling'); approved frp-termination-combination caption"
+  },
+  {
+   "claim": "radicals can terminate by disproportionation (shown for MMA, its main route); one saturated and one unsaturated end",
+   "where": "Odian sec. 3-5b, p. 237 (line 8392: MMA terminates by both, disproportionation 67% at 25 C and 80% at 80 C); approved frp-termination-disproportionation caption and basis (Odian sec. 3-5b); disproportionation definition Odian sec. 3-3a, p. 205 (line 7104)"
+  },
+  {
+   "claim": "each chain grows and dies within about a second (conventional radical lifetime)",
+   "where": "Odian, Principles of Polymerization 4th ed. sec. 3-15a, p. 314 (line 11400: 'typically less than a second or, at most, a few seconds')"
+  },
+  {
+   "claim": "broad molar-mass distribution; dead chains",
+   "where": "Odian, Principles of Polymerization 4th ed. sec. 3-11a, pp. 290-291 (most-probable distribution; coupling narrower than disproportionation); 'dead polymer' sec. 3-3a, p. 206 (line 7162)"
+  }
+ ],
+ "_total_seconds": 61.5
+}

@@ -1,0 +1,115 @@
+{
+ "mechanism": "petraft",
+ "title": "PET-RAFT polymerization",
+ "solvent": {
+  "name": "DMSO",
+  "smiles": [
+   "CS(C)=O"
+  ],
+  "fractions": [
+   1.0
+  ]
+ },
+ "dyes": {
+  "smiles": "[O-]C(=O)c1ccccc1-c1c2cc(Br)c(=O)c(Br)c-2oc2c(Br)c([O-])c(Br)cc12",
+  "count": 22,
+  "color": "#ff5238",
+  "emit": "#c8ff45"
+ },
+ "look": {
+  "shaft_color": "#9dffc6",
+  "outro_orbit": 12
+ },
+ "intro": {
+  "text": "Methyl methacrylate in DMSO, with the RAFT agent CPADB, triethylamine, and a trace of eosin Y. Each magenta sphere marks an unpaired electron.",
+  "slot": 13.6,
+  "speak": "Methyl methacrylate in D M S O, with the raft agent C P A D B, triethylamine, and a trace of ee-oh-sin Y. Each magenta sphere marks an unpaired electron."
+ },
+ "steps": [
+  {
+   "clip": "petraft-excitation",
+   "label": "Photoexcitation",
+   "text": "Eosin Y absorbs green light. Some molecules give it straight back as yellow-green fluorescence. Others cross to a longer-lived triplet state, with two unpaired electrons.",
+   "slot": 13.6,
+   "activation": "photo",
+   "speak": "Ee-oh-sin Y absorbs green light. Some molecules give it straight back as yellow-green fluorescence. Others cross to a longer-lived triplet state, with two unpaired electrons."
+  },
+  {
+   "clip": "petraft-reductive",
+   "label": "Reductive quenching",
+   "text": "Triethylamine gives the triplet dye an electron, and is left as a radical cation.",
+   "slot": 7.6,
+   "speak": "Triethylamine gives the triplet dye an electron, and is left as a radical cat-eye-on."
+  },
+  {
+   "clip": "petraft-activation",
+   "label": "Activation",
+   "text": "The reduced dye passes an electron to a dormant chain. The carbon-sulfur bond breaks, freeing a dithiobenzoate anion and a growing radical.",
+   "slot": 11.5,
+   "speak": "The reduced dye passes an electron to a dormant chain. The carbon-sulfur bond breaks, freeing a die-thigh-oh-benzoate an-eye-on and a growing radical."
+  },
+  {
+   "clip": "raft-propagation",
+   "label": "Propagation",
+   "text": "While it is free, the radical adds monomer.",
+   "slot": 6.2
+  },
+  {
+   "clip": "petraft-deactivation",
+   "label": "Deactivation",
+   "text": "Ideally, the dithiobenzoate caps the chain again and its extra electron restores the amine. In practice, some amine is used up.",
+   "slot": 11.4,
+   "speak": "Ideally, the die-thigh-oh-benzoate caps the chain again, and its extra electron restores the amine. In practice, some amine is used up."
+  },
+  {
+   "clip": "petraft-oxidative",
+   "label": "Oxidative route",
+   "text": "The dye can also act without amine. It gives its own electron to the chain, then takes one back when the chain is capped.",
+   "slot": 10.8
+  },
+  {
+   "clip": "raft-main-equilibrium",
+   "label": "Degenerative transfer",
+   "text": "Meanwhile, growing radicals take the dithiobenzoate from dormant chains, just as in thermal RAFT.",
+   "slot": 9.2,
+   "speak": "Meanwhile, growing radicals take the die-thigh-oh-benzoate from dormant chains, just as in thermal raft."
+  },
+  {
+   "clip": "raft-end-group",
+   "label": "End groups",
+   "text": "With no azo initiator, nearly all chains begin and end with pieces of the RAFT agent.",
+   "slot": 7.2,
+   "speak": "With no ay-zo initiator, nearly all chains begin and end with pieces of the raft agent."
+  }
+ ],
+ "outro": {
+  "text": "Switch the light off and the chains rest. Switch it on, and they grow again.",
+  "slot": 9.0,
+  "lamp_off": [
+   0.9,
+   4.0
+  ]
+ },
+ "_checks": [
+  {
+   "claim": "system: MMA, CPADB, eosin Y, triethylamine in DMSO at room temperature; oxidative route without the amine, reductive route favoured with it",
+   "where": "Xu, Shanmugam, Duong, Boyer, Polym. Chem. 2015, 6, 5615 (10.1039/C4PY01317D); that paper used blue lamps, the film shows a green one"
+  },
+  {
+   "claim": "eosin Y absorbs green (536 nm) and fluoresces yellow-green (558 nm) in DMSO",
+   "where": "Chakraborty 2011, 10.1016/j.saa.2011.06.038, Table 1 (converted from wavenumbers); green-light eosin Y PET-RAFT: Figg 2018, Macromolecules 51, 1370"
+  },
+  {
+   "claim": "dianion is the form present with amine; the triplet does the electron transfer",
+   "where": "Majek, Filace, von Wangelin 2014, 10.3762/bjoc.10.97"
+  },
+  {
+   "claim": "Et3N radical cation is planar; the amine is partly consumed",
+   "where": "10.1021/jo990458n (abstract); Xu 2015 calls the amine sacrificial"
+  },
+  {
+   "claim": "one sphere on C9 (reduced dye) and one on a xanthene oxygen (oxidised dye)",
+   "where": "simplification: the spin is spread over the xanthene"
+  }
+ ]
+}

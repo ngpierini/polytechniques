@@ -1,0 +1,271 @@
+[
+ {
+  "name": "frp-decomposition",
+  "wrapper": "mech_frp_render.py",
+  "args": [
+   "--orbit",
+   "4",
+   "--dolly",
+   "0"
+  ]
+ },
+ {
+  "name": "frp-initiation",
+  "wrapper": "mech_frp_render.py",
+  "args": [
+   "--orbit",
+   "4",
+   "--dolly",
+   "0"
+  ]
+ },
+ {
+  "name": "frp-propagation",
+  "wrapper": "mech_frp_render.py",
+  "args": [
+   "--orbit",
+   "4",
+   "--dolly",
+   "0"
+  ]
+ },
+ {
+  "name": "frp-termination-combination",
+  "wrapper": "mech_frp_render.py",
+  "args": [
+   "--orbit",
+   "4",
+   "--dolly",
+   "0"
+  ]
+ },
+ {
+  "name": "frp-termination-disproportionation",
+  "wrapper": "mech_frp_render.py",
+  "args": [
+   "--orbit",
+   "4",
+   "--dolly",
+   "0"
+  ]
+ },
+ {
+  "name": "atrp-activation",
+  "wrapper": "mech_atrp_render.py",
+  "args": [
+   "--orbit",
+   "14",
+   "--dolly",
+   "0"
+  ],
+  "env": {
+   "MECH_MARGIN": "1.06"
+  }
+ },
+ {
+  "name": "atrp-propagation",
+  "wrapper": "mech_atrp_render.py",
+  "args": [
+   "--orbit",
+   "14",
+   "--dolly",
+   "0"
+  ],
+  "env": {
+   "MECH_MARGIN": "1.06"
+  }
+ },
+ {
+  "name": "atrp-deactivation",
+  "wrapper": "mech_atrp_render.py",
+  "args": [
+   "--orbit",
+   "0",
+   "--dolly",
+   "0"
+  ],
+  "env": {
+   "MECH_MARGIN": "1.06"
+  },
+  "poster_frame": 58
+ },
+ {
+  "name": "atrp-termination",
+  "wrapper": "mech_atrp_render.py",
+  "args": [
+   "--orbit",
+   "14",
+   "--dolly",
+   "0"
+  ],
+  "env": {
+   "MECH_MARGIN": "1.06"
+  }
+ },
+ {
+  "name": "atrp-end-group",
+  "wrapper": "mech_atrp_render.py",
+  "args": [
+   "--orbit",
+   "40",
+   "--dolly",
+   "0"
+  ],
+  "env": {
+   "MECH_MARGIN": "1.12"
+  }
+ },
+ {
+  "name": "raft-initiation",
+  "wrapper": "mech_raft_render.py",
+  "args": []
+ },
+ {
+  "name": "raft-pre-equilibrium",
+  "wrapper": "mech_raft_render.py",
+  "args": []
+ },
+ {
+  "name": "raft-reinitiation",
+  "wrapper": "mech_raft_render.py",
+  "args": []
+ },
+ {
+  "name": "raft-main-equilibrium",
+  "wrapper": "mech_raft_render.py",
+  "args": [
+   "--orbit",
+   "0",
+   "--dolly",
+   "0"
+  ]
+ },
+ {
+  "name": "raft-propagation",
+  "wrapper": "mech_raft_render.py",
+  "args": []
+ },
+ {
+  "name": "raft-termination",
+  "wrapper": "mech_raft_render.py",
+  "args": []
+ },
+ {
+  "name": "raft-end-group",
+  "wrapper": "mech_raft_render.py",
+  "args": [
+   "--orbit",
+   "24"
+  ]
+ },
+ {
+  "name": "romp-initiation-dissociation",
+  "wrapper": "mech_romp_render.py",
+  "args": [
+   "--orbit",
+   "8",
+   "--dolly",
+   "0.03"
+  ]
+ },
+ {
+  "name": "romp-cycloaddition",
+  "wrapper": "mech_romp_render.py",
+  "args": [
+   "--orbit",
+   "8",
+   "--dolly",
+   "0.03"
+  ]
+ },
+ {
+  "name": "romp-ring-opening",
+  "wrapper": "mech_romp_render.py",
+  "args": [
+   "--orbit",
+   "8",
+   "--dolly",
+   "0.03"
+  ]
+ },
+ {
+  "name": "romp-propagation",
+  "wrapper": "mech_romp_render.py",
+  "args": [
+   "--orbit",
+   "8",
+   "--dolly",
+   "0.03"
+  ]
+ },
+ {
+  "name": "romp-termination",
+  "wrapper": "mech_romp_render.py",
+  "args": [
+   "--orbit",
+   "8",
+   "--dolly",
+   "0.03"
+  ]
+ },
+ {
+  "name": "romp-end-group",
+  "wrapper": "mech_romp_render.py",
+  "args": [
+   "--orbit",
+   "30",
+   "--dolly",
+   "-0.1"
+  ]
+ },
+ {
+  "name": "petraft-excitation",
+  "wrapper": "mech_raft_render.py",
+  "args": [
+   "--orbit",
+   "10",
+   "--dolly",
+   "0"
+  ]
+ },
+ {
+  "name": "petraft-reductive",
+  "wrapper": "mech_raft_render.py",
+  "args": [
+   "--orbit",
+   "8",
+   "--dolly",
+   "0"
+  ]
+ },
+ {
+  "name": "petraft-activation",
+  "wrapper": "mech_raft_render.py",
+  "args": [
+   "--orbit",
+   "8",
+   "--dolly",
+   "0"
+  ]
+ },
+ {
+  "name": "petraft-deactivation",
+  "wrapper": "mech_raft_render.py",
+  "args": [
+   "--orbit",
+   "8",
+   "--dolly",
+   "0"
+  ]
+ },
+ {
+  "name": "petraft-oxidative",
+  "wrapper": "mech_raft_render.py",
+  "args": [
+   "--orbit",
+   "8",
+   "--dolly",
+   "0"
+  ]
+ }
+]

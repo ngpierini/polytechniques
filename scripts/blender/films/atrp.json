@@ -1,0 +1,92 @@
+{
+ "mechanism": "atrp",
+ "title": "Atom transfer radical polymerization",
+ "solvent": {
+  "name": "anisole",
+  "smiles": [
+   "COc1ccccc1"
+  ],
+  "fractions": [
+   1.0
+  ],
+  "basis": "Kang et al., RSC Adv. 2018, 8, 24166 (PMC9081858, opened): ATRP of methyl methacrylate from ethyl 2-bromoisobutyrate with CuBr/PMDETA in anisole at 60 C - the same initiator, ligand and monomer as the clips. Also Moad & Rizzardo (eds.), RAFT Polymerization, Wiley-VCH 2021, ch. 13, p. 658 (user's corpus): PMMA prepared in anisole with CuBr/PMDETA."
+ },
+ "intro": {
+  "text": "Methyl methacrylate in anisole, with an alkyl bromide initiator and a copper(I) PMDETA catalyst. The magenta sphere marks the unpaired electron.",
+  "speak": "Methyl methacrylate in anisole, with an alkyl bromide initiator and a copper one P M D E T A catalyst. The magenta sphere marks the unpaired electron.",
+  "slot": 12.9
+ },
+ "steps": [
+  {
+   "clip": "atrp-activation",
+   "label": "Activation",
+   "text": "Copper(I) takes the bromine atom, becoming copper(II) and leaving a carbon radical.",
+   "speak": "Copper one takes the bromine atom, becoming copper two and leaving a carbon radical.",
+   "slot": 7.3,
+   "lead": 1.3
+  },
+  {
+   "clip": "atrp-propagation",
+   "label": "Propagation",
+   "text": "The radical adds one monomer, head to tail.",
+   "slot": 5.9,
+   "lead": 1.4
+  },
+  {
+   "clip": "atrp-deactivation",
+   "label": "Deactivation",
+   "text": "Copper(II) hands the bromine back almost at once, so each chain spends most of its time dormant.",
+   "speak": "Copper two hands the bromine back almost at once, so each chain spends most of its time dormant.",
+   "slot": 8.3,
+   "lead": 1.4
+  },
+  {
+   "clip": "atrp-termination",
+   "label": "Termination",
+   "text": "Radicals are scarce, so only a few chains terminate, mainly by disproportionation.",
+   "slot": 7.0
+  },
+  {
+   "clip": "atrp-end-group",
+   "label": "End groups",
+   "text": "Most chains keep the initiator fragment at one end and a bromide at the other, which copper can reactivate.",
+   "slot": 8.7
+  }
+ ],
+ "outro": {
+  "text": "Chains grow together: molar mass rises with conversion, dispersity stays narrow, and the bromide can start a second block.",
+  "slot": 9.5
+ },
+ "look": {},
+ "_checks": [
+  {
+   "claim": "Cu(I)/PMDETA abstracts Br from the alkyl bromide, giving Cu(II) and a carbon radical",
+   "where": "approved atrp-activation caption and basis (Matyjaszewski & Xia 2001; Pintauer et al. 2003); Odian sec. 3-15b-1, p. 318 (line 11566: CuBr2 is the deactivating agent)"
+  },
+  {
+   "claim": "head-to-tail addition of MMA to the chain-end radical",
+   "where": "approved atrp-propagation caption"
+  },
+  {
+   "claim": "Cu(II) returns Br quickly; chains are mostly dormant",
+   "where": "approved atrp-deactivation caption (long dormant holds, brief radical: equilibrium far on the dormant side); Odian, Principles of Polymerization 4th ed. sec. 3-15a, p. 315 (line 11431: equilibria shifted toward the dormant species); approved atrp-deactivation caption"
+  },
+  {
+   "claim": "only a few chains terminate; MMA mainly by disproportionation",
+   "where": "approved atrp-termination caption; Odian sec. 3-5b, p. 237 (line 8392: MMA disproportionation 67-80%); Odian sec. 3-15a, p. 315 (line 11432: persistent radical effect suppresses bimolecular termination)"
+  },
+  {
+   "claim": "chain keeps initiator fragment at one end and a bromide that copper can reactivate at the other",
+   "where": "approved atrp-end-group caption; Odian sec. 3-15b-4-a, p. 322 (line 11650: chains with halogen end groups propagate when a second monomer is added)"
+  },
+  {
+   "claim": "molar mass rises with conversion, narrow dispersity",
+   "where": "Odian, Principles of Polymerization 4th ed. sec. 3-15b-1, pp. 318-319 (Fig. 3-22: Mn linear in conversion, PDI about 1.05; line 11594: typically 1.2-1.3)"
+  },
+  {
+   "claim": "bromide end starts a second block",
+   "where": "Odian, Principles of Polymerization 4th ed. sec. 3-15b-4, p. 322 (block copolymers by ATRP; line 11650)"
+  }
+ ],
+ "_total_seconds": 59.6
+}

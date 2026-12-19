@@ -1,0 +1,119 @@
+{
+ "mechanism": "raft",
+ "title": "RAFT polymerization",
+ "solvent": {
+  "name": "toluene",
+  "smiles": [
+   "Cc1ccccc1"
+  ],
+  "fractions": [
+   1.0
+  ],
+  "basis": "Thankappan et al., Membranes 2019, 9, 93 (PMC6723104, opened): PMMA macro-CTA made by RAFT of methyl methacrylate with 4-cyano-4-(phenylcarbonothioylthio)pentanoic acid (CPADB) and AIBN in toluene at 70 C - the same monomer, RAFT agent and initiator as the clips."
+ },
+ "intro": {
+  "text": "Methyl methacrylate in toluene, with AIBN and the RAFT agent CPADB. The magenta sphere marks the unpaired electron.",
+  "speak": "Methyl methacrylate in toluene, with A I B N and the raft agent C P A D B. The magenta sphere marks the unpaired electron.",
+  "slot": 10.4
+ },
+ "steps": [
+  {
+   "clip": "frp-decomposition",
+   "label": "Initiator decomposition",
+   "text": "Heated, AIBN loses a molecule of nitrogen, giving two 2-cyano-2-propyl radicals.",
+   "speak": "Heated, A I B N loses a molecule of nitrogen, giving two two-cyano-two-propyl radicals.",
+   "slot": 10.3,
+   "activation": "thermal"
+  },
+  {
+   "clip": "raft-initiation",
+   "label": "Initiation",
+   "text": "An AIBN radical adds to methyl methacrylate.",
+   "speak": "An A I B N radical adds to methyl methacrylate.",
+   "slot": 5.9
+  },
+  {
+   "clip": "raft-pre-equilibrium",
+   "label": "Pre-equilibrium",
+   "text": "The chain adds to the C=S sulfur. The intermediate radical releases the cyanovaleric acid radical.",
+   "speak": "The chain adds to the thigh-oh-carbonyl sulfur. The intermediate radical releases the cyanovaleric acid radical.",
+   "slot": 9.9
+  },
+  {
+   "clip": "raft-reinitiation",
+   "label": "Reinitiation",
+   "text": "The released radical starts a new chain.",
+   "slot": 5.9
+  },
+  {
+   "clip": "raft-main-equilibrium",
+   "label": "Main equilibrium",
+   "text": "The dithiobenzoate hops rapidly between chains, so every chain gets an equal chance to grow.",
+   "slot": 9.2,
+   "speak": "The die-thigh-oh-benzoate hops rapidly between chains, so every chain gets an equal chance to grow."
+  },
+  {
+   "clip": "raft-propagation",
+   "label": "Propagation",
+   "text": "Between exchanges, each radical adds monomer.",
+   "slot": 5.9
+  },
+  {
+   "clip": "raft-termination",
+   "label": "Termination",
+   "text": "A few radicals still terminate, here by combination.",
+   "slot": 5.9,
+   "lead": 0.8
+  },
+  {
+   "clip": "raft-end-group",
+   "label": "End groups",
+   "text": "Most chains end in a dithiobenzoate that lets them grow again.",
+   "slot": 6.6,
+   "speak": "Most chains end in a die-thigh-oh-benzoate that lets them grow again."
+  }
+ ],
+ "outro": {
+  "text": "The result is PMMA of predictable molar mass and narrow dispersity.",
+  "speak": "The result is P M M A of predictable molar mass and narrow dispersity.",
+  "slot": 8.5
+ },
+ "look": {
+  "outro_orbit": 12
+ },
+ "_checks": [
+  {
+   "claim": "AIBN loses a molecule of N2 on heating to give two 2-cyano-2-propyl radicals",
+   "where": "Odian, Principles of Polymerization 4th ed. sec. 3-4a-1, p. 211 (line 7335: homolysis driven by forming N2); approved frp-decomposition caption"
+  },
+  {
+   "claim": "AIBN radical adds to MMA to start a chain",
+   "where": "approved raft-initiation caption; Odian sec. 3-15d, p. 328 (line 11871 context: RAFT uses a conventional initiator such as AIBN)"
+  },
+  {
+   "claim": "addition to the C=S sulfur gives an intermediate radical that fragments to release R*",
+   "where": "Odian, Principles of Polymerization 4th ed. sec. 3-15d, p. 328 (line 11871: addition to the thiocarbonyl group forms an intermediate radical); approved raft-pre-equilibrium caption"
+  },
+  {
+   "claim": "R* reinitiates",
+   "where": "approved raft-reinitiation caption"
+  },
+  {
+   "claim": "thiocarbonylthio group exchanges between chains via the intermediate; equal growth",
+   "where": "Odian, Principles of Polymerization 4th ed. sec. 3-15d, p. 328 (end group reversibly exchanged between propagating chains; equilibrium between dormant chains and radicals - an equal chance to grow, not identical growth); approved raft-main-equilibrium caption"
+  },
+  {
+   "claim": "few chains lost to termination; combination is what the clip shows",
+   "where": "approved raft-termination caption (MMA terminates mostly by disproportionation; combination shown); Odian, Principles of Polymerization 4th ed. sec. 3-15d, p. 329 (narrow MWD as long as the fraction terminated is small); approved raft-termination caption"
+  },
+  {
+   "claim": "dithiobenzoate end colours the polymer pink and can be reactivated",
+   "where": "Odian, Principles of Polymerization 4th ed. sec. 3-15d, p. 329 (line 11895: dithioester end groups give pink/red to yellow colours); approved raft-end-group caption"
+  },
+  {
+   "claim": "predictable molar mass, narrow dispersity, block copolymers",
+   "where": "Odian, Principles of Polymerization 4th ed. sec. 3-15d, p. 329 (Xn set by conversion and number of chains; narrow MWD; block copolymers synthesized by RAFT)"
+  }
+ ],
+ "_total_seconds": 78.5
+}
