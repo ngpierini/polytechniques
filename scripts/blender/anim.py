@@ -17,6 +17,10 @@
 # ember on the radical atom along its singly-occupied orbital.
 #
 # Clip options read from the JSON (all optional):
+#   "accents": {el: hex}     override an element's accent colour
+#   "key": 2.4                strength of the key, fill and rim lights (default 1.6)
+#   "fit": [ids]              with --env: atoms the camera must keep in frame (default: all; the others may leave it)
+#   "ts": true                states may hold a computed transition state: its partial bonds change thickness smoothly
 #   "faded": [ids]            spectator atoms dimmed (e.g. PCy3 cyclohexyls)
 #   "origin_colors": {id: hex} override the automatic molecule colour of atoms
 #   "focus": [ids]            atoms the camera focuses on (default: reacting atoms)
@@ -136,6 +140,7 @@ def components(st):
 HUES = ["#2ee6c8", "#ffc23d", "#a08cff", "#ff7a59", "#4fb6ff", "#b6f05a", "#ff6fc0", "#5ce8f2"]
 ACCENT = {"O": "#ff6f61", "N": "#6f9bff", "S": "#ffd23f", "Br": "#d9773f", "Cl": "#79de7a", "F": "#9be3a8",
           "P": "#ffa24c", "Cu": "#d68a52", "Ru": "#5fc4c4", "Si": "#e0c07a"}
+ACCENT.update(clip.get("accents", {}))
 origin = {}
 comps0 = sorted(components(states[0]), key=lambda c: -len(c))
 for n, comp in enumerate(comps0):
@@ -439,7 +444,7 @@ if a.radical_sphere:
 
 def split_stick(kb, n_, sgn, fr, pa, pb, perp, q, o0, o1, t, ok, tb):
     """Draw stick n_ of a bond that forms or breaks somewhere in the clip as two half-sticks."""
-    full = max(o0, o1)
+    full = o0 + (o1 - o0) * t if clip.get("ts") and min(o0, o1) > 0 else max(o0, o1)      # partial bonds of a transition state thicken smoothly
     rc, rs, off = stick_params(full)
     r_ = (rc, rs, rs if full > 2.5 else rs * min(1.0, max(0.0, (full - 1.5) * 2)))[n_]
     h, thin = (0.0, 1.0) if full == 0 or not ok else (grow(t, *tb), 1.0) if o0 == 0 else shrink(t, *tb) if o1 == 0 else (1.0, 1.0)
@@ -572,18 +577,19 @@ def focus_point(P):
 
 # ---- camera and light ------------------------------------------------------
 cam, centre, dist = pt.camera(allpts, (0.32, -1.0, 0.18), lens=40, margin=1.08, dof=0.12)
+fitpts = [Vector(st["atoms"][i][1:4]) for st in states for i in st["atoms"] if i in clip["fit"]] if "fit" in clip else allpts
 if a.env:      # a film has no spare frame: centre the whole motion on screen and come as close as it allows
     d0_ = (cam.location - centre).normalized(); d0_.rotate(Quaternion(Vector((0, 0, 1)), math.radians(clip.get("turn", 0)))); tan_h = 18 / cam.data.lens; tan_v = tan_h * a.height / a.width
     def seen(tt):
         d = d0_.copy(); d.rotate(Quaternion(Vector((0, 0, 1)), math.radians(a.orbit) * (tt - 0.5))); m = (-d).to_track_quat("-Z", "Y").to_matrix()
-        return [((p - centre).dot(m.col[0]), (p - centre).dot(m.col[1]), (p - centre).dot(d)) for p in allpts], m
+        return [((p - centre).dot(m.col[0]), (p - centre).dot(m.col[1]), (p - centre).dot(d)) for p in fitpts], m
     for _ in range(8):
         dist = max((max((abs(x) + 0.65) * 1.07 / tan_h, (abs(y) + 0.65) * 1.16 / tan_v) + z + 0.45) / (1 - a.dolly * tt) for tt in (0, 0.25, 0.5, 0.75, 1) for x, y, z in seen(tt)[0])
         q_, m = seen(0.5); sx = [x / (dist - z) for x, y, z in q_]; sy = [y / (dist - z) for x, y, z in q_]
         centre = centre + (m.col[0] * (max(sx) + min(sx)) + m.col[1] * (max(sy) + min(sy) - 0.07 * tan_v)) * dist / 2      # a little high: the step label sits below
     cam.location = centre + d0_ * dist; cam.data.dof.focus_distance = dist
 cam_vec0 = cam.location - centre
-key_l = pt.three_point(centre, span, key=1.6)
+key_l = pt.three_point(centre, span, key=clip.get("key", 1.6))
 # strong cool rim from behind, the signature of the look
 L = bpy.data.lights.new("rimcool", "AREA"); L.energy = 14.0 * span * span; L.size = span; L.color = (0.55, 0.8, 1.0)
 o = bpy.data.objects.new("rimcool", L); o.location = centre + Vector((-0.4, 1.3, 0.7)) * span

@@ -1,0 +1,86 @@
+{
+ "mechanism": "pu",
+ "title": "Polyurethane formation",
+ "solvent": {
+  "name": "THF",
+  "smiles": [
+   "C1CCOC1"
+  ],
+  "fractions": [
+   1.0
+  ]
+ },
+ "look": {
+  "solvent_count": 300,
+  "solvent_glow": 0.08,
+  "solvent_alpha": 0.65
+ },
+ "intro": {
+  "text": "Polyurethane, from the diisocyanate MDI, a long polyether diol, and short 1,4-butanediol. There are no radicals here.",
+  "slot": 11.5,
+  "speak": "Polyurethane, from the dye-eye-so-sigh-a-nate M D I, a long polly-ether diol, and short one-four byoo-tane-dye-ol. There are no radicals here."
+ },
+ "steps": [
+  {
+   "clip": "pu-addition",
+   "label": "Urethane formation",
+   "text": "The alcohol oxygen attacks the electron-poor isocyanate carbon, while a second alcohol passes a hydrogen to nitrogen. Nothing is released.",
+   "slot": 12.5,
+   "speak": "The alcohol oxygen attacks the electron-poor eye-so-sigh-a-nate carbon, while a second alcohol passes a hydrogen to nitrogen. Nothing is released."
+  },
+  {
+   "clip": "pu-stepgrowth",
+   "label": "Step growth",
+   "text": "Every molecule has two reactive ends, and any two that match can join. On average, chains stay short until nearly all the ends have reacted.",
+   "slot": 14.0
+  },
+  {
+   "clip": "pu-capping",
+   "label": "Capping the polyol",
+   "text": "To keep control, the polyol is first capped with excess diisocyanate, leaving nearly every chain with isocyanate ends.",
+   "slot": 11.0,
+   "speak": "To keep control, the polly-all is first capped with excess dye-eye-so-sigh-a-nate, leaving nearly every chain with eye-so-sigh-a-nate ends."
+  },
+  {
+   "clip": "pu-extension",
+   "label": "Chain extension",
+   "text": "Butanediol then links these prepolymers, and any leftover diisocyanate, building the hard segments.",
+   "slot": 10.0,
+   "speak": "Byoo-tane-dye-ol then links these pre-polymers, and any leftover dye-eye-so-sigh-a-nate, building the hard segments."
+  },
+  {
+   "clip": "pu-segments",
+   "label": "Hard and soft segments",
+   "text": "Hard and soft segments mix poorly. As the solvent leaves, the hard ones gather into stiff domains, held by hydrogen bonds and joined by flexible polyether.",
+   "slot": 14.0,
+   "dry": true,
+   "speak": "Hard and soft segments mix poorly. As the solvent leaves, the hard ones gather into stiff domains, held by hydrogen bonds and joined by flexible polly-ether."
+  }
+ ],
+ "outro": {
+  "text": "The stiff domains hold the chains together like crosslinks, while the soft segments let them stretch.",
+  "slot": 9.0
+ },
+ "_checks": [
+  {
+   "claim": "a second alcohol relays the proton through a six-membered ring; the direct path hardly contributes",
+   "where": "Raspoet et al. 1998, 10.1021/jo9806411; Gertig et al. 2021, 10.1002/open.202000150. One of several relay paths"
+  },
+  {
+   "claim": "THF rather than DMF, which speeds the reaction and competes for the hydrogen",
+   "where": "10.1016/j.polymer.2025.128340; Chang & Chen 1987, 10.1002/pola.1987.080250919 (abstract)"
+  },
+  {
+   "claim": "high polymer only near full conversion; capping; domains as physical crosslinks",
+   "where": "Odian, Principles of Polymerization 4th ed., pp. 7, 140-142"
+  },
+  {
+   "claim": "separation is driven mainly by incompatibility, helped by hydrogen bonds",
+   "where": "review, 10.1007/s10853-014-8458-y (seen only as a search extract)"
+  },
+  {
+   "claim": "phenyl isocyanate geometry",
+   "where": "10.1021/acs.jpca.8b11877 (seen only as a search extract)"
+  }
+ ]
+}

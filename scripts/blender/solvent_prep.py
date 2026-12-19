@@ -1,5 +1,5 @@
 # Solvent molecules for the mechanism films: one MMFF conformer per solvent SMILES.
-#   py -3 scripts/blender/solvent_prep.py films/<mech>.json <out.solvent.json>
+#   py -3 scripts/blender/solvent_prep.py films/<mech>.json <out.solvent.json> [<clip of the step whose own solvent is wanted>]
 # Reads the film spec's "solvent" block ({"smiles": [...], "fractions": [...]}) and writes
 # {"name", "fractions", "molecules": [{"smiles", "atoms": [[el, x, y, z]], "bonds": [[i, j, order]], "radius"}]}
 # with coordinates in angstroms about the molecule's centroid. "radius" is the hydrodynamic
@@ -9,9 +9,9 @@ import sys, json, math
 from rdkit import Chem
 from rdkit.Chem import AllChem
 
-spec = json.load(open(sys.argv[1], encoding="utf-8"))["solvent"]
-mols = []
 full = json.load(open(sys.argv[1], encoding="utf-8"))
+spec = next(st for st in full["steps"] if st["clip"] == sys.argv[3])["solvent"] if len(sys.argv) > 3 else full["solvent"]
+mols = []
 for smi in spec["smiles"] + ([full["dyes"]["smiles"]] if full.get("dyes") else []):      # a film's dye follows its solvents
     m = Chem.AddHs(Chem.MolFromSmiles(smi))
     assert AllChem.EmbedMolecule(m, randomSeed=7) == 0, "no conformer for " + smi
