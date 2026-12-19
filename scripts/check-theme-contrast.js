@@ -88,6 +88,39 @@ function need(label, fg, bg, theme) {
 }
 
 let checked = 0;
+
+// The colorblind palette: every token readable as text, and every pair still
+// apart when color vision is simulated (Machado 2009, severity 1; OKLab x 100).
+const CVD = [[[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+  [[0.152286, 1.052583, -0.204868], [0.114503, 0.786281, 0.099216], [-0.003882, -0.048116, 1.051998]],
+  [[0.367322, 0.860646, -0.227968], [0.280085, 0.672501, 0.047413], [-0.01182, 0.04294, 0.968881]],
+  [[1.255528, -0.076749, -0.178779], [-0.078411, 0.930809, 0.147602], [0.004733, 0.691367, 0.3039]]];
+const mul = (m, v) => m.map((r) => r[0] * v[0] + r[1] * v[1] + r[2] * v[2]);
+function oklab(rgb, m) {
+  const lin = rgb.map((v) => { v /= 255; return v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); });
+  const lms = mul([[0.4122214708, 0.5363325363, 0.0514459929], [0.2119034982, 0.6806995451, 0.1073969566], [0.0883024619, 0.2817188376, 0.6299787005]],
+    mul(m, lin).map((v) => Math.min(1, Math.max(0, v)))).map(Math.cbrt);
+  return mul([[0.2104542553, 0.793617785, -0.0040720468], [1.9779984951, -2.428592205, 0.4505937099], [0.0259040371, 0.4072426305, -0.432846789]], lms).map((v) => v * 100);
+}
+[["light", ":root[data-cvd] {"], ["dark", ':root[data-cvd][data-theme="dark"] {']].forEach(function (t) {
+  const at = CSS.indexOf(t[1]);
+  if (at === -1) { errors.push("could not find " + t[1] + " in style.css"); return; }
+  const body = CSS.slice(at, CSS.indexOf("}", at)), set = { primary: token(t[0], "primary") };
+  ["accent", "danger", "violet", "amber-ink"].forEach((n) => { const m = new RegExp("--" + n + ": (#[0-9a-f]{6});").exec(body); set[n] = m && rgbOf(m[1]); });
+  const names = Object.keys(set);
+  names.forEach(function (a, i) {
+    need("colorblind --" + a + " on --card-bg", set[a], token(t[0], "card-bg"), t[0]);
+    need("colorblind --" + a + " on --bg", set[a], token(t[0], "bg"), t[0]);
+    checked += 2;
+    names.slice(i + 1).forEach(function (b) {
+      if (!set[a] || !set[b]) return;
+      const d = Math.min(...CVD.map((m) => Math.hypot(...oklab(set[a], m).map((v, k) => v - oklab(set[b], m)[k]))));
+      if (d < 8) errors.push(t[0] + ": colorblind --" + a + " and --" + b + " are only " + d.toFixed(1) + " apart under simulated color blindness, under 8");
+      checked++;
+    });
+  });
+});
+
 ["light", "dark"].forEach(function (theme) {
   const card = token(theme, "card-bg");
   const bg = token(theme, "bg");
