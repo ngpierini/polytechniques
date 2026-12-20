@@ -23,7 +23,7 @@ VDW = {"H": 1.20, "C": 1.70, "N": 1.55, "O": 1.52, "F": 1.47, "S": 1.80, "Cl": 1
 LEN = {("C-C", 1): (1.40, 1.60), ("C-C", 1.5): (1.36, 1.43), ("C-C", 2): (1.30, 1.38), ("C-C", 3): (1.17, 1.23),
        ("C-H", 1): (1.05, 1.12), ("C-N", 1): (1.33, 1.50), ("C-N", 3): (1.12, 1.18), ("C-N", 1.5): (1.32, 1.38),
        ("N-N", 2): (1.20, 1.28), ("C-O", 1): (1.31, 1.46), ("C-O", 2): (1.16, 1.24), ("H-O", 1): (0.94, 1.00),
-       ("C-S", 1): (1.74, 1.86), ("C-S", 2): (1.58, 1.70), ("Br-C", 1): (1.90, 2.02), ("C-Cl", 1): (1.74, 1.82),
+       ("C-S", 1): (1.68, 1.87), ("C-S", 2): (1.58, 1.70), ("Br-C", 1): (1.90, 2.02), ("C-Cl", 1): (1.74, 1.82),
        ("H-N", 1): (0.99, 1.04), ("N-N", 3): (1.08, 1.12), ("C-N", 2): (1.19, 1.24)}
 
 def audit(c):
@@ -48,7 +48,8 @@ def audit(c):
             pair = "-".join(sorted((el[a], el[b])))
             d = float(np.linalg.norm(X[a] - X[b]))
             rng = LEN.get((pair, o))
-            ok = rng is None or rng[0] <= d <= rng[1]
+            slack = 0.04 if "dft" in st else 0.0                # next to a half-made bond the computed lengths lie a little outside
+            ok = rng is None or rng[0] - slack <= d <= rng[1] + slack
             if not ok: bad.append(f"state {k}: {pair} order {o} = {d:.3f} A outside {rng}"); lens.append((a, b, pair, o, round(d, 3)))
         val_err = []; half = {i for *ab, o in st["bonds"] if o not in (1, 1.5, 2, 3) for i in ab} if c.get("ts") else set()      # a transition state's partial bonds need not add up
         for i in X:

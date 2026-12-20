@@ -88,9 +88,11 @@ if a.slot > 0 and a.hold_state is None:
 
 # ---- timeline --------------------------------------------------------------
 fps = a.fps
+RUN = [0.0]
+THROUGH = set(clip.get("through", []))     # states passed without a hold: the moves on either side run as one eased motion
 segments = []
 for k in range(len(states)):
-    segments.append(("hold", k, max(1, round(holds[k] * fps))))
+    if k not in THROUGH: segments.append(("hold", k, max(1, round(holds[k] * fps))))
     if k < len(moves): segments.append(("move", k, max(1, round(moves[k] * fps))))
 total = sum(f for _, _, f in segments)
 if a.hold_state is not None: segments[:] = [("hold", a.hold_state % len(states), 1)]
@@ -102,11 +104,22 @@ if a.slot > 0:                             # exact part length: the last hold ab
 def ease(t): return t * t * t * (t * (t * 6 - 15) + 10)
 
 def state_at(frame):
-    f = frame
-    for kind, k, n in segments:
-        if f < n:
-            return (k, k, 0.0) if kind == "hold" else (k, k + 1, ease(f / n))
-        f -= n
+    f = frame; i = 0
+    while i < len(segments):
+        kind, k, n = segments[i]
+        if kind == "move":
+            run = [segments[i]]
+            while i + len(run) < len(segments) and segments[i + len(run)][0] == "move": run.append(segments[i + len(run)])
+            N = sum(r_[2] for r_ in run)
+            if f < N:
+                RUN[0] = ease(f / N)   # progress through the whole run: the changing bonds glow once
+                u = ease(f / N) * N
+                for _, kk, nn in run:
+                    if u < nn or kk == run[-1][1]: return (kk, kk + 1, min(1.0, u / nn))
+                    u -= nn
+            f -= N; i += len(run); continue
+        if f < n: RUN[0] = 0.0; return (k, k, 0.0)
+        f -= n; i += 1
     return (len(states) - 1, len(states) - 1, 0.0)
 
 def pos(st, i):
@@ -748,7 +761,7 @@ for fr in frames:
             key(cyls[n_], fr, loc=(pa + pb) / 2 + shift, scale=(r_, r_, d.length if r_ > 0 else 0.0), rot=q)
             if kb in SPLIT: split_stick(kb, n_, sgn, fr, pa, pb, perp, q, o0, o1, t, x in P and y in P, bond_times(kb, s0, s1))
         if kb in glows:
-            g = math.sin(math.pi * t) if o0 != o1 else 0.0
+            g = math.sin(math.pi * RUN[0]) if o0 != o1 else 0.0
             key(glows[kb], fr, loc=(pa + pb) / 2, scale=(0.09 * g, 0.09 * g, d.length * g), rot=q)
             if kb in SPLIT: key(glows[kb], fr, loc=FAR, scale=(0, 0, 0))   # split bonds show their halves instead
             elif a.radical_sphere: key(glows[kb], fr, scale=(0.035 * g, 0.035 * g, d.length * g))   # a thin thread, so the sticks stay readable
