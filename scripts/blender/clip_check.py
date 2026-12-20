@@ -50,7 +50,7 @@ def audit(c):
             rng = LEN.get((pair, o))
             ok = rng is None or rng[0] <= d <= rng[1]
             if not ok: bad.append(f"state {k}: {pair} order {o} = {d:.3f} A outside {rng}"); lens.append((a, b, pair, o, round(d, 3)))
-        val_err = []; half = {i for *ab, o in st["bonds"] if 0 < o < 1 for i in ab} if c.get("ts") else set()      # a transition state's partial bonds need not add up
+        val_err = []; half = {i for *ab, o in st["bonds"] if o not in (1, 1.5, 2, 3) for i in ab} if c.get("ts") else set()      # a transition state's partial bonds need not add up
         for i in X:
             if el[i] not in VAL or i in half: continue
             have = bo[i] + (1 if i in st["radicals"] else 0) + abs(st["charges"].get(i, 0))
