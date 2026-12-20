@@ -1,43 +1,43 @@
 WEBVTT
 
-00:00:00.400 --> 00:00:07.837 line:4%
+00:00:00.400 --> 00:00:07.839 line:4%
 Methyl methacrylate in DMSO, with the RAFT agent
 CPADB, triethylamine, and a trace of eosin Y.
 
-00:00:07.837 --> 00:00:11.556 line:4%
+00:00:07.839 --> 00:00:11.558 line:4%
 Each magenta sphere marks an unpaired electron.
 
-00:00:14.000 --> 00:00:15.861 line:4%
+00:00:14.000 --> 00:00:15.863 line:4%
 Eosin Y absorbs green light.
 
-00:00:15.861 --> 00:00:20.246 line:4%
+00:00:15.863 --> 00:00:20.254 line:4%
 Some molecules give it straight back as yellow-green
 fluorescence.
 
-00:00:20.246 --> 00:00:25.164 line:4%
+00:00:20.254 --> 00:00:25.178 line:4%
 Others cross to a longer-lived triplet state, with
 two unpaired electrons.
 
-00:00:27.600 --> 00:00:32.481 line:4%
+00:00:27.600 --> 00:00:32.372 line:4%
 Triethylamine gives the triplet dye an electron, and
 is left as a radical cation.
 
-00:00:35.200 --> 00:00:38.870 line:4%
+00:00:35.200 --> 00:00:38.846 line:4%
 The reduced dye passes an electron to a dormant
 chain.
 
-00:00:38.870 --> 00:00:44.578 line:4%
+00:00:38.846 --> 00:00:44.517 line:4%
 The carbon-sulfur bond breaks, freeing a
 dithiobenzoate anion and a growing radical.
 
 00:00:46.700 --> 00:00:49.124 line:4%
 While it is free, the radical adds monomer.
 
-00:00:52.900 --> 00:00:59.609 line:4%
+00:00:52.900 --> 00:00:59.531 line:4%
 Ideally, the dithiobenzoate caps the chain again and
 its extra electron restores the amine.
 
-00:00:59.609 --> 00:01:02.189 line:4%
+00:00:59.531 --> 00:01:02.082 line:4%
 In practice, some amine is used up.
 
 00:01:04.300 --> 00:01:06.530 line:4%
@@ -47,11 +47,11 @@ The dye can also act without amine.
 It gives its own electron to the chain, then takes
 one back when the chain is capped.
 
-00:01:15.100 --> 00:01:22.046 line:4%
+00:01:15.100 --> 00:01:21.535 line:4%
 Meanwhile, growing radicals take the dithiobenzoate
 from dormant chains, just as in thermal RAFT.
 
-00:01:24.300 --> 00:01:29.901 line:4%
+00:01:24.300 --> 00:01:29.883 line:4%
 With no azo initiator, nearly all chains begin and
 end with pieces of the RAFT agent.
 

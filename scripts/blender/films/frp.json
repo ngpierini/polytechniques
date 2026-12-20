@@ -13,7 +13,7 @@
  },
  "intro": {
   "text": "Styrene and AIBN in ethylbenzene. The magenta sphere marks the unpaired electron.",
-  "speak": "Styrene and A I B N in ethylbenzene. The magenta sphere marks the unpaired electron.",
+  "speak": "Styrene and AIBN in ethylbenzene. The magenta sphere marks the unpaired electron.",
   "slot": 8.1
  },
  "steps": [
@@ -21,7 +21,7 @@
    "clip": "frp-decomposition",
    "label": "Initiator decomposition",
    "text": "Heated, AIBN loses a molecule of nitrogen, giving two 2-cyano-2-propyl radicals.",
-   "speak": "Heated, A I B N loses a molecule of nitrogen, giving two two-cyano-two-propyl radicals.",
+   "speak": "Heated, AIBN loses a molecule of nitrogen, giving two two cyano two propyl radicals.",
    "slot": 10.3,
    "activation": "thermal"
   },
