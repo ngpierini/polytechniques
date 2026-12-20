@@ -34,7 +34,8 @@
    "clip": "em-entry",
    "label": "Interval I: nucleation",
    "text": "The radical enters a micelle swollen with monomer, and a polymer particle is born. Typically, only about one micelle in a thousand ever captures one.",
-   "slot": 13.0
+   "slot": 13.0,
+   "speak": "The radical enters a my sell swollen with monomer, and a polymer particle is born. Typically, only about one my sell in a thousand ever captures one."
   },
   {
    "clip": "em-propagation",

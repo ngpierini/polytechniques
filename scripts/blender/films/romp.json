@@ -14,7 +14,7 @@
  "intro": {
   "text": "Norbornene in dichloromethane, with first-generation Grubbs catalyst.",
   "slot": 6.6,
-  "speak": "Nor bor neen in dichloromethane, with first-generation Grubbs catalyst."
+  "speak": "Nor borneen in dichloromethane, with first-generation Grubbs catalyst."
  },
  "steps": [
   {
@@ -28,20 +28,21 @@
    "label": "[2+2] cycloaddition",
    "text": "Norbornene binds in its place and forms a four-membered ruthenacyclobutane.",
    "slot": 7.0,
-   "speak": "Nor bor neen binds in its place and forms a four-membered ruthenacyclobutane."
+   "speak": "Nor borneen binds in its place and forms a four-membered ruthenacyclobutane."
   },
   {
    "clip": "romp-ring-opening",
    "label": "Ring opening",
    "text": "The metallacycle splits the other way, opening the ring and leaving a new ruthenium alkylidene.",
-   "slot": 7.7
+   "slot": 7.7,
+   "speak": "The metallacycle splits the other way, opening the ring and leaving a new ruthenium alkylideen."
   },
   {
    "clip": "romp-propagation",
    "label": "Propagation",
    "text": "Each norbornene inserts the same way, leaving a double bond and a cyclopentane ring in every repeat unit.",
    "slot": 9.7,
-   "speak": "Each nor bor neen inserts the same way, leaving a double bond and a cyclopentane ring in every repeat unit."
+   "speak": "Each nor-borneen inserts the same way, leaving a double bond and a cyclopentane ring in every repeat unit."
   },
   {
    "clip": "romp-termination",

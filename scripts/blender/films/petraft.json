@@ -23,7 +23,7 @@
  "intro": {
   "text": "Methyl methacrylate in DMSO, with the RAFT agent CPADB, triethylamine, and a trace of eosin Y. Each magenta sphere marks an unpaired electron.",
   "slot": 13.6,
-  "speak": "Methyl methacrylate in D M S O, with the raft agent C P A D B, triethylamine, and a trace of ee-oh-sin Y. Each magenta sphere marks an unpaired electron."
+  "speak": "Methyl methacrylate in DMSO, with the raft agent CPADB, triethylamine, and a trace of eohsin Y. Each magenta sphere marks an unpaired electron."
  },
  "steps": [
   {
@@ -32,21 +32,21 @@
    "text": "Eosin Y absorbs green light. Some molecules give it straight back as yellow-green fluorescence. Others cross to a longer-lived triplet state, with two unpaired electrons.",
    "slot": 13.6,
    "activation": "photo",
-   "speak": "Ee-oh-sin Y absorbs green light. Some molecules give it straight back as yellow-green fluorescence. Others cross to a longer-lived triplet state, with two unpaired electrons."
+   "speak": "Eohsin Y absorbs green light. Some molecules give it straight back as yellow-green fluorescence. Others cross to a longer-lived triplet state, with two unpaired electrons."
   },
   {
    "clip": "petraft-reductive",
    "label": "Reductive quenching",
    "text": "Triethylamine gives the triplet dye an electron, and is left as a radical cation.",
    "slot": 7.6,
-   "speak": "Triethylamine gives the triplet dye an electron, and is left as a radical cat-eye-on."
+   "speak": "Triethylamine gives the triplet dye an electron, and is left as a radical cation."
   },
   {
    "clip": "petraft-activation",
    "label": "Activation",
    "text": "The reduced dye passes an electron to a dormant chain. The carbon-sulfur bond breaks, freeing a dithiobenzoate anion and a growing radical.",
    "slot": 11.5,
-   "speak": "The reduced dye passes an electron to a dormant chain. The carbon-sulfur bond breaks, freeing a die-thigh-oh-benzoate an-eye-on and a growing radical."
+   "speak": "The reduced dye passes an electron to a dormant chain. The carbon-sulfur bond breaks, freeing a dye thigh obenzoate anion and a growing radical."
   },
   {
    "clip": "raft-propagation",
@@ -59,7 +59,7 @@
    "label": "Deactivation",
    "text": "Ideally, the dithiobenzoate caps the chain again and its extra electron restores the amine. In practice, some amine is used up.",
    "slot": 11.4,
-   "speak": "Ideally, the die-thigh-oh-benzoate caps the chain again, and its extra electron restores the amine. In practice, some amine is used up."
+   "speak": "Ideally, the dye thigh obenzoate caps the chain again, and its extra electron restores the amine. In practice, some amine is used up."
   },
   {
    "clip": "petraft-oxidative",
@@ -72,14 +72,14 @@
    "label": "Degenerative transfer",
    "text": "Meanwhile, growing radicals take the dithiobenzoate from dormant chains, just as in thermal RAFT.",
    "slot": 9.2,
-   "speak": "Meanwhile, growing radicals take the die-thigh-oh-benzoate from dormant chains, just as in thermal raft."
+   "speak": "Meanwhile, growing radicals take the dye thigh obenzoate from dormant chains, just as in thermal raft."
   },
   {
    "clip": "raft-end-group",
    "label": "End groups",
    "text": "With no azo initiator, nearly all chains begin and end with pieces of the RAFT agent.",
    "slot": 7.2,
-   "speak": "With no ay-zo initiator, nearly all chains begin and end with pieces of the raft agent."
+   "speak": "With no azo initiator, nearly all chains begin and end with pieces of the raft agent."
   }
  ],
  "outro": {

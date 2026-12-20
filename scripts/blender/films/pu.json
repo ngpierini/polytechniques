@@ -18,7 +18,7 @@
  "intro": {
   "text": "Polyurethane, from the diisocyanate MDI, a long polyether diol, and short 1,4-butanediol. There are no radicals here.",
   "slot": 11.5,
-  "speak": "Polyurethane, from the dye-eye-so-sigh-a-nate M D I, a long polly-ether diol, and short one-four byoo-tane-dye-ol. There are no radicals here."
+  "speak": "Polyurethane, from the dyeisocyanate MDI, a long polly ether diol, and short one four beautane diol. There are no radicals here."
  },
  "steps": [
   {
@@ -26,7 +26,7 @@
    "label": "Urethane formation",
    "text": "The alcohol oxygen attacks the electron-poor isocyanate carbon, while a second alcohol passes a hydrogen to nitrogen. Nothing is released.",
    "slot": 12.5,
-   "speak": "The alcohol oxygen attacks the electron-poor eye-so-sigh-a-nate carbon, while a second alcohol passes a hydrogen to nitrogen. Nothing is released."
+   "speak": "The alcohol oxygen attacks the electron-poor iso cyanate carbon, while a second alcohol passes a hydrogen to nitrogen. Nothing is released."
   },
   {
    "clip": "pu-stepgrowth",
@@ -39,14 +39,14 @@
    "label": "Capping the polyol",
    "text": "To keep control, the polyol is first capped with excess diisocyanate, leaving nearly every chain with isocyanate ends.",
    "slot": 11.0,
-   "speak": "To keep control, the polly-all is first capped with excess dye-eye-so-sigh-a-nate, leaving nearly every chain with eye-so-sigh-a-nate ends."
+   "speak": "To keep control, the polyol is first capped with excess dyeisocyanate, leaving nearly every chain with iso cyanate ends."
   },
   {
    "clip": "pu-extension",
    "label": "Chain extension",
    "text": "Butanediol then links these prepolymers, and any leftover diisocyanate, building the hard segments.",
    "slot": 10.0,
-   "speak": "Byoo-tane-dye-ol then links these pre-polymers, and any leftover dye-eye-so-sigh-a-nate, building the hard segments."
+   "speak": "Beautane diol then links these pre polymers, and any leftover dyeisocyanate, building the hard segments."
   },
   {
    "clip": "pu-segments",

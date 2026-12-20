@@ -13,7 +13,7 @@
  },
  "intro": {
   "text": "Methyl methacrylate in toluene, with AIBN and the RAFT agent CPADB. The magenta sphere marks the unpaired electron.",
-  "speak": "Methyl methacrylate in toluene, with A I B N and the raft agent C P A D B. The magenta sphere marks the unpaired electron.",
+  "speak": "Methyl methacrylate in toluene, with AIBN and the raft agent CPADB. The magenta sphere marks the unpaired electron.",
   "slot": 10.4
  },
  "steps": [
@@ -21,7 +21,7 @@
    "clip": "frp-decomposition",
    "label": "Initiator decomposition",
    "text": "Heated, AIBN loses a molecule of nitrogen, giving two 2-cyano-2-propyl radicals.",
-   "speak": "Heated, A I B N loses a molecule of nitrogen, giving two two-cyano-two-propyl radicals.",
+   "speak": "Heated, AIBN loses a molecule of nitrogen, giving two two cyano two propyl radicals.",
    "slot": 10.3,
    "activation": "thermal"
   },
@@ -29,14 +29,14 @@
    "clip": "raft-initiation",
    "label": "Initiation",
    "text": "An AIBN radical adds to methyl methacrylate.",
-   "speak": "An A I B N radical adds to methyl methacrylate.",
+   "speak": "An AIBN radical adds to methyl methacrylate.",
    "slot": 5.9
   },
   {
    "clip": "raft-pre-equilibrium",
    "label": "Pre-equilibrium",
    "text": "The chain adds to the C=S sulfur. The intermediate radical releases the cyanovaleric acid radical.",
-   "speak": "The chain adds to the thigh-oh-carbonyl sulfur. The intermediate radical releases the cyanovaleric acid radical.",
+   "speak": "The chain adds to the thigho carboneel sulfur. The intermediate radical releases the cyanovaleric acid radical.",
    "slot": 9.9
   },
   {
@@ -50,7 +50,7 @@
    "label": "Main equilibrium",
    "text": "The dithiobenzoate hops rapidly between chains, so every chain gets an equal chance to grow.",
    "slot": 9.2,
-   "speak": "The die-thigh-oh-benzoate hops rapidly between chains, so every chain gets an equal chance to grow."
+   "speak": "The dye thigh obenzoate hops rapidly between chains, so every chain gets an equal chance to grow."
   },
   {
    "clip": "raft-propagation",
@@ -70,12 +70,12 @@
    "label": "End groups",
    "text": "Most chains end in a dithiobenzoate that lets them grow again.",
    "slot": 6.6,
-   "speak": "Most chains end in a die-thigh-oh-benzoate that lets them grow again."
+   "speak": "Most chains end in a dye thigh obenzoate that lets them grow again."
   }
  ],
  "outro": {
   "text": "The result is PMMA of predictable molar mass and narrow dispersity.",
-  "speak": "The result is P M M A of predictable molar mass and narrow dispersity.",
+  "speak": "The result is PMMA of predictable molar mass and narrow dispersity.",
   "slot": 8.5
  },
  "look": {
