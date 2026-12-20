@@ -20,7 +20,8 @@
 #   "accents": {el: hex}     override an element's accent colour
 #   "key": 2.4                strength of the key, fill and rim lights (default 1.6)
 #   "fit": [ids]              with --env: atoms the camera must keep in frame (default: all; the others may leave it)
-#   "ts": true                states may hold a computed transition state: its partial bonds change thickness smoothly
+#   "ts": true                states may hold a computed transition state: its partial bonds change thickness smoothly,
+#                             and the unpaired electron of an atom with a partial bond sits on that bond
 #   "faded": [ids]            spectator atoms dimmed (e.g. PCy3 cyclohexyls)
 #   "origin_colors": {id: hex} override the automatic molecule colour of atoms
 #   "focus": [ids]            atoms the camera focuses on (default: reacting atoms)
@@ -394,6 +395,8 @@ if a.radical_sphere:
     TOCAM = Vector((0.32, -1.0, 0.18)).normalized()          # the direction every wrapper's camera looks from
     SIGN = {}
     def lobe(st, i, P):
+        to = [y if x == i else x for x, y, o in st["bonds"] if i in (x, y) and 0 < o < 1] if clip.get("ts") else []
+        if len(to) == 1 and to[0] in P: return (P[to[0]] - P[i]).normalized()      # on a half-made bond the sphere sits on its line
         nb = [P[j] - P[i] for j in neighbours(st, i) if j in P]
         n = (nb[1] - nb[0]).cross(nb[2] - nb[0]) if len(nb) >= 3 else nb[0].cross(nb[1]) if len(nb) == 2 else Vector()
         if n.length < 1e-6: return orbital_dir(st, i, P)

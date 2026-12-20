@@ -1,5 +1,6 @@
 # Emulsion polymerization of styrene with persulfate: the three single-molecule clips.
 #   py -3 scripts/blender/mech_emulsion.py <out_dir>            -> <out_dir>/em-*.anim.json
+#   py -3 scripts/blender/mech_emulsion.py <out_dir> --dft <sulfate.xyz> <styryl.xyz>   first rebuilds the DFT table below from the two files
 #   py -3 scripts/blender/mech_emulsion.py <out_dir> --search   also repeats the conformer and layout search (minutes) and prints its best POSES
 #
 #   em-decomposition   S2O8(2-) -> 2 SO4(-.): the O-O bond breaks, one electron to each O
@@ -17,11 +18,15 @@
 #   the rest   MMFF94 (RDKit) with the restraints in build(). It handles the sulfate ester well (S-O 1.63 and 1.46 A;
 #              crystals 1.60-1.63 and 1.44-1.47) and types the radical carbon as sp2, so each ring is held within 20 degrees of it.
 #   tacticity  free-radical polystyrene is atactic with a slight syndiotactic lean, so the chain's dyads are set (TACT), not left to the seed.
-#   approach   the CH2 of styrene D_CC or D_OC from the radical atom, on the axis of its singly occupied orbital (for O: where the
-#              ester bond will be), R...CH2=CH at ATTACK degrees. Calculated transition states for carbon radicals: 106-113
-#              degrees at 2.2-2.3 A (Heuts, Handbook of Radical Polymerization, Wiley 2002, ch. 1, tables 1.3 and 1.4). Not a calculated path: a
-#              clip goes from contact straight to the product.
-import os, sys, copy, re
+#   contact    the CH2 of styrene D_CC or D_OC from the radical atom, on the axis of its singly occupied orbital (for O: where the
+#              ester bond will be), R...CH2=CH at ATTACK degrees. A drawing choice, near the angle of the transition state.
+#   crossing   each addition then passes through a transition state computed for this film (DFT, wB97X-3c, gas phase): sulfate radical
+#              + styrene, and PhCH(.)CH3 + styrene for both the polystyryl radical and the second addition in water. At the DFT
+#              positions: the attacking atom, the CH2, the CH and everything bonded to them, and the whole sulfate. The rest is MMFF94.
+#              One liberty, crossing() explains it: the turn about the forming bond is the clip's, not the computed one.
+#              Published values for other carbon radicals: 106-113 degrees at 2.2-2.3 A (Heuts, Handbook of Radical
+#              Polymerization, Wiley 2002, ch. 1, tables 1.3 and 1.4). Between the states the atoms move in straight lines: not a calculated path.
+import os, sys, copy, json, re
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 src = lambda f, end: compile(open(os.path.join(HERE, f), encoding="utf-8").read().split(end)[0], f, "exec")
 exec(src("mech_raft.py", "# ---- 1 initiation"))                                   # emit, embed, merge, clashes, misfits, screen axes ...
@@ -145,8 +150,96 @@ def joined(smi, chain, mono, r, b, d):
     c2, ch = m_(b, b + 1); u = unit_(P_(mono, c2) - P_(chain, r)); st = merge(copy.deepcopy(chain), moved(mono, np.eye(3), P_(chain, r) + d * u - P_(mono, c2)))
     return derive(smi, st, free=[r, c2, ch], soft=rings(b), softer=0.5, loose=0.4, tight=0.12, hfree=None, conj=conj(b, c2))
 
+# ---- transition states --------------------------------------------------------------
+# Rows: (index in the xyz file, element, x, y, z). First the attacking side, its radical atom first, then CH2, its two H, CH, its H, its ring C.
+ROWS = {"sulfate": (4, 1, 0, 2, 3, 5, 13, 14, 6, 15, 7),                        # O, S, the other three O
+        "styryl": (1, 0, 11, 2, 17, 25, 26, 18, 27, 19)}                        # CH, the CH3 that stands for the chain, H, ring C
+# --- DFT table, written by --dft ---
+DFT = {
+ "sulfate": {"file": "sulfate_ts_final.xyz", "rows": [
+  (4, 'O', 0.9552, 1.8888, -0.7154),
+  (1, 'S', 1.9583, 0.677, -1.0873),
+  (0, 'O', 3.2888, 1.2787, -1.2462),
+  (2, 'O', 1.7925, -0.127, 0.125),
+  (3, 'O', 1.463, 0.0606, -2.3123),
+  (5, 'C', 1.3497, 3.6014, -1.8428),
+  (13, 'H', 0.8822, 4.136, -1.0316),
+  (14, 'H', 2.4122, 3.4269, -1.7633),
+  (6, 'C', 0.683, 3.452, -3.012),
+  (15, 'H', -0.3612, 3.7416, -3.044),
+  (7, 'C', 1.2255, 2.9271, -4.2543),
+]},
+ "styryl": {"file": "styryl_ts_final.xyz", "rows": [
+  (1, 'C', 1.6628, 0.0346, 0.2287),
+  (0, 'C', 2.4828, 0.1388, -1.0109),
+  (11, 'H', 2.0343, 0.5825, 1.0871),
+  (2, 'C', 0.2307, -0.1069, 0.1763),
+  (17, 'C', 2.3191, -1.9236, 1.0815),
+  (25, 'H', 3.3285, -1.5625, 1.2237),
+  (26, 'H', 1.6512, -1.7881, 1.92),
+  (18, 'C', 2.0898, -2.8867, 0.1489),
+  (27, 'H', 2.874, -3.0977, -0.5689),
+  (19, 'C', 0.8429, -3.5961, -0.0614),
+]},
+}
+# --- end of DFT table ---
+COORD = lambda kind: np.array([row[2:] for row in DFT[kind]["rows"]], float)
+def pauling(r0, d):
+    """Bond order to draw for a length, Pauling's n = exp((r0 - d) / 0.3); never 1.5, which anim.py draws as an aromatic bond."""
+    n = round(float(np.exp((r0 - d) / 0.3)), 2); return 1.49 if n == 1.5 else n
+
+def table(paths):
+    """Put the two transition states into this file, in place of the ones it has."""
+    out = {}
+    for kind, path in zip(ROWS, paths):
+        L = open(path, encoding="utf-8").read().splitlines(); L = [l.split() for l in L[-int(L[0]):]] if len(L) == int(L[0]) + 2 else sys.exit("%s: one geometry expected" % path); X = np.array([l[1:4] for l in L], float); k = ROWS[kind]
+        guess = open(os.path.join(os.path.dirname(path), "..", "guess", kind + "_ts0.xyz"), encoding="utf-8").read().splitlines()[1]
+        two = len(k) - 6; assert dict(tuple(map(int, q.split(":"))) for q in guess.split()) == {1: k[0], 2: k[two], 3: k[two + 3]}, (path, guess)
+        d = lambda a, b: np.linalg.norm(X[k[a]] - X[k[b]]); assert "".join(L[q][0] for q in k) == {"sulfate": "OSOOO", "styryl": "CCHC"}[kind] + "CHHCHC", path
+        assert all(d(a, b) < 1.7 for a, b in [(int(kind == "sulfate"), q) for q in range(two) if q != int(kind == "sulfate")] + [(two, two + 1), (two, two + 2), (two, two + 3), (two + 3, two + 4), (two + 3, two + 5)]), (path, "atom order")
+        assert 1.9 < d(0, two) < 2.5, (path, "not a transition state of this addition", d(0, two))
+        out[kind] = {"file": os.path.basename(path), "rows": [(q, L[q][0], *(round(float(x), 4) for x in X[q])) for q in k]}
+    s = open(__file__, encoding="utf-8").read(); a, b = "# --- DFT table, written by --dft ---\n", "# --- end of DFT table ---"
+    text = "DFT = {\n" + "".join(' "%s": {"file": "%s", "rows": [\n%s]},\n' % (n, v["file"], "".join("  %s,\n" % (row,) for row in v["rows"])) for n, v in out.items()) + "}\n"
+    with open(__file__, "w", encoding="utf-8", newline="\n") as f: f.write(s[:s.index(a) + len(a)] + text + s[s.index(b):])
+    DFT.clear(); DFT.update(out)
+
+def crossing(smi, chain, r, mono, b, after):
+    """The transition state between the contact (chain, mono) and `after`. The computed structure is laid on the clip in two halves,
+    the radical's and the styrene's, each as computed or as its mirror image, with the forming bond and both angles at it as computed.
+    Only the turn of one half against the other about that bond is the clip's own: the computed models put the chain gauche to the
+    new C-C, the clip's chain is extended, and a third of a turn and back during the reaction would show something that does not happen.
+    These atoms stand still while MMFF94 settles the rest."""
+    kind = "sulfate" if chain["atoms"][r][0] == "O" else "styryl"; D = COORD(kind); two = len(D) - 6; c2, ch = m_(b, b + 1); p0 = P_(chain, r)
+    head = [["m2", "m1", *q] for q in permutations(("m3", "m4", "m5"))] if kind == "sulfate" else None
+    if not head:
+        nb = [y if x == r else x for x, y, _ in chain["bonds"] if r in (x, y)]; ring = "m%d" % (int(r[1:]) + 1); h = next(q for q in nb if q[0] == "h"); head = [[r, next(q for q in nb if q not in (h, ring)), h, ring]]
+    toward = p0 + np.linalg.norm(D[two] - D[0]) * unit_(P_(mono, c2) - p0); fits = []
+    for mirror in (1, -1):
+        for ids in head:
+            S, T = D[:two + 1] * [1, 1, mirror], np.array([*X_(chain, ids), toward]); R_, t = kabsch(S, T); Y = S @ R_.T + t; fits.append((((Y - T) ** 2).sum(), ids, Y))
+    off, ids, Y = min(fits, key=lambda q: q[0]); put = dict(zip(ids, Y[:-1])); u = unit_(Y[-1] - Y[0]); fits = []
+    for mirror in (1, -1):
+        for hs in (["hm%d-0" % b, "hm%d-1" % b], ["hm%d-1" % b, "hm%d-0" % b]):
+            ids = [c2, *hs, ch, "hm%d-0" % (b + 1), "m%d" % (b + 2)]; S = (D[two:] - D[two]) * [1, 1, mirror]; v = unit_(D[two] - D[0]) * [1, 1, mirror]
+            T = (X_(mono, ids) - P_(mono, c2) + X_(after, ids) - P_(after, c2)) / 2; S = S @ Rotation.align_vectors([u], [v])[0].as_matrix().T
+            for turn in np.radians(range(0, 360, 2)): Z = S @ Rotation.from_rotvec(turn * u).as_matrix().T; fits.append((((Z - T) ** 2).sum(), ids, Z + Y[-1]))
+    off2, ids, Z = min(fits, key=lambda q: q[0]); put.update(zip(ids, Z)); R_, t = kabsch(X_(mono, ids), Z)
+    start = {**{i: P_(chain, i) for i in chain["atoms"]}, **{i: R_ @ P_(mono, i) + t for i in mono["atoms"]}, **put}
+    st = embed(smi + "." + styrene(b), seed=1); assert set(st["atoms"]) == set(start) and st["radicals"] == [r]          # embed() lists atoms in RDKit order
+    Chem, AllChem = FRP["Chem"], FRP["AllChem"]; mol = Chem.AddHs(Chem.MolFromSmiles(smi + "." + styrene(b))); conf = Chem.Conformer(mol.GetNumAtoms())
+    for k, i in enumerate(st["atoms"]): conf.SetAtomPosition(k, [float(x) for x in start[i]])
+    mol.RemoveAllConformers(); mol.AddConformer(conf, assignId=True); ff = AllChem.MMFFGetMoleculeForceField(mol, AllChem.MMFFGetMoleculeProperties(mol))
+    for k, i in enumerate(st["atoms"]): ff.AddFixedPoint(k) if i in put else ff.MMFFAddPositionConstraint(k, 0.2, 100.0)
+    for _ in range(20):
+        if ff.Minimize(maxIts=2000) == 0: break
+    else: raise RuntimeError("transition state not settled")
+    for k, i in enumerate(st["atoms"]): st["atoms"][i][1:4] = list(mol.GetConformer().GetAtomPosition(k))
+    st["bonds"] = [[*q[:2], pauling(1.54, dist(st, c2, ch))] if set(q[:2]) == {c2, ch} else q for q in st["bonds"]] + [[r, c2, pauling(1.43 if kind == "sulfate" else 1.54, dist(st, r, c2))]]
+    st["fit"] = "%.2f + %.2f" % ((off / (two + 1)) ** 0.5, (off2 / 6) ** 0.5); return st
+
 def build(name, seed):
-    """Chain radical, the two contacts, and what each addition gives: just formed (j) and relaxed (p)."""
+    """Chain radical, the two contacts, the two transition states, and what each addition gives: just formed (j) and relaxed (p)."""
     head, bb, end = HEADS[name]; r0 = bb[-1]; back = bb + m_(A, A + 1, B, B + 1); tors = [tuple(back[k:k + 4]) for k in range(len(back) - 3)]
     smi1, smi2 = head + unit_smi(A), head + unit_smi(A) + unit_smi(B)
     p2 = FRP["extended"](tactic(smi2) if end else smi2, seed, tors + conj(B, "m%d" % B)); e = FRP["LAST_E"]
@@ -155,18 +248,19 @@ def build(name, seed):
     sty = lambda b: min((embed(styrene(b), seed=s) for s in (1, 2, 3)), key=lambda s: abs(np.sin(np.radians(torsion(s, *m_(b, b + 1, b + 2, b + 3))))))
     a1 = contact(c0, r0, sty(A), A, p1); j1 = joined(smi1, c0, a1, r0, A, 1.45 if end is None else 1.56)
     b1 = contact(p1, "m%d" % (A + 1), sty(B), B, p2); j2 = joined(smi2, p1, b1, "m%d" % (A + 1), B, 1.56)
-    return {"c0": c0, "a1": a1, "j1": j1, "p1": p1, "b1": b1, "j2": j2, "p2": p2, "E": e, "bend": max(180 - abs(torsion(p2, *t)) for t in tors), "name": name}
+    t1 = crossing(head, c0, r0, a1, A, j1); t2 = crossing(smi1, p1, "m%d" % (A + 1), b1, B, j2)
+    return {"t1": t1, "t2": t2, "c0": c0, "a1": a1, "j1": j1, "p1": p1, "b1": b1, "j2": j2, "p2": p2, "E": e, "bend": max(180 - abs(torsion(p2, *t)) for t in tors), "name": name}
 
 STAGES = {          # per state: the pieces of build() it shows, seconds held, seconds of the move into it (anim.py stretches moves up to x1.5 to fill the slot)
-    "aqueous": [(("c0", "far", "wait"), 1.0, 0), (("c0", "a1", "wait"), 0.2, 1.0), (("j1", "wait"), 0.35, 0.95), (("p1", "b1"), 0.2, 1.1), (("j2",), 0.1, 0.95), (("p2",), 1.5, 0.8)],
-    "propagation": [(("c0", "far", "wait"), 1.0, 0), (("c0", "a1", "wait"), 0.1, 1.0), (("j1", "wait"), 0.1, 1.0), (("p1", "b1"), 0.1, 1.05), (("j2",), 1.5, 1.0)],      # no time for a last settling move
+    "aqueous": [(("c0", "far", "wait"), 1.0, 0), (("c0", "a1", "wait"), 0.1, 1.0), (("t1", "wait"), 0, 0.75), (("j1", "wait"), 0.3, 0.9), (("p1", "b1"), 0.1, 1.1), (("t2",), 0, 0.6), (("j2",), 0.1, 1.0), (("p2",), 1.5, 0.8)],
+    "propagation": [(("c0", "far", "wait"), 1.0, 0), (("c0", "a1", "wait"), 0, 1.0), (("t1", "wait"), 0, 0.6), (("j1", "near"), 0, 1.15), (("p1", "b1"), 0, 1.0), (("t2",), 0, 0.6), (("j2",), 1.5, 1.15)],      # no time for a last settling move
 }
 
 def staged(g, p):
     """States in screen axes. p: turn of everything (rotation vector), then where styrene A comes from and where B waits,
-    each a shift (3) and a turn (3, degrees) relative to its contact place."""
+    each a shift (3) and a turn (3, degrees) relative to its contact place; "near" is B halfway there."""
     R_ = Rotation.from_rotvec(p[:3]).as_matrix(); T = {k: moved(v, R_, (0, 0, 0), (0, 0, 0)) for k, v in g.items() if isinstance(v, dict)}
-    for k, at, q in (("far", "a1", p[3:9]), ("wait", "b1", p[9:15])): T[k] = moved(T[at], Rotation.from_rotvec(np.radians(q[3:])).as_matrix(), q[:3])
+    for k, at, q in (("far", "a1", p[3:9]), ("wait", "b1", p[9:15]), ("near", "b1", p[9:15] / 2)): T[k] = moved(T[at], Rotation.from_rotvec(np.radians(q[3:])).as_matrix(), q[:3])
     return [merge(*(T[k] for k in row[0])) for row in STAGES[g["name"]]]
 
 def halfway(s0, s1, x=0.5):
@@ -178,14 +272,19 @@ def squeeze(s0, s1):
     b0, b1 = ({frozenset(b[:2]) for b in st["bonds"]} for st in (s0, s1)); mids = [halfway(s0, s1, x) for x in (0.25, 0.5, 0.75)]
     return min(dist(mid, *b) / min(dist(s0, *b), dist(s1, *b)) for b in b0 & b1 for mid in mids)
 
+def reacting(st):
+    """The pair with a half-made bond, attacking atom first, or None: crossing() writes it in that order."""
+    half = [b[:2] for b in st["bonds"] if 0 < b[2] < 1]; assert len(half) < 2; return half[0] if half else None
+
 # ---- layout search ---------------------------------------------------------------
 RAD = {"H": 0.20, "C": 0.30, "O": 0.30, "S": 0.36}
 def electron(sts, k, i):
     """Where anim.py will draw the unpaired electron of atom i in state k: on a carbon, the lobe that faces the CH2 it adds to
     later, or the camera if it adds to nothing, leaning out of the line of sight."""
     st = sts[k]; p = P_(st, i)
+    if reacting(st): return p + 0.95 * unit_(P_(st, reacting(st)[1]) - p)          # on the forming bond
     if st["atoms"][i][0] == "O": return p + 0.95 * orb(st, i)
-    e = max(j for j in range(k, len(sts)) if i in sts[j]["radicals"]); new = [b for b in sts[e + 1]["bonds"] if i in b[:2] and b[:2] not in [x[:2] for x in sts[e]["bonds"]]] if e + 1 < len(sts) else []
+    e = max(j for j in range(k, len(sts)) if i in sts[j]["radicals"]); new = [b for b in sts[e + 1]["bonds"] if i in b[:2] and set(b[:2]) not in [set(x[:2]) for x in sts[e]["bonds"] if x[2] >= 1]] if e + 1 < len(sts) else []
     n = lobe_to(st, i, p + (P_(sts[e], next(j for j in new[0][:2] if j != i)) - P_(sts[e], i) if new else [0, 0, 1])); t = min(1, max(0, (abs(n[2]) - 0.45) / 0.45))
     side = n * [1, 1, 0]; return p + 0.95 * unit_(n + 0.58 * t * t * (3 - 2 * t) * side / (np.linalg.norm(side) + 1e-9))
 
@@ -283,7 +382,10 @@ def out(name, states, holds, moves, note, groups, **opts):
     sts = [moved(st, SCREEN.T, -c, c) for st in opened(states)]                 # screen axes -> world
     MADE[name] = dict(opts, states=sts); return "em-" + name, sts, holds, moves, note, groups, lambda s: s, opts
 
+SOURCE = (". Geometry: in each transition state the attacking atom, the CH2 and CH of styrene and the atoms bonded to them are from DFT, wB97X-3c, gas phase (%s), "
+          "apart from the turn about the forming bond, which is the clip's; %sall other atoms and states are MMFF94")
 def main():
+    if "--dft" in sys.argv: table(sys.argv[sys.argv.index("--dft") + 1:][:2])
     if "--search" in sys.argv:
         import multiprocessing as mp
         with mp.Pool(max(1, (os.cpu_count() or 2) // 2)) as pool: res = pool.map(search, [(n, s) for s in range(1, 25) for n in HEADS], chunksize=1)
@@ -296,14 +398,26 @@ def main():
     clips = [
      out("decomposition", decomposition(), [1.0, 0.0, 1.5], [1.1, 1.05], "heat breaks the O-O bond of peroxodisulfate: two sulfate radical anions, one unpaired electron each",
          [(CORAL, range(1, 16))], signs=m_(3, 13)),
-     out("aqueous", lay["aqueous"], *times("aqueous"), "a sulfate radical adds to the CH2 of styrene, and the benzylic radical to the CH2 of the next",
-         [(CORAL, range(1, 6))] + sty, signs=["m3"]),
-     out("propagation", lay["propagation"], *times("propagation"), "a polystyryl radical adds two styrenes in turn, head to tail", [(CHAIN, range(1, 25)), (GREEN_IN, range(A, A + 16))],
-         key=2.6, faded=["m1", "hm1-0", "hm1-1", "hm1-2"])]                  # the chain goes on here: not a real CH3 end
+     out("aqueous", lay["aqueous"], *times("aqueous"), "a sulfate radical adds to the CH2 of styrene, and the benzylic radical to the CH2 of the next" + SOURCE % ("sulfate radical + styrene, then PhCH(.)CH3 + styrene", "the free sulfate radical is from Fedunov et al. 2023, wB97X-D3; "),
+         [(CORAL, range(1, 6))] + sty, signs=["m3"], ts=True),
+     out("propagation", lay["propagation"], *times("propagation"), "a polystyryl radical adds two styrenes in turn, head to tail" + SOURCE % ("model: PhCH(.)CH3 + styrene", ""), [(CHAIN, range(1, 25)), (GREEN_IN, range(A, A + 16))],
+         key=2.6, ts=True, faded=["m1", "hm1-0", "hm1-1", "hm1-2"])]                  # the chain goes on here: not a real CH3 end
     check(g)                 # nothing is written unless every clip passes
     for *args, turn, opts in clips: emit(*args, turn=turn, **opts)
+    for n in HEADS: written(os.path.join(sys.argv[1], "em-%s.anim.json" % n))
 
 # ---- self-check ----------------------------------------------------------------------
+def written(path):
+    """The computed distances and angle, read back from the finished clip."""
+    c = json.load(open(path, encoding="utf-8")); seen = []
+    for k, st in enumerate(c["states"]):
+        if not reacting(st): continue
+        r, b = reacting(st); ch = "m%d" % (int(b[1:]) + 1); kind = "sulfate" if st["atoms"][r][0] == "O" else "styryl"; D = COORD(kind); two = len(D) - 6; seen.append(kind)
+        w = np.degrees(np.arccos(unit_(D[0] - D[two]) @ unit_(D[two + 3] - D[two]))); got = dist(st, r, b), dist(st, b, ch), angle(st, r, b, ch); want = np.linalg.norm(D[0] - D[two]), np.linalg.norm(D[two + 3] - D[two]), w
+        assert max(abs(got[0] - want[0]), abs(got[1] - want[1])) < 0.03 and abs(got[2] - want[2]) < 1, (path, k, got, want)
+        print("TS %s state %d (%s): forming bond %.3f A (DFT %.3f), C=C %.3f (%.3f), attack %.1f deg (%.1f), drawn orders %s" % (c["name"], k, DFT[kind]["file"], got[0], want[0], got[1], want[1], got[2], want[2], [q[2] for q in st["bonds"] if q[2] not in (1, 1.5, 2)]))
+    assert seen == ["sulfate" if "aqueous" in path else "styryl", "styryl"], seen
+
 def near(value, want, tol, what): assert abs(value - want) <= tol, (what, value, want)
 
 def check(g):
@@ -316,7 +430,7 @@ def check(g):
         for k, st in enumerate(sts):
             at = (name, "state", k); bo = dict.fromkeys(ids, 0.0); assert set(st["atoms"]) == ids and sum(st["charges"].values()) == q0, at
             for a, b, o in st["bonds"]: bo[a] += o; bo[b] += o
-            for i in ids:
+            for i in ids - {i for b in st["bonds"] if b[2] not in (1, 1.5, 2) for i in b[:2]}:        # half-made bonds do not add up to whole valences
                 el = st["atoms"][i][0]; assert bo[i] + (i in st["radicals"]) - st["charges"].get(i, 0) == (6 if el == "S" else VAL[el]), (*at, i, bo[i])
             assert len(st["radicals"]) == (0 if (name, k) == ("decomposition", 0) else 2 if name == "decomposition" else 1), at
             assert not misfits(st) and not clashes(st), (*at, misfits(st), clashes(st))
@@ -333,19 +447,22 @@ def check(g):
             b0, b1 = ({frozenset(b[:2]) for b in st["bonds"]} for st in (s0, s1))
             assert squeeze(s0, s1) > 0.93, (name, "move", k, squeeze(s0, s1)); c.setdefault("squeeze", []).append(squeeze(s0, s1))
             for x in (0.25, 0.5, 0.75): assert not clashes(halfway(s0, s1, x)), (name, "clash in move", k, x)
-            for new in b1 - b0:                  # head to tail: radical atom to CH2, and the electron moves on to that monomer's CH
-                (r,), b = s0["radicals"], next(iter(new - set(s0["radicals"]))); n = int(b[1:]); assert n in (A, B) and s1["radicals"] == m_(n + 1), (name, k, new)
-                assert b1 - b0 == {new} and sum(b in x[:2] and "h" in x[0] + x[1] for x in s0["bonds"]) == 2
-                w = angle(s0, r, b, "m%d" % (n + 1)); d = dist(s0, r, b); dev = None
+            assert name == "decomposition" or not b0 - b1, (name, k, "a bond was lost")
+            for new in b1 - b0:                  # contact -> transition state: the CH2 in front of the radical's orbital, the electron still the radical's, on the forming bond
+                (r,), b = s0["radicals"], next(iter(new - set(s0["radicals"]))); n = int(b[1:]); assert n in (A, B) and s1["radicals"] == [r] and reacting(s1) == [r, b] and b1 - b0 == {new}, (name, k, new)
+                assert sum(b in x[:2] and "h" in x[0] + x[1] for x in s0["bonds"]) == 2; w = angle(s0, r, b, "m%d" % (n + 1)); d = dist(s0, r, b); dev = None
                 assert 105 <= w <= 110 and 2.9 < d < 3.3, (name, k, w, d)
                 if s0["atoms"][r][0] == "C": dev = np.degrees(np.arccos(min(1, lobe_to(s0, r, P_(s0, b)) @ unit_(P_(s0, b) - P_(s0, r))))); assert dev < 2
-                print("ATTACK em-%s move %d: %s...CH2 %.2f A, %s...CH2=CH %.1f deg, %s; new bond %.3f A" % (name, k, s0["atoms"][r][0], d, s0["atoms"][r][0], w,
-                      "S-O...C %.1f deg" % angle(s0, "m1", r, b) if dev is None else "%.1f deg off the radical's orbital axis" % dev, dist(s1, r, b)))
+                print("CONTACT em-%s move %d: %s...CH2 %.2f A, %s...CH2=CH %.1f deg, %s" % (name, k, s0["atoms"][r][0], d, s0["atoms"][r][0], w,
+                      "S-O...C %.1f deg" % angle(s0, "m1", r, b) if dev is None else "%.1f deg off the radical's orbital axis" % dev))
+            if reacting(s0):                     # transition state -> product, head to tail: the electron moves on to that monomer's CH
+                r, b = reacting(s0); n = int(b[1:]); assert b1 == b0 and s0["radicals"] == [r] and s1["radicals"] == m_(n + 1) and not reacting(s1), (name, k)
+                assert 103 < angle(s0, r, b, "m%d" % (n + 1)) < 113 and dist(s1, r, b) < 1.6; print("CLOSED em-%s move %d: new bond %.3f A" % (name, k, dist(s1, r, b)))
         A_ = np.array([X_(st, sorted(ids)) for st in sts]) @ SCREEN.T
         print("CHECK em-%s ok: %d atoms, %d states, charge %+d, unpaired electrons %s, frame %.1f x %.1f A, closest pair of two molecules per state, / vdW sum: %s; bonds keep %.2f of their length in a move" % (name, len(ids), len(sts), q0,
               [len(st["radicals"]) for st in sts], np.ptp(A_[..., 0]), np.ptp(A_[..., 1]), [round(x, 2) for x in c.get("gaps", [])], min(c["squeeze"])))
     e = MADE["aqueous"]["states"][-1]
     print("SULFATE ESTER S-O(C) %.3f, S-O %.3f, O-C %.3f A, S-O-C %.1f deg, S-O-C-C %.0f deg" % (dist(e, "m1", "m2"), dist(e, "m1", "m3"), dist(e, "m2", "m%d" % A), angle(e, "m1", "m2", "m%d" % A), torsion(e, "m1", "m2", *m_(A, A + 1))))
-    for n in g: print("CHAIN", n, "seed", POSES[n][0], "MMFF94 %.1f kcal/mol, backbone within %.0f deg of anti" % (g[n]["E"], g[n]["bend"]))
+    for n in g: print("CHAIN", n, "seed", POSES[n][0], "MMFF94 %.1f kcal/mol, backbone within %.0f deg of anti; the DFT halves (radical, styrene) lie on it to %s and %s A rms" % (g[n]["E"], g[n]["bend"], g[n]["t1"]["fit"], g[n]["t2"]["fit"]))
 
 if __name__ == "__main__": main()
