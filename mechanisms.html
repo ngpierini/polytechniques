@@ -474,7 +474,17 @@
 
   <div class="card" id="pu-mech">
     <h3>Polyurethane Formation</h3>
-    <p class="guide-note">This one has nothing in common with the four mechanisms above. There's no radical and no metal carbene, just a step-growth polyaddition: a nucleophile (an alcohol oxygen lone pair) attacks the electrophilic carbon of an isocyanate, and every new bond simply stitches two existing molecules together. It's addition chemistry, but the growing "chain" is built entirely from these individual addition steps between separate molecules rather than a chain end adding one monomer at a time. No small molecule is released, so strictly this is a polyaddition, yet polyurethanes are conventionally grouped with the condensation/step polymers because the urethane linkage (&ndash;NH&ndash;CO&ndash;O&ndash;) is structurally kin to the ester (&ndash;CO&ndash;O&ndash;) and amide (&ndash;NH&ndash;CO&ndash;) linkages.</p>
+    <p class="guide-note">This one has nothing in common with the five mechanisms above. There's no radical and no metal carbene, just a step-growth polyaddition: a nucleophile (an alcohol oxygen lone pair) attacks the electrophilic carbon of an isocyanate, and every new bond simply stitches two existing molecules together. It's addition chemistry, but the growing "chain" is built entirely from these individual addition steps between separate molecules rather than a chain end adding one monomer at a time. No small molecule is released, so strictly this is a polyaddition, yet polyurethanes are conventionally grouped with the condensation/step polymers because the urethane linkage (&ndash;NH&ndash;CO&ndash;O&ndash;) is structurally kin to the ester (&ndash;CO&ndash;O&ndash;) and amide (&ndash;NH&ndash;CO&ndash;) linkages.</p>
+
+    <figure class="mech-film">
+      <video controls playsinline preload="none" width="1920" height="1080" poster="films/pu.poster.webp?v=1" aria-label="Narrated film of polyurethane formation">
+        <source src="films/pu.webm?v=1" type='video/webm; codecs="vp9, opus"'>
+        <source src="films/pu.mp4?v=1" type="video/mp4">
+        <track kind="captions" src="films/pu.vtt?v=1" srclang="en" label="English">
+        <a href="films/pu.mp4?v=1" download>Download the film (MP4)</a>
+      </video>
+      <figcaption>MDI, a polyether diol (drawn short) and 1,4-butanediol, from the first urethane to hard and soft segments. The small helper alcohol stands for the end of any other diol. The urethane bond forms through a transition state computed by DFT (&omega;B97X-3c). Narrated, 1:22.</figcaption>
+    </figure>
 
     <div class="mech-scheme">
       <div class="mech-row">
@@ -487,7 +497,7 @@
       </div>
       <div class="mech-row">
         <div class="mech-eq">
-          <span class="mech-species">HO&ndash;R&Prime;&ndash;OH + <em>n</em> OCN&ndash;R&#8242;&ndash;NCO</span>
+          <span class="mech-species"><em>n</em> HO&ndash;R&Prime;&ndash;OH + <em>n</em> OCN&ndash;R&#8242;&ndash;NCO</span>
           <span class="mech-arrow"><span class="mech-arrow-line">&rarr;</span></span>
           <span class="mech-species">[<span class="pn">O&ndash;R&Prime;&ndash;O&ndash;C(=O)&ndash;NH&ndash;R&#8242;&ndash;NH&ndash;C(=O)</span>]<sub>n</sub></span>
         </div>
@@ -529,6 +539,7 @@
   <div class="card" id="emulsion-mech">
     <h3>Emulsion Polymerization</h3>
     <p class="guide-note">This isn't a different chain-growth chemistry from FRP above. Once a chain is growing inside a particle, propagation and termination happen exactly the same way they do in bulk. What's different is where and how each chain gets started: the initiator is water soluble and generates radicals in the aqueous phase, not inside the monomer itself, and those radicals have to find and enter a surfactant micelle before a particle even exists.</p>
+
 
     <div class="mech-scheme">
       <div class="mech-row">

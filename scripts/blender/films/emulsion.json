@@ -1,0 +1,93 @@
+{
+ "mechanism": "emulsion",
+ "title": "Emulsion polymerization of styrene",
+ "solvent": {
+  "name": "water",
+  "smiles": [
+   "O"
+  ],
+  "fractions": [
+   1.0
+  ]
+ },
+ "look": {},
+ "intro": {
+  "clip": "em-overview",
+  "text": "Styrene dispersed in water. Surfactant holds some of it in tiny micelles, while most sits in far larger droplets, not drawn to scale.",
+  "slot": 13.0
+ },
+ "steps": [
+  {
+   "clip": "em-decomposition",
+   "label": "Initiator decomposition",
+   "text": "The persulfate initiator dissolves in the water, not in the monomer. Heat splits it into two sulfate radicals.",
+   "slot": 11.0,
+   "activation": "thermal"
+  },
+  {
+   "clip": "em-aqueous",
+   "label": "Initiation in water",
+   "text": "Still in the water, a sulfate radical adds two or three dissolved styrene molecules. That makes it surface-active, so it stays when it meets a micelle.",
+   "slot": 12.5
+  },
+  {
+   "clip": "em-entry",
+   "label": "Interval I: nucleation",
+   "text": "The radical enters a micelle swollen with monomer, and a polymer particle is born. Typically, only about one micelle in a thousand ever captures one.",
+   "slot": 13.0
+  },
+  {
+   "clip": "em-propagation",
+   "label": "Propagation in the particle",
+   "text": "Inside, the chain grows just as it would in bulk, adding styrene head to tail.",
+   "slot": 9.0,
+   "solvent": {
+    "name": "styrene",
+    "smiles": [
+     "C=Cc1ccccc1"
+    ],
+    "fractions": [
+     1.0
+    ]
+   }
+  },
+  {
+   "clip": "em-interval2",
+   "label": "Interval II: particle growth",
+   "text": "Once the micelles are used up, few new particles form. Droplets feed the existing ones monomer through the water. In a small particle, a second radical stops the growing chain, and the next one starts another.",
+   "slot": 17.0
+  },
+  {
+   "clip": "em-interval3",
+   "label": "Interval III: monomer-starved",
+   "text": "When the droplets are gone, the monomer left in the particles runs down, and sooner or later the rate falls.",
+   "slot": 10.5
+  }
+ ],
+ "outro": {
+  "text": "For a given amount of monomer, the number of particles, set mostly early on, decides their final size.",
+  "slot": 9.5
+ },
+ "_checks": [
+  {
+   "claim": "droplets hold most of the monomer; micellar nucleation; about 0.1 % of micelles; Interval I ends at 2-15 % conversion; zero-one behaviour; rate in Interval III",
+   "where": "Odian, Principles of Polymerization 4th ed., pp. 352-359"
+  },
+  {
+   "claim": "two or three styrenes before entry",
+   "where": "Maxwell et al. 1991, 10.1021/ma00007a028 and Thickett & Gilbert 2007 (both seen only as search extracts); Odian p. 354 gives 2-5 units"
+  },
+  {
+   "claim": "no claim of a constant rate or an exactly fixed particle number",
+   "where": "Varela de la Rosa et al. 1996, 10.1002/(SICI)1099-0518(199602)34:3<461::AID-POLA15>3.0.CO;2-N (abstract)"
+  },
+  {
+   "claim": "peroxodisulfate geometry",
+   "where": "Na salt, 10.1107/S1600536806004302; the torsion in water is not known"
+  },
+  {
+   "claim": "micelles, droplets and particles in the overview and in Intervals II and III",
+   "where": "schematic, not to scale"
+  }
+ ]
+}

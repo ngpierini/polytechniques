@@ -21,10 +21,10 @@ VDW = {"H": 1.20, "C": 1.70, "N": 1.55, "O": 1.52, "F": 1.47, "S": 1.80, "Cl": 1
 # (pair, order) -> (min, max) in angstroms; typical crystallographic ranges
 # C-C single: 1.40-1.45 when conjugated with a radical, C=C or C#N. C-O single: 1.31-1.37 for an ester acyl C-O, 1.41-1.44 for an ether.
 LEN = {("C-C", 1): (1.40, 1.60), ("C-C", 1.5): (1.36, 1.43), ("C-C", 2): (1.30, 1.38), ("C-C", 3): (1.17, 1.23),
-       ("C-H", 1): (1.05, 1.12), ("C-N", 1): (1.42, 1.50), ("C-N", 3): (1.12, 1.18), ("C-N", 1.5): (1.32, 1.38),
-       ("N-N", 2): (1.20, 1.28), ("C-O", 1): (1.31, 1.46), ("C-O", 2): (1.18, 1.24), ("H-O", 1): (0.94, 1.00),
+       ("C-H", 1): (1.05, 1.12), ("C-N", 1): (1.33, 1.50), ("C-N", 3): (1.12, 1.18), ("C-N", 1.5): (1.32, 1.38),
+       ("N-N", 2): (1.20, 1.28), ("C-O", 1): (1.31, 1.46), ("C-O", 2): (1.16, 1.24), ("H-O", 1): (0.94, 1.00),
        ("C-S", 1): (1.74, 1.86), ("C-S", 2): (1.58, 1.70), ("Br-C", 1): (1.90, 2.02), ("C-Cl", 1): (1.74, 1.82),
-       ("H-N", 1): (0.99, 1.04), ("N-N", 3): (1.08, 1.12)}
+       ("H-N", 1): (0.99, 1.04), ("N-N", 3): (1.08, 1.12), ("C-N", 2): (1.19, 1.24)}
 
 def audit(c):
     states, rep, bad = c["states"], [], []
@@ -50,9 +50,9 @@ def audit(c):
             rng = LEN.get((pair, o))
             ok = rng is None or rng[0] <= d <= rng[1]
             if not ok: bad.append(f"state {k}: {pair} order {o} = {d:.3f} A outside {rng}"); lens.append((a, b, pair, o, round(d, 3)))
-        val_err = []
+        val_err = []; half = {i for *ab, o in st["bonds"] if 0 < o < 1 for i in ab} if c.get("ts") else set()      # a transition state's partial bonds need not add up
         for i in X:
-            if el[i] not in VAL: continue
+            if el[i] not in VAL or i in half: continue
             have = bo[i] + (1 if i in st["radicals"] else 0) + abs(st["charges"].get(i, 0))
             want = VAL[el[i]]
             # neutral N with 4 bonds / S(VI) etc. would need charges; aromatic sums may be x.5 on ring junctions

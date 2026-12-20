@@ -267,5 +267,95 @@
    "--dolly",
    "0"
   ]
+ },
+ {
+  "name": "em-decomposition",
+  "wrapper": "mech_raft_render.py",
+  "args": [
+   "--orbit",
+   "8",
+   "--dolly",
+   "0"
+  ]
+ },
+ {
+  "name": "em-aqueous",
+  "wrapper": "mech_raft_render.py",
+  "args": [
+   "--orbit",
+   "8",
+   "--dolly",
+   "0"
+  ]
+ },
+ {
+  "name": "em-propagation",
+  "wrapper": "mech_raft_render.py",
+  "args": [
+   "--orbit",
+   "8",
+   "--dolly",
+   "0"
+  ]
+ },
+ {
+  "name": "pu-addition",
+  "wrapper": "mech_raft_render.py",
+  "args": [
+   "--orbit",
+   "8",
+   "--dolly",
+   "0"
+  ]
+ },
+ {
+  "name": "pu-capping",
+  "wrapper": "mech_raft_render.py",
+  "args": [
+   "--orbit",
+   "8",
+   "--dolly",
+   "0"
+  ]
+ },
+ {
+  "name": "pu-extension",
+  "wrapper": "mech_raft_render.py",
+  "args": [
+   "--orbit",
+   "8",
+   "--dolly",
+   "0"
+  ]
+ },
+ {
+  "name": "em-overview",
+  "wrapper": "meso.py",
+  "args": []
+ },
+ {
+  "name": "em-entry",
+  "wrapper": "meso.py",
+  "args": []
+ },
+ {
+  "name": "em-interval2",
+  "wrapper": "meso.py",
+  "args": []
+ },
+ {
+  "name": "em-interval3",
+  "wrapper": "meso.py",
+  "args": []
+ },
+ {
+  "name": "pu-stepgrowth",
+  "wrapper": "meso.py",
+  "args": []
+ },
+ {
+  "name": "pu-segments",
+  "wrapper": "meso.py",
+  "args": []
  }
 ]
