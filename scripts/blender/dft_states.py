@@ -14,6 +14,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 
 # clip: [(state the step leaves from, computed step, {number in the xyz file's 2nd line: atom of the clip})], numbered without added states
 STEPS = {
+    "frp-termination-disproportionation": [(1, "mma_disp", {1: "m9", 2: "m90", 3: "m30", 4: "m29"})],
+    "atrp-termination": [(1, "mma_disp", {1: "m11", 2: "m90", 3: "m42", 4: "m41"})],
     "petraft-activation": [(2, "pet_frag", {1: "m9", 2: "m41", 3: "m40"})],
     "petraft-deactivation": [(1, "pet_frag", {1: "m9", 2: "m41", 3: "m40"})],
     "petraft-oxidative": [(k, "pet_frag", {1: "m9", 2: "m41", 3: "m40"}) for k in (2, 3)],
