@@ -14,6 +14,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 
 # clip: [(state the step leaves from, computed step, {number in the xyz file's 2nd line: atom of the clip})], numbered without added states
 STEPS = {
+    "atrp-activation": [(1, "atrp_act", {1: "m60", 2: "m7", 3: "m6"})],
+    "atrp-deactivation": [(k, "atrp_act", {1: "m60", 2: "m7", 3: "m21"}) for k in (0, 1)],
+    "romp-cycloaddition": [(2, "romp_add", {1: "m1", 2: "m50", 3: "m62", 4: "m63"})],
     "frp-termination-disproportionation": [(1, "mma_disp", {1: "m9", 2: "m90", 3: "m30", 4: "m29"})],
     "atrp-termination": [(1, "mma_disp", {1: "m11", 2: "m90", 3: "m42", 4: "m41"})],
     "petraft-activation": [(2, "pet_frag", {1: "m9", 2: "m41", 3: "m40"})],
@@ -36,7 +39,9 @@ TURN = {"frp-initiation": ("m8", "m7", "m6", "m2", -89)}
 # hand-made in-between states that the computed one replaces, taken out first
 DROP = {"romp-cycloaddition": [3, 4, 5], "romp-ring-opening": [1]}
 # scenes laid out from the computed state outwards: {clip: the state it comes after}
-AROUND = {"frp-termination-disproportionation": 1, "atrp-termination": 1}
+AROUND = {"frp-termination-disproportionation": 1, "atrp-termination": 1, "atrp-deactivation": 1}
+# seconds added to the computed step, taken off the last hold so that the narration still fits
+LINGER = {"romp-cycloaddition": 0.45}
 # the two thiocarbonyl exchanges, laid out anew from their intermediate (state `ref`). In the computed states (and in GFN2-xTB intermediates of the same
 # models) the S-C bond being made or broken stands at 99-101 deg to the dithioester plane, the other lies in it (0-4 deg) and the phenyl is turned 30 deg.
 # x: 0 = bond a upright, b flat; 1 = the reverse; between them both turn (an even turn, not calculated). path: (old state, x, gap of the free piece, hold, move after it)
@@ -66,7 +71,7 @@ def turned(X, p, u, deg):
     u = u / np.linalg.norm(u); t = np.radians(deg); V = X - p
     return p + V * np.cos(t) + np.cross(u, V) * np.sin(t) + np.outer(V @ u, u) * (1 - np.cos(t))
 
-def crossing(s0, s1, name, ids, around=False):
+def crossing(s0, s1, name, ids, around=False, score=None):
     """The state in which the clip's atoms stand as in the computed transition state, between s0 and s1."""
     el, X, k, B = model(name); b0, b1 = orders(s0), orders(s1); near = {i: [] for i in s0["atoms"]}
     for q in sorted(set(b0) & set(b1)): near[q[0]].append(q[1]); near[q[1]].append(q[0])
@@ -87,12 +92,40 @@ def crossing(s0, s1, name, ids, around=False):
             Y = np.where(first[:, None], flip(S, m1), flip(S, m2))
             for t in (0,) if len(ids) == 4 else range(0, 360, 5): Z, r = fit(np.where(first[:, None], Y, turned(Y, a, u, t)), T, w); fits.append((r, t, film, Z))
     fits.sort(key=lambda f: f[0]); best = None
-    for r, t, film, Z in [f for f in fits if around or f[0] < fits[0][0] + 0.6][:150]:
+    for r, t, film, Z in [f for f in fits if f[1] % 20 == 0] if score else [f for f in fits if around or f[0] < fits[0][0] + 0.6][:150]:
         st = filled(s0, s1, b0, b1, near, film, Z, name); room = min(tightest(st)[0], *(tightest(between(p, q, x))[0] for p, q in ((s0, st), (st, s1)) for x in (0.33, 0.67)))
         if around: room = tightest(st)[0]; r /= 10                   # the states before and after are made from this one: only its own room counts
         cost = r + 10 * max(0, (0.8 if around else 0.72) - room)                         # closer than 0.72 of touching shows as atoms running into each other
+        if score: cost = score(st)
         if best is None or cost < best[0]: best = (cost, r, st, film)
-    return chelate(best[2], near), best[1], best[3]
+    st = chelate(best[2], near); return st if around else eased(st, s0, s1, near, best[3]), best[1], best[3]      # (around: s0 and s1 are about to be made anew)
+
+def eased(st, s0, s1, near, film):
+    """Groups outside the computed part turned about their own single bonds until nothing is closer than 0.72 of touching, here and on the way; the computed atoms stay."""
+    room = lambda q: min(tightest(q), *(tightest(between(a, b, x)) for a, b in ((s0, q), (q, s1)) for x in (0.33, 0.67)))
+    turns = []
+    for p in near:
+        for q in near[p]:
+            side, todo = {p, q}, [j for j in near[q] if j != p]; ring = False      # q and all that hangs from it, seen from p
+            while todo:
+                i = todo.pop()
+                if i == p: ring = True; break
+                if i not in side: side.add(i); todo += [j for j in near[i] if j != q or i not in near[q]]
+            if not ring and not (side - {p, q}) & set(film) and len(side) > 3: turns.append((p, q, sorted(side - {p, q})))
+    best = room(st)
+    for _ in range(12):
+        if best[0] >= 0.72: break
+        tries = []
+        for p, q, side in turns:
+            if not set(best[1:]) & set(side): continue
+            a, u = pt(st, q), pt(st, q) - pt(st, p); X = np.array([pt(st, i) for i in side])
+            for deg in (5, -5, 10, -10, 15, -15, 20, -20, 30, -30, 45, -45, 60, -60):
+                Y = turned(X, a, u, deg); n = dict(st, atoms={**st["atoms"], **{i: [st["atoms"][i][0], *(round(float(x), 5) for x in y)] for i, y in zip(side, Y)}}); g = room(n); tries.append((min(g[0], 0.8) - abs(deg) / 1500, g, n))
+        if not tries: break
+        top = max(tries, key=lambda t: t[0])
+        if top[1][0] <= best[0]: break
+        best, st = top[1], top[2]
+    return st
 
 def chelate(st, near):
     """A ligand held by several N: its carbons relaxed (MMFF94) around the N atoms, which stay where the computation put them."""
@@ -181,14 +214,22 @@ def settled(st, ref, hold=()):
         if ff.Minimize(maxIts=2000) == 0: break
     X = m.GetConformer().GetPositions(); return dict(st, atoms={i: [st["atoms"][i][0], *map(float, X[ix[i]])] for i in ids})
 
+def pieces(st, ref):
+    """st's molecules, each kept in its own shape and laid as a whole onto ref (the reacting atoms count four times): for copper, which MMFF94 doesn't know."""
+    from molecules import fragments
+    hit = {i for q in set(orders(st)) ^ set(orders(ref)) for i in q}; new = {}
+    for f in map(sorted, fragments(st)):
+        Y, _ = fit(np.array([pt(st, i) for i in f]), np.array([pt(ref, i) for i in f]), np.array([4.0 if i in hit else 1.0 if i[0] == "m" else 0.1 for i in f])); new.update(zip(f, Y))
+    return dict(st, atoms={i: [v[0], *map(float, new[i])] for i, v in st["atoms"].items()})
+
 def settle(S, p, own=False):
     """Every state rebuilt from state p outwards; molecules keep the distances and directions at which the old states held them."""
     from molecules import fragments
-    new = {p: S[p]}
+    new = {p: S[p]}; metal = any(v[0] == "Cu" for v in S[p]["atoms"].values())
     for k in [*range(p - 1, -1, -1), *range(p + 1, len(S))]:
         twin = next((j for j in new if orders(S[j]) == orders(S[k]) and max(np.linalg.norm(pt(S[j], i) - pt(S[k], i)) for i in S[k]["atoms"]) < 1e-6), None)
         if twin is not None: new[k] = dict(S[k], atoms=new[twin]["atoms"]); continue
-        j = k + 1 if k < p else k - 1; old, st = new[j], S[k]; same = orders(S[j]) == orders(st); out = st if same else settled(st, old); put = {}
+        j = k + 1 if k < p else k - 1; old, st = new[j], S[k]; same = orders(S[j]) == orders(st); old = new[p] if metal and not same else old; out = st if same else (pieces if metal else settled)(st, old); put = {}
         if same:
             for f in fragments(st):
                 A, B = (np.array([pt(q, i) for i in f]) for q in (S[j], st)); d = B.mean(0) - A.mean(0)      # they only drift apart
@@ -204,6 +245,20 @@ def settle(S, p, own=False):
                 d += 0.1
         new[k] = dict(st, atoms={i: [v[0], *(round(float(x), 5) for x in put[i])] for i, v in st["atoms"].items()})
     return [new[k] for k in range(len(S))]
+
+def trip(T):
+    """Least room (1 = touching) and longest way of any atom over a run of states."""
+    return min(tightest(between(p, q, x))[0] for p, q in zip(T, T[1:]) for x in (0, 0.33, 0.67, 1)), max(np.linalg.norm(pt(p, i) - pt(q, i)) for p, q in zip(T, T[1:]) for i in p["atoms"])
+
+def unswapped(S):
+    """Methyl hydrogens numbered the other way round in a later state would pass through each other: two of them trade names."""
+    for st in S[1:]:
+        for c in st["atoms"]:
+            h, o = [sorted(j for q in orders(st) if c in q for j in q if j != c and (j[0] == "h") == x) for x in (True, False)]
+            if len(h) == 3 and len(o) == 1:
+                v = [np.linalg.det([pt(q, i) - pt(q, o[0]) for i in h]) for q in (S[0], st)]
+                if v[0] * v[1] < 0: st["atoms"][h[0]], st["atoms"][h[1]] = st["atoms"][h[1]], st["atoms"][h[0]]
+    return S
 
 def torsion(X, q):
     b = X[q[2]] - X[q[1]]; b = b / np.linalg.norm(b); v, w = X[q[0]] - X[q[1]], X[q[3]] - X[q[2]]; v, w = v - v @ b * b, w - w @ b * b; return float(np.degrees(np.arctan2(np.cross(b, v) @ w, v @ w)))
@@ -311,11 +366,14 @@ def rebuild(clip_name):
         c["settled"] = True; thr = [n for n in c["through"] if n not in DROP[clip_name]]
         for n in DROP[clip_name][::-1]: S.pop(n); H.pop(n); M[n - 1] += M.pop(n)
         c["through"] = [n - sum(d < n for d in DROP[clip_name]) for n in thr]
+        if clip_name in LINGER: M[STEPS[clip_name][0][0]] += LINGER[clip_name]; H[-1] = round(H[-1] - LINGER[clip_name], 3)
     if clip_name in POSE and not c.get("settled"):
         P = POSE[clip_name]; S = posed(S, P); H = [q[3] for q in P["path"]]; M = [q[4] for q in P["path"]][:-1]; c["settled"] = True; c["turns"] = [n for n, q in enumerate(P["path"]) if 0.5 != q[1] % 1 > 0]
     for k, name, ids in sorted(STEPS.get(clip_name, []), key=lambda s: -s[0]):
         if AROUND.get(clip_name) == k and not c.get("settled"):
-            T = settle([*S[:k + 1], crossing(S[k], S[k + 1], name, ids, True)[0], *S[k + 1:]], k + 1, True); S = T[:k + 1] + T[k + 2:]; c["settled"] = True
+            metal = any(v[0] == "Cu" for v in S[k]["atoms"].values()); S = unswapped(S) if metal else S; lay = lambda st: settle([*S[:k + 1], st, *S[k + 1:]], k + 1, True)
+            def score(st): room, far = trip(lay(st)); return 10 * max(0, 0.75 - room) + 0.3 * far      # copper: the way there and back counts too, not only the meeting
+            T = lay(crossing(S[k], S[k + 1], name, ids, True, score if metal else None)[0]); S = T[:k + 1] + T[k + 2:]; c["settled"] = True; print("      laid out around it: least room %.2f, longest way %.2f A" % trip(T))
         st, r, film = crossing(S[k], S[k + 1], name, ids); el, X, idx, _ = model(name); D = lambda p, q: np.linalg.norm(pt(st, p) - pt(st, q))
         off = max(abs(D(ids[a], ids[b]) - np.linalg.norm(X[idx[a]] - X[idx[b]])) for a, b in itertools.combinations(ids, 2)); assert off < 0.002, (clip_name, name, off)
         jump = max(np.linalg.norm(pt(st, i) - (pt(S[k], i) + pt(S[k + 1], i)) / 2) for i in st["atoms"])
