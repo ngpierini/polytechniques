@@ -7,7 +7,6 @@
 #   * "faded" spectators (PCy3 cyclohexyls): their H are left out of the rendered copy of the
 #     clip (the audited .anim.json keeps them), their C are small and their sticks thin;
 #   * O drawn deep red, so an ether O cannot be mistaken for an origin hue;
-#   * "through" states (multi-step swings) run as one eased motion instead of stopping at each step;
 #   * camera fitted to EVERY state (held and through: a straight-line move stays inside the box of its two
 #     ends, so no atom can cut the frame edge mid-move) with atom radii over the whole orbit and dolly path
 #     (pt.camera fits atom centres at the mid-orbit pose only); shallower depth of field;
@@ -53,42 +52,6 @@ sub('organic("faded_b", "#36404f", rough=0.6)', 'organic("faded_b", "#7c8ea8", r
 sub('cam, centre, dist = pt.camera(allpts, (0.32, -1.0, 0.18), lens=40, margin=1.08, dof=0.12)',
     'cam, centre, dist = fit_camera(allpts, (0.32, -1.0, 0.18), lens=40, margin=1.03, dof=0.3)')
 sub('sc.view_settings.look = "AgX - Punchy"', 'sc.view_settings.look = "AgX - Punchy"; sc.view_settings.exposure = float(clip.get("exposure", 0.0))')
-
-# "through": states passed without a hold; the moves on either side run as ONE eased motion
-# (piecewise-linear path, single ease), so a multi-step swing does not stop at each step.
-sub('''    segments.append(("hold", k, max(1, round(holds[k] * fps))))''',
-    '''    if k not in THROUGH: segments.append(("hold", k, max(1, round(holds[k] * fps))))''')
-sub('''segments = []
-for k in range(len(states)):''', '''RUN = [0.0]
-THROUGH = set(clip.get("through", []))
-segments = []
-for k in range(len(states)):''')
-sub('''def state_at(frame):
-    f = frame
-    for kind, k, n in segments:
-        if f < n:
-            return (k, k, 0.0) if kind == "hold" else (k, k + 1, ease(f / n))
-        f -= n
-    return (len(states) - 1, len(states) - 1, 0.0)''', '''def state_at(frame):
-    f = frame; i = 0
-    while i < len(segments):
-        kind, k, n = segments[i]
-        if kind == "move":
-            run = [segments[i]]
-            while i + len(run) < len(segments) and segments[i + len(run)][0] == "move": run.append(segments[i + len(run)])
-            N = sum(r_[2] for r_ in run)
-            if f < N:
-                RUN[0] = ease(f / N)   # progress through the whole run: the changing bonds glow once
-                u = ease(f / N) * N
-                for _, kk, nn in run:
-                    if u < nn or kk == run[-1][1]: return (kk, kk + 1, min(1.0, u / nn))
-                    u -= nn
-            f -= N; i += len(run); continue
-        if f < n: RUN[0] = 0.0; return (k, k, 0.0)
-        f -= n; i += 1
-    return (len(states) - 1, len(states) - 1, 0.0)''')
-
-sub('g = math.sin(math.pi * t) if o0 != o1 else 0.0', 'g = math.sin(math.pi * RUN[0]) if o0 != o1 else 0.0')
 
 # bond drawing: anim.py's order-1.5 look (a centre stick plus a full-length side stick) reads as a second
 # C=C, so every phenyl looked like six double bonds. Here an aromatic bond (1.5 in both states) is one full
