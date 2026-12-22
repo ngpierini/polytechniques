@@ -4,7 +4,7 @@
 # anim.py is shared and is not edited. This wrapper reads its source, applies the
 # replacements below in memory (each must match exactly once, or the render stops), and runs it:
 #   * aromatic bonds as one stick plus a short inner stick (anim.py's 1.5 look reads as a C=C);
-#   * "faded" spectators (PCy3 cyclohexyls): their H are left out of the rendered copy of the
+#   * "faded" spectators (the mesityls and CH2 of H2IMes): their H are left out of the rendered copy of the
 #     clip (the audited .anim.json keeps them), their C are small and their sticks thin;
 #   * O drawn deep red, so an ether O cannot be mistaken for an origin hue;
 #   * camera fitted to EVERY state (held and through: a straight-line move stays inside the box of its two

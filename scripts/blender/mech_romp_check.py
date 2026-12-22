@@ -11,7 +11,7 @@
 #    through another, or a ring collapsing, between two individually correct states.
 # 3. A HELD-STATE contact audit (clip_check only counts d < 1.6 A): in every state the viewer rests on
 #    (not in the clip's "through" list), for atoms neither bonded nor sharing a neighbour (non-1,3),
-#    hidden cyclohexyl H included: H...Cl >= 2.4 A, H...H >= 1.8 A, H...other heavy >= 2.3 A,
+#    hidden mesityl H included: H...Cl >= 2.4 A, H...H >= 1.8 A, H...other heavy >= 2.3 A,
 #    heavy...heavy >= 2.8 A (para carbons of one benzene ring, 2.79 A by geometry, excepted).
 import sys, os, json, re
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))

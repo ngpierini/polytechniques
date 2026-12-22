@@ -13,7 +13,7 @@ a = sys.argv[1:]; path = a[0]
 orbit = float(a[a.index("--orbit") + 1]) if "--orbit" in a else 8.0
 dolly = float(a[a.index("--dolly") + 1]) if "--dolly" in a else 0.03
 c = json.load(open(path)); S = c["states"]; th = set(c.get("through", [])); FAD = set(c.get("faded", []))
-BS = {"H": 0.20, "C": 0.30, "O": 0.30, "P": 0.36, "Cl": 0.40, "Ru": 0.52}
+BS = {"H": 0.20, "C": 0.30, "N": 0.30, "O": 0.30, "P": 0.36, "Cl": 0.40, "Ru": 0.52}
 rad = lambda i, el: 0.15 if i in FAD else BS.get(el, 0.30)
 U = lambda v: v / np.linalg.norm(v)
 def order(st, x, y): return next((o for p, q, o in st["bonds"] if {p, q} == {x, y}), 0)

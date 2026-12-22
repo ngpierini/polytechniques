@@ -1,26 +1,27 @@
-# ROMP of norbornene with Grubbs first-generation catalyst RuCl2(PCy3)2(=CHPh),
+# ROMP of norbornene with Grubbs third-generation catalyst RuCl2(H2IMes)(py)2(=CHPh),
 # quenched with ethyl vinyl ether: six atom-mapped clips.
 #   py -3 scripts/blender/mech_romp.py <outdir>      -> <outdir>/romp-*.anim.json
 #
 # Chemistry (all steps):
-#   Dissociative pathway: one PCy3 leaves first, the 14-electron
-#   RuCl2(PCy3)(=CHR) binds olefin trans to the remaining PCy3 (Sanford, Love &
-#   Grubbs, JACS 2001, 123, 6543). [2+2] gives a ruthenacyclobutane, cleaved
-#   productively (Chauvin; Grubbs). Norbornene reacts on its exo face (the face
-#   syn to the C7 bridge); ring opening gives cis-1,3-cyclopentylene vinylene
-#   units, mainly trans C=C with Grubbs I (Bielawski & Grubbs, Prog. Polym. Sci.
-#   2007, 32, 1). Ethyl vinyl ether gives Ru=CHOEt and a vinyl (=CH2) chain end.
+#   Dissociative pathway: both pyridines leave (one is largely off already in solution, and the species
+#   of the rate-determining step carries none: Walsh et al., JACS 2017, 139, 13644), and the 14-electron
+#   RuCl2(H2IMes)(=CHR) binds olefin trans to H2IMes. [2+2] gives a ruthenacyclobutane (rate-determining
+#   for this catalyst: Hyatt et al., JACS 2019, 141, 17918), cleaved productively. Norbornene reacts on
+#   its exo face (the face syn to the C7 bridge); ring opening gives cis-1,3-cyclopentylene vinylene units.
+#   The new C=C are drawn trans; this catalyst makes both, about 60 % cis (Macromolecules 2025, 58, 10094).
+#   Ethyl vinyl ether gives Ru=CHOEt and a vinyl (=CH2) chain end.
 # Metal geometry, placed here (organic atoms all come from RDKit force-field geometry):
-#   RuCl2(PCy3)2(=CHPh): distorted square pyramid, alkylidene apical,
-#   Ru=C 1.839(3), Ru-Cl 2.39 (2.384/2.401), Ru-P 2.41 (2.397/2.435) A,
-#   C-Ru-P ~99.5 deg, C-Ru-Cl ~96 deg, Ru=C-C(ipso) 136.0(2) deg (SI Table 4)
-#   (Schwab, Grubbs & Ziller, JACS 1996, 118, 100: the X-ray structure is of the p-chlorobenzylidene
-#   analogue RuCl2(=CH-p-C6H4Cl)(PCy3)2; its values are used for the benzylidene). The 14e species
-#   keeps that frame with the vacated site trans to PCy3. In the X-ray structure the alkylidene lies in
-#   the Cl-Ru-Cl plane; with the idealised, symmetric C-Ru-Cl angles used here that orientation puts a
-#   benzylidene H 1.8 A from Cl, so the benzylidene is turned about Ru=C until it clears the sphere.
+#   RuCl2(H2IMes)(py)2(=CHPh): octahedral, at the X-ray distances and angles (Sanford, Love & Grubbs,
+#   Organometallics 2001, 20, 5314, Table 2): Ru=C 1.873, Ru-C(H2IMes) 2.033, Ru-N 2.203 trans to H2IMes and
+#   2.372 trans to the benzylidene, C-Ru-C 93.6 deg; Ru-Cl 2.39 (X-ray 2.400/2.423). The pyridine with the longer
+#   bond is drawn leaving first. Pyridine-free species: square pyramid, alkylidene apical, Ru=C 1.84,
+#   C-Ru-C(H2IMes) 99.5 deg, C-Ru-Cl 96 deg, Ru=C-C(ipso) 136 deg, vacated site trans to H2IMes (frame of the X-ray
+#   structure of Schwab, Grubbs & Ziller, JACS 1996, 118, 100). The benzylidene is turned about Ru=C until
+#   it clears the sphere.
+#   H2IMes: dft/h2imes.xyz, GFN1-xTB inside the complex; its N-C-N lies in the plane of Ru=C and Ru-C(H2IMes),
+#   within 15 deg, as in the relaxed models of all five transition states.
 #   Ruthenacyclobutane: trigonal bipyramid, Cl axial and mutually trans, metallacycle equatorial and
-#   trans to the phosphine (Romero & Piers, JACS 2005, 127, 5032); Ru-Calpha 1.98 A (DFT range
+#   trans to the spectator ligand (Romero & Piers, JACS 2005, 127, 5032); Ru-Calpha 1.98 A (DFT range
 #   1.94-2.02 A, reviewed in Dalton Trans. 2016, DOI 10.1039/C5DT02801A); a flat ring with a short
 #   transannular Ru...Cbeta (~2.3 A here; DFT 2.17-2.27 A).
 #   Olefin pi-contact before cycloaddition: nearest Ru...C 2.3 A.
@@ -31,7 +32,7 @@
 #   Termination: the retro-[2+2] ends on a short separation (both broken bonds ~3 A, order 0), and the
 #   polymer's drift away is a separate move with no bond drawn between the fragments.
 #   Each Cl may lean up to 8 deg off its ideal axis (Ru-Cl kept 2.39 A) where that clears a contact.
-# P->Ru is a dative bond (clip_check counts a lone-pair donor bound to Ru as dative): no formal charges.
+# C(H2IMes)->Ru and N->Ru are dative bonds (clip_check counts them so): no formal charges.
 # Modelling choices (organic atoms are never hand-placed):
 #   * UFF in RDKit has no working Ru term, so Ru is held at the origin during minimisation and then
 #     set at 1.84 A in the alkylidene's plane (benzylidene: Ru=C-C 136 deg; otherwise the sp2 bisector); metallacycles are embedded as
@@ -50,9 +51,9 @@
 #   * Bond changes follow relaxation walks: in each ring opening the new alkylidene carbon walks to the
 #     apex in 0.4 A steps (each minimised from the last), and those steps are kept as through-waypoints
 #     with bond orders blended (valence exact), so the opening follows a force-field path.
-#   * After each ring opening the chain still fills the site trans to P where the next olefin binds
+#   * After each ring opening the chain still fills the site trans to H2IMes where the next olefin binds
 #     (it sits where the old cage was). Clips 4 and 5 are built product-first: the metallacycle is
-#     embedded freely (exo cage, clear of Cl/PCy3), the carbene that starts the clip is built in place
+#     embedded freely (exo cage, clear of Cl/H2IMes), the carbene that starts the clip is built in place
 #     from it, and the previous clip ends with a morph from its opened carbene to that carbene in
 #     INTERNAL coordinates (Z-matrix on a spanning tree from Ru: lengths and angles interpolated between
 #     force-field values, dihedrals the short way, geminal H permuted to turn least; a light restrained
@@ -61,11 +62,10 @@
 #     at the renderer's own straight-line positions, each H turned about its carbon by slerp). These
 #     keyframes, the waypoints and the morph steps are "through" states: mech_romp_render.py plays
 #     each run as one eased motion.
-#   * PCy3 conformer (all-chair) and twist about Ru-P are searched once (H included, scored by summed
-#     overlap) and settled once (UFF, P and ipso C fixed) against Cl, the other PCy3 and the cores in the
-#     SP, TBP and alkylidene-down frames, then reused in every state, so spectators never jump.
+#   * The turn of each ligand about its bond to Ru is searched once (choose_twists), and H2IMes is settled once
+#     against Cl and the cores in the SP, TBP and alkylidene-down frames, then reused in every state.
 #   * STERICS. Every choice (benzylidene turn, metallacycle seed/rock, opened carbene, start carbene,
-#     morph) is scored by sphere_pen(): summed overlap with the Cl/PCy3 sphere beyond H...Cl 2.5,
+#     morph) is scored by sphere_pen(): summed overlap with the Cl/H2IMes sphere beyond H...Cl 2.5,
 #     H...H 1.9, H...X 2.35, X...X 2.85 A. Then every held state is settled inside the WHOLE complex
 #     (settle(): UFF with Ru as a fixed Si surrogate and Cl as a Br-sized sphere; Ru, P, the ipso C and
 #     the Ru-bound carbons fixed; only atoms near a remaining contact move; a result is kept only if every
@@ -86,14 +86,14 @@
 #     phenyl open to the lens), plus the soft terms (Ru, Cl, P and reacting atoms unhidden mid-move,
 #     metallacycles face-on, frame filled). mech_romp_viewcheck.py audits the rendered result.
 #     Clips 3 and 4: the poster's newest cyclopentylene must be within ~50 deg of face-on and clear of the Ru, Cl, P
-#     spheres and Ru-Cl/Ru-P sticks (weighted 3x), the held states are scored from the orbiting camera, and the final
+#     spheres and Ru-ligand sticks (weighted 3x), the held states are scored from the orbiting camera, and the final
 #     view is searched first among the few directions where the poster reads. Clip 3 ends on the ring-opened carbene
 #     (no view of the swung conformer reads; see finish()); clip 4 opens on the swung conformer.
 #   * After the views (finish()): bond orders follow distance through each reacting run (dist_orders: a breaking
 #     bond <= 0.33 past ~2.8 A and 0 by ~3.2 A, keyframes added where needed, valence exact); the turning Ru=C in
 #     the [2+2] keyframes is set to its interpolated length (fix_ruc); clip 4's incoming norbornene is turned about
 #     its approach axis until its C=C draws as two sticks (twist_olefin).
-#   * Render with mech_romp_render.py (ball-and-stick, two-stick double bonds, cyclohexyl H not
+#   * Render with mech_romp_render.py (ball-and-stick, two-stick double bonds, mesityl H not
 #     drawn, camera fitted to every state over the orbit, through-states); audit with
 #     mech_romp_check.py (clip_check + conjugated C-O waiver + mid-move audit + held-state contacts).
 import sys, os, json, copy
@@ -109,8 +109,11 @@ from rdkit.Geometry import Point3D
 OUT = sys.argv[1] if len(sys.argv) > 1 else "."
 U = lambda v: np.asarray(v, float) / np.linalg.norm(v)
 D = lambda a, b: float(np.linalg.norm(np.asarray(a) - np.asarray(b)))
-RU, CL1, CL2, PA, PB = "m1", "m2", "m3", "m10", "m30"
-RUC, RUCL, RUP, RUCA, PI = 1.84, 2.39, 2.41, 1.98, 2.3
+RU, CL1, CL2, PA, PB, PC = "m1", "m2", "m3", "m10", "m33", "m40"   # PA: carbene C of H2IMes; PB, PC: N of the pyridines trans to it and to the alkylidene
+DONORS = (CL1, CL2, PA, PB, PC)
+RUC, RUCL, RUCA, PI = 1.84, 2.39, 1.98, 2.3
+RUD = {PA: 2.033, PB: 2.203, PC: 2.372}   # X-ray, Sanford, Love & Grubbs 2001, Table 2
+RUC_OCT = 1.873                           # Ru=C of the six-coordinate precatalyst, same table
 
 def pos(st, i): return np.array(st["atoms"][i][1:4], float)
 def setpos(st, i, p): st["atoms"][i] = [st["atoms"][i][0], *map(float, p)]
@@ -455,10 +458,10 @@ def lerp_cost(A, B, lo=0.88, contact=1.35, report=False):
     return nbad, worst, close
 
 # ---- settling against the metal sphere ---------------------------------------------
-# The cores above are minimised with Ru alone (Cl and P are placed afterwards), so an organic H could
-# end up on a Cl or a cyclohexyl H. settle() re-minimises the movable atoms with UFF inside the WHOLE
+# The cores above are minimised with Ru alone (the ligands are placed afterwards), so an organic H could
+# end up on a Cl or a mesityl H. settle() re-minimises the movable atoms with UFF inside the WHOLE
 # dressed complex: Ru (as a Si surrogate: UFF has no working Ru term; every Ru neighbour is held fixed,
-# so only its non-bonded terms act), both Cl, the P and every cyclohexyl atom are present as fixed
+# so only its non-bonded terms act), both Cl, and every ligand atom are present as fixed
 # atoms, so their van der Waals repulsion acts on the movable atoms. Movable atoms are restrained to
 # their start (flat bottom 0.1 A, weak spring) so only what touches the sphere moves.
 import clip_check
@@ -570,10 +573,17 @@ def dbl(st):
     return out
 
 # ---- ligand sphere ------------------------------------------------------------
-def cy(n): return "[CH:%d]%d[CH2:%d][CH2:%d][CH2:%d][CH2:%d][CH2:%d]%d" % (n, n % 7 + 1, n + 1, n + 2, n + 3, n + 4, n + 5, n % 7 + 1)
-def pcy3(p, seed=7): return embed("[P:%d](%s)(%s)%s" % (p, cy(p + 1), cy(p + 7), cy(p + 13)), seed=seed)
-PCY = {PA: pcy3(10), PB: pcy3(30)}
-CY_IDS = [i for s in PCY.values() for i in s["atoms"] if i not in (PA, PB)]
+def h2imes():
+    """H2IMes (dft/h2imes.xyz) as a state; aromatic ring bonds 1.5, all others single (carbene C to Ru is dative)."""
+    rows = [l.split() for l in open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "dft", "h2imes.xyz")).read().splitlines()[2:]]
+    at = {r_[4]: [r_[0], *map(float, r_[1:4])] for r_ in rows}; ids = list(at); X = np.array([at[i][1:] for i in ids])
+    prs = [(ids[x], ids[y]) for x in range(len(ids)) for y in range(x + 1, len(ids)) if np.linalg.norm(X[x] - X[y]) < (1.2 if "H" in (at[ids[x]][0], at[ids[y]][0]) else 1.6)]
+    sp2 = {i for i in ids if at[i][0] == "C" and i != PA and sum(i in q for q in prs) == 3}
+    assert len(ids) == 49 and len(prs) == 51 and len(sp2) == 12
+    return {"atoms": at, "bonds": [[x, y, 1.5 if x in sp2 and y in sp2 else 1] for x, y in prs], "radicals": [], "charges": {}}
+def py(n): return embed("[n:%d]1[cH:%d][cH:%d][cH:%d][cH:%d][cH:%d]1" % tuple(range(n, n + 6)))
+LIGS = {PA: h2imes(), PB: py(33), PC: py(40)}
+FAR_IDS = [i for i in LIGS[PA]["atoms"] if i not in (PA, "m11", "m12")]   # drawn faded: the ligand beyond its N-C-N
 def lone_pair(st, p): return -sum(U(pos(st, c) - pos(st, p)) for c in nbrs(st, p))
 
 c = np.cos; s_ = np.sin; r = np.radians
@@ -582,49 +592,53 @@ GEOM = {  # direction of each donor from Ru
              CL1: (0, s_(r(96)), c(r(96))), CL2: (0, -s_(r(96)), c(r(96)))},
     "tbp":  {PA: (1, 0, 0), CL1: (0, 1, 0), CL2: (0, -1, 0)},
 }
+def xray(c1, c38, side):   # direction at the X-ray angles (deg) to the alkylidene C (+z) and to the carbene C of H2IMes (93.61 deg from it, in xz)
+    z = c(r(c1)); x = (c(r(c38)) - c(r(93.61)) * z) / s_(r(93.61)); return (x, side * np.sqrt(1 - x * x - z * z), z)
+GEOM["oct"] = {PA: (s_(r(93.61)), 0, c(r(93.61))), CL1: xray(100.57, 93.83, 1), CL2: xray(84.75, 84.39, -1), PB: xray(87.07, 176.40, 1), PC: xray(161.18, 102.85, -1)}
+GEOM["up"][PC] = (0, 0, -1)
 GEOM["down"] = {k: (v[0], v[1], -v[2]) for k, v in GEOM["up"].items()}
-TWIST = {}   # per phosphine, chosen once on the precatalyst
+TWIST = {}   # per ligand, chosen once (choose_twists)
 
-def pcy3_frame(p, direction, twist):
-    """x_complex = R @ (x_local - P0) + t for PCy3 p placed along direction with the given twist."""
-    st = PCY[p]; P0 = pos(st, p)
+def lig_frame(p, direction, twist):
+    """x_complex = R @ (x_local - P0) + t for ligand p placed along direction with the given twist."""
+    st = LIGS[p]; P0 = pos(st, p)
     d = U(direction); base = U(GEOM["up"][p])
     R = rot_between(lone_pair(st, p), -base)
     R = axis_rot(base, twist) @ R
     R = rot_between(base, d) @ R
-    return R, d * RUP, P0
+    return R, d * RUD[p], P0
 
-def place_pcy3(p, direction, twist):
-    st = copy.deepcopy(PCY[p]); R, t, P0 = pcy3_frame(p, direction, twist)
+def place_lig(p, direction, twist):
+    st = copy.deepcopy(LIGS[p]); R, t, P0 = lig_frame(p, direction, twist)
     apply(st, R, t - R @ P0)
     return st
 
-def settle_pcy3(envs):
-    """Each PCy3 settled (UFF, P and its three ipso carbons fixed so the lone pair and the Ru-P axis
+def settle_lig(envs):
+    """Each ligand settled (UFF, donor atom and its neighbours fixed so the lone pair and the Ru-donor axis
     are unchanged) inside the dressed complex, alternating the SP and TBP frames, then stored back in
-    its own local frame: one PCy3 geometry is used in every state, so the spectators never jump."""
+    its own local frame: one ligand geometry is used in every state, so the spectators never jump."""
     for core, geom, phos in envs:
         for p in phos:
             d = dress(core, geom, phos)
-            mov = [i for i in PCY[p]["atoms"] if i != p and p not in nbrs(PCY[p], i)]
+            mov = [i for i in LIGS[p]["atoms"] if i != p and p not in nbrs(LIGS[p], i)]
             s = settle(d, mov)
-            R, t, P0 = pcy3_frame(p, GEOM[geom][p], TWIST.get(p, 0.0) + SPIN[0])
-            loc = copy.deepcopy(PCY[p])
+            R, t, P0 = lig_frame(p, GEOM[geom][p], TWIST.get(p, 0.0) + SPIN[0])
+            loc = copy.deepcopy(LIGS[p])
             for i in mov: setpos(loc, i, R.T @ (pos(s, i) - t) + P0)
-            PCY[p] = loc
+            LIGS[p] = loc
 
-# Clip 4 is built in the Rx frame (180 deg about x) of clips 3 and 5. place_pcy3(up, t + pi) is exactly
-# Rx @ place_pcy3(down, t), so spinning the phosphine by pi there keeps the cyclohexyls continuous
+# Clip 4 is built in the Rx frame (180 deg about x) of clips 3 and 5. place_lig(up, t + pi) is exactly
+# Rx @ place_lig(down, t), so spinning the ligand by pi there keeps the mesityls continuous
 # across the clip boundaries.
 SPIN = [0.0]
 
-def dress(core, geom, phosphines=(PA,)):
-    """core: organic + Ru (at origin) in the frame. Adds Cl, Cl and PCy3."""
+def dress(core, geom, ligands=(PA,)):
+    """core: organic + Ru (at origin) in the frame. Adds Cl, Cl and the listed ligands."""
     st = copy.deepcopy(core)
     for cl in (CL1, CL2):
         st["atoms"][cl] = ["Cl", *(U(GEOM[geom][cl]) * RUCL)]; st["bonds"].append([RU, cl, 1])
-    for p in phosphines:
-        st = merge(st, place_pcy3(p, GEOM[geom][p], TWIST.get(p, 0.0) + SPIN[0])); st["bonds"].append([RU, p, 1])
+    for p in ligands:
+        st = merge(st, place_lig(p, GEOM[geom][p], TWIST.get(p, 0.0) + SPIN[0])); st["bonds"].append([RU, p, 1])
     return st
 
 # ---- organic cores (embedded with Ru, then Ru set to literature distance) -----
@@ -653,7 +667,7 @@ def carbene_core(smi, seed, up, sign, near=None, rot=None):
     return rock(st, (0, 0, 1), "up" if up else "down")
 
 def rock(st, axis, geom, lim=32):
-    """Turn the core about its Ru axis by up to lim deg to clear the Cl/PCy3 sphere (the X-ray
+    """Turn the core about its Ru axis by up to lim deg to clear the Cl/H2IMes sphere (the X-ray
     benzylidene sits ~30 deg off the Cl-Ru-Cl plane; ideal SP/TBP frames are only a starting point)."""
     best_ = None
     for ang in np.radians(np.arange(-lim, lim + 1, 4)):
@@ -760,13 +774,13 @@ def ok_stereo(st, trans=(), cis_rings=(), exo=()):
     return True
 
 def sphere_pen(core, geom, phos=(PA,)):
-    """Summed overlap (A) of core atoms with the Cl/PCy3 sphere beyond the element-pair contact limits of
-    contacts() (H...Cl 2.5, H...H 1.9, H...X 2.35, X...X 2.85 A; hidden cyclohexyl H included)."""
+    """Summed overlap (A) of core atoms with the Cl/H2IMes sphere beyond the element-pair contact limits of
+    contacts() (H...Cl 2.5, H...H 1.9, H...X 2.35, X...X 2.85 A; hidden mesityl H included)."""
     d = dress(core, geom, phos)
     return sum(e for e, a_, b_ in contacts(d) if (a_ in core["atoms"]) != (b_ in core["atoms"]))
 
 def spectator_clash(core, geom):
-    """Closest approach of core atoms to the Cl/PCy3 sphere (A)."""
+    """Closest approach of core atoms to the Cl/H2IMes sphere (A)."""
     d = dress(core, geom); spec = [i for i in d["atoms"] if i not in core["atoms"]]
     S = np.array([pos(d, i) for i in spec])
     return min(np.min(np.linalg.norm(S - pos(d, i), axis=1)) for i in core["atoms"] if i != RU)
@@ -806,7 +820,7 @@ def chain_states(states):
 
 def ru_charge(st):   # P->Ru is a dative bond (clip_check leaves it out of P's valence): no formal charges
     st["charges"].pop(RU, None)
-    for p in (PA, PB): st["charges"].pop(p, None)
+    for p in (PA, PB, PC): st["charges"].pop(p, None)
     return st
 
 # ---- SMILES ----------------------------------------------------------------------
@@ -839,52 +853,33 @@ def mc_ok(st, ca, sub, b, extra):
 
 SEEDS = range(1, 41)
 
-def choose_phosphines(core, confs, order=((PA, False), (PB, True), (PA, True)), extra=()):
-    """Conformer + twist of each PCy3 that keeps it clear of everything else. The retained PA must also
-    clear an alkylidene pointing down (the ring-opened products), so it is scored in both frames."""
+def choose_twists(core, extra=()):
+    """Turn of each ligand about its bond to Ru. H2IMes: N-C-N within 15 deg of the plane of Ru=C and Ru-C(NHC), as in the
+    X-ray and the computed structures (mesityls over the alkylidene and over the site trans to it), clear of the
+    alkylidene up, the alkylidene down and the metallacycles; the pyridines: clear of everything in the precatalyst."""
     flip = copy.deepcopy(core); apply(flip, np.diag([1., -1., -1.]), np.zeros(3))
-    for p, both in order:   # default: PA alone, PB against PA, then PA again
-        bestd = None
-        for sd, conf in confs[p].items():
-            PCY[p] = conf
-            for tw in np.radians(np.arange(0, 360, 5)):
-                TWIST[p] = tw
-                envs = [dress(core, "up", (PA, PB) if both else (PA,))]
-                if p == PA: envs += [dress(flip, "down")] + [dress(c_, g_) for c_, g_ in extra]
-                m = 9.0
-                for d in envs:   # clearance beyond the contact limits (H...H 1.9, H...Cl 2.5, H...X 2.35, X...X 2.85 A)
-                    mi = [i for i in PCY[p]["atoms"] if i != p]; ot = [i for i in d["atoms"] if i not in PCY[p]["atoms"] and i != RU]
-                    mine = np.array([pos(d, i) for i in mi]); other = np.array([pos(d, i) for i in ot])
-                    hm = np.array([d["atoms"][i][0] == "H" for i in mi]); ho = np.array([d["atoms"][i][0] == "H" for i in ot])
-                    co = np.array([d["atoms"][i][0] == "Cl" for i in ot])
-                    lim = np.where(hm[:, None] & ho[None], 1.9, np.where(hm[:, None] & co[None], 2.5,
-                                   np.where(hm[:, None] | ho[None], 2.35, 2.85)))
-                    m = min(m, -float(np.sum(np.clip(lim - np.linalg.norm(mine[:, None] - other[None], axis=2), 0, None))))   # minus total overlap
-                if bestd is None or m > bestd[0]: bestd = (m, tw, sd)
-        TWIST[p] = bestd[1]; PCY[p] = confs[p][bestd[2]]
-        print("  PCy3", p, "seed", bestd[2], "twist", round(np.degrees(bestd[1])), "overlap %.2f A" % -bestd[0])
-    CY_IDS[:] = [i for s in PCY.values() for i in s["atoms"] if i not in (PA, PB)]
+    def pen(d, p):
+        return sum(e for e, x, y in contacts(d) if (x in LIGS[p]["atoms"]) != (y in LIGS[p]["atoms"]))
+    for p, geom, phos in ((PA, "up", (PA,)), (PB, "oct", (PA, PB)), (PC, "oct", (PA, PB, PC))):
+        res = []
+        for deg in range(0, 360, 5):
+            TWIST[p] = np.radians(deg)
+            if p == PA:
+                st = place_lig(PA, GEOM["tbp"][PA], TWIST[p]); v = U(pos(st, "m12") - pos(st, "m11"))
+                off = np.degrees(np.arccos(min(1, abs(v[2]))))
+                if off > 15: continue
+                envs = [dress(core, "up"), dress(flip, "down")] + [dress(c_, g_) for c_, g_ in extra]
+                res.append((max(pen(d, p) for d in envs) + 0.01 * off, deg))
+            else: res.append((pen(dress(core, geom, phos), p), deg))
+        TWIST[p] = np.radians(min(res)[1]); print("  ligand", p, "twist", min(res)[1], "overlap %.2f A" % min(res)[0])
 
 THROUGH = {}   # clip -> states passed through without a hold (mech_romp_render.py runs those moves as one eased motion)
 
 def build():
     clips = {}
-    # -- precatalyst / 14e species: choose the phosphine twists and carbene side --
+    # -- precatalyst / 14e species: choose the ligand twists and carbene side --
     print("precatalyst")
-    # PCy3 conformers with all three cyclohexyl rings as chairs (every 1,4 ring C...C >= 2.88 A; a twist-boat
-    # comes out at ~2.78 A), as in the X-ray structure
-    def chairs(st, p_):
-        b_ = int(p_[1:])
-        return all(D(pos(st, "m%d" % (b_ + 1 + 6 * k + j)), pos(st, "m%d" % (b_ + 1 + 6 * k + j + 3))) >= 2.88 for k in range(3) for j in range(3))
-    confs = {}
-    for p in (PA, PB):
-        confs[p] = {}
-        for sd in range(1, 400):
-            c_ = pcy3(int(p[1:]), sd)
-            if chairs(c_, p): confs[p][sd] = c_
-            if len(confs[p]) == 24: break
-        print("  PCy3 %s: %d all-chair conformers" % (p, len(confs[p])))
-    choose_phosphines(carbene_core("[Ru:1]=[CH:50]" + PH, 3, True, 1), confs)
+    choose_twists(carbene_core("[Ru:1]=[CH:50]" + PH, 3, True, 1))
 
     # -- clip 2/3 metallacycle 1 (the product-first pattern) --
     print("metallacycle 1")
@@ -901,16 +896,16 @@ def build():
     BZ = "[Ru:1]=[CH:50]" + PH
     car0 = best(lambda sd: [lambda s=s, f=f, r=r: (relabel_ph if f else (lambda x: x))(carbene_core(BZ, sd, True, s, rot=r))
                             for s in (1, -1) for f in (0, 1) for r in range(-48, 49, 8)], range(1, 9),
-                lambda st: gate(dress(st, "up"), dress(mc1, "tbp")) + 0.3 * rmsd(st, mc1) + 200 * sphere_pen(st, "up", ()) + 20 * sphere_pen(st, "up", (PA, PB))
+                lambda st: gate(dress(st, "up"), dress(mc1, "tbp")) + 0.3 * rmsd(st, mc1) + 200 * sphere_pen(st, "up", ()) + 20 * sphere_pen(st, "oct", (PA, PB, PC))
                            + 0.05 * np.degrees(np.arctan2(abs(pos(st, "m51")[0]), abs(pos(st, "m51")[1]))))   # X-ray: alkylidene in the Cl-Ru-Cl plane
     # final ligand twists against the real benzylidene, the metallacycle and the ring-opened frame;
-    # H included, so no benzylidene H sits inside a cyclohexyl H
-    choose_phosphines(car0, confs, extra=[(mc1, "tbp")])
-    # then each PCy3 is settled against Cl, the other PCy3 and the core (SP and TBP frames), and the
+    # H included, so no benzylidene H sits inside a mesityl H
+    choose_twists(car0, extra=[(mc1, "tbp")])
+    # then H2IMes is settled against Cl and the core (SP and TBP frames), and the
     # benzylidene and metallacycle against the whole sphere
     flip0 = copy.deepcopy(car0); apply(flip0, np.diag([1., -1., -1.]), np.zeros(3))   # alkylidene down (clips 3-5)
-    settle_pcy3([(car0, "up", (PA, PB)), (mc1, "tbp", (PA,)), (flip0, "down", (PA,)), (car0, "up", (PA, PB)), (flip0, "down", (PA,))])
-    car0 = settle_core(car0, "up", (PA, PB))[0]; mc1 = settle_core(mc1, "tbp")[0]
+    settle_lig([(car0, "up", (PA,)), (mc1, "tbp", (PA,)), (flip0, "down", (PA,)), (car0, "up", (PA,)), (flip0, "down", (PA,))])
+    car0 = settle_core(car0, "up")[0]; mc1 = settle_core(mc1, "tbp")[0]
     nb1 = nb_like(60, mc1)
     # every metallacycle ring is built on the same targets, so an exo cage from clip 2 (unrocked)
     # seeds the next norbornene's cage (labels +10); ETKDG alone mostly gives the endo cage there
@@ -948,25 +943,27 @@ def build():
     pi1, far1 = approach(nb1, ["m62", "m63"], car0, mc=mc1)
     pi1 = settle_core(car0, "up", extra=pi1, only=list(pi1["atoms"]))[1]
 
-    precat = ru_charge(dress(car0, "up", (PA, PB)))
-    e14 = ru_charge(dress(car0, "up"))
-    gone = place_pcy3(PB, GEOM["up"][PB], TWIST[PB]); gone["charges"] = {}
-    e14_free = merge(e14, gone)   # the PCy3 is moved off once the view is known (sideways, at constant depth)
-    clips["romp-initiation-dissociation"] = (chain_states([precat, e14_free]), [1.2, 1.6], [2.0],
-        "One PCy3 dissociates from RuCl2(PCy3)2(=CHPh), leaving the 14-electron RuCl2(PCy3)(=CHPh)")
+    # clip 1: the six-coordinate precatalyst at its X-ray distances and angles; the pyridine trans to the alkylidene leaves first
+    # (longer Ru-N), then the one trans to H2IMes. Both leaving paths are set once the view is known (sideways, at constant depth).
+    ar0 = copy.deepcopy(car0); apply(ar0, np.eye(3), np.array([0, 0, RUC_OCT - RUC]), [i for i in ar0["atoms"] if i != RU])
+    precat = ru_charge(dress(ar0, "oct", (PA, PB, PC)))
+    def off(p, d=9.0): x = copy.deepcopy(LIGS[p]); apply(x, np.eye(3), U(GEOM["up"][p]) * d - pos(x, p)); x["charges"] = {}; return x   # parked out of the way until then
+    mono = merge(ru_charge(dress(car0, "up", (PA, PB))), off(PC)); e14_free = merge(merge(ru_charge(dress(car0, "up")), off(PB)), off(PC))
+    clips["romp-initiation-dissociation"] = (chain_states([precat, mono, e14_free]), [1.2, 0.3, 1.3], [1.2, 1.4],
+        "Both pyridines leave RuCl2(H2IMes)(py)2(=CHPh), giving the 14-electron RuCl2(H2IMes)(=CHPh)")
 
     # -- clip 2 cycloaddition --
     s_far = ru_charge(merge(dress(car0, "up"), far1)); s_pi = ru_charge(merge(dress(car0, "up"), pi1))
     s_mc1 = ru_charge(dress(mc1, "tbp"))
     print("  [2+2] 1 lerp", lerp_cost(s_pi, s_mc1, report=True))
     clips["romp-cycloaddition"] = (chain_states([s_far, s_pi, s_mc1]), [1.0, 0.35, 1.5], [1.6, 1.3],
-        "Norbornene (exo face) adds [2+2] across Ru=CHPh trans to PCy3: ruthenacyclobutane")
+        "Norbornene (exo face) adds [2+2] across Ru=CHPh trans to H2IMes: ruthenacyclobutane")
 
     # -- clips 3-5: built product-first --------------------------------------------------------------
     # Each metallacycle is built first (exo cage, clear of the ligands); the carbene that starts its clip
     # is embedded from it (least motion), and the ring-opening clip before ends exactly on that carbene
     # (turned 180 deg about x, Rx: alkylidene apical-down there, up here). Between the least-motion
-    # opened carbene and that start, the chain swings about the Ru=C axis, out of the site trans to P
+    # opened carbene and that start, the chain swings about the Ru=C axis, out of the site trans to H2IMes
     # where the next olefin binds: each swing step is its own restrained force-field conformer, <= 40 deg
     # from the last, so straight-line interpolation never collapses it.
     Rx = np.diag([1, -1, -1]).astype(float)
@@ -1000,7 +997,7 @@ def build():
 
     def pf_morph(mcsmi, ring, csmi, cis_, tr_, opa, ok, start=None, seeds=range(1, 9), spin_prev=0.0):
         """Product first, then the path to it. The metallacycle is embedded freely (exo cage, clear of
-        Cl/PCy3); the carbene that starts its clip is built in place from it (so that [2+2] moves only
+        Cl/H2IMes); the carbene that starts its clip is built in place from it (so that [2+2] moves only
         the reacting centre); and the previous clip ends with a morph from its opened carbene to that
         carbene (turned by Rx), rings carried rigidly, every step a restrained force-field state.
         Candidates are ranked on clearance and the [2+2], then the best few on the whole morph."""
@@ -1017,7 +1014,7 @@ def build():
                     mcd_ = dress(mc, "tbp"); st = min(sts, key=lambda x: gate(dress(x, "up"), mcd_))
                 except Exception: continue
                 if not ok_stereo(st, trans=tr_, cis_rings=cis_): continue
-                mc = settle_core(mc, "tbp")[0]; st = settle_core(st, "up")[0]   # clear of the Cl/PCy3 sphere
+                mc = settle_core(mc, "tbp")[0]; st = settle_core(st, "up")[0]   # clear of the Cl/H2IMes sphere
                 if not ok_stereo(st, trans=tr_, cis_rings=cis_): continue
                 down = copy.deepcopy(st); apply(down, Rx, np.zeros(3))
                 # the chain's ring units were embedded without absolute configuration: keep only candidates whose
@@ -1045,7 +1042,7 @@ def build():
                 x = path[bad_[0]]
                 print("    morph stereo fails at steps %s of %d: trans %s cis %s" % (bad_, len(path), [round(dihedral(x, *q)) for q in tr_],
                       [ok_stereo(x, cis_rings=[c_]) for c_ in cis_])); continue
-            spin_ = SPIN[0]; SPIN[0] = spin_prev   # the morph belongs to the previous clip and its PCy3 spin
+            spin_ = SPIN[0]; SPIN[0] = spin_prev   # the morph belongs to the previous clip and its ligand's spin
             d_ = [dress(x, "down") for x in [opa] + path]
             c1 = sum(gate(x, y) for x, y in zip(d_, d_[1:])) + 10 * sum(sphere_pen(x, "down") for x in path)
             sw = swing([opa] + path, ca); c1 += max(0, sw - 75)   # the chain should turn about Ru=C by 90 deg or less
@@ -1164,7 +1161,7 @@ def build():
     apply(oli, T, -T @ c0)
     clips["romp-end-group"] = ([oli], [6.5], [], "Ring-opened poly(norbornene) trimer: styryl alpha end, vinyl omega end")
 
-    # ---- every state settled inside the whole complex (cyclohexyls free too, P and ipso C fixed) ----
+    # ---- every state settled inside the whole complex (mesityls free too, donor atoms and their neighbours fixed) ----
     # The cores were settled against a fixed sphere above; here both sides of each remaining contact may
     # move. States shared across a clip boundary are settled once and copied (through Rx where clip 4's frame
     # differs), so no clip opens on a jump.
@@ -1188,8 +1185,8 @@ def build():
         # another, and only locally, so the path stays smooth; its Cl are interpolated afterwards
         if through and not any(e > 0.25 for e, _, _ in contacts(st)): return st
         if not through: st = tilt_cl(st)
-        rb = set(nbrs(st, RU)); fix = {RU, PA, PB} | rb | {i for i in st["atoms"] if len(rb & set(nbrs(st, i))) >= 2}
-        fix |= {j for p_ in (PA, PB) if p_ in st["atoms"] for j in nbrs(st, p_)}
+        rb = set(nbrs(st, RU)); fix = {RU, PA, PB, PC} | rb | {i for i in st["atoms"] if len(rb & set(nbrs(st, i))) >= 2}
+        fix |= {j for p_ in (PA, PB, PC) if p_ in st["atoms"] for j in nbrs(st, p_)}
         fix |= {j for c_ in rb for j in nbrs(st, c_) if st["atoms"][j][0] == "O"}   # Fischer carbene O: C-O kept at 1.32 A
         if through: fix |= {j for c_ in rb for j in nbrs(st, c_)}   # mid-path, the Ru-bound carbons keep their substituents
         return settle_local(st, {i for i in st["atoms"] if i not in fix}, (2, 4) if through else (2, 4, 8, 99))
@@ -1207,8 +1204,6 @@ def build():
         for k_, st in enumerate(states):
             if k_ == 0 and prev_last is not None:
                 new.append(carry(prev_last, st, frameR.get(name, np.eye(3)))); continue
-            if name == "romp-initiation-dissociation" and k_ == 1:   # same complex until the PCy3 is moved off
-                new.append(carry((states[0], new[0]), st, np.eye(3))); continue
             new.append(st if k_ in THROUGH.get(name, ()) else settle_state(st))
         # a through state keeps its geometry (its Cl interpolated by move time between the held states either
         # side); only a bad remaining overlap is settled locally
@@ -1380,7 +1375,7 @@ def finish(clips):
     # (built in the Rx frame) by V @ Rx, so each clip opens exactly as the previous one closed. V is
     # chosen over a sphere of directions and rolls to (a) keep Ru, both Cl, the P atoms and every
     # reacting atom unhidden by atoms nearer the lens, using the radii mech_romp_render.py draws
-    # (cyclohexyl H are not drawn), (b) show each ruthenacyclobutane face-on, (c) fill the 16:9 frame.
+    # (mesityl H are not drawn), (b) show each ruthenacyclobutane face-on, (c) fill the 16:9 frame.
     CAM = U((0.32, -1.0, 0.18)); RIGHT = U(np.cross(-CAM, (0, 0, 1))); UPV = np.cross(RIGHT, -CAM)
     BSR = {"H": 0.20, "C": 0.30, "O": 0.30, "P": 0.36, "Cl": 0.40, "Ru": 0.52}
     RINGS = {"romp-cycloaddition": [RU, "m50", "m62", "m63"], "romp-ring-opening": [RU, "m50", "m62", "m63"],
@@ -1400,27 +1395,27 @@ def finish(clips):
                 for f_ in (ease(0.25), 0.5, ease(0.75)):
                     seq.append({"atoms": {i: [v[0], *(np.array(v[1:4]) * (1 - f_) + pos(nx, i) * f_)] for i, v in st["atoms"].items() if i in nx["atoms"]},
                                 "bonds": [], "f": f_})
-        react = {RU, CL1, CL2, PA, PB, "m50"}; kb = set(); forming = set()
+        react = {RU, *DONORS, "m50"}; kb = set(); forming = set()
         for s0, s1 in zip(states, states[1:]):
             for x, y, _ in s0["bonds"] + s1["bonds"]:
-                if border(s0, x, y) != border(s1, x, y) and RU not in (x, y) or {x, y} == {RU, PB}: react.update((x, y))
-                if border(s0, x, y) != border(s1, x, y) and {x, y} != {RU, PB}: forming.update(i for i in (x, y) if i != RU)
+                if border(s0, x, y) != border(s1, x, y) and RU not in (x, y) or {x, y} in ({RU, PB}, {RU, PC}): react.update((x, y))
+                if border(s0, x, y) != border(s1, x, y) and {x, y} not in ({RU, PB}, {RU, PC}): forming.update(i for i in (x, y) if i != RU)
                 if border(s0, x, y) != border(s1, x, y) or RU in (x, y) and 2 in (border(s0, x, y), border(s1, x, y)):
                     kb.add(tuple(sorted((x, y))))
         if len(states) == 1: kb = {tuple(sorted((x, y))) for x, y, o in states[0]["bonds"] if RU in (x, y) and o == 2}
-        kb |= {tuple(sorted((RU, x))) for x in (CL1, CL2, PA, PB) if x in states[0]["atoms"]}   # metal frame side-on too
+        kb |= {tuple(sorted((RU, x))) for x in DONORS if x in states[0]["atoms"]}   # metal frame side-on too
         # HARD occlusion keys (held states): every atom of a bond whose order changes in the clip, and the
         # midpoint of each such bond that exists in the state; each must clear every nearer non-bonded atom
         chg = {tuple(sorted((x, y))) for s0, s1 in zip(states, states[1:]) for x, y, _ in s0["bonds"] + s1["bonds"]
                if border(s0, x, y) != border(s1, x, y)}
-        if name == "romp-initiation-dissociation": chg = {tuple(sorted((RU, PB)))}
+        if name == "romp-initiation-dissociation": chg = {tuple(sorted((RU, PB))), tuple(sorted((RU, PC)))}
         show_x = {"romp-termination": [("m82", "m83")]}.get(name, [])   # Fischer carbene C-O: O must not hide behind C82
         hat = sorted({i for b_ in chg for i in b_} | {i for b_ in show_x for i in b_})
         out = []
         for st in seq:
             hard = None
             if "f" not in st:
-                ids_ = [i for i in st["atoms"] if not (i in CY_IDS and st["atoms"][i][0] == "H")]; ix_ = {i: n for n, i in enumerate(ids_)}
+                ids_ = [i for i in st["atoms"] if not (i in FAR_IDS and st["atoms"][i][0] == "H")]; ix_ = {i: n for n, i in enumerate(ids_)}
                 bset = {tuple(sorted((x, y))) for x, y, _ in st["bonds"]}
                 pts, rr, ex = [], [], []
                 for i in hat:
@@ -1441,13 +1436,13 @@ def finish(clips):
                         ref = next((j for j in nbrs(st, x) if j != y and j in ix_), None) or next((j for j in nbrs(st, y) if j != x and j in ix_), None)
                         if ref: dbs.append((ix_[x], ix_[y], ix_[ref]))
                 hard = (np.array(pts), np.array(rr), mask, shw, dbs)
-            ids = [i for i in st["atoms"] if not (i in CY_IDS and st["atoms"][i][0] == "H")]
+            ids = [i for i in st["atoms"] if not (i in FAR_IDS and st["atoms"][i][0] == "H")]
             # (atom, atom, weight): the metal frame bonds count less than Ru=C and forming/breaking bonds
-            bonds_ = [(ids.index(x), ids.index(y), 1.5 if {x, y} & {CL1, CL2, PA, PB} else 6.0) for x, y in kb if x in ids and y in ids]
+            bonds_ = [(ids.index(x), ids.index(y), 1.5 if {x, y} & set(DONORS) else 6.0) for x, y in kb if x in ids and y in ids]
             # key points: Ru, Cl, P, reacting atoms and the midpoints of forming/breaking/Ru=C bonds
             X = np.array([pos(st, i) for i in ids]); nat = len(ids)
             X = np.vstack([X] + [(X[[x]] + X[[y]]) / 2 for x, y, _ in bonds_])
-            r_ = np.array([0.15 if i in CY_IDS else BSR.get(st["atoms"][i][0], 0.3) for i in ids] + [0.12] * len(bonds_))
+            r_ = np.array([0.15 if i in FAR_IDS else BSR.get(st["atoms"][i][0], 0.3) for i in ids] + [0.12] * len(bonds_))
             K = [n for n, i in enumerate(ids) if i in react] + list(range(nat, len(X)))
             # forming/breaking-bond carbons weigh most: a Cl or P in front of one hides the key event
             w = np.array([3.0 if n < nat and ids[n] == RU else 6.0 if n < nat and ids[n] in forming else 2.0 for n in K])
@@ -1455,11 +1450,11 @@ def finish(clips):
             ring = RINGS.get(name)
             ring = [ids.index(i) for i in ring] if ring and all(any({RU, i} == {a_, b_} for a_, b_, _ in st["bonds"]) for i in ring[1::2]) else None
             # the poster state of clips 3 and 4: the ring-opened cyclopentylene(s) must read as rings, so no
-            # Ru, Cl or P sphere and no Ru-Cl/Ru-P stick may lie in front of their carbons
+            # Ru, Cl or donor sphere and no Ru-ligand stick may lie in front of their carbons
             cp = None
             if st is states[-1] and name in CPV and all(i in ids for r0 in CPV[name] for i in r0):
-                cp = ([[ids.index(i) for i in r0] for r0 in CPV[name]], [ids.index(i) for i in (RU, CL1, CL2, PA, PB) if i in ids],
-                      [(ids.index(RU), ids.index(x)) for x in (CL1, CL2, PA, PB) if x in ids and x in nbrs(st, RU)])
+                cp = ([[ids.index(i) for i in r0] for r0 in CPV[name]], [ids.index(i) for i in (RU, *DONORS) if i in ids],
+                      [(ids.index(RU), ids.index(x)) for x in DONORS if x in ids and x in nbrs(st, RU)])
             out.append((X, r_, nat, np.array(K), w, ring, bonds_, ph, hard, cp))
         return out
     SAMPLES = {n: samples(n, [v[0][0]] if n == "romp-initiation-dissociation" else v[0])
@@ -1577,7 +1572,7 @@ def finish(clips):
     def poster_views(n, cK, top=8, rolls=6):
         """Candidate final views for clips 3 and 4, from a fine scan of the poster state alone (orthographic):
         ranked on the changing C=C / Ru=C sticks separating (< 0.55), those bonds off the line of sight (< 0.7),
-        the newest cyclopentylene within 50 deg of face-on and clear of Ru, Cl, P and the Ru-Cl/Ru-P sticks,
+        the newest cyclopentylene within 50 deg of face-on and clear of Ru, Cl, donor atoms and the Ru-ligand sticks,
         and the phenyl open (>= 0.45)."""
         st = clips[n][0][-1]; X = {i: PRE[n] @ pos(st, i) for i in st["atoms"]}
         ring = CPV[n][0]; dbl_ = [(x, y) for x, y, o in st["bonds"] if o == 2 and RU in (x, y) or {x, y} in ({"m50", "m62"}, {"m63", "m72"})]
@@ -1590,7 +1585,7 @@ def finish(clips):
             Dm = np.maximum(Dm, np.abs(Vs @ pp)); Lm = np.maximum(Lm, np.abs(Vs @ dv))
         nrm_ = lambda ids: np.linalg.svd(np.array([X[i] for i in ids]) - np.mean([X[i] for i in ids], 0))[2][-1]
         Cang = np.degrees(np.arccos(np.abs(Vs @ nrm_(ring)))); Fp = np.abs(Vs @ nrm_(["m5%d" % k for k in range(1, 7)]))
-        occ_ = [X[i] for i in (RU, CL1, CL2, PA, PB) if i in X] + [X[RU] + t_ * (X[j] - X[RU]) for j in (CL1, CL2, PA, PB) if j in nbrs(st, RU) for t_ in np.linspace(0.2, 0.85, 8)]
+        occ_ = [X[i] for i in (RU, *DONORS) if i in X] + [X[RU] + t_ * (X[j] - X[RU]) for j in DONORS if j in nbrs(st, RU) for t_ in np.linspace(0.2, 0.85, 8)]
         Oc = np.zeros(len(Vs))
         for r_ in CPV[n]:
             for a_ in r_:
@@ -1683,9 +1678,9 @@ def finish(clips):
             for k_ in (a, b):
                 pk = pos(st, k_); ex = set(nbrs(st, k_)) | {k_}
                 for j, v in st["atoms"].items():
-                    if j in ex or (j in CY_IDS and v[0] == "H"): continue
+                    if j in ex or (j in FAR_IDS and v[0] == "H"): continue
                     d_ = pos(st, j) - pk
-                    if d_ @ fwd < -0.05: w_ = min(w_, np.linalg.norm(d_ - fwd * (d_ @ fwd)) / (0.30 + (0.15 if j in CY_IDS else BSR.get(v[0], 0.3))))
+                    if d_ @ fwd < -0.05: w_ = min(w_, np.linalg.norm(d_ - fwd * (d_ @ fwd)) / (0.30 + (0.15 if j in FAR_IDS else BSR.get(v[0], 0.3))))
             return w_
         f0, f1 = cam_fwd(holds, moves, through, 0), cam_fwd(holds, moves, through, 1)
         NK = 2   # [2+2] keyframes after the turn (the move is re-split evenly)
@@ -1694,14 +1689,14 @@ def finish(clips):
             return len([e for e, x, y in contacts(st) if e > (0.1 if {el(x), el(y)} in ({"H", "Cl"}, {"H"}) else 0.05)])
         n0 = audit(states[0]); n1 = audit(states[1])
         degs = sorted(range(-90, 91, 5), key=abs); pick = None
-        for d1 in degs:
+        for lim_o, lim_c, d1 in [(*l_, d) for l_ in ((0.5, 1.2), (0.6, 1.0), (0.75, 0.7), (1.1, 0.0)) for d in degs]:   # how well the C=C reads may give way; contacts and bonds may not
             o1 = rot(states[1], d1)
-            if offset(o1, f1) >= 0.5 or audit(o1) > n1 or clear(o1, f1) < 1.2: continue
+            if offset(o1, f1) >= lim_o or audit(o1) > n1 or clear(o1, f1) < lim_c: continue
             kf = keyframes(o1, states[hn], NK); path = [o1] + kf + [states[hn]]
             if any(lerp_cost(x, y)[0] for x, y in zip(path, path[1:])): continue
             for d0 in sorted(range(-90, 91, 5), key=lambda d: abs(d - d1)):
                 o0 = rot(states[0], d0)
-                if offset(o0, f0) < 0.5 and audit(o0) <= n0 and clear(o0, f0) >= 1.2 and not lerp_cost(o0, o1)[0]: pick = (d0, d1, o0, o1, kf); break
+                if offset(o0, f0) < lim_o and audit(o0) <= n0 and clear(o0, f0) >= lim_c and not lerp_cost(o0, o1)[0]: pick = (d0, d1, o0, o1, kf); break
             if pick: break
         if pick is None: raise RuntimeError("no turn of the incoming olefin clears its C=C sticks without a contact")
         d0, d1, o0, o1, kf = pick
@@ -1711,12 +1706,22 @@ def finish(clips):
         states[0], states[1] = o0, o1; states[2:hn] = kf; holds[2:hn] = [0.0] * NK; moves[1:hn] = [tot / (NK + 1)] * (NK + 1)
         through[:] = sorted({t + dn if t >= hn else t for t in through if not 2 <= t < hn} | set(range(2, 2 + NK)))
 
-    # clip 1: the PCy3 leaves sideways across the screen, at constant depth (never toward the lens)
+    # clip 1: each pyridine leaves across the screen or away from the lens, never toward it: the straight path from its settled
+    # place that keeps furthest from every other atom, with a small preference for the shortest turn from straight sideways
     if "romp-initiation-dissociation" in VIEWS:
-        V1 = VIEWS["romp-initiation-dissociation"][1]
-        st1 = clips["romp-initiation-dissociation"][0][1]
-        cm = V1.T @ CAM; g = U(GEOM["up"][PB]); dep_ = U(g - (g @ cm) * cm)
-        apply(st1, np.eye(3), dep_ * 4.5, [i for i in st1["atoms"] if i in PCY[PB]["atoms"]])
+        V1 = VIEWS["romp-initiation-dissociation"][1]; S1 = clips["romp-initiation-dissociation"][0]; cm = V1.T @ CAM
+        for p, first in ((PC, 1), (PB, 2)):
+            P0 = {i: pos(S1[first - 1], i) for i in LIGS[p]["atoms"]}; Y = np.array(list(P0.values()))
+            E = np.array([pos(S1[first], i) for i in S1[first]["atoms"] if i not in P0 and i != RU])
+            g = U(GEOM["oct"][p]); dep_ = U(g - (g @ cm) * cm); best_ = None
+            for az in range(-90, 91, 10):
+                for back in (0, 15, 30, 45):
+                    d_ = np.cos(np.radians(back)) * (axis_rot(cm, np.radians(az)) @ dep_) - np.sin(np.radians(back)) * cm
+                    m = min(float(np.min(np.linalg.norm((Y + d_ * s)[:, None] - E[None], axis=2))) for s in (0.75, 1.5, 2.5, 3.5, 4.5, 6.0))
+                    if best_ is None or m - 0.004 * (abs(az) + back) > best_[0]: best_ = (m - 0.004 * (abs(az) + back), d_, m, az, back)
+            print("  pyridine %s leaves %d deg from sideways, %d deg back, closest approach %.2f A" % (p, best_[3], best_[4], best_[2]))
+            for k_ in range(first, 3):
+                for i in P0: setpos(S1[k_], i, P0[i] + best_[1] * (4.5 if k_ == first else 6.0))
 
     for name, (states, holds, moves, note) in clips.items():
         if ONLY and name != ONLY: continue   # (debugging only: views of the other clips were not searched)
@@ -1733,7 +1738,7 @@ def finish(clips):
                 print("  %s: distance-order keyframes (move, at, f) %s" % (name, lg))
             if th_: THROUGH[name] = th_
         c_ = clip(states, holds, moves, name=name, note=note)
-        c_["faded"] = [i for i in CY_IDS if i in c_["ids"]]
+        c_["faded"] = [i for i in FAR_IDS if i in c_["ids"]]
         if THROUGH.get(name): c_["through"] = THROUGH[name]
         c_["origin_colors"] = {i: hue(i, name) for i in c_["ids"] if hue(i, name)}
         # drifting background copies of a 120-atom catalyst (or a 67-atom oligomer) swamp the frame
