@@ -1371,6 +1371,9 @@ h4.guide-subhead { margin: 14px 0 8px; font-size: var(--fs-sm); }
 .diagram-svg { display: block; max-width: 100%; height: auto; }
 .diagram-svg text { font-family: inherit; fill: var(--text); }
 .diagram-svg .dim { fill: var(--text-dim); }
+/* labels over a rendered picture: the picture is dark in both themes */
+.diagram-svg .on-render text { fill: #f2f8ff; }
+.diagram-svg .on-render .dim { fill: #b9cfe2; }
 .diagram-svg .small { font-size: var(--fs-4xs); }
 /* Where a diagram's facts come from, one line under its caption. Quieter than
    the caption, because it is there to be checked rather than read. */

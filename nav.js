@@ -1493,6 +1493,21 @@
     return { text: new XMLSerializer().serializeToString(clone), w: vb.width, h: vb.height };
   }
 
+  // a file opened elsewhere cannot reach the page's pictures: put them inside it
+  function withPictures(panel, done) {
+    var s = standaloneSvg(panel);
+    var hrefs = [].map.call(panel.querySelectorAll("svg.diagram-svg image"), function (i) { return i.getAttribute("href"); });
+    Promise.all(hrefs.map(function (h) {
+      return fetch(h).then(function (r) { if (!r.ok) throw new Error(h); return r.blob(); }).then(function (b) {
+        return new Promise(function (ok) {
+          var f = new FileReader();
+          f.onload = function () { s.text = s.text.split('"' + h + '"').join('"' + f.result + '"'); ok(); };
+          f.readAsDataURL(b);
+        });
+      });
+    })).then(function () { done(s); }, function () { alert("The picture in this figure could not be loaded. Check your connection and try again."); });
+  }
+
   function saveBlob(blob, name) {
     var a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
@@ -1518,11 +1533,12 @@
         bar.appendChild(b);
       };
       mk("SVG", "Download this figure as an SVG, editable in Illustrator or Inkscape", function () {
-        var s = standaloneSvg(panel);
-        saveBlob(new Blob([s.text], { type: "image/svg+xml" }), figureFileName(panel, i) + ".svg");
+        withPictures(panel, function (s) {
+          saveBlob(new Blob([s.text], { type: "image/svg+xml" }), figureFileName(panel, i) + ".svg");
+        });
       });
-      mk("PNG", "Download this figure as a PNG at three times screen size", function () {
-        var s = standaloneSvg(panel), scale = 3;
+      mk("PNG", "Download this figure as a PNG at three times screen size", function () { withPictures(panel, function (s) {
+        var scale = 3;
         var img = new Image();
         img.onload = function () {
           var c = document.createElement("canvas");
@@ -1532,7 +1548,7 @@
           c.toBlob(function (blob) { if (blob) saveBlob(blob, figureFileName(panel, i) + ".png"); }, "image/png");
         };
         img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(s.text);
-      });
+      }); });
       var lead = document.createElement("span");
       lead.textContent = "Download figure";
       bar.insertBefore(lead, bar.firstChild);

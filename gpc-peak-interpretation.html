@@ -31,14 +31,14 @@
 }
 </script>
 <script src="theme.js?v=2"></script>
-<script src="nav.js?v=59" defer></script>
+<script src="nav.js?v=60" defer></script>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="brand/favicon-32.png">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#f5f6f8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#16151a" media="(prefers-color-scheme: dark)">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="stylesheet" href="style.css?v=217">
+<link rel="stylesheet" href="style.css?v=218">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9553775926809206" crossorigin="anonymous"></script>
 </head>
 <body>
@@ -64,26 +64,21 @@
     </p>
 
     <div class="diagram-panel">
-      <svg role="img" aria-label="A porous column bead in cross section: small chains enter the pores and elute later, large chains are excluded and elute first." class="diagram-svg" width="480" height="180" viewBox="0 0 480 180">
-        <text x="240" y="16" text-anchor="middle" class="small dim">mobile phase flow &rarr;</text>
-        <circle cx="240" cy="100" r="58" fill="var(--primary-dim)" stroke="var(--border)" stroke-width="2"/>
-        <circle cx="212" cy="80" r="9" fill="var(--card-bg)" stroke="var(--border)"/>
-        <circle cx="262" cy="70" r="7" fill="var(--card-bg)" stroke="var(--border)"/>
-        <circle cx="222" cy="118" r="8" fill="var(--card-bg)" stroke="var(--border)"/>
-        <circle cx="268" cy="112" r="10" fill="var(--card-bg)" stroke="var(--border)"/>
-        <circle cx="244" cy="95" r="6" fill="var(--card-bg)" stroke="var(--border)"/>
-        <path d="M20,55 Q220,4 400,55" fill="none" stroke="#f472b6" stroke-width="3" stroke-linecap="round"/>
-        <circle cx="20" cy="55" r="8" fill="#f472b6"/>
-        <text x="478" y="58" text-anchor="end" class="small" fill="#f472b6">elutes first</text>
-        <path d="M20,140 Q120,158 200,120 Q222,108 222,118 Q222,128 244,95 Q256,78 268,112 Q284,148 330,130 Q365,108 400,140" fill="none" stroke="#4fd1c5" stroke-width="3" stroke-linecap="round" stroke-dasharray="1,6"/>
-        <circle cx="20" cy="140" r="5" fill="#4fd1c5"/>
-        <text x="478" y="143" text-anchor="end" class="small" fill="#4fd1c5">elutes later</text>
+      <svg class="diagram-svg" width="680" height="382" viewBox="0 0 680 382" role="img" aria-label="A porous column bead cut open: small chains wander through its pores and elute later, large chains are too big to enter, pass around it and elute first.">
+        <image href="figures/gpc-bead.webp" width="680" height="382.5"/>
+        <g class="on-render">
+          <text x="16" y="24" class="small dim">mobile phase flow &rarr;</text>
+          <text x="664" y="40" text-anchor="end" class="small">large chain, too big for the pores</text>
+          <text x="664" y="56" text-anchor="end" class="small dim">elutes first</text>
+          <text x="664" y="338" text-anchor="end" class="small">small chain, wanders through the pores</text>
+          <text x="664" y="354" text-anchor="end" class="small dim">elutes later</text>
+        </g>
       </svg>
       <div class="diagram-legend">
         <span><span class="swatch" style="background:#f472b6"></span> Large chain: excluded from pores, takes the short path</span>
         <span><span class="swatch" style="background:#4fd1c5"></span> Small chain: diffuses into pores, takes the long way round</span>
       </div>
-      <p class="diagram-caption">A single porous bead in cross section. Size, not chemistry, decides how long each chain lingers in the column.</p>
+      <p class="diagram-caption">A single porous bead, cut open. The pores and chains are drawn far larger than life next to the bead. Size, not chemistry, decides how long each chain lingers in the column.</p>
     </div>
   </div>
 
