@@ -31,14 +31,14 @@
 }
 </script>
 <script src="theme.js?v=2"></script>
-<script src="nav.js?v=59" defer></script>
+<script src="nav.js?v=60" defer></script>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="brand/favicon-32.png">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#f5f6f8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#16151a" media="(prefers-color-scheme: dark)">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="stylesheet" href="style.css?v=217">
+<link rel="stylesheet" href="style.css?v=218">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9553775926809206" crossorigin="anonymous"></script>
 </head>
 <body>
@@ -65,25 +65,15 @@
     </ul>
 
     <div class="diagram-panel">
-      <svg class="diagram-svg" width="480" height="180" viewBox="0 0 480 180">
-        <text x="24" y="16" class="small" fill="#4fd1c5">inert gas</text>
-        <line x1="20" y1="25" x2="460" y2="25" stroke="#4fd1c5" stroke-width="4" stroke-linecap="round"/>
-        <text x="24" y="78" class="small" fill="#a78bfa">vacuum</text>
-        <line x1="20" y1="60" x2="460" y2="60" stroke="#a78bfa" stroke-width="4" stroke-linecap="round"/>
-
-        <line x1="180" y1="25" x2="180" y2="60" stroke="var(--text-dim)" stroke-width="3"/>
-        <circle cx="180" cy="42" r="8" fill="var(--card-bg)" stroke="var(--text-dim)" stroke-width="2"/>
-        <line x1="180" y1="60" x2="180" y2="100" stroke="var(--text-dim)" stroke-width="3"/>
-        <path d="M163,100 L197,100 L197,122 Q197,148 180,154 Q163,148 163,122 Z" fill="var(--primary-dim)" stroke="var(--border)" stroke-width="2"/>
-        <text x="180" y="170" text-anchor="middle" class="small dim">Schlenk flask</text>
-
-        <line x1="420" y1="25" x2="420" y2="55" stroke="var(--text-dim)" stroke-width="3"/>
-        <path d="M403,55 L437,55 L437,102 Q437,118 420,118 Q403,118 403,102 Z" fill="var(--primary-dim)" stroke="var(--border)" stroke-width="2"/>
-        <line x1="403" y1="92" x2="437" y2="92" stroke="#5b8def" stroke-width="2" opacity="0.55"/>
-        <circle cx="413" cy="101" r="2.6" fill="#8fb8ff"/>
-        <circle cx="424" cy="107" r="2.1" fill="#8fb8ff"/>
-        <circle cx="418" cy="111" r="1.6" fill="#8fb8ff"/>
-        <text x="420" y="134" text-anchor="middle" class="small dim">bubbler</text>
+      <svg class="diagram-svg" width="680" height="382" viewBox="0 0 680 382" role="img" aria-label="A Schlenk line: two glass manifolds, inert gas above and vacuum below, joined by three stopcocks. A hose runs from the middle stopcock to the side arm of a Schlenk flask, and an oil bubbler hangs from the end of the gas manifold.">
+        <image href="figures/schlenk-line.webp" width="680" height="382.5"/>
+        <g class="on-render">
+          <text x="16" y="28" class="small">inert gas</text>
+          <text x="16" y="136" class="small">vacuum</text>
+          <text x="245" y="28" text-anchor="middle" class="small">stopcock</text>
+          <text x="322" y="336" text-anchor="end" class="small">Schlenk flask</text>
+          <text x="574" y="344" text-anchor="middle" class="small">bubbler</text>
+        </g>
       </svg>
       <p class="diagram-caption">A Schlenk line is just two manifolds, inert gas and vacuum, joined by stopcocks so any flask can switch between them without ever opening to air. A bubbler on the gas line shows a visible, gentle positive flow.</p>
     </div>

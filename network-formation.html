@@ -32,14 +32,14 @@
 }
 </script>
 <script src="theme.js?v=2"></script>
-<script src="nav.js?v=59" defer></script>
+<script src="nav.js?v=60" defer></script>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="brand/favicon-32.png">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#f5f6f8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#16151a" media="(prefers-color-scheme: dark)">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="stylesheet" href="style.css?v=217">
+<link rel="stylesheet" href="style.css?v=218">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9553775926809206" crossorigin="anonymous"></script>
 </head>
 <body>
@@ -131,39 +131,18 @@
     </p>
 
     <div class="diagram-panel">
-      <svg class="diagram-svg" width="680" height="210" viewBox="0 0 680 210" role="img" aria-label="Three trifunctional junctions: one with all three arms reaching the infinite network, one with two, one with one. Only the first counts as a crosslink.">
-        <!-- the infinite network, as a band everything either reaches or does not -->
-        <rect x="20" y="14" width="640" height="26" rx="4" fill="var(--primary, #5b8def)" opacity="0.14"/>
-        <text x="28" y="31" class="small dim">the infinite network</text>
-
-        <!-- A: three arms reach it -->
-        <g stroke="var(--primary, #5b8def)" stroke-width="2.4" stroke-linecap="round">
-          <line x1="115" y1="118" x2="75" y2="40"/><line x1="115" y1="118" x2="115" y2="40"/><line x1="115" y1="118" x2="155" y2="40"/>
+      <svg class="diagram-svg" width="680" height="382" viewBox="0 0 680 382" role="img" aria-label="Three trifunctional junctions hanging from a polymer network: one with all three arms reaching the infinite network, one with two, one with one. Only the first counts as a crosslink.">
+        <image href="figures/network-junctions.webp" width="680" height="382.5"/>
+        <g class="on-render">
+          <rect x="8" y="10" width="132" height="22" rx="4" fill="#04101c" opacity="0.8"/>
+          <text x="16" y="25" class="small">the infinite network</text>
+          <text x="122" y="350" text-anchor="middle" class="small">all three arms reach it</text>
+          <text x="122" y="366" text-anchor="middle" class="small dim">elastic junction: counts</text>
+          <text x="340" y="350" text-anchor="middle" class="small">two reach, one dangles</text>
+          <text x="340" y="366" text-anchor="middle" class="small dim">chain extender: does not count</text>
+          <text x="560" y="350" text-anchor="middle" class="small">one reaches, two dangle</text>
+          <text x="560" y="366" text-anchor="middle" class="small dim">dangling end: does not count</text>
         </g>
-        <circle cx="115" cy="118" r="9" fill="var(--primary, #5b8def)"/>
-        <text x="115" y="184" text-anchor="middle" class="small">all three arms reach it</text>
-        <text x="115" y="199" text-anchor="middle" class="small dim">elastic junction: counts</text>
-
-        <!-- B: two reach, one dangles -->
-        <g stroke="var(--primary, #5b8def)" stroke-width="2.4" stroke-linecap="round">
-          <line x1="340" y1="118" x2="300" y2="40"/><line x1="340" y1="118" x2="380" y2="40"/>
-        </g>
-        <line x1="340" y1="118" x2="385" y2="164" stroke="var(--text-dim)" stroke-width="2" stroke-dasharray="4 3" stroke-linecap="round"/>
-        <circle cx="385" cy="164" r="4.5" fill="var(--card-bg)" stroke="var(--text-dim)" stroke-width="1.6"/>
-        <circle cx="340" cy="118" r="9" fill="var(--primary, #5b8def)"/>
-        <text x="340" y="184" text-anchor="middle" class="small">two reach, one dangles</text>
-        <text x="340" y="199" text-anchor="middle" class="small dim">chain extender: does not count</text>
-
-        <!-- C: one reaches, two dangle -->
-        <line x1="565" y1="118" x2="565" y2="40" stroke="var(--primary, #5b8def)" stroke-width="2.4" stroke-linecap="round"/>
-        <g stroke="var(--text-dim)" stroke-width="2" stroke-dasharray="4 3" stroke-linecap="round">
-          <line x1="565" y1="118" x2="522" y2="164"/><line x1="565" y1="118" x2="608" y2="164"/>
-        </g>
-        <circle cx="522" cy="164" r="4.5" fill="var(--card-bg)" stroke="var(--text-dim)" stroke-width="1.6"/>
-        <circle cx="608" cy="164" r="4.5" fill="var(--card-bg)" stroke="var(--text-dim)" stroke-width="1.6"/>
-        <circle cx="565" cy="118" r="9" fill="var(--primary, #5b8def)"/>
-        <text x="565" y="184" text-anchor="middle" class="small">one reaches, two dangle</text>
-        <text x="565" y="199" text-anchor="middle" class="small dim">dangling end: does not count</text>
       </svg>
       <p class="diagram-caption">
         A junction carries stress only when three or more of its arms lead into the infinite network. With two it is a chain extender and with one a dangling end; all three are part of the gel, and only the first is a crosslink. That is why modulus climbs so much more slowly than gel fraction just past the gel point.
