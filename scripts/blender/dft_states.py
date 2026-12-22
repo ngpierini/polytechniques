@@ -4,9 +4,11 @@
 # (DFT, wB97X-3c, gas phase; dft/<name>.xyz, whose 2nd line names the reacting atoms): a state is added between the two it joins,
 # so every approved layout stays as it was. Run again after a mech_*.py run; states it added before are replaced.
 #   from DFT     the reacting atoms and everything bonded to them, at the computed distances and angles
+#                in ROMP also the whole H2IMes ligand
 #   not DFT      the turn about the forming bond (the model's chain end is one methyl, the clip's chain is longer), and all other atoms,
 #                which ride rigidly on the DFT atom that carries them. Between states atoms move in straight lines: not a calculated path.
 # Radical combination has no barrier and so no transition state; those steps stay as they are.
+# Nor has the ethoxy ruthenacyclobutane's opening (ROMP termination) in the gas-phase model: its energy falls all the way from the ring to the Fischer carbene.
 import sys, os, json, itertools
 import numpy as np
 from clip_check import audit, VDW
@@ -14,9 +16,12 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 
 # clip: [(state the step leaves from, computed step, {number in the xyz file's 2nd line: atom of the clip})], numbered without added states
 STEPS = {
+    "romp-ring-opening": [(0, "g3_open", {1: "m1", 2: "m50", 3: "m62", 4: "m63"})],
+    "romp-propagation": [(3, "g3_add2", {1: "m1", 2: "m63", 3: "m72", 4: "m73"}), (4, "g3_open2", {1: "m1", 2: "m63", 3: "m72", 4: "m73"})],
+    "romp-termination": [(3, "g3_eve", {1: "m1", 2: "m73", 3: "m81", 4: "m82"})],
     "atrp-activation": [(1, "atrp_act", {1: "m60", 2: "m7", 3: "m6"})],
     "atrp-deactivation": [(k, "atrp_act", {1: "m60", 2: "m7", 3: "m21"}) for k in (0, 1)],
-    "romp-cycloaddition": [(2, "romp_add", {1: "m1", 2: "m50", 3: "m62", 4: "m63"})],
+    "romp-cycloaddition": [(2, "g3_add", {1: "m1", 2: "m50", 3: "m62", 4: "m63"})],
     "frp-termination-disproportionation": [(1, "mma_disp", {1: "m9", 2: "m90", 3: "m30", 4: "m29"})],
     "atrp-termination": [(1, "mma_disp", {1: "m11", 2: "m90", 3: "m42", 4: "m41"})],
     "petraft-activation": [(2, "pet_frag", {1: "m9", 2: "m41", 3: "m40"})],
@@ -37,7 +42,7 @@ SETTLE = {"frp-initiation": 2, "raft-initiation": 2, "raft-reinitiation": 2, "ra
 # a torsion of that bonded state set first to its computed value: the radical adds from above the plane of the C=C, not along its edge
 TURN = {"frp-initiation": ("m8", "m7", "m6", "m2", -89)}
 # hand-made in-between states that the computed one replaces, taken out first
-DROP = {"romp-cycloaddition": [3, 4, 5], "romp-ring-opening": [1]}
+DROP = {"romp-cycloaddition": [3, 4], "romp-ring-opening": [1, 2], "romp-propagation": [4, 5, 6, 8, 9], "romp-termination": [4, 5]}
 # scenes laid out from the computed state outwards: {clip: the state it comes after}
 AROUND = {"frp-termination-disproportionation": 1, "atrp-termination": 1, "atrp-deactivation": 1}
 # seconds added to the computed step, taken off the last hold so that the narration still fits
@@ -71,6 +76,16 @@ def turned(X, p, u, deg):
     u = u / np.linalg.norm(u); t = np.radians(deg); V = X - p
     return p + V * np.cos(t) + np.cross(u, V) * np.sin(t) + np.outer(V @ u, u) * (1 - np.cos(t))
 
+def h2imes(X, el, B, ru, core, film, Z, s0, s1, near):
+    """The computed H2IMes laid where the computation has it relative to the core atoms, matched to the clip's atoms from Ru outwards (like to like, nearest first)."""
+    q = next(j for j in np.flatnonzero(B[ru]) if [el[n] for n in np.flatnonzero(B[j])].count("N") == 2); C = X[core]; M = np.linalg.lstsq(C - C.mean(0), Z - Z.mean(0), rcond=None)[0]; Y = (X - C.mean(0)) @ M + Z.mean(0)
+    assert np.abs(Y[core] - Z).max() < 1e-6; mid = lambda i: (pt(s0, i) + pt(s1, i)) / 2; at = dict(zip(core, film)); pair, todo = {int(ru): at[ru], int(q): at[q]}, [int(q)]
+    while todo:
+        j = todo.pop(0); mine = [int(n) for n in np.flatnonzero(B[j]) if n not in pair]; theirs = [i for i in near[pair[j]] if i not in pair.values()]; like = lambda n, i: (el[n], int(B[n].sum())) == (s0["atoms"][i][0], len(near[i]))
+        way = [w for w in itertools.permutations(theirs) if len(w) == len(mine) and all(map(like, mine, w))]; assert way, ("H2IMes differs at", pair[j])
+        new = dict(zip(mine, min(way, key=lambda w: sum(np.linalg.norm(Y[n] - mid(i)) for n, i in zip(mine, w))))); pair.update(new); todo += new
+    assert len(pair) == 50; add = [n for n in pair if n not in core]; return film + [pair[n] for n in add], np.vstack([Z, Y[add]])
+
 def crossing(s0, s1, name, ids, around=False, score=None):
     """The state in which the clip's atoms stand as in the computed transition state, between s0 and s1."""
     el, X, k, B = model(name); b0, b1 = orders(s0), orders(s1); near = {i: [] for i in s0["atoms"]}
@@ -92,13 +107,14 @@ def crossing(s0, s1, name, ids, around=False, score=None):
             Y = np.where(first[:, None], flip(S, m1), flip(S, m2))
             for t in (0,) if len(ids) == 4 else range(0, 360, 5): Z, r = fit(np.where(first[:, None], Y, turned(Y, a, u, t)), T, w); fits.append((r, t, film, Z))
     fits.sort(key=lambda f: f[0]); best = None
+    if name.startswith("g3_"): fits = [(r, t, *h2imes(X, el, B, k[1], core, film, Z, s0, s1, near)) for r, t, film, Z in fits]
     for r, t, film, Z in [f for f in fits if f[1] % 20 == 0] if score else [f for f in fits if around or f[0] < fits[0][0] + 0.6][:150]:
         st = filled(s0, s1, b0, b1, near, film, Z, name); room = min(tightest(st)[0], *(tightest(between(p, q, x))[0] for p, q in ((s0, st), (st, s1)) for x in (0.33, 0.67)))
         if around: room = tightest(st)[0]; r /= 10                   # the states before and after are made from this one: only its own room counts
         cost = r + 10 * max(0, (0.8 if around else 0.72) - room)                         # closer than 0.72 of touching shows as atoms running into each other
         if score: cost = score(st)
         if best is None or cost < best[0]: best = (cost, r, st, film)
-    st = chelate(best[2], near); return st if around else eased(st, s0, s1, near, best[3]), best[1], best[3]      # (around: s0 and s1 are about to be made anew)
+    st = chelate(best[2], near); return st if around else (swung(st, s0, s1, near, best[3], best[3][:len(core)]) if name.startswith("g3_") else eased(st, s0, s1, near, best[3])), best[1], best[3]      # (around: s0 and s1 are about to be made anew)
 
 def eased(st, s0, s1, near, film):
     """Groups outside the computed part turned about their own single bonds until nothing is closer than 0.72 of touching, here and on the way; the computed atoms stay."""
@@ -126,6 +142,49 @@ def eased(st, s0, s1, near, film):
         if top[1][0] <= best[0]: break
         best, st = top[1], top[2]
     return st
+
+def swung(st, s0, s1, near, film, core):
+    """The chain outside the computed part turned about its single bonds (all of them together, never a C=C): room of 0.74 of touching here and on the way, with the least swing off the straight way."""
+    ids = list(st["atoms"]); ix = {i: n for n, i in enumerate(ids)}; rad = np.array([VDW[st["atoms"][i][0]] for i in ids]); A = np.eye(len(ids), dtype=int); o0, o1 = orders(s0), orders(s1); turns = []
+    for a, b in {**o0, **o1}: A[ix[a], ix[b]] = A[ix[b], ix[a]] = 1
+    I, J = np.nonzero(np.triu(A @ A == 0)); touch = rad[I] + rad[J]; P0, P1, X = (np.array([q["atoms"][i][1:4] for i in ids], float) for q in (s0, s1, st)); mid = (P0 + P1) / 2; heavy = [n for n, i in enumerate(ids) if i[0] == "m"]
+    for p in near:
+        for q in near[p]:
+            if o0.get(key(p, q)) != 1 or o1.get(key(p, q)) != 1: continue
+            side, todo = {q}, [j for j in near[q] if j != p]
+            while todo:
+                i = todo.pop()
+                if i not in side: side.add(i); todo += near[i]
+            if p not in side and not side & (set(film) - {q}) and len(side) > 3: turns.append((ix[p], ix[q], sorted(ix[i] for i in side - {q})))
+    def cost(Y):
+        c = 0
+        for Z in (Y, (P0 * 2 + Y) / 3, (P0 + Y * 2) / 3, (P1 * 2 + Y) / 3, (P1 + Y * 2) / 3): q = np.linalg.norm(Z[I] - Z[J], axis=1) / touch; c += 30 * max(0, 0.74 - q.min()) + 20 * (np.clip(0.8 - q, 0, None) ** 2).sum()
+        return c + 0.5 * np.linalg.norm(Y - mid, axis=1)[heavy].max()
+    def turn(Y, t, deg): p, q, side = turns[t]; Y = Y.copy(); Y[side] = turned(Y[side], Y[q], Y[q] - Y[p], deg); return Y
+    rng = np.random.default_rng(1); best = (cost(X), X)
+    for start in range(8 if turns else 0):
+        Y = X
+        for t in range(len(turns) if start else 0): Y = turn(Y, t, rng.uniform(-60, 60))
+        now = cost(Y)
+        for size in (40, 20, 10, 5, 2) * 3:
+            for t in range(len(turns)):
+                for deg in (size, -size):
+                    while (c := cost(Z := turn(Y, t, deg))) < now - 1e-4: now, Y = c, Z
+        if now < best[0]: best = (now, Y)
+    Y = best[1]; hard = {ix[i] for i in core}; soft = np.array([n not in hard for n in range(len(ids))]); bond = {tuple(sorted((ix[a], ix[b]))) for a, b in {**o0, **o1}}; nb = {n: {m for q in bond if n in q for m in q} - {n} for n in range(len(ids))}
+    ring = lambda a, b: any(c != b and (b in nb[c] or any(d != a and b in nb[d] for d in nb[c]) or any(e != a and b in nb[e] for d in nb[c] - {a} for e in nb[d] - {c})) for c in nb[a])      # in a ring of 3 to 5; the aromatic rings go by order
+    stiff = {tuple(sorted(q)) for a, b in bond for q in itertools.product(nb[a] - {b}, nb[b] - {a}) if q[0] != q[1] and ((o0.get(key(ids[a], ids[b]), 1) not in (1, 0) or o1.get(key(ids[a], ids[b]), 1) not in (1, 0)) or ring(a, b))}
+    keep = np.array(sorted(bond | {tuple(sorted(q)) for n in nb for q in itertools.combinations(nb[n], 2)} | stiff)); K, L = keep.T; d0 = np.linalg.norm(Y[K] - Y[L], axis=1); Y0 = Y.copy()
+    def energy(v):      # what is computed stays; lengths, angles and flat groups elsewhere are held, and what is too close gives way, here and on the way
+        Z = Y0.copy(); Z[soft] = v.reshape(-1, 3); G = 0.02 * (Z - Y0); e = 0.01 * ((Z - Y0) ** 2).sum(); d = Z[K] - Z[L]; q = np.linalg.norm(d, axis=1); e += 50 * ((q - d0) ** 2).sum(); g = (100 * (q - d0) / q)[:, None] * d; np.add.at(G, K, g); np.add.at(G, L, -g)
+        for P, f in ((Z, 1), ((P0 * 2 + Z) / 3, 1 / 3), ((P0 + Z * 2) / 3, 2 / 3), ((P1 * 2 + Z) / 3, 1 / 3), ((P1 + Z * 2) / 3, 2 / 3)):
+            d = P[I] - P[J]; q = np.linalg.norm(d, axis=1); o = np.clip(0.8 - q / touch, 0, None); m = np.flatnonzero(o); e += 60 * (o ** 2).sum(); g = (-120 * f * o[m] / (touch[m] * q[m]))[:, None] * d[m]; np.add.at(G, I[m], g); np.add.at(G, J[m], -g)
+        return e, G[soft].ravel()
+    from scipy.optimize import minimize
+    Y = Y0.copy(); Y[soft] = minimize(energy, Y0[soft].ravel(), jac=True, method="L-BFGS-B", options=dict(maxiter=3000)).x.reshape(-1, 3); best = (cost(Y), Y); hv = [n for n in heavy if soft[n]]
+    print("      eased: heavy atoms moved at most %.2f A, lengths and angles off by at most %.3f A" % (np.linalg.norm(Y - Y0, axis=1)[hv].max(), np.abs(np.linalg.norm(Y[K] - Y[L], axis=1) - d0).max()))
+    print("      chain turned about %d single bonds: cost %.2f -> %.2f, heavy atoms at most %.1f A off the straight way" % (len(turns), cost(X), best[0], np.linalg.norm(best[1] - mid, axis=1)[heavy].max()))
+    return dict(st, atoms={i: [st["atoms"][i][0], *(round(float(v), 5) for v in y)] for i, y in zip(ids, best[1])})
 
 def chelate(st, near):
     """A ligand held by several N: its carbons relaxed (MMFF94) around the N atoms, which stay where the computation put them."""

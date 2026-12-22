@@ -9,26 +9,26 @@
   "fractions": [
    1.0
   ],
-  "basis": "Nikovia et al., Molecules 2015, 20, 15597 (PMC6331872, opened): ROMP of norbornene with the first-generation Grubbs initiator RuCl2(PCy3)2(=CHPh) in CH2Cl2, terminated with ethyl vinyl ether - the same catalyst, monomer and end-capping agent as the clips."
+  "basis": "(H2IMes)(py)2Cl2Ru=CHPh polymerizes norbornene monomers in CH2Cl2, dissociative pathway through the pyridine-free 14-electron species: A. B. Chang, Caltech thesis (thesis.caltech.edu/10972), ch. 2; Walsh et al., JACS 2017, 139, 13644. Reaction with ethyl vinyl ether: Faraday Discuss. 2019, C9FD00043G."
  },
  "intro": {
-  "text": "Norbornene in dichloromethane, with first-generation Grubbs catalyst.",
+  "text": "Norbornene in dichloromethane, with third-generation Grubbs catalyst.",
   "slot": 6.6,
-  "speak": "Nor borneen in dichloromethane, with first-generation Grubbs catalyst."
+  "speak": "Nor borneen in dichloromethane, with third-generation Grubbs catalyst."
  },
  "steps": [
   {
    "clip": "romp-initiation-dissociation",
-   "label": "Phosphine dissociation",
-   "text": "One tricyclohexylphosphine leaves ruthenium.",
+   "label": "Pyridine dissociation",
+   "text": "Two pyridines leave ruthenium, opening a site for the monomer.",
    "slot": 5.9
   },
   {
    "clip": "romp-cycloaddition",
    "label": "[2+2] cycloaddition",
-   "text": "Norbornene binds in its place and forms a four-membered ruthenacyclobutane.",
+   "text": "Norbornene binds there and forms a four-membered ruthenacyclobutane.",
    "slot": 7.0,
-   "speak": "Nor borneen binds in its place and forms a four-membered ruthenacyclobutane."
+   "speak": "Nor borneen binds there and forms a four-membered ruthenacyclobutane."
   },
   {
    "clip": "romp-ring-opening",
@@ -69,8 +69,8 @@
    "where": "Odian, Principles of Polymerization 4th ed. sec. 7-8, p. 590 (line 20404: Grubbs initiators based on ruthenium)"
   },
   {
-   "claim": "PCy3 dissociates to open a site on Ru",
-   "where": "approved romp-initiation-dissociation caption; Nikovia et al. 2015 (one PCy3 reversibly dissociates to give the active site)"
+   "claim": "both pyridines dissociate to open a site on Ru",
+   "where": "Walsh et al., JACS 2017, 139, 13644 (abstract read): one pyridine is already off in solution, and the species in the rate-determining step carries none; Hyatt et al., JACS 2019, 141, 17918 (abstract read): forming the metallacyclobutane is rate-determining"
   },
   {
    "claim": "monomer coordinates and forms a four-membered metallacycle",
