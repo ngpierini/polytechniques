@@ -186,6 +186,8 @@
 
       <dt>Graft copolymer</dt>
       <dd>A copolymer with side chains of one monomer attached along a backbone of another, like teeth on a comb. Written with -g- (for example poly(butadiene)-g-polystyrene), it is a branched architecture rather than a linear sequence.</dd>
+      <dt>Dendrimer</dt>
+      <dd>A tree-shaped molecule built outward from a core, one generation at a time, so the number of end groups doubles at each step. Unlike a random branched polymer, every molecule is meant to be the same size and shape. The picture below shows generations 0 to 4.</dd>
 
       <dt>Tacticity (isotactic, syndiotactic, atactic)</dt>
       <dd>The arrangement of successive stereocentres along a chain. A vinyl polymer &ndash;CH<sub>2</sub>&ndash;CHR&ndash; has a stereocentre in every repeat unit, and whether those centres all point the same way (<strong>isotactic</strong>), alternate regularly (<strong>syndiotactic</strong>) or fall at random (<strong>atactic</strong>) decides whether the chain can pack into a crystal. It is the difference between a commodity plastic and a tacky oil: isotactic polypropylene melts at 165&nbsp;&deg;C and atactic polypropylene has no melting point at all. Tacticity can move T<sub>g</sub> as well, but only in 1,1-disubstituted chains &ndash;CH<sub>2</sub>&ndash;CXY&ndash;: isotactic PMMA vitrifies at about 42&nbsp;&deg;C and syndiotactic at about 124&nbsp;&deg;C (Biro&scaron; et al., <i>Colloid Polym. Sci.</i> 1982, 260, 27), with conventional free-radical PMMA, nominally atactic but syndiotactic-rich, in between, while the T<sub>g</sub> of monosubstituted chains such as polystyrene and polypropylene barely depends on it (Karasz and MacKnight, <i>Macromolecules</i> 1968, 1, 537). A chain whose backbone atom carries two identical substituents &ndash; polyethylene, PTFE, polyisobutylene &ndash; has no tacticity to have. Note that the three names are buckets over a continuum: tacticity is really measured as a fraction of like-configured neighbours from <sup>13</sup>C NMR (the <em>mm</em>, <em>mr</em> and <em>rr</em> triads, or the <em>mmmm</em> pentad), and commercial &ldquo;isotactic&rdquo; polypropylene is 95&ndash;99% <em>mmmm</em> rather than perfect, while &ldquo;atactic&rdquo; means random, not zero. <a href="polymer-search.html">Polymer Search</a> works out which library entries have a stereocentre and can therefore be tactic at all.</dd>
@@ -193,6 +195,22 @@
       <dt>Bio-based (renewable) polymer</dt>
       <dd>A polymer whose monomer comes from a renewable biological feedstock, such as plant sugars, oils, or terpenes like geraniol, rather than from petroleum. Bio-based does not by itself mean biodegradable; the two are separate properties. The reference library flags these with a bio-based tag.</dd>
     </dl>
+
+    <div class="diagram-panel">
+      <svg class="diagram-svg" width="680" height="299" viewBox="0 0 680 299" role="img" aria-label="Five dendrimers side by side, generations 0 to 4, drawn to the same scale. A white core carries four arms; at each generation every end splits into two, giving 4, 8, 16, 32 and 64 gold end groups while the diameter grows from 1.5 to 4.5 nanometers.">
+    <image href="figures/dendrimer.webp" width="680" height="299"/>
+    <g class="on-render">
+      <text x="53" y="250" text-anchor="middle">G0</text><text x="53" y="267" text-anchor="middle">4 ends</text><text x="53" y="284" text-anchor="middle" class="dim">1.5 nm</text>
+      <text x="145" y="250" text-anchor="middle">G1</text><text x="145" y="267" text-anchor="middle">8 ends</text><text x="145" y="284" text-anchor="middle" class="dim">2.2 nm</text>
+      <text x="262" y="250" text-anchor="middle">G2</text><text x="262" y="267" text-anchor="middle">16 ends</text><text x="262" y="284" text-anchor="middle" class="dim">2.9 nm</text>
+      <text x="404" y="250" text-anchor="middle">G3</text><text x="404" y="267" text-anchor="middle">32 ends</text><text x="404" y="284" text-anchor="middle" class="dim">3.6 nm</text>
+      <text x="574" y="250" text-anchor="middle">G4</text><text x="574" y="267" text-anchor="middle">64 ends</text><text x="574" y="284" text-anchor="middle" class="dim">4.5 nm</text>
+    </g>
+      </svg>
+      <p class="diagram-caption">A dendrimer grows one generation at a time: every end group (gold) becomes a branch point with two new ends, so four ends at G0 become 64 at G4. The ends double each time but the width grows only slowly, so from G1 on each end has less room and the outside gets crowded, which is why high generations are hard to finish without defects. The branches are drawn stretched out so they can be followed; in solution flexible arms fold back and many ends sit inside.</p>
+      <p class="diagram-source">Widths and end-group counts: PAMAM dendrimers with an ethylenediamine core, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6886473/">PMC6886473, Table 1</a>. Crowding: Odian, <i>Principles of Polymerization</i>, 4th ed., Sec. 2-16b. Folded-back ends: Ballauff and Likos, <i>Angew. Chem. Int. Ed.</i> 43 (2004) 2998.</p>
+    </div>
+
   </div>
 
   <div class="card" id="gl-copolymer">
