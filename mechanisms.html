@@ -516,6 +516,28 @@
     <p class="guide-note">
       There's no chain end propagating through hundreds of monomer additions the way there is above. Instead, molecular weight builds through <em>step</em> growth: any two molecules with a free OH and a free NCO can react, at any point in the reaction, so early on the mixture is mostly short oligomers, and high molecular weight only shows up once conversion is very high. This is exactly why the calculator's polyurethane tab is built around a two step recipe instead of a target Mn and DP: cap a polyol with excess diisocyanate first (Step 1), so the free NCO ends are known and controlled, then react that prepolymer against a measured amount of chain extender (Step 2) to build the final hard segment length deliberately, rather than leaving stoichiometry to chance.
     </p>
+
+    <div class="diagram-panel">
+      <svg class="diagram-svg" width="680" height="382" viewBox="0 0 680 382" role="img" aria-label="Six boxes, each holding 120 monomer units. Step growth, top row: at 30% conversion mostly monomer and dimers, at 70% short oligomers, at 95% six molecules averaging 20 units, the longest 49. Chain growth, bottom row: two chains of 17 and 19 units among unreacted monomer at 30%, four chains at 70%, six chains and six monomers at 95%.">
+    <image href="figures/step-vs-chain.webp" width="680" height="382.5"/>
+    <g class="on-render">
+      <text x="30" y="27">Step growth, 30%</text><text x="226" y="27" text-anchor="end" class="dim">longest 6</text>
+      <text x="243" y="27">Step growth, 70%</text><text x="439" y="27" text-anchor="end" class="dim">longest 13</text>
+      <text x="455" y="27">Step growth, 95%</text><text x="651" y="27" text-anchor="end" class="dim">longest 49</text>
+      <text x="30" y="204">Chain growth, 30%</text><text x="226" y="204" text-anchor="end" class="dim">longest 19</text>
+      <text x="243" y="204">Chain growth, 70%</text><text x="439" y="204" text-anchor="end" class="dim">longest 27</text>
+      <text x="455" y="204">Chain growth, 95%</text><text x="651" y="204" text-anchor="end" class="dim">longest 27</text>
+    </g>
+      </svg>
+      <div class="diagram-legend">
+    <span><span class="swatch" style="background:#2fbf92;border-radius:50%;"></span> unreacted monomer</span>
+    <span><span class="swatch" style="background:#2f7de0;"></span> joined units</span>
+    <span><span class="swatch" style="background:#e0a030;"></span> longest chain in the box</span>
+      </div>
+      <p class="diagram-caption">Every box holds the same 120 monomer units. In step growth any two molecules can join, so monomer is used up early but the average length is only 1/(1&nbsp;&minus;&nbsp;p): 1.4 units at 30%, 3.3 at 70% and 20 at 95%. In chain growth monomer adds only to a few active ends, so full-length chains are there from the start, next to monomer that has not reacted, and conversion mostly adds more chains. Lengths are random draws from the ideal distributions; real chain-growth polymers are often hundreds to thousands of units long, so the chains here are scaled down.</p>
+      <p class="diagram-source">Odian, <i>Principles of Polymerization</i>, 4th ed., Sec. 1-2, 2-7 (step growth, Eq. 2-88) and 3-11 (chains ended by coupling, Eq. 3-189). Conversion means reacted groups in the top row and reacted monomer in the bottom row.</p>
+    </div>
+
   </div>
 
   <div class="card" id="emulsion-mech">
