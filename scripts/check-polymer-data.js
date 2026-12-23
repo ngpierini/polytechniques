@@ -24,7 +24,7 @@ function loadDb() {
 // same code the browser and the search-index build use) instead of a copy
 // kept in sync here by hand.
 const { wlHash, closedHash, inSameRing, deriveMonomer, stereocentres,
-        hasSubstructure, FRAGMENTS } = require("../polymer-graph.js");
+        hasSubstructure, FRAGMENTS, backboneLinkages } = require("../polymer-graph.js");
 
 // The declared stereo-sequence values. Anything outside this list is a typo,
 // not a new kind of polymer.
@@ -122,11 +122,28 @@ const VALID_CLASSES = new Set([
   // a triple bond and are a genuine chain-growth addition. Both were previously
   // filed as "Addition (vinyl)", which told a reader the wrong chemistry.
   "Step-growth (coupling)", "Addition (alkyne)",
-  // Sugar rings joined by glycosidic (acetal) bonds. 46 of these were once filed
-  // as "Step-growth (polyester)", so a search for polyesters returned cellulose.
-  "Polysaccharide"
+  "Step-growth (polyurethane)", "Step-growth (aromatic ether or sulfide)",
+  "Step-growth (thermoset resin)", "Step-growth (polysulfide)", "Step-growth (polyketal)",
+  "Step-growth (inorganic)", "Bottlebrush copolymer (nucleic acid hybrid)",
+  "Polysaccharide", "Nucleic acid", "Natural aromatic polymer"
 ]);
-const SUGAR = /glycosidic|glucan|fructan|sacchari|cellulos|chitin|chitosan|gluco|fructos|galacto|mannos|xylos|fucos|agarobios|maltotrios|uronic|neuraminic|alginate|curdlan/i;
+// About a hundred entries were once filed as polyesters or polyamides that are
+// neither, so a search for polyesters returned cellulose, polysulfone and DNA.
+// A drawn entry is judged by its backbone (below); these words cover the rest.
+const POLYESTER_OR_AMIDE = /^(Step-growth|Ring-opening) \((polyester|polyamide)\)$/;
+const MISFILED = [
+  [/glycosidic|glucan|fructan|sacchari|cellulos|chitin|chitosan|gluco|fructos|galacto|mannos|xylos|fucos|agarobios|maltotrios|uronic|neuraminic|alginate|curdlan/i, "Polysaccharide"],
+  [/urethane|isocyanate|polyurea/i, "Step-growth (polyurethane)"],
+  [/sulfone|ether.ketone|\bPEEK\b|phenylene (oxide|ether|sulfide)|ether nitrile|intrinsic microporosity/i, "Step-growth (aromatic ether or sulfide)"],
+  [/epoxy|formaldehyde|furfuryl|cyanate ester/i, "Step-growth (thermoset resin)"],
+  [/polysulfide|polydisulfide/i, "Step-growth (polysulfide)"],
+  [/polyketal/i, "Step-growth (polyketal)"],
+  [/orthophosphate|silicic|alumin(i)?um/i, "Step-growth (inorganic)"],
+  [/ribonucle|duplex DNA/i, "Nucleic acid"],
+  [/lignin|tannin|humic|sporopollenin/i, "Natural aromatic polymer"]
+];
+// Its backbone ester is of phosphoric acid, which backboneLinkages reads as phosphorus.
+const PHOSPHATE_POLYESTERS = new Set(["Teichoic acid"]);
 
 // --- CAS sanity -----------------------------------------------------------
 // The "cas" field must be the CAS RN of the POLYMER, never of the monomer it
@@ -623,10 +640,21 @@ function checkEntry(entry, idx, errors) {
   if (entry.cls !== undefined && !VALID_CLASSES.has(entry.cls)) {
     errors.push(where + ": unrecognized \"cls\" value \"" + entry.cls + "\"");
   }
-  const sugar = entry.cls === "Step-growth (polyester)" &&
-    [entry.name, entry.monomer, entry.noScheme].concat(entry.aka || []).join(" ").match(SUGAR);
-  if (sugar) {
-    errors.push(where + ": filed as a polyester but \"" + sugar[0] + "\" marks a glycosidic backbone - use cls \"Polysaccharide\"");
+  if (!entry.cls) errors.push(where + ": no \"cls\" - it would appear under no category and on no family page");
+  if (POLYESTER_OR_AMIDE.test(entry.cls)) {
+    const words = [entry.name, entry.monomer, entry.noScheme].concat(entry.aka || []).join(" ");
+    MISFILED.forEach(function (m) {
+      const hit = words.match(m[0]);
+      if (hit) errors.push(where + ": filed as \"" + entry.cls + "\" but \"" + hit[0] + "\" says otherwise - use cls \"" + m[1] + "\"");
+    });
+    const links = entry.atoms && entry.atoms.length ? backboneLinkages(entry.atoms, entry.bonds) || [] : null;
+    if (links && entry.cls === "Step-growth (polyester)" && !PHOSPHATE_POLYESTERS.has(entry.name) &&
+        links.indexOf("ester") === -1 && links.indexOf("carbonate") === -1) {
+      errors.push(where + ": filed as a polyester but its backbone has no ester or carbonate (" + (links.join(", ") || "no linkage found") + ")");
+    }
+    if (links && links.indexOf("amide") === -1 && (links.indexOf("urethane") !== -1 || links.indexOf("urea") !== -1)) {
+      errors.push(where + ": its backbone is a urethane or urea - use cls \"Step-growth (polyurethane)\"");
+    }
   }
   if (!Array.isArray(entry.atoms) || !Array.isArray(entry.bonds)) {
     errors.push(where + ": \"atoms\" and \"bonds\" must both be arrays");

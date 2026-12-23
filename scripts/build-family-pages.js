@@ -215,6 +215,49 @@ const FAMILIES = [
     ],
   },
   {
+    slug: "polyurethanes",
+    title: "Polyurethanes and polyureas",
+    nav: "Polyurethanes",
+    lede: "The urethane link and its urea relatives &ndash; hydrogen-bonded hard blocks that hold a soft elastomer together",
+    match: e => e.cls === "Step-growth (polyurethane)",
+    intro: [
+      "A polyurethane carries the urethane group &ndash;NH&ndash;C(=O)&ndash;O&ndash; in its backbone, usually made by adding an alcohol to an isocyanate. Nothing is expelled, which separates this family from the polyesters and nylons made by condensation. Put an amine in place of the alcohol and the link is a urea; put a thiol there and it is a thiourethane; hydrazine gives a semicarbazide. All of them are on this page. Poly(hydroxyurethane) reaches the urethane without any isocyanate, from a cyclic carbonate and an amine.",
+      "Most of the drawn entries are hard segments: one diisocyanate and one short diol. In use a hard segment alternates with a soft polyether, polyester or polycarbonate block, and those segmented polymers are described in words, because their behavior is set by segment lengths and not by one repeat unit.",
+    ],
+    design: [
+      "The hard segment is set by its two parts. With MDI, lengthening the diol lowers the glass transition steadily: 139&nbsp;&deg;C with ethylene glycol, 109&nbsp;&deg;C with 1,4-butanediol and 91&nbsp;&deg;C with 1,6-hexanediol. The isocyanate decides the rest. Aliphatic ones such as HDI and hydrogenated MDI do not yellow in sunlight the way aromatic ones do, <em>p</em>-phenylene diisocyanate crystallizes better than MDI, and isophorone diisocyanate has two groups that react at different rates.",
+      "The soft segment decides how the material ages. Ester blocks give strength and oil resistance and are lost to hydrolysis in warm, damp service. Ether blocks resist hydrolysis but can be oxidized. Carbonate blocks resist both better, which is why they are used in long-term implants.",
+      "A urea has two N&ndash;H donors to the urethane&rsquo;s one, so its hard domains are more cohesive. That is the basis of spandex, which is extended with a diamine, and of sprayed polyurea coatings, whose reaction is fast enough to gel in seconds.",
+    ],
+    related: [
+      ["calculator.html#pu", "Polyurethane calculator &ndash; stoichiometry from equivalent weights"],
+      ["isocyanate-cure.html", "Isocyanate cure &ndash; following the NCO group to full conversion"],
+      ["polyesters.html", "Polyesters &ndash; one of the usual soft blocks"],
+    ],
+  },
+  {
+    slug: "other-polymers",
+    title: "Thermosets, lignins, nucleic acids and others",
+    nav: "Other",
+    lede: "Epoxies and phenolics, polysulfides, lignins, DNA and inorganic chains &ndash; the groups too small for a page of their own",
+    match: e => /^Step-growth \((thermoset resin|polysulfide|polyketal|inorganic)\)$|^Nucleic acid$|^Natural aromatic polymer$/.test(e.cls),
+    intro: [
+      "These entries do not share a chemistry. They are here because each belongs to a group of only a few, and none of them is built by carboxylic ester, amide or urethane links. Most are described in words rather than drawn, because a random network or a sequence of different units has no single repeat unit.",
+    ],
+    design: [
+      "<strong>Thermoset resins</strong> cure into one covalent network that cannot be melted or dissolved again. Phenolics link phenol rings through methylene bridges. Epoxies cure by adding an amine across the epoxide ring, so nothing leaves and shrinkage is small. Cyanate esters join three at a time into triazine rings.",
+      "<strong>Polysulfides</strong> have S&ndash;S bonds in the chain. These exchange with one another, so the material can relax, creep and heal, and they give the Thiokol rubbers their resistance to fuel and solvent. The <strong>polyketal</strong> hydrolyzes in mild acid and, unlike a polyester, releases no acid as it does.",
+      "<strong>Lignins and other natural aromatics</strong> have no fixed repeat unit. Lignin forms wherever phenolic radicals meet, condensed tannins join flavonoid units carbon to carbon at varying positions, and sporopollenin is an aliphatic network crosslinked by phenolics. Whether humic acid is a polymer at all is disputed.",
+      "<strong>Nucleic acids</strong> have a regular sugar and phosphodiester backbone, but the four bases give four repeat units, so neither DNA nor RNA is drawn. RNA&rsquo;s extra hydroxyl sits where it can attack its own backbone, which is why RNA hydrolyzes in base so much faster than DNA.",
+      "<strong>Inorganic chains and networks</strong> form by condensation with no carbon in the backbone: phosphate into polyphosphate, silicic acid into silicates, and hydrolyzed aluminum salts into charged clusters.",
+    ],
+    related: [
+      ["network-formation.html", "Network formation &ndash; gel point and sol fraction of a curing resin"],
+      ["polyurethanes.html", "Polyurethanes &ndash; the isocyanate-based networks and elastomers"],
+      ["chain-dimensions.html", "Chain dimensions &ndash; persistence length for single and double stranded DNA"],
+    ],
+  },
+  {
     slug: "ring-opening-polymers",
     diagram: "ringStrain",
     title: "Polyethers, lactones and other ring-opening polymers",
@@ -241,7 +284,7 @@ const FAMILIES = [
     title: "Conjugated and high-performance polymers",
     nav: "Conjugated",
     lede: "Aromatic rings linked ring-to-ring &ndash; conduct electricity if the conjugation is continuous, survive 300 &deg;C if it is not",
-    match: e => e.cls === "Step-growth (coupling)" || !e.cls,
+    match: e => e.cls === "Step-growth (coupling)" || e.cls === "Step-growth (aromatic ether or sulfide)",
     intro: [
       "The polymers here are built by joining aromatic rings to each other rather than by adding across a double bond, and the resulting backbone is a chain of rings instead of a chain of sp<sup>3</sup> carbons. That makes them stiff, and stiffness is what they have in common. What separates them into two very different technologies is whether the connection between rings preserves conjugation.",
       "Link the rings directly, carbon to carbon, and the p-orbitals overlap continuously along the chain. The result is a delocalised &pi; system running the length of the backbone &ndash; a one-dimensional semiconductor, which on oxidation or reduction becomes a conductor. That discovery, on doped polyacetylene, took the 2000 Nobel Prize in Chemistry. Put an oxygen, a sulfur or a sulfone between the rings instead and the conjugation is broken at every linkage: the chain keeps the rigidity and the thermal stability but is an insulator. Those are the high-performance engineering thermoplastics, and they occupy the other half of this page.",
@@ -438,7 +481,7 @@ function pageHtml(fam, entries) {
     publisher: { "@type": "Organization", name: "PolyTechniques" },
   }, null, 2) + "\n<\/script>\n";
   h += '<script src="theme.js?v=2"><\/script>\n';
-  h += '<script src="nav.js?v=68" defer><\/script>\n';
+  h += '<script src="nav.js?v=69" defer><\/script>\n';
   h += '<link rel="icon" type="image/svg+xml" href="favicon.svg">\n<link rel="icon" type="image/png" sizes="32x32" href="brand/favicon-32.png">\n';
   h += '<link rel="manifest" href="manifest.json">\n';
   h += '<meta name="theme-color" content="#f5f6f8" media="(prefers-color-scheme: light)">\n';
@@ -549,9 +592,9 @@ function hubHtml(groups) {
   h += '<meta name="twitter:title" content="Polymer families: PolyTechniques">\n';
   h += '<meta name="twitter:description" content="' + esc(desc) + '">\n';
   h += '<meta name="twitter:image" content="' + SITE + 'og/' + url.replace(SITE, "").replace(/\.html$/, "") + '.png?v=2">\n';
-  h += '<script src="structure-map.js?v=8" defer><\/script>\n';
+  h += '<script src="structure-map.js?v=9" defer><\/script>\n';
   h += '<script src="theme.js?v=2"><\/script>\n';
-  h += '<script src="nav.js?v=68" defer><\/script>\n';
+  h += '<script src="nav.js?v=69" defer><\/script>\n';
   h += '<link rel="icon" type="image/svg+xml" href="favicon.svg">\n';
   h += '<link rel="icon" type="image/png" sizes="32x32" href="brand/favicon-32.png">\n';
   h += '<link rel="manifest" href="manifest.json">\n';
@@ -610,7 +653,8 @@ function hubHtml(groups) {
     "acrylate-polymers": "Poly(methyl acrylate)", "methacrylate-polymers": "Poly(methyl methacrylate)",
     "silicone-polymers": "Poly(dimethylsiloxane)", "vinyl-polymers": "Polystyrene",
     "diene-elastomers": "Polyisoprene (cis-1,4)", "polyesters": "Poly(ethylene terephthalate)",
-    "polyamides": "Nylon 6", "polysaccharides": "Cellulose", "ring-opening-polymers": "Poly(ethylene oxide)",
+    "polyamides": "Nylon 6", "polysaccharides": "Cellulose",
+    "polyurethanes": "Polyurethane (MDI-butanediol)", "other-polymers": "Poly(furfuryl alcohol)", "ring-opening-polymers": "Poly(ethylene oxide)",
     "conjugated-polymers": "Poly(3-hexylthiophene)",
   };
   groups.forEach(g => {
@@ -710,6 +754,10 @@ const CITED = [
   ["Nylon 12", "tm", "178 °C"],
   ["Nylon 12", "tg", "41 °C"],
   ["Nylon 6,6", "tg", "57 °C"],
+  // polyurethanes
+  ["Poly(methylenediphenylene ethylene urethane)", "tg", "139 °C"],
+  ["Polyurethane (MDI-butanediol)", "tg", "109 °C"],
+  ["Poly(methylenediphenylene hexamethylene urethane)", "tg", "91 °C"],
   // ring-opening
   ["Poly(ethylene oxide)", "tg", "-60 °C"],
   ["Poly(ethylene oxide)", "tm", "65 °C"],

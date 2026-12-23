@@ -1033,6 +1033,7 @@
     "Step-growth (coupling)": { back: monomerCoupling, kind: "coupling" },
     "Step-growth (polyester)": { back: monomerCondensation, kind: "condensation" },
     "Step-growth (polyamide)": { back: monomerCondensation, kind: "condensation" },
+    "Step-growth (polyurethane)": { back: monomerCondensation, kind: "condensation" },
     "Addition (alkyne)": { back: monomerAlkyne, kind: "alkyne" }
   };
 
