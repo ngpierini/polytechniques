@@ -725,6 +725,15 @@ FAMILIES.forEach(fam => {
 });
 pending.push(["polymer-families", hubHtml(groups)]);
 
+// Rendered pictures, each placed after a sentence of the finished page. They are kept as
+// files so a caption can be edited without touching this script.
+const PANELS = path.join(__dirname, "family-panels");
+JSON.parse(fs.readFileSync(path.join(PANELS, "index.json"), "utf8")).forEach(({ page, after, file }) => {
+  const entry = pending.find(([slug]) => slug + ".html" === page);
+  if (!entry || entry[1].split(after).length !== 2) { problems.push(file + ": its sentence is not on " + page + " exactly once"); return; }
+  entry[1] = entry[1].replace(after, () => after + "\n" + fs.readFileSync(path.join(PANELS, file), "utf8").replace(/\r\n/g, "\n").trimEnd());
+});
+
 if (problems.length) {
   console.error("build-family-pages: " + problems.length + " problem(s), nothing written");
   problems.forEach(p => console.error("  - " + p));
