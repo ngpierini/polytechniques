@@ -502,6 +502,28 @@
     </table>
     </div>
     <p class="guide-note" style="margin-top:12px;"><strong>Traps worth remembering.</strong> A first-heat DSC T<sub>g</sub> includes processing history and an aging overshoot; quote the second heat. Forgetting to subtract &Delta;H<sub>cc</sub> overstates crystallinity. A TGA &ldquo;decomposition temperature&rdquo; is ambiguous (extrapolated onset, T<sub>5%</sub>, and first deviation all differ), and every temperature shifts with heating rate and sample mass. A melting point is convention-dependent in the same way: the classic T<sub>m</sub> is the extrapolated onset of melting, while DSC software usually quotes the endotherm peak, so a reported T<sub>m</sub> depends on which one is meant. A DMA T<sub>g</sub> is not comparable between labs unless the marker and frequency match, and the tan&nbsp;&delta; peak already overstates the usable service temperature.</p>
+
+    <p class="guide-note" style="margin-top:12px;"><strong>Where that history comes from.</strong> Most thermoplastic pellets, films and parts have already been through at least one extruder. The polymer is melted, sheared and then cooled, and the way it cooled is what the first DSC heat records.</p>
+    <div class="diagram-panel">
+      <svg class="diagram-svg" width="680" height="340" viewBox="0 0 680 340" role="img" aria-label="Single-screw extruder cut open lengthwise. Pellets drop from a hopper into a deep screw channel, melt against the heated barrel as the channel gets shallower, and leave through a round die on the right as a smooth strand slightly wider than the die opening.">
+    <image href="figures/extruder.webp" width="680" height="340"/>
+    <g class="on-render">
+      <path d="M112,284 V278 H258 V284 M264,284 V278 H413 V284 M419,284 V278 H519 V284" fill="none" stroke="#b9cfe2" stroke-width="1.2"/>
+      <text x="206" y="56">hopper</text>
+      <text x="348" y="118" text-anchor="middle">heater bands</text>
+      <text x="576" y="140" text-anchor="middle">die</text>
+      <text x="674" y="222" text-anchor="end">strand</text>
+      <text x="185" y="300" text-anchor="middle">feed</text>
+      <text x="185" y="317" text-anchor="middle" class="dim">deep, solid pellets</text>
+      <text x="338" y="300" text-anchor="middle">compression</text>
+      <text x="338" y="317" text-anchor="middle" class="dim">pellets melt at the hot wall</text>
+      <text x="469" y="300" text-anchor="middle">metering</text>
+      <text x="469" y="317" text-anchor="middle" class="dim">shallow, all melt</text>
+    </g>
+      </svg>
+      <p class="diagram-caption">A single-screw extruder, cut open. The flight has a constant pitch of one screw diameter, but the channel gets shallower, which presses the pellets against the heated barrel. They melt there first, as a thin film; each flight scrapes the film into a pool that widens until no solid is left. The strand swells as it leaves the die because the stretched chains relax. Not to scale: a real screw has 24 or more turns, and pellets are smaller.</p>
+    </div>
+
   </div>
 
   <div class="card">
