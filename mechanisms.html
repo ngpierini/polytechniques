@@ -188,7 +188,7 @@
         <div class="mech-eq">
           <span class="mech-species"><span class="radical">P<sub>n</sub>•</span> + S=C(Z)–S–R</span>
           <span class="mech-arrow"><span class="mech-arrow-line">⇌</span></span>
-          <span class="mech-species">[<span class="pn">P<sub>n</sub></span>–S–C•(Z)–S–R]</span>
+          <span class="mech-species">[<span class="pn">P<sub>n</sub></span>–S–C<span class="radical">•</span>(Z)–S–R]</span>
           <span class="mech-arrow"><span class="mech-arrow-line">⇌</span></span>
           <span class="mech-species"><span class="pn">P<sub>n</sub></span>–S–C(Z)=S + <span class="radical">R•</span></span>
         </div>
@@ -206,7 +206,7 @@
         <div class="mech-eq">
           <span class="mech-species"><span class="radical">P<sub>n</sub>•</span> + S=C(Z)–S–<span class="pn">P<sub>m</sub></span></span>
           <span class="mech-arrow"><span class="mech-arrow-line">⇌</span></span>
-          <span class="mech-species">[<span class="pn">P<sub>n</sub></span>–S–C•(Z)–S–<span class="pn">P<sub>m</sub></span>]</span>
+          <span class="mech-species">[<span class="pn">P<sub>n</sub></span>–S–C<span class="radical">•</span>(Z)–S–<span class="pn">P<sub>m</sub></span>]</span>
           <span class="mech-arrow"><span class="mech-arrow-line">⇌</span></span>
           <span class="mech-species"><span class="pn">P<sub>n</sub></span>–S–C(Z)=S + <span class="radical">P<sub>m</sub>•</span></span>
         </div>
@@ -223,7 +223,7 @@
     </div>
 
     <p class="guide-note">
-      Unlike ATRP, RAFT doesn't lower the total radical concentration below a normal FRP level. Termination still happens at roughly the same rate it would without the RAFT agent; it's just a small loss relative to the much larger population of chains cycling through the main equilibrium. Some RAFT systems, notably the dithiobenzoates, are an exception and do show real rate retardation: the intermediate adduct radical [<span class="pn">P<sub>n</sub></span>–S–C•(Z)–S–<span class="pn">P<sub>m</sub></span>] can couple with a propagating radical or fragment only slowly, which is also why clean stars and other complex architectures are hard to build by RAFT. Every active chain adds a monomer, then quickly gets "capped" back to a dormant thiocarbonylthio terminated chain while a different chain takes its turn as the radical, so on average, all chains grow in lockstep even though only one is actively propagating at any instant. The <span class="pn">Z</span> group tunes the RAFT agent's reactivity for a given monomer class; the <span class="pn">R</span> group becomes the initial leaving and reinitiating fragment and ends up as the other chain end. The radicals don't even have to come from a thermal azo initiator; the next section shows the photochemical route.
+      Unlike ATRP, RAFT doesn't lower the total radical concentration below a normal FRP level. Termination still happens at roughly the same rate it would without the RAFT agent; it's just a small loss relative to the much larger population of chains cycling through the main equilibrium. Some RAFT systems, notably the dithiobenzoates, are an exception and do show real rate retardation: the intermediate adduct radical [<span class="pn">P<sub>n</sub></span>–S–C<span class="radical">•</span>(Z)–S–<span class="pn">P<sub>m</sub></span>] can couple with a propagating radical or fragment only slowly, which is also why clean stars and other complex architectures are hard to build by RAFT. Every active chain adds a monomer, then quickly gets "capped" back to a dormant thiocarbonylthio terminated chain while a different chain takes its turn as the radical, so on average, all chains grow in lockstep even though only one is actively propagating at any instant. The <span class="pn">Z</span> group tunes the RAFT agent's reactivity for a given monomer class; the <span class="pn">R</span> group becomes the initial leaving and reinitiating fragment and ends up as the other chain end. The radicals don't even have to come from a thermal azo initiator; the next section shows the photochemical route.
     </p>
   </div>
 
@@ -592,15 +592,16 @@
         <div class="mech-eq">
           <span class="mech-species"><span class="radical">SO<sub>4</sub>&bull;<sup>&minus;</sup></span> + micelle (monomer swollen)</span>
           <span class="mech-arrow"><span class="mech-arrow-line">&rarr;</span></span>
-          <span class="mech-species">nucleated particle, <span class="pn">P<sub>1</sub>&bull;</span></span>
+          <span class="mech-species">nucleated particle, <span class="radical">P<sub>1</sub>&bull;</span></span>
         </div>
         <div class="mech-step-name">(particle nucleation, Smith-Ewart Interval I)</div>
       </div>
       <div class="mech-row">
         <div class="mech-eq">
-          <span class="mech-species"><span class="pn">P<sub>n</sub>&bull;</span> + monomer (from droplet, via water)</span>
+          <span class="mech-species"><span class="radical">P<sub>n</sub>&bull;</span></span>
+          <span class="mech-species">+ monomer (from droplet, via water)</span>
           <span class="mech-arrow"><span class="mech-arrow-line">&rarr;</span></span>
-          <span class="mech-species"><span class="pn">P<sub>n+1</sub>&bull;</span></span>
+          <span class="mech-species"><span class="radical">P<sub>n+1</sub>&bull;</span></span>
         </div>
         <div class="mech-step-name">(propagation inside the particle, same as FRP)</div>
       </div>
@@ -712,6 +713,15 @@
 document.addEventListener("play", function (e) {
   document.querySelectorAll(".mech-film video").forEach(function (v) { if (v !== e.target) v.pause(); });
 }, true);
+// The swipe hint shows only on a scheme that really scrolls.
+if ("ResizeObserver" in window) {
+  var schemes = new ResizeObserver(function (entries) {
+    entries.forEach(function (e) {
+      e.target.classList.toggle("mech-scrolls", e.target.scrollWidth > e.target.clientWidth + 1);
+    });
+  });
+  document.querySelectorAll(".mech-scheme").forEach(function (s) { schemes.observe(s); });
+}
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }); });
 }

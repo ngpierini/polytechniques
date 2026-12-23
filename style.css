@@ -1290,6 +1290,18 @@ h4.guide-subhead { margin: 14px 0 8px; font-size: var(--fs-sm); }
   color: var(--text);
   margin: 1px 0;
 }
+/* On a phone the step name goes above its equation, which wraps between
+   species; one species wider than the card still scrolls sideways. */
+@media (max-width: 640px) {
+  .mech-row { flex-direction: column; align-items: flex-start; gap: 4px; min-width: 0; }
+  .mech-step-name { order: -1; margin-left: 0; padding-left: 0; white-space: normal; }
+  .mech-eq { flex-wrap: wrap; row-gap: 2px; }
+}
+.mech-scheme.mech-scrolls::before {
+  content: "Swipe sideways for the whole equation \2192";
+  position: sticky; left: 0; align-self: flex-start;
+  font-size: var(--fs-3xs); color: var(--text-dim);
+}
 
 .mech-ring-panel {
   display: flex;
