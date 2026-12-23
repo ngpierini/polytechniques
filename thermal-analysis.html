@@ -94,7 +94,8 @@
     border: 1px solid var(--border); border-radius: 6px; background: var(--card); color: var(--text); }
   .ta-export-btn:hover { border-color: var(--primary); }
   .ta-nodma { font-size:var(--fs-sm); color: var(--text-dim); margin: 0 0 10px; }
-  .ta-nodma > summary { cursor: pointer; }
+  .ta-nodma > summary, details.guide-note > summary { cursor: pointer; }
+  details.guide-note > summary { font-weight: 600; }
   .ta-nodma dl { margin: 8px 0 0; }
   .ta-nodma dt { font-weight: 600; margin-top: 6px; }
   .ta-nodma dd { margin: 0 0 0 14px; line-height: 1.45; }
@@ -173,11 +174,17 @@
     <p class="guide-note">
       Three techniques answer three different questions about a polymer, and together they cover most of what you need to characterize a material. <strong>DSC</strong> measures heat flow, so it sees every transition that absorbs or releases energy: the glass transition, crystallization, and melting, plus the enthalpies behind them. <strong>TGA</strong> measures mass, so it sees thermal stability and, by watching what is lost and when, the composition: moisture, plasticizer, polymer, carbon, and inorganic filler. <strong>DMA</strong> measures mechanical stiffness under an oscillating load, so it sees the same transitions DSC does but through their effect on modulus and damping, and it is far and away the most sensitive way to find a weak glass transition.
     </p>
+    <details class="guide-note">
+      <summary>The materials library and where its values come from</summary>
     <p class="guide-note">
       Every chart below is live and driven by a shared <strong>materials library</strong> of 82 entries: commodity and engineering thermoplastics, <strong>15 copolymers</strong> including the styrenic and segmented thermoplastic elastomers and the self-assembling diblocks, elastomers, biopolymers, polymeric binders, plasticizers, and common inorganic fillers. Pick a material from the dropdown on any test and the predicted curve and read-outs are generated from that entry's own properties. Each test only lists what it can actually measure, so powders and liquid plasticizers do not appear under DMA. Switch a test to its mixture mode and you can build a blend or filled compound from any of them and see the superposed trace.
     </p>
     <p class="guide-note">
-      The values come from handbooks, instrument-maker application notes, and the primary literature, but they vary with grade, thermal history, and method, so anything not well established carries a <span class="ta-conf">varies by grade</span> or <span class="ta-conf">rough estimate</span> flag next to the material description. These are teaching approximations for estimation and comparison, never a substitute for running your own standard. For how to run that standard, with the ASTM and ISO settings and step-by-step instructions for TA Instruments TRIOS and Mettler Toledo STARe, see <a href="thermal-instrument-guide.html">running DSC, TGA and DMA</a>.
+      The values come from handbooks, instrument-maker application notes, and the primary literature, but they vary with grade, thermal history, and method, so anything not well established carries a <span class="ta-conf">varies by grade</span> or <span class="ta-conf">rough estimate</span> flag next to the material description.
+    </p>
+    </details>
+    <p class="guide-note">
+      These are teaching approximations for estimation and comparison, never a substitute for running your own standard. For how to run that standard, with the ASTM and ISO settings and step-by-step instructions for TA Instruments TRIOS and Mettler Toledo STARe, see <a href="thermal-instrument-guide.html">running DSC, TGA and DMA</a>.
     </p>
   </div>
 
@@ -205,31 +212,6 @@
     <h3>DSC: Differential Scanning Calorimetry</h3>
     <p class="guide-note">
       DSC records the difference in heat flow between your sample and an empty reference pan as both follow the same temperature program. A step in the baseline is the <strong>glass transition (T<sub>g</sub>)</strong>, where the amorphous fraction gains segmental mobility and its heat capacity jumps. A peak is a first-order event: an <strong>endotherm</strong> (melting) absorbs heat, an <strong>exotherm</strong> (crystallization) releases it. A quenched semicrystalline polymer like PET shows a <strong>cold-crystallization</strong> exotherm on heating, between T<sub>g</sub> and melting, as frozen chains finally crystallize. Because a crystallization exotherm and a melting endotherm point in opposite directions, the plot is meaningless without an endo-up or endo-down arrow.
-    </p>
-
-    <div class="diagram-panel">
-      <svg class="diagram-svg" width="680" height="382" viewBox="0 0 680 382" role="img" aria-label="A heat-flux DSC cell sliced in half. A silver block with a lid holds a thin metal disk with two raised platforms. A pan with a blue polymer sample sits on the left platform and an empty reference pan on the right one. Two thermocouple wires leave the underside of each platform. Purge gas rises through the block, enters between the pans and leaves through the vent in the lid.">
-    <image href="figures/dsc-cell.webp" width="680" height="382.5"/>
-    <g class="on-render">
-          <g class="tag"><text x="262" y="155" text-anchor="middle">Sample</text></g>
-          <g class="tag"><rect class="pill" x="381.7" y="147" width="82.7" height="21" rx="10.5"/><text x="423" y="161.5" text-anchor="middle">Reference</text></g>
-          <g class="tag"><rect class="pill" x="295.7" y="198.5" width="90.5" height="21" rx="10.5"/><text x="341" y="213" text-anchor="middle">Sensor disk</text></g>
-          <g class="tag"><text x="356" y="34">Gas out</text></g>
-          <g class="tag"><rect class="pill" x="195.5" y="69" width="71.1" height="21" rx="10.5"/><text x="231" y="83.5" text-anchor="middle">Silver lid</text></g>
-          <g class="tag"><rect class="pill" x="170.7" y="263" width="90.5" height="21" rx="10.5"/><text x="216" y="277.5" text-anchor="middle">Silver block</text></g>
-          <g class="tag gold"><path class="lead" d="M98,180 L112,180"/><circle class="dot" cx="112" cy="180" r="2.8"/><text x="94" y="184" text-anchor="end">Heater</text></g>
-          <g class="tag green"><text x="314" y="325" text-anchor="end">Thermocouple wires</text></g>
-          <g class="tag"><text x="510" y="345" text-anchor="end">Purge gas in</text></g>
-        </g>
-      </svg>
-      <p class="diagram-caption">A heat-flux DSC cell, sliced through both pans. The heated silver block feeds heat through one thin disk to two raised platforms, so the sample and the empty reference pan see the same temperature program; thermocouples under the platforms read the small temperature difference between them, which gives the difference in heat flow. The purge gas is warmed by the block before it reaches the pans. Generic design, not to scale; sensor layouts differ between instruments.</p>
-    </div>
-
-    <p class="guide-note">
-      The first heat carries the sample's processing history, including a small enthalpy-relaxation overshoot on the T<sub>g</sub> step if the glass has aged. A controlled cool followed by a second heat erases that history, which is why intrinsic values are quoted from the second heat. Percent crystallinity comes from the melting enthalpy: X<sub>c</sub> = (&Delta;H<sub>m</sub> &minus; &Delta;H<sub>cc</sub>) / &Delta;H<sub>m</sub>&deg; &times; 100, subtracting the cold-crystallization enthalpy so you count only crystals that were there before the scan.
-    </p>
-    <p class="guide-note" style="font-size:var(--fs-sm);">
-      <strong>On the numbers:</strong> tabulated T<sub>g</sub> and T<sub>m</sub> vary with sample and method, and because the glass transition is at least partly kinetic, the T<sub>g</sub> also depends on measurement rate (a faster scan reads a higher T<sub>g</sub>). The transition is not a sharp point but the cessation of long-range segmental motion, spread over a modest temperature range for chain segments of different lengths (about 5&ndash;20 chain atoms), so which temperature you read depends on how fast you probe it. The cooling rate that formed the glass matters as well: a faster quench freezes in a higher T<sub>g</sub>, so a reheat scan also carries the history of how the sample was cooled. Standard reference tables (Brandrup's <em>Polymer Handbook</em>, as tabulated in Odian's <em>Principles of Polymerization</em>) list PET at T<sub>g</sub> 61&nbsp;&deg;C with a crystalline T<sub>m</sub> of 270&nbsp;&deg;C, while a 10&nbsp;K/min DSC scan of quenched PET shows an apparent T<sub>g</sub> around 75&ndash;80&nbsp;&deg;C and a melting peak near 250&nbsp;&deg;C. The heating-rate slider below shows why the T<sub>g</sub> figure is method-dependent.
     </p>
 
     <div class="ta-controls">
@@ -296,6 +278,31 @@
       <button type="button" class="ta-export-btn" id="dsc-copy">Copy read-out</button>
     </div>
     <p class="guide-note" id="dsc-read" style="margin-top:10px;"></p>
+
+    <div class="diagram-panel">
+      <svg class="diagram-svg" width="680" height="382" viewBox="0 0 680 382" role="img" aria-label="A heat-flux DSC cell sliced in half. A silver block with a lid holds a thin metal disk with two raised platforms. A pan with a blue polymer sample sits on the left platform and an empty reference pan on the right one. Two thermocouple wires leave the underside of each platform. Purge gas rises through the block, enters between the pans and leaves through the vent in the lid.">
+    <image href="figures/dsc-cell.webp" width="680" height="382.5"/>
+    <g class="on-render">
+          <g class="tag"><text x="262" y="155" text-anchor="middle">Sample</text></g>
+          <g class="tag"><rect class="pill" x="381.7" y="147" width="82.7" height="21" rx="10.5"/><text x="423" y="161.5" text-anchor="middle">Reference</text></g>
+          <g class="tag"><rect class="pill" x="295.7" y="198.5" width="90.5" height="21" rx="10.5"/><text x="341" y="213" text-anchor="middle">Sensor disk</text></g>
+          <g class="tag"><text x="356" y="34">Gas out</text></g>
+          <g class="tag"><rect class="pill" x="195.5" y="69" width="71.1" height="21" rx="10.5"/><text x="231" y="83.5" text-anchor="middle">Silver lid</text></g>
+          <g class="tag"><rect class="pill" x="170.7" y="263" width="90.5" height="21" rx="10.5"/><text x="216" y="277.5" text-anchor="middle">Silver block</text></g>
+          <g class="tag gold"><path class="lead" d="M98,180 L112,180"/><circle class="dot" cx="112" cy="180" r="2.8"/><text x="94" y="184" text-anchor="end">Heater</text></g>
+          <g class="tag green"><text x="314" y="325" text-anchor="end">Thermocouple wires</text></g>
+          <g class="tag"><text x="510" y="345" text-anchor="end">Purge gas in</text></g>
+        </g>
+      </svg>
+      <p class="diagram-caption">A heat-flux DSC cell, sliced through both pans. The heated silver block feeds heat through one thin disk to two raised platforms, so the sample and the empty reference pan see the same temperature program; thermocouples under the platforms read the small temperature difference between them, which gives the difference in heat flow. The purge gas is warmed by the block before it reaches the pans. Generic design, not to scale; sensor layouts differ between instruments.</p>
+    </div>
+
+    <p class="guide-note">
+      The first heat carries the sample's processing history, including a small enthalpy-relaxation overshoot on the T<sub>g</sub> step if the glass has aged. A controlled cool followed by a second heat erases that history, which is why intrinsic values are quoted from the second heat. Percent crystallinity comes from the melting enthalpy: X<sub>c</sub> = (&Delta;H<sub>m</sub> &minus; &Delta;H<sub>cc</sub>) / &Delta;H<sub>m</sub>&deg; &times; 100, subtracting the cold-crystallization enthalpy so you count only crystals that were there before the scan.
+    </p>
+    <p class="guide-note" style="font-size:var(--fs-sm);">
+      <strong>On the numbers:</strong> tabulated T<sub>g</sub> and T<sub>m</sub> vary with sample and method, and because the glass transition is at least partly kinetic, the T<sub>g</sub> also depends on measurement rate (a faster scan reads a higher T<sub>g</sub>). The transition is not a sharp point but the cessation of long-range segmental motion, spread over a modest temperature range for chain segments of different lengths (about 5&ndash;20 chain atoms), so which temperature you read depends on how fast you probe it. The cooling rate that formed the glass matters as well: a faster quench freezes in a higher T<sub>g</sub>, so a reheat scan also carries the history of how the sample was cooled. Standard reference tables (Brandrup's <em>Polymer Handbook</em>, as tabulated in Odian's <em>Principles of Polymerization</em>) list PET at T<sub>g</sub> 61&nbsp;&deg;C with a crystalline T<sub>m</sub> of 270&nbsp;&deg;C, while a 10&nbsp;K/min DSC scan of quenched PET shows an apparent T<sub>g</sub> around 75&ndash;80&nbsp;&deg;C and a melting peak near 250&nbsp;&deg;C. The heating-rate slider above shows why the T<sub>g</sub> figure is method-dependent.
+    </p>
   </div>
 
   <div class="card" id="sec-crystals">
