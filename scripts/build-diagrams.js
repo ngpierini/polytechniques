@@ -218,32 +218,22 @@ function tts() {
 // ---- 4. hydrogel mesh ------------------------------------------------------
 function hydrogel() {
   let b = "";
-  // a square lattice of wavy strands, 4 x 3 cells, crosslinks at the nodes
-  const ox = 52, oy = 60, c = 46, nx = 5, ny = 4;
-  const wave = (x0, y0, x1, y1) => {
-    const mx = (x0 + x1) / 2 + (y1 - y0) * 0.12, my = (y0 + y1) / 2 + (x1 - x0) * 0.12;
-    return "M" + f1(x0) + "," + f1(y0) + " Q" + f1(mx) + "," + f1(my) + " " + f1(x1) + "," + f1(y1);
-  };
-  for (let j = 0; j < ny; j++) for (let i = 0; i < nx - 1; i++)
-    b += '<path d="' + wave(ox + i * c, oy + j * c, ox + (i + 1) * c, oy + j * c) + '" fill="none" stroke="' + BLUE + '" stroke-width="1.8"/>';
-  for (let j = 0; j < ny - 1; j++) for (let i = 0; i < nx; i++)
-    b += '<path d="' + wave(ox + i * c, oy + j * c, ox + i * c, oy + (j + 1) * c) + '" fill="none" stroke="' + BLUE + '" stroke-width="1.8"/>';
-  for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++)
-    b += '<circle cx="' + (ox + i * c) + '" cy="' + (oy + j * c) + '" r="3.2" fill="' + BLUE + '"/>';
-  // the mesh size, marked across one cell
-  b += '<line x1="' + (ox + c) + '" y1="' + (oy + 3 * c + 14) + '" x2="' + (ox + 2 * c) + '" y2="' + (oy + 3 * c + 14) + '" stroke="' + DIM + '" stroke-width="1.2"/>';
-  b += text(ox + 1.5 * c, oy + 3 * c + 28, "&#958;, mesh size", "small dim", ' text-anchor="middle"');
-  // three solutes against the same cell
-  // radii at 0.15, 0.6 and 1.0 of the mesh size, the same ratios marked on the
-  // plot beside it, so the picture and the graph say the same thing
-  const sol = [
-    { x: ox + 0.5 * c, y: oy + 0.5 * c, r: 0.15 * c, col: GREEN },
-    { x: ox + 1.5 * c, y: oy + 2.5 * c, r: 0.6 * c, col: "#d08a3a" },
-    { x: ox + 3.5 * c, y: oy + 0.5 * c, r: 1.0 * c, col: "#c45c5c" }
-  ];
-  sol.forEach((s) => { b += '<circle cx="' + f1(s.x) + '" cy="' + f1(s.y) + '" r="' + s.r + '" fill="' + s.col + '" opacity="0.38" stroke="' + s.col + '" stroke-width="1.4"/>'; });
-  // right: the sieving factor, computed
-  const X0 = 310, Y0 = 56, X1 = 480, Y1 = 188;
+  // top: the network rendered in 3D (scene "mesh" in scripts/unreal/scenes.py).
+  // The solute radii there are 0.15, 0.6 and 1.0 of the mesh size, the same
+  // ratios marked on the plot below, so the picture and the graph say the same
+  // thing. Label positions are the points that script prints.
+  const tag = (x, y, w, t, cls) => '<rect x="' + (x - w / 2) + '" y="' + (y - 14) + '" width="' + w + '" height="20" rx="4" fill="#04101c" opacity="0.8"/>' + text(x, y, t, cls || "small", ' text-anchor="middle"');
+  const rs = 'r<tspan baseline-shift="sub" font-size="9">s</tspan> = ';
+  b += '<image href="figures/hydrogel-mesh.webp" width="680" height="382.5"/><g class="on-render">';
+  // the mesh size, marked across one cell, junction to junction
+  b += '<path d="M123,256 L228,256 M123,250 L123,262 M228,250 L228,262" fill="none" stroke="#f2f8ff" stroke-width="1.6"/>';
+  b += tag(175.5, 280, 92, "&#958;, mesh size");
+  b += tag(177, 184, 92, rs + "0.15 &#958;");
+  b += tag(286, 348, 84, rs + "0.6 &#958;");
+  b += tag(526, 288, 84, rs + "1.0 &#958;");
+  b += "</g>";
+  // below: the sieving factor, computed
+  const X0 = 60, Y0 = 432, X1 = 330, Y1 = 570;
   const sx = (q) => X0 + q * (X1 - X0), sy = (v) => Y1 - v * (Y1 - Y0);
   b += axes(X0, Y0, X1, Y1);
   const pts = [];
@@ -258,13 +248,13 @@ function hydrogel() {
   b += text(X0 + 4, Y0 - 10, "1 &#8722; r<tspan baseline-shift=\"sub\" font-size=\"8\">s</tspan>/&#958;, the sieving factor", "small dim");
   b += text(X0 - 6, Y0 + 4, "1", "small dim", ' text-anchor="end"');
   b += text(X0 - 6, Y1 + 4, "0", "small dim", ' text-anchor="end"');
-  b += text(500, 70, "&#958; = v<tspan baseline-shift=\"sub\" font-size=\"8\">2,s</tspan><tspan font-size=\"7\" baseline-shift=\"super\">&#8722;1/3</tspan> l (2C<tspan baseline-shift=\"sub\" font-size=\"8\">n</tspan>M<tspan baseline-shift=\"sub\" font-size=\"8\">c</tspan>/M<tspan baseline-shift=\"sub\" font-size=\"8\">r</tspan>)<tspan font-size=\"7\" baseline-shift=\"super\">1/2</tspan>", "small");
-  b += text(500, 98, "swelling opens the mesh", "small dim");
-  b += text(500, 114, "as v<tspan baseline-shift=\"sub\" font-size=\"8\">2,s</tspan><tspan font-size=\"7\" baseline-shift=\"super\">&#8722;1/3</tspan>; strand length", "small dim");
-  b += text(500, 136, "between crosslinks as M<tspan baseline-shift=\"sub\" font-size=\"8\">c</tspan><tspan font-size=\"7\" baseline-shift=\"super\">1/2</tspan>.", "small dim");
+  b += text(430, 460, "&#958; = v<tspan baseline-shift=\"sub\" font-size=\"8\">2,s</tspan><tspan font-size=\"7\" baseline-shift=\"super\">&#8722;1/3</tspan> l (2C<tspan baseline-shift=\"sub\" font-size=\"8\">n</tspan>M<tspan baseline-shift=\"sub\" font-size=\"8\">c</tspan>/M<tspan baseline-shift=\"sub\" font-size=\"8\">r</tspan>)<tspan font-size=\"7\" baseline-shift=\"super\">1/2</tspan>", "small");
+  b += text(430, 488, "swelling opens the mesh", "small dim");
+  b += text(430, 504, "as v<tspan baseline-shift=\"sub\" font-size=\"8\">2,s</tspan><tspan font-size=\"7\" baseline-shift=\"super\">&#8722;1/3</tspan>; strand length", "small dim");
+  b += text(430, 526, "between crosslinks as M<tspan baseline-shift=\"sub\" font-size=\"8\">c</tspan><tspan font-size=\"7\" baseline-shift=\"super\">1/2</tspan>.", "small dim");
   const caption = "A swollen network is a sieve with an opening &xi; set by how far it swells and how long its strands are. A solute much smaller than &xi; diffuses almost as it would in water; one approaching &xi; is hindered; one larger than &xi; is held. The simplest model of that is the sieving factor 1&nbsp;&minus;&nbsp;r<sub>s</sub>/&xi;, which reaches zero exactly at the mesh size; real transport also loses some mobility to the obstruction of the strands themselves, so it falls faster.";
   const source = 'Mesh size: Canal and Peppas, <i>J. Biomed. Mater. Res.</i> 23 (1989) 1183. Sieving factor: Lustig and Peppas, as reviewed in <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6631542/">Gels 5 (2019) 28</a>.';
-  return panel("mesh", "A hydrogel network drawn as a lattice of strands with three solutes of increasing size, beside a plot of the sieving factor falling linearly to zero as the solute radius reaches the mesh size.", 680, 240, b, caption, source);
+  return panel("mesh", "A hydrogel network, its strands meeting at crosslinks, holding three solutes of increasing size: one far smaller than a mesh opening, one squeezed in it and one too big to enter. Below it, a plot of the sieving factor falling linearly to zero as the solute radius reaches the mesh size.", 680, 600, b, caption, source);
 }
 
 // ---- 5. radical kinetics ---------------------------------------------------
