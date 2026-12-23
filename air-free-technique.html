@@ -65,17 +65,19 @@
     </ul>
 
     <div class="diagram-panel">
-      <svg class="diagram-svg" width="680" height="382" viewBox="0 0 680 382" role="img" aria-label="A Schlenk line: two glass manifolds, inert gas above and vacuum below, joined by three stopcocks. A hose runs from the middle stopcock to the side arm of a Schlenk flask, and an oil bubbler hangs from the end of the gas manifold.">
-        <image href="figures/schlenk-line.webp" width="680" height="382.5"/>
+      <svg class="diagram-svg" width="680" height="382" viewBox="0 0 680 382" role="img" aria-label="A Schlenk line in a used fume hood. Inert gas enters the foot of a clear Drierite drying column, leaves dry at the head and fills the upper glass manifold, which ends in a slim oil bubbler. The lower manifold is under vacuum and drains through a cold trap standing in a metal Dewar of liquid nitrogen. Three stopcocks hang below the manifolds and join the two; a hose runs from one to the side arm of a 250 mL Schlenk flask on a cork ring. Capped ground joints close the manifold ends.">
+        <image href="figures/schlenk-line-hood.webp" width="680" height="382.5"/>
         <g class="on-render">
-          <text x="16" y="28" class="small">inert gas</text>
-          <text x="16" y="136" class="small">vacuum</text>
-          <text x="245" y="28" text-anchor="middle" class="small">stopcock</text>
-          <text x="322" y="336" text-anchor="end" class="small">Schlenk flask</text>
-          <text x="574" y="344" text-anchor="middle" class="small">bubbler</text>
+          <rect x="8" y="76" width="64" height="20" rx="4" fill="#04101c" opacity="0.78"/><text x="40" y="90" text-anchor="middle">Drierite</text>
+          <rect x="286" y="34" width="71" height="20" rx="4" fill="#04101c" opacity="0.78"/><text x="321.5" y="48" text-anchor="middle">inert gas</text>
+          <rect x="286" y="114" width="52" height="20" rx="4" fill="#04101c" opacity="0.78"/><text x="312" y="128" text-anchor="middle">vacuum</text>
+          <rect x="452" y="136" width="64" height="20" rx="4" fill="#04101c" opacity="0.78"/><text x="484" y="150" text-anchor="middle">stopcock</text>
+          <rect x="20" y="356" width="190" height="20" rx="4" fill="#04101c" opacity="0.78"/><text x="115" y="370" text-anchor="middle">cold trap in liquid nitrogen</text>
+          <rect x="331" y="356" width="96" height="20" rx="4" fill="#04101c" opacity="0.78"/><text x="379" y="370" text-anchor="middle">Schlenk flask</text>
+          <rect x="567" y="284" width="58" height="20" rx="4" fill="#04101c" opacity="0.78"/><text x="596" y="298" text-anchor="middle">bubbler</text>
         </g>
       </svg>
-      <p class="diagram-caption">A Schlenk line is just two manifolds, inert gas and vacuum, joined by stopcocks so any flask can switch between them without ever opening to air. A bubbler on the gas line shows a visible, gentle positive flow.</p>
+      <p class="diagram-caption">A Schlenk line is just two manifolds, inert gas and vacuum, joined by stopcocks so any flask can switch between them without ever opening to air. The gas dries on Drierite, blue while dry and pink once spent, and a bubbler at the far end shows a gentle positive flow. The vacuum side draws through a cold trap in liquid nitrogen, which keeps solvent out of the pump.</p>
     </div>
   </div>
 
@@ -173,33 +175,22 @@
     </ol>
 
     <div class="diagram-panel">
-      <svg class="diagram-svg" width="480" height="180" viewBox="0 0 480 180">
-        <line x1="60" y1="50" x2="180" y2="50" stroke="var(--border)" stroke-width="3"/>
-        <line x1="180" y1="50" x2="300" y2="50" stroke="var(--border)" stroke-width="3"/>
-        <line x1="300" y1="50" x2="420" y2="50" stroke="var(--border)" stroke-width="3"/>
-        <path d="M420,66 Q240,150 60,66" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-dasharray="1,7" stroke-linecap="round"/>
-        <path d="M66,72 L60,66 L70,63 Z" fill="var(--accent)"/>
-        <text x="240" y="146" text-anchor="middle" class="small" fill="var(--accent)">repeat 3 to 4 times</text>
-
-        <circle cx="60" cy="50" r="18" fill="#4fd1c5"/>
-        <text x="60" y="51" text-anchor="middle" dominant-baseline="central" fill="#1c2530" font-weight="700" font-size="11">1</text>
-        <text x="60" y="84" text-anchor="middle" class="small dim">Freeze</text>
-
-        <circle cx="180" cy="50" r="18" fill="#a78bfa"/>
-        <text x="180" y="51" text-anchor="middle" dominant-baseline="central" fill="#fff" font-weight="700" font-size="11">2</text>
-        <text x="180" y="84" text-anchor="middle" class="small dim">Evacuate</text>
-
-        <circle cx="300" cy="50" r="18" fill="#f2b84b"/>
-        <text x="300" y="51" text-anchor="middle" dominant-baseline="central" fill="#1c2530" font-weight="700" font-size="11">3</text>
-        <text x="300" y="84" text-anchor="middle" class="small dim">Isolate</text>
-
-        <circle cx="420" cy="50" r="18" fill="#ef6a6a"/>
-        <text x="420" y="51" text-anchor="middle" dominant-baseline="central" fill="#fff" font-weight="700" font-size="11">4</text>
-        <text x="420" y="84" text-anchor="middle" class="small dim">Thaw</text>
-
-        <text x="240" y="170" text-anchor="middle" class="small dim">then backfill with inert gas on the final cycle instead of reopening to vacuum</text>
+      <svg class="diagram-svg" width="680" height="876" viewBox="0 0 680 876" role="img" aria-label="Freeze pump thaw in four pictures of one Schlenk flask. 1, freeze: the flask sits in a Dewar of liquid nitrogen, its stopcock open to the nitrogen line, and the solution freezes from the bottom up. 2, evacuate: the solution is solid and the stopcock is open to vacuum, which pumps away the gas above it. 3, isolate: the stopcock is shut and the frosted flask is lifted out, still frozen. 4, thaw: the sealed flask stands in a water bath and gas bubbles out as the last solid melts. Repeat three to four times, then backfill with inert gas.">
+        <image href="figures/fpt-1.webp" x="0" y="0" width="330" height="363"/>
+        <g class="on-render"><rect x="66" y="52" width="83" height="20" rx="4" fill="#04101c" opacity="0.78"/><text x="107.5" y="66" text-anchor="middle">to nitrogen</text><rect x="49" y="172" width="39" height="20" rx="4" fill="#04101c" opacity="0.78"/><text x="68.5" y="186" text-anchor="middle">open</text></g>
+        <text x="0" y="384" font-size="15" font-weight="700">1. Freeze</text><text x="0" y="402" font-size="12.5" class="dim">the solution freezes from the bottom up in liquid N&#8322;</text>
+        <image href="figures/fpt-2.webp" x="350" y="0" width="330" height="363"/>
+        <g class="on-render"><rect x="416" y="52" width="71" height="20" rx="4" fill="#04101c" opacity="0.78"/><text x="451.5" y="66" text-anchor="middle">to vacuum</text><rect x="399" y="172" width="39" height="20" rx="4" fill="#04101c" opacity="0.78"/><text x="418.5" y="186" text-anchor="middle">open</text><g fill="none" stroke="#d9c8ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M508,196 L472,172 M472,172 l1,10 M472,172 l10,1"/><path d="M422,134 Q394,104 388,80 M388,80 l-7,8 M388,80 l7,8"/></g><rect x="560" y="176" width="102" height="20" rx="4" fill="#04101c" opacity="0.78"/><text x="611" y="190" text-anchor="middle">gas pumped out</text></g>
+        <text x="350" y="384" font-size="15" font-weight="700">2. Evacuate</text><text x="350" y="402" font-size="12.5" class="dim">frozen solid, while the gas above it is pumped away</text>
+        <image href="figures/fpt-3.webp" x="0" y="430" width="330" height="363"/>
+        <g class="on-render"><rect x="43" y="548" width="39" height="20" rx="4" fill="#04101c" opacity="0.78"/><text x="62.5" y="562" text-anchor="middle">shut</text></g>
+        <text x="0" y="814" font-size="15" font-weight="700">3. Isolate</text><text x="0" y="832" font-size="12.5" class="dim">stopcock shut, flask lifted out, still frozen</text>
+        <image href="figures/fpt-4.webp" x="350" y="430" width="330" height="363"/>
+        <g class="on-render"><rect x="374.5" y="580" width="39" height="20" rx="4" fill="#04101c" opacity="0.78"/><text x="394" y="594" text-anchor="middle">shut</text></g>
+        <text x="350" y="814" font-size="15" font-weight="700">4. Thaw</text><text x="350" y="832" font-size="12.5" class="dim">sealed in a water bath, dissolved gas bubbles out</text>
+        <text x="340" y="862" text-anchor="middle" font-size="13.5" font-weight="700">Repeat 3 to 4 times, then backfill with inert gas</text>
       </svg>
-      <p class="diagram-caption">Each pass through freeze, evacuate, isolate, thaw pulls out a little more dissolved gas, and you can watch it working: the bubbling on thaw gets weaker each time.</p>
+      <p class="diagram-caption">Each pass through freeze, evacuate, isolate, thaw pulls out a little more dissolved gas, and you can watch it working: the bubbling on thaw gets weaker each time. The stopcock handle points along the side arm when open and across it when shut. A window is cut in the Dewar so you can see in. Frost grows on glass below 0&nbsp;&deg;C that room air can reach, and the fog is moisture condensing where that air meets the cold nitrogen. Close the stopcock before freezing if your inert gas is argon.</p>
     </div>
 
     <div class="error-msg" style="margin-top: 12px;">
