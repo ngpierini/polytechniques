@@ -167,6 +167,16 @@ body {
   line-height: 1.4;
 }
 
+/* The skip link (nav.js) shows only while the keyboard is on it. */
+.skip-link {
+  position: fixed; top: 8px; left: 8px; z-index: 300; padding: 10px 16px; border-radius: 8px;
+  background: var(--primary); color: var(--on-primary); font-size: var(--fs-sm); font-weight: 600;
+}
+.skip-link:not(:focus) { clip-path: inset(50%); pointer-events: none; }
+.skip-link:focus { outline: 2px solid var(--text); outline-offset: 2px; }
+main:focus { outline: none; }
+@media print { .skip-link { display: none; } }
+
 .topbar {
   background: var(--card-bg);
   border-bottom: 1px solid var(--border);

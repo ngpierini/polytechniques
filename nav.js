@@ -1462,12 +1462,32 @@
     if (typeof window.updateThemeToggleIcons === "function") window.updateThemeToggleIcons();
   }
 
+  // First stop for the Tab key on every page. A script moves the focus because the
+  // calculator keeps its open tab in the address, which a real #link would replace.
+  function addSkipLink() {
+    var main = document.querySelector("main");
+    if (!main) return;
+    var a = document.createElement("a");
+    a.className = "skip-link";
+    a.href = "#" + (main.id || (main.id = "main"));
+    a.textContent = "Skip to content";
+    a.addEventListener("click", function (e) {
+      e.preventDefault();
+      main.tabIndex = -1;
+      main.addEventListener("blur", function () { main.removeAttribute("tabindex"); }, { once: true });
+      main.focus();
+      main.scrollIntoView();
+    });
+    document.body.prepend(a);
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
     addLegalNotice();
     addAdSlot();
     addSponsor();
     watchTables();
     buildSidebar(pageKey(location.pathname));
+    addSkipLink();
 
     // the home page has no top bar: its theme button floats, so the other two join it there
     var floating = document.querySelector(".theme-toggle-fixed");
