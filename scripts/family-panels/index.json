@@ -23,5 +23,10 @@
     "page": "block-copolymers.html",
     "after": "<!-- diagram:block-phases:end -->",
     "file": "block-phases.html"
+  },
+  {
+    "page": "bottlebrush-polymers.html",
+    "after": "anything about backbone bond angles.</p>",
+    "file": "bottlebrush-architecture.html"
   }
 ]
