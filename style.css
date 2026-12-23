@@ -1375,6 +1375,15 @@ h4.guide-subhead { margin: 14px 0 8px; font-size: var(--fs-sm); }
 .diagram-svg .on-render text { fill: #f2f8ff; font-size: 12.5px; }
 .diagram-svg .on-render .dim { fill: #b9cfe2; }
 .diagram-svg .small { font-size: var(--fs-4xs); }
+/* A rendered picture runs edge to edge in its card, with the caption as body text
+   under it, so it reads as part of the page instead of a figure in a box.
+   Phones keep the sideways-scrolling size set further down. */
+@media (min-width: 641px) {
+  .diagram-panel:has(> svg > image) { padding: 0 0 12px; gap: 10px; overflow: hidden; background: none; }
+  .diagram-panel:has(> svg > image) > svg { width: 100%; max-width: none; }
+  .diagram-panel:has(> svg > image) > :not(svg) { margin-left: 18px; margin-right: 18px; }
+  .diagram-panel:has(> svg > image) > .diagram-caption { font-size: var(--fs-sm); line-height: 1.55; max-width: 76ch; margin-top: 4px; }
+}
 /* Where a diagram's facts come from, one line under its caption. Quieter than
    the caption, because it is there to be checked rather than read. */
 .diagram-source {
