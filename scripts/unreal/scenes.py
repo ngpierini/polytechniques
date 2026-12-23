@@ -308,6 +308,53 @@ def wander(n, step, amp, d=(1, 0, 0), stiff=.7, seed=0):      # a chain running 
 def fib(n): i = np.arange(n) + .5; q = np.arccos(1 - 2 * i / n); a = np.pi * (1 + 5 ** .5) * i; return np.stack([np.cos(a) * np.sin(q), np.sin(a) * np.sin(q), np.cos(q)], -1)
 STUDIO = lambda k=1: (light((-18, -30, 22), (0, 0, 0), 760 * k, (1, .96, .9), 80), light((24, -14, 2), (0, 0, 0), 260 * k, (.55, .75, 1), 90), light((4, 24, 20), (0, 0, 0), 850 * k, (.45, .8, 1), 100))
 
+if N in ("lamella", "stack"):              # chain-folded crystals after Odian sec. 1-5a: stems parallel, standing across the thin direction, folding back at both faces
+    def crystal(x0, z0, nx, ny, H, a=.82, gold=(), loose=.10, m=("stem", "stem2")):      # one platelet; returns points on its faces where chains leave
+        out = []
+        for j in range(ny):
+            y = (j - (ny - 1) / 2) * a * 1.05; P = []; mt = "chain" if j in gold else m[j % len(m)]; up = True
+            for k in range(nx):
+                x = x0 + (k - (nx - 1) / 2) * a + (j % 2) * a / 2; za, zb = (z0 - H / 2, z0 + H / 2) if up else (z0 + H / 2, z0 - H / 2); s = 1 if up else -1
+                P += [(x, y, za + (zb - za) * q) for q in (0, .25, .5, .75, 1)]
+                if k < nx - 1:
+                    h = a * .55 if rng.random() > loose else rng.uniform(1.6, 2.6); w = rng.uniform(-.5, .5) if h > 1 else 0      # mostly tight folds to the next stem, now and then a loose loop
+                    P += [(x + a * .16, y + w * .5, zb + s * h * .75), (x + a * .5, y + w, zb + s * h), (x + a * .84, y + w * .5, zb + s * h * .75)]
+                up = not up
+            e = V3(*P[0]); f = V3(*P[-1]); sf = 1 if not up else -1; out += [(e, -1), (f, sf)]; tube(mt, spline(P, 4), .20 if mt == "chain" else .17, 10)
+        return out
+    def tangle(m, a, b=None, n=9, amp=1.5, r=.15):      # an amorphous length of chain, from a to b or just wandering off
+        a = V3(*a); d = np.zeros((n, 3)); q = np.linspace(0, 1, n)[:, None]; w_ = rng.normal(size=(n, 3)) * amp * np.sin(np.pi * np.clip(q, 0, 1 if b is not None else .5))
+        P = a + (V3(*b) - a) * q + w_ if b is not None else a + np.cumsum(np.vstack([[0, 0, 0], rng.normal(size=(n - 1, 3)) * amp * .7]), 0); tube(m, spline(P, 6), r, 9)
+    if N == "lamella":
+        H = 11.0; ends = crystal(0, 0, 25, 7, H, gold=(0,)); 
+        for k_, (e, s) in enumerate(ends): tangle("chain" if k_ < 2 else "amor", e, e + V3(np.sign(e[0]) * rng.uniform(2, 5), rng.uniform(-1, 1), s * rng.uniform(2, 4)), 7, .8, .20 if k_ < 2 else .15)
+        frame(47, -.2); cam.update(at=(17, -44, 13), to=(0, 0, -.2)); mark("top", (0, -2.6, H / 2)); mark("bottom", (0, -2.6, -H / 2)); mark("left_top", (-10, -2.6, H / 2)); mark("left_bottom", (-10, -2.6, -H / 2)); mark("fold", (4, -2.6, H / 2 + .5))
+    else:
+        H, G = 4.6, 3.4; zs = [(k - 1) * (H + G) for k in range(3)]; faces = []
+        for k, z in enumerate(zs): crystal(0, z, 29, 6, H, loose=.16)
+        for k in range(2):                 # between the crystals: loops, loose ends, and tie chains that hold neighbouring crystals together
+            zl, zh = zs[k] + H / 2 + .3, zs[k + 1] - H / 2 - .3
+            for _ in range(46): x, y, s = rng.uniform(-11.5, 11.5), rng.uniform(-2.3, 2.3), rng.random() < .5; x2 = x + rng.uniform(-3, 3); tangle("amor", (x, y, zl if s else zh), (x2, rng.uniform(-2.3, 2.3), zl if s else zh), 8, 1.0)
+            for x in (-8.2, -1.6, 4.4, 9.6): tangle("chain", (x, -2.4, zl - .3), (x + rng.uniform(-2, 2), -2.4, zh + .3), 8, .7, .20)
+        frame(52, 0); cam.update(at=(15, -50, 9), to=(0, 0, 0)); mark("crystal", (-11.8, -2.6, 0)); mark("amorphous", (12, -2.6, (H + G) / 2)); mark("tie", (-1.6, -2.4, (H + G) / 2)); mark("h_top", (-12, -2.6, H / 2)); mark("h_low", (-12, -2.6, -H / 2))
+    mat("stem", (.05, .27, .95), .32, .8, .06); mat("stem2", (.09, .42, 1.0), .32, .8, .06); mat("chain", (1.0, .50, .06), .3, .8, .22); mat("amor", (.10, .55, .60), .4, .5, .05); STUDIO(.6)
+
+if N == "spherulite":                      # cut in half: ribbon-like fibrils leave the nucleus, twist together and branch to fill space
+    R = 10.5
+    def ribbon(m, a, d, r0, r1, ph):
+        d = d / np.linalg.norm(d); n_ = max(8, int((r1 - r0) * 5)); s = np.linspace(r0, r1, n_); side = np.cross(d, V3(.3, .2, .93)); side /= np.linalg.norm(side); nn = np.cross(d, side); bend = rng.normal(size=2) * .05
+        c = a + np.outer(s - r0, d) + np.outer((s - r0) ** 2 * bend[0] * .35, side) + np.outer((s - r0) ** 2 * bend[1] * .35, nn); th = 2 * np.pi * s / 3.4 + ph; w = np.cos(th)[:, None] * side + np.sin(th)[:, None] * nn; t_ = np.cross(d, w); hw, ht = .30, .055
+        v = np.stack([c + w * hw + t_ * ht, c - w * hw + t_ * ht, c - w * hw - t_ * ht, c + w * hw - t_ * ht], 1).reshape(-1, 3); f = grid(None, n_, 4); f = np.vstack([np.asarray(f), [(0, 2, 1), (0, 3, 2), (4 * n_ - 4, 4 * n_ - 3, 4 * n_ - 2), (4 * n_ - 4, 4 * n_ - 2, 4 * n_ - 1)]]); add(m, v, f); return c, s
+    D_ = fib(900); D_ = D_[D_[:, 1] > -.02]
+    for k, d in enumerate(D_):
+        lvl = k % 9; start = .5 if lvl == 0 else 3.0 if lvl < 4 else 6.0; m = ("fib1", "fib2", "fib3")[k % 3]; ribbon(m, d * start, d + rng.normal(size=3) * .05, start, R * rng.uniform(.95, 1.0), rng.uniform(-.35, .35))      # branches start further out, so the density stays even
+    P_ = np.linspace(0, 2 * np.pi, 240, endpoint=False)
+    for k, a_ in enumerate(P_):            # the cut face itself, densely packed
+        d = V3(math.cos(a_), .02 * rng.normal(), math.sin(a_)); start = .4 if k % 12 == 0 else 2.0 if k % 6 == 0 else 4.0 if k % 2 == 0 else 6.6; ribbon(("fib1", "fib2", "fib3")[k % 3], d * start, d + V3(rng.normal() * .03, 0, rng.normal() * .03), start, R * rng.uniform(.96, 1.0), rng.uniform(-.3, .3))
+    sphere("nucleus", (0, 0, 0), .55, 40)
+    mat("fib1", (.05, .30, .95), .34, .8, .05); mat("fib2", (.12, .50, 1.0), .34, .8, .05); mat("fib3", (.35, .70, 1.0), .34, .8, .05); mat("nucleus", (1.0, .50, .06), .3, .8, .5)
+    frame(40, 0); cam.update(at=(9, -38, 9), to=(0, 1.5, 0)); STUDIO(.6); mark("nucleus", (0, 0, 0)); mark("edge", (R, 0, 0)); mark("mid", (R * .6, 0, 0))
+
 if N == "mesh":
     c = 6.0; nx, nz = 13, 7; sol = [("small", V3(-2.5 * c, 0, .5 * c), .15 * c), ("mid", V3(-.5 * c, 0, -.5 * c), .4 * c), ("big", V3(2.0 * c, 0, .5 * c), 1.0 * c)]
     sol[2][1][0] = 2.5 * c; sol[2][1][1] = -math.sqrt(max(0, (1.0 * c + .3) ** 2 - (.5 * c) ** 2))          # as deep as a sphere this size gets into a square opening of side c
