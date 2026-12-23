@@ -382,10 +382,18 @@
     }
   ];
 
+  // Quotes too: the values also go into attributes, and a decoded name can hold one.
   function escapeHtml(s) {
     var d = document.createElement('div');
     d.textContent = s || '';
-    return d.innerHTML;
+    return d.innerHTML.replace(/"/g, '&quot;');
+  }
+
+  // Crossref titles carry JATS markup (<scp>, <i>, <sub>...), and titles and journal names
+  // carry entities. An inert parsed document drops every tag and decodes the entities
+  // without running anything.
+  function plainText(s) {
+    return new DOMParser().parseFromString(s, 'text/html').body.textContent.replace(/\s+/g, ' ').replace(/\s+([,.;:])/g, '$1').trim();
   }
 
   function formatAuthors(authorArr) {
@@ -418,15 +426,13 @@
       var it = items[i];
       var rawTitle = it.title && it.title[0];
       if (!rawTitle) continue;
-      // Crossref titles carry JATS markup (<scp>, <i>, <sub>...) and entities. An inert parsed
-      // document drops every tag and decodes the entities without running anything.
-      var title = new DOMParser().parseFromString(rawTitle, 'text/html').body.textContent.replace(/\s+/g, ' ').replace(/\s+([,.;:])/g, '$1').trim();
+      var title = plainText(rawTitle);
       if (/^(outside front cover|front cover|back cover|cover feature|issue information|editorial board|contents)/i.test(title)) continue;
       var key = title.toLowerCase().slice(0, 60);
       if (seen[key]) continue;
       seen[key] = true;
-      var journal = (it['short-container-title'] && it['short-container-title'][0]) ||
-                    (it['container-title'] && it['container-title'][0]) || '';
+      var journal = plainText((it['short-container-title'] && it['short-container-title'][0]) ||
+                    (it['container-title'] && it['container-title'][0]) || '');
       if (!isRelevant(title, journal)) continue;
       out.push({
         title: title,
