@@ -38,5 +38,15 @@
     "page": "conjugated-polymers.html",
     "after": "so its conductivity depends on pH.</p>",
     "file": "p3ht-packing.html"
+  },
+  {
+    "page": "silicone-polymers.html",
+    "after": "The chain is exceptionally limber.</p>",
+    "file": "siloxane-chain.html"
+  },
+  {
+    "page": "polyamides.html",
+    "after": "is a low-melting wax.</p>",
+    "file": "nylon-sheet.html"
   }
 ]

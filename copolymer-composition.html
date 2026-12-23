@@ -119,6 +119,27 @@
     <p class="guide-note" style="margin-top:8px;"><strong>Drag or click anywhere on the chart</strong> to move the feed point &ndash; the composition updates live. The dashed diagonal is where copolymer composition equals feed composition. The solid curve is F<sub>1</sub> predicted across the whole feed range; the accent dot marks your current feed. If the curve crosses the diagonal, that crossing (marked in red) is the azeotrope.</p>
     <p class="guide-note" id="cc-micro" style="margin-top:8px;"></p>
     <p class="guide-note" style="color:var(--text-dim);">The microstructure above is what the ratios imply for a <em>conventional</em> radical copolymerization. It is an instantaneous, statistical picture: away from the azeotrope the composition drifts as the faster monomer is consumed, so a batch taken to high conversion is really a gradient with a homopolymer-rich tail. Feeding the fast monomer continuously (starved feed) holds it constant, and controlled/living methods (RAFT, ATRP) let you build true blocks or deliberate gradients that the reactivity ratios alone would not give. In those living systems the reactivity ratios, and this composition equation, are essentially the same as in conventional radical copolymerization; what changes is that all chains start near t = 0 and grow together, so every chain carries the same composition and the same composition gradient instead of the chain-to-chain spread of a conventional batch. The blocks and controlled gradients come from that uniformity plus deliberate feed control, not from altered r values.</p>
+
+    <div class="diagram-panel">
+      <svg class="diagram-svg" width="680" height="382" viewBox="0 0 680 382" role="img" aria-label="Four chains of beads, each with 20 blue and 20 gold units. Alternating: blue and gold take strict turns. Random: no pattern. Gradient: mostly blue at the left end, changing to gold at the right end. Block: all 20 blue units, then all 20 gold units.">
+    <image href="figures/copolymer-sequences.webp" width="680" height="382.5"/>
+    <g class="on-render">
+      <text x="14" y="62">Alternating</text>
+      <text x="14" y="79" class="dim">both ratios near 0</text>
+      <text x="14" y="144">Random</text>
+      <text x="14" y="161" class="dim">both ratios near 1</text>
+      <text x="14" y="219">Gradient</text>
+      <text x="14" y="236" class="dim">ratios far apart,</text>
+      <text x="14" y="253" class="dim">living batch</text>
+      <text x="14" y="310">Block</text>
+      <text x="14" y="327" class="dim">living, one monomer</text>
+      <text x="14" y="344" class="dim">after the other</text>
+    </g>
+      </svg>
+      <p class="diagram-caption">Four chains with the same overall composition: each has 20 blue units (monomer 1) and 20 gold units (monomer 2). Only the order differs, and the reactivity ratios decide it. When both reactivity ratios are near 0, each chain end adds only the other monomer and the units take turns; when both are near 1, it has no preference and the order is random. When one ratio is well above 1 and the other well below, the favored monomer (blue here) is used up first, so a living chain, which grows through the whole batch, starts mostly blue and ends mostly gold. A clean block needs a second step: use up the blue monomer, then add the gold one to the same living chains.</p>
+      <p class="diagram-source">Alternating and random limits, and blocks by sequential addition: Odian, <i>Principles of Polymerization</i>, 4th ed., Secs. 6-2 and 5-4a. Spontaneous gradients: <a href="https://doi.org/10.1016/S1369-7021(05)00745-5">Matyjaszewski and Spanswick, Materials Today 8 (2005)</a>. The random chain is a computer shuffle; the gradient chain is one simulated chain for r<sub>1</sub>&nbsp;=&nbsp;5, r<sub>2</sub>&nbsp;=&nbsp;0.2, an equimolar feed and full conversion. Real chains are much longer.</p>
+    </div>
+
   </div>
 
   <div class="card">
