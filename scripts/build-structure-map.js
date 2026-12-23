@@ -309,20 +309,15 @@ const Y = tsne(Z, pcaInit, {
 let pts = entries.map((e, i) => ({ e, x: Y[i][0], y: Y[i][1] }));
 
 // Scale to a stable 0-1000 box so the renderer needs no knowledge of the data,
-// and rounding keeps the emitted file small and diff-friendly.
-// Scale on the 2nd-98th percentile rather than the extremes. t-SNE leaves a
-// handful of genuinely isolated structures far from everything else, and
-// scaling to those compressed the middle 96% of the library into 60% of the
-// canvas, with the interquartile range down to 13% - a dense blob nobody can
-// read. The trade is that the few outliers clamp onto the border instead of
-// sitting at their true distance, which overstates how close they are to each
-// other; the alternative was making 700 points unreadable to place 15 of them
-// precisely.
-const pct = (arr, p) => { const a = arr.slice().sort((m, n) => m - n); return a[Math.floor((a.length - 1) * p)]; };
+// and rounding keeps the emitted file small and diff-friendly. One scale serves
+// both axes and it runs to the extremes, so every distance is true to the
+// projection. The flat map used to clamp the outer 2% onto its border to spread
+// the middle out; in the 3D view that made four false walls of polymers, and
+// zoom does the spreading instead.
 const xs = pts.map((p) => p.x), ys = pts.map((p) => p.y);
-const x0 = pct(xs, 0.02), x1 = pct(xs, 0.98);
-const y0 = pct(ys, 0.02), y1 = pct(ys, 0.98);
-const norm = (v, lo, hi) => Math.max(0, Math.min(1000, Math.round(((v - lo) / ((hi - lo) || 1)) * 1000)));
+const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+const span = Math.max(x1 - x0, y1 - y0) || 1;
+const norm = (v, lo, hi) => Math.round(500 + ((v - (lo + hi) / 2) / span) * 1000);
 
 // Family, so the map can be coloured by the same grouping the family pages use.
 const FAMILY = [
@@ -343,13 +338,54 @@ const familyOf = (e) => {
   return -1;
 };
 
-const points = pts.map((p) => ({
-  n: p.e.name,
-  x: norm(p.x, x0, x1),
-  y: norm(p.y, y0, y1),
-  f: familyOf(p.e),
-  t: p.e.tg ? 1 : 0,
-}));
+// The number out of a sourced Tg string ("~60 °C", "185 °C (dry)"); a range reads as
+// its middle. No tgSource means no value here. An unreadable one stops the build
+// rather than quietly dropping a polymer to the floor.
+function tgNumber(e) {
+  if (!e.tg || !e.tgSource) return null;
+  const m = /^[~≈<>]?\s*([-−]?\d+(?:\.\d+)?)(?:\s*(?:to|–|-)\s*([-−]?\d+(?:\.\d+)?))?\s*°C/.exec(e.tg);
+  if (!m) throw new Error(e.name + ": cannot read a temperature from tg " + JSON.stringify(e.tg));
+  const [a, b] = [m[1], m[2] || m[1]].map((v) => Number(v.replace("−", "-")));
+  return (a + b) / 2;
+}
+[["-10 °C", -10], ["185 °C (dry)", 185], ["~60 °C", 60], ["−60 to −50 °C", -55], ["95–105 °C", 100]].forEach(([tg, want]) => {
+  if (tgNumber({ tg, tgSource: "x" }) !== want) throw new Error("tgNumber misreads " + tg);
+});
+
+const points = pts.map((p) => {
+  const t = tgNumber(p.e);
+  const o = {
+    n: p.e.name,
+    x: norm(p.x, x0, x1),
+    y: norm(p.y, y0, y1),
+    f: familyOf(p.e),
+  };
+  // t is the number to plot; s is the published wording where it says more than that.
+  if (t !== null) {
+    o.t = t;
+    if (p.e.tg !== t + " °C") o.s = p.e.tg;
+  }
+  return o;
+});
+
+// How often a structure's eight nearest neighbors share its family: on the map, in
+// the full descriptor space, and by chance. The page quotes these, in percent.
+function sameFamily(rows) {
+  let hits = 0;
+  rows.forEach((r, i) => {
+    rows.map((q, j) => [j === i ? Infinity : r.reduce((a, v, k) => a + (v - q[k]) ** 2, 0), j])
+      .sort((a, b) => a[0] - b[0]).slice(0, 8)
+      .forEach(([, j]) => { if (points[j].f === points[i].f) hits++; });
+  });
+  return Math.round(hits / (rows.length * 8) * 100);
+}
+const famSize = {};
+points.forEach((p) => { famSize[p.f] = (famSize[p.f] || 0) + 1; });
+const neighbors = {
+  map: sameFamily(points.map((p) => [p.x, p.y])),
+  full: sameFamily(Z),
+  chance: Math.round(points.reduce((a, p) => a + (famSize[p.f] - 1) / (points.length - 1), 0) / points.length * 100),
+};
 
 // --- What the axes mean ----------------------------------------------------
 // A map whose axes cannot be described is a decoration. These are printed into
@@ -382,11 +418,13 @@ const out =
   "// A t-SNE projection (initialised from PCA, so it is deterministic) of " + entries.length + "\n" +
   "// repeat-unit structures, from " + d + " descriptors read off the atoms/bonds graph. It is\n" +
   "// unsupervised - no property is used to build it - so it asserts nothing about\n" +
-  "// any polymer; it only places structures near the ones they resemble.\n" +
+  "// any polymer; it only places structures near the ones they resemble. \"t\" is the\n" +
+  "// sourced Tg in °C, carried along for plotting and absent where there is none.\n" +
   "window.STRUCTURE_MAP = " +
   JSON.stringify({
     families: FAMILY.map((f) => f[0]),
     axes,
+    neighbors,
     points,
   }) + ";\n";
 

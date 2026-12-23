@@ -133,7 +133,7 @@ const FAMILIES = [
     diagram: "dieneTransitions",
     title: "Diene elastomers",
     nav: "Dienes",
-    lede: "The rubbers &ndash; and the reason natural rubber and gutta-percha, chemically identical, are a tyre and a golf ball shell",
+    lede: "The rubbers &ndash; and the reason natural rubber and gutta-percha, chemically identical, are a tire and a golf ball shell",
     match: e => e.cls === "Addition (diene)" || e.cls === "Copolymer (addition, diene)",
     intro: [
       "A 1,3-diene has two double bonds, and polymerisation consumes only one of them. Add across carbons 1 and 4 and the remaining double bond ends up in the backbone; add across 1 and 2 and it ends up as a pendant vinyl group. Every polymer on this page therefore keeps unsaturation that the vinyl polymers do not have, and that surviving double bond is the whole story of the family &ndash; it is what lets these materials be vulcanised into rubbers, and it is also what makes them age.",
@@ -154,7 +154,7 @@ const FAMILIES = [
     diagram: "carothers",
     title: "Polyesters",
     nav: "Polyesters",
-    lede: "An ester in the backbone &ndash; rigid enough for a bottle, hydrolysable enough for a dissolving suture",
+    lede: "An ester in the backbone &ndash; rigid enough for a bottle, hydrolyzable enough for a dissolving suture",
     match: e => e.cls === "Step-growth (polyester)" || e.cls === "Copolymer (ring-opening, polyester)",
     intro: [
       "A polyester carries the ester group &ndash;C(=O)O&ndash; in the main chain rather than hanging off it, which is the distinction that separates this family from the acrylates. Put the linkage in the backbone and it stops being a side group that modifies the chain and becomes a structural member of it: every property below follows from what sits between successive esters, and from the fact that the linkage itself can be hydrolysed apart.",
@@ -241,7 +241,7 @@ const FAMILIES = [
     diagram: "blockPhases",
     title: "Block copolymers",
     nav: "Blocks",
-    lede: "Two incompatible polymers tied together, unable to separate &ndash; so they organise instead",
+    lede: "Two incompatible polymers tied together, unable to separate &ndash; so they organize instead",
     match: e => /^Block copolymer|^Segmented block/.test(e.cls || ""),
     intro: [
       "Almost all pairs of polymers are immiscible. Blend two of them and they separate into domains large enough to see, and the blend is weak at every interface. Join the same two chemistries end to end with a covalent bond and they still try to separate &ndash; but a junction point cannot travel, so the separation can only run as far as the length of a single chain. What would have been a macroscopic phase split becomes microphase separation, into domains of ten to a hundred nanometres.",
@@ -404,13 +404,13 @@ function pageHtml(fam, entries) {
     publisher: { "@type": "Organization", name: "PolyTechniques" },
   }, null, 2) + "\n<\/script>\n";
   h += '<script src="theme.js?v=2"><\/script>\n';
-  h += '<script src="nav.js?v=61" defer><\/script>\n';
+  h += '<script src="nav.js?v=62" defer><\/script>\n';
   h += '<link rel="icon" type="image/svg+xml" href="favicon.svg">\n<link rel="icon" type="image/png" sizes="32x32" href="brand/favicon-32.png">\n';
   h += '<link rel="manifest" href="manifest.json">\n';
   h += '<meta name="theme-color" content="#f5f6f8" media="(prefers-color-scheme: light)">\n';
   h += '<meta name="theme-color" content="#16151a" media="(prefers-color-scheme: dark)">\n';
   h += '<link rel="apple-touch-icon" href="apple-touch-icon.png">\n';
-  h += '<link rel="stylesheet" href="style.css?v=219">\n';
+  h += '<link rel="stylesheet" href="style.css?v=220">\n';
   h += '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9553775926809206" crossorigin="anonymous"><\/script>\n';
   h += "</head>\n<body>\n\n";
 
@@ -515,16 +515,16 @@ function hubHtml(groups) {
   h += '<meta name="twitter:title" content="Polymer families: PolyTechniques">\n';
   h += '<meta name="twitter:description" content="' + esc(desc) + '">\n';
   h += '<meta name="twitter:image" content="' + SITE + 'og/' + url.replace(SITE, "").replace(/\.html$/, "") + '.png?v=2">\n';
-  h += '<script src="structure-map.js?v=4" defer><\/script>\n';
+  h += '<script src="structure-map.js?v=5" defer><\/script>\n';
   h += '<script src="theme.js?v=2"><\/script>\n';
-  h += '<script src="nav.js?v=61" defer><\/script>\n';
+  h += '<script src="nav.js?v=62" defer><\/script>\n';
   h += '<link rel="icon" type="image/svg+xml" href="favicon.svg">\n';
   h += '<link rel="icon" type="image/png" sizes="32x32" href="brand/favicon-32.png">\n';
   h += '<link rel="manifest" href="manifest.json">\n';
   h += '<meta name="theme-color" content="#f5f6f8" media="(prefers-color-scheme: light)">\n';
   h += '<meta name="theme-color" content="#16151a" media="(prefers-color-scheme: dark)">\n';
   h += '<link rel="apple-touch-icon" href="apple-touch-icon.png">\n';
-  h += '<link rel="stylesheet" href="style.css?v=219">\n';
+  h += '<link rel="stylesheet" href="style.css?v=220">\n';
   h += '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9553775926809206" crossorigin="anonymous"><\/script>\n';
   h += "</head>\n<body>\n\n";
 
@@ -534,39 +534,42 @@ function hubHtml(groups) {
   h += "    </div>\n  </div>\n</header>\n\n";
 
   h += '<main id="guide">\n\n';
-  h += '  <div class="card">\n    <h3>How this is organised</h3>\n';
-  h += "    <p>The library behind the <a href=\"polymer-search.html\">structure search</a> holds "
-    + DB.length + " polymers. These pages lay it out by family, so you can read a whole class at once "
-    + "rather than querying it one structure at a time &ndash; useful when you are choosing between "
-    + "esters in a series, or want to see what else shares a backbone with the polymer you have.</p>\n";
-  h += "    <p>Grouping is by polymerisation chemistry rather than by application, because that is what "
-    + "the structure&ndash;property arguments actually turn on: every acrylate answers to the same rules "
-    + "about ester length and backbone rotation, whether it ends up in an adhesive or a photoresist. "
-    + "Each polymer appears on exactly one page.</p>\n";
-  h += "  </div>\n\n";
+  // Its data lives in structure-map.js, generated by scripts/build-structure-map.js, so
+  // every count below is read from there. Run that script first.
+  const w = {};
+  new Function("window", fs.readFileSync(path.join(__dirname, "..", "structure-map.js"), "utf8"))(w);
+  const MAP = w.STRUCTURE_MAP;
+  const num = (n) => n.toLocaleString("en-US");
+  const deg = (t) => String(t).replace("-", "&minus;") + "&nbsp;&deg;C";
+  const known = MAP.points.filter((p) => p.t != null).sort((a, b) => a.t - b.t);
+  const low = known[0], high = known[known.length - 1];
+  const perFamily = MAP.families
+    .map((name, i) => [name, known.filter((p) => p.f === i).length])
+    .filter(([, n]) => n).map(([name, n]) => name + " " + n).join(", ");
 
-  // The structure map. Its data lives in structure-map.js, generated by
-  // scripts/build-structure-map.js and checked in CI, so this markup is inert
-  // until that has run.
-  h += '  <div class="card">\n    <h3>The library as a map</h3>\n';
-  h += '    <p>Every structure in the library placed next to the ones it chemically resembles. Nothing is predicted here and no property was used to build it: each repeat unit becomes thirty descriptors read straight off its atoms and bonds &ndash; what elements it contains, how branched it is, whether it is aromatic, what links its backbone &ndash; and those are projected onto two dimensions. Polymers that sit together sit together because they are built alike.</p>\n';
-  // The map only holds entries with a drawn repeat unit, so its key counts run below the
-  // family cards; say so, with the count read from the generated data so it cannot drift.
-  {
-    const w = {};
-    new Function("window", fs.readFileSync(path.join(__dirname, "..", "structure-map.js"), "utf8"))(w);
-    const nMap = w.STRUCTURE_MAP.points.length;
-    h += '    <p class="guide-note">It holds the ' + nMap.toLocaleString("en-US") + ' of the ' + total.toLocaleString("en-US") + ' polymers that have a drawn repeat unit; the rest, including every block copolymer, are described in words rather than drawn, which is why the counts in its key run below those on the family cards further down.</p>\n';
-  }
+  h += '  <div class="card">\n    <h3>The glass transition landscape</h3>\n';
+  h += "    <p>Polymers that stand close together have similar structures, and height is the glass transition temperature. "
+    + num(known.length) + " of the " + num(MAP.points.length) + " polymers shown have a sourced value and stand on a stem; the rest are dots on the floor. "
+    + '<a href="#families">Skip to the family list</a>.</p>\n';
   h += '    <div class="smap-wrap">\n';
-  h += '      <canvas id="smap" width="900" height="560" aria-label="A map of the polymer library, each point one structure, coloured by family"></canvas>\n';
-  h += '      <p id="smap-readout" class="guide-note smap-readout" role="status" aria-live="polite">Hover a point to name it. Click to search for it.</p>\n';
-  h += '      <div id="smap-key" class="smap-key"></div>\n';
-  h += '    </div>\n';
-  h += '    <p class="guide-note">How well does it work? Take each structure&rsquo;s eight nearest neighbours on the map and ask how often they come from the same family: <strong>45&nbsp;%</strong>, against <strong>13&nbsp;%</strong> if the points were scattered at random &ndash; a 3.4&times; lift. In the full thirty-dimensional descriptor space that figure is 54&nbsp;%, so flattening it to a picture costs about a fifth of the structure it found. That gap is the honest limit of any two-dimensional map, and it is why this one is for browsing rather than for drawing conclusions from a distance.</p>\n';
-  h += '    <p class="guide-note">The families overlap, and that is chemistry rather than a failure of the method: an acrylate and a methacrylate differ by one methyl group, a polyester and a polyamide by a single atom in the linkage. Where the map does separate them cleanly, it is telling you the backbones really are different.</p>\n';
-  h += '  </div>\n\n';
-  h += '  <div class="card">\n    <h3>Families</h3>\n    <div class="fam-grid">\n';
+  h += '      <canvas id="smap" width="900" height="560" tabindex="0" role="img" aria-describedby="smap-help" aria-label="Three-dimensional chart of '
+    + num(MAP.points.length) + " polymers placed by structural similarity, with height showing glass transition temperature. " + num(known.length)
+    + " have a sourced value, from " + deg(low.t) + " for " + esc(low.n) + " to " + deg(high.t) + " for " + esc(high.n)
+    + ". Sourced values by family: " + esc(perFamily) + '. The family list below links to every polymer as text."></canvas>\n';
+  h += '      <div class="smap-bar">\n';
+  h += '        <p id="smap-readout" class="guide-note smap-readout" role="status" aria-live="polite"></p>\n';
+  h += '        <div class="smap-zoom" role="group" aria-label="View">\n';
+  h += '          <button type="button" class="smap-key-item" data-smap-zoom="0.77" aria-label="Zoom out">&minus;</button>\n';
+  h += '          <button type="button" class="smap-key-item" data-smap-zoom="1.3" aria-label="Zoom in">+</button>\n';
+  h += '          <button type="button" class="smap-key-item" data-smap-zoom="0">Reset</button>\n';
+  h += "        </div>\n      </div>\n";
+  h += '      <div id="smap-key" class="smap-key" role="group" aria-label="Pick out one family"></div>\n';
+  h += '      <p id="smap-help" class="guide-note">Each family button gives the number with a sourced value out of the number shown. '
+    + "The amber sheet is room temperature, 25&nbsp;&deg;C: polymers above it are glassy there, and those below it are past their glass transition. "
+    + "With the chart in focus, the arrow keys spin it and + and &minus; zoom.</p>\n";
+  h += "    </div>\n  </div>\n\n";
+
+  h += '  <div class="card">\n    <h3 id="families">Families</h3>\n    <p>The library behind the <a href="polymer-search.html">structure search</a>, grouped by the chemistry that makes each polymer. Each one appears on exactly one page.</p>\n    <div class="fam-grid">\n';
   // Each family headed by its archetype's repeat unit. Block copolymers and
   // bottlebrushes have no single unit to stand for them, so they go without.
   const ARCHETYPE = {
@@ -590,10 +593,18 @@ function hubHtml(groups) {
   });
   h += "    </div>\n  </div>\n\n";
 
+  h += '  <div class="card">\n    <h3>How the landscape is made</h3>\n';
+  h += "    <p>Each repeat unit becomes thirty descriptors read straight off its atoms and bonds: what elements it contains, how branched it is, whether it is aromatic, what links its backbone. "
+    + "Those are projected onto the floor, so polymers that sit together are built alike. No property is used to place them, and no glass transition is predicted: a value is plotted only where the library records its source, and the space between two stems says nothing.</p>\n";
+  h += '    <p class="guide-note">It shows the ' + num(MAP.points.length) + " of " + num(total) + " polymers that have a drawn repeat unit. The rest, including every block copolymer, are described in words, so the counts here run below those on the family cards.</p>\n";
+  h += '    <p class="guide-note">Of each structure&rsquo;s eight nearest neighbors on the floor, <strong>' + MAP.neighbors.map + "&nbsp;%</strong> come from the same family, against <strong>"
+    + MAP.neighbors.chance + "&nbsp;%</strong> by chance and " + MAP.neighbors.full + "&nbsp;% using all thirty descriptors. Flattening loses some of the pattern, so use the floor for browsing and do not read much into long distances.</p>\n";
+  h += "  </div>\n\n";
+
   h += '  <div class="card">\n    <h3>Related</h3>\n    <ul class="fam-related">\n';
   h += relItem("polymer-search.html", "Structure search &ndash; draw a repeat unit and identify it against this library");
   h += relItem("glossary.html", "Glossary &ndash; the terms used throughout these pages");
-  h += relItem("mechanisms.html", "Mechanisms &ndash; how each polymerisation in this list actually runs");
+  h += relItem("mechanisms.html", "Mechanisms &ndash; how each polymerization in this list actually runs");
   h += "    </ul>\n  </div>\n\n";
 
   h += "</main>\n\n";
