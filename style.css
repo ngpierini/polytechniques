@@ -3962,7 +3962,7 @@ p, li, .guide-note, .hint {
 .fig-btn:hover, .fig-btn:focus-visible { color: var(--primary); border-color: var(--primary); }
 @media print { .fig-actions { display: none !important; } }
 
-/* The structure map on the families hub. The canvas is sized in CSS and its
+/* The structure landscape on the families hub. The canvas is sized in CSS and its
    backing store is matched to that in JS, so it stays sharp on a retina screen
    and the hit-testing keeps agreeing with what is drawn. */
 .smap-wrap { margin: 14px 0 10px; }
@@ -3973,11 +3973,19 @@ p, li, .guide-note, .hint {
   display: block;
   border-radius: 8px;
   background: var(--card-bg);
-  touch-action: manipulation;
+  cursor: grab;
+  /* A sideways finger spins; an up-and-down one still scrolls the page. */
+  touch-action: pan-y pinch-zoom;
 }
+#smap.is-dragging { cursor: grabbing !important; }
+@media (max-width: 600px) { #smap { width: calc(100% + 40px); margin: 0 -20px; aspect-ratio: 6 / 5; } }
+.smap-bar { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-top: 8px; }
+@media (max-width: 600px) { .smap-bar { flex-direction: column; } }
+.smap-zoom { display: flex; gap: 6px; flex: 0 0 auto; }
+.smap-zoom .smap-key-item { min-width: 32px; justify-content: center; }
 .smap-readout {
-  margin: 8px 0 0 !important;
-  min-height: 1.4em;
+  margin: 0 !important;
+  min-height: 2.9em;
   font-variant-numeric: tabular-nums;
 }
 .smap-key { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
@@ -3995,13 +4003,11 @@ p, li, .guide-note, .hint {
   cursor: pointer;
 }
 .smap-key-item:hover { border-color: var(--primary); color: var(--text); }
-/* A switched-off family keeps its dot, so the key still reads as a legend
-   rather than turning into an unlabelled row of greyed pills. */
-.smap-key-item.is-off { opacity: 0.4; text-decoration: line-through; }
+.smap-key-item[aria-pressed="true"] { border-color: var(--primary); background: var(--primary-dim); color: var(--text); font-weight: 600; }
 .smap-dot { width: 9px; height: 9px; flex: 0 0 auto; }
 /* No opacity: on top of the already-dim label it measured 3.10:1 (light), under AA for 12px text. */
 .smap-count { font-variant-numeric: tabular-nums; }
-@media (pointer: coarse) { .smap-key-item { min-height: 44px; } }
+@media (pointer: coarse) { .smap-key-item { min-height: 44px; } .smap-zoom .smap-key-item { min-width: 44px; } }
 
 /* Form controls on a touch screen. Measured at 375px with pointer: coarse
    matching: the buttons beside these were already 44px while the inputs
