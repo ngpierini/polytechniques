@@ -18,6 +18,10 @@ def material(path, a):
         m.set_editor_property("shading_model", U.MaterialShadingModel.MSM_CLEAR_COAT); put(num(a["coat"]), P.MP_CUSTOM_DATA0); put(num(.12), P.MP_CUSTOM_DATA1)
         if a["emit"]: put(vec(a["color"], a["emit"]), P.MP_EMISSIVE_COLOR)
     base = vec(a["color"])
+    if a.get("tex"):                       # painted wear from hood.py, laid on by world position
+        k, bz = a["tex"], s["bench"]; t = U.AssetImportTask(); t.filename = os.path.join(D, N, k + ".png"); t.destination_path = path.rsplit("/", 1)[0] + "/Mesh"; t.destination_name = "T_" + k; t.automated = True; t.save = True; t.replace_existing = True; tools.import_asset_tasks([t]); mk = lambda c, x, **q: [(o := MEL.create_material_expression(m, c, x, -600)), [o.set_editor_property(n, v) for n, v in q.items()]][0]; L = MEL.connect_material_expressions
+        wp = mk(U.MaterialExpressionWorldPosition, -1500); two = mk(U.MaterialExpressionComponentMask, -1350, r=True, g=k == "bench", b=k != "bench", a=False); L(wp, "", two, ""); off = mk(U.MaterialExpressionConstant2Vector, -1350, r=320.0, g=-200.0 if k == "bench" else -10.0 * bz); ad = mk(U.MaterialExpressionAdd, -1200); L(two, "", ad, "A"); L(off, "", ad, "B"); sc = mk(U.MaterialExpressionConstant2Vector, -1200, r=1 / 640, g=-1 / 320 if k == "bench" else 1 / 320); mu = mk(U.MaterialExpressionMultiply, -1050); L(ad, "", mu, "A"); L(sc, "", mu, "B")
+        base = mk(U.MaterialExpressionTextureSample, -850, texture=EAL.load_asset(path.rsplit("/", 1)[0] + "/Mesh/T_" + k)); L(mu, "", base, "UVs")
     if a.get("stain"):                     # wear: patches of a second colour from world-space noise; (r, g, b, frequency across, frequency up, strength)
         c = a["stain"]; L = MEL.connect_material_expressions; mk = lambda k, x, **q: [(o := MEL.create_material_expression(m, k, x, -300)), [o.set_editor_property(n, v) for n, v in q.items()]][0]
         wp = mk(U.MaterialExpressionWorldPosition, -1500); f = mk(U.MaterialExpressionConstant3Vector, -1500, constant=U.LinearColor(c[3], c[3], c[4], 1)); mu = mk(U.MaterialExpressionMultiply, -1300); L(wp, "", mu, "A"); L(f, "", mu, "B")

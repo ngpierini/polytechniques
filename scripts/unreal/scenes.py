@@ -8,7 +8,7 @@ def add(mat, v, f, inner=False):
     v, f = np.asarray(v, float), np.asarray(f, int); c = v - v.mean(0); vol = np.einsum("ij,ij->i", c[f[:, 0]], np.cross(c[f[:, 1]], c[f[:, 2]])).sum()
     if (vol < 0) != inner and abs(vol) > 1e-9: f = f[:, ::-1]          # normals point out of the solid (into the bore for an inner wall)
     P = parts.setdefault(mat, [[], [], 0]); P[0].append(np.asarray(v, float)); P[1].append(np.asarray(f, int) + P[2]); P[2] += len(v)
-def mat(name, color, rough=.35, coat=.8, emit=0, metal=0, glass=0, ior=1.47, dye=None, stain=None): look[name] = dict(stain=stain, dye=dye, color=color, rough=rough, coat=coat, emit=emit, metal=metal, glass=glass, ior=ior)
+def mat(name, color, rough=.35, coat=.8, emit=0, metal=0, glass=0, ior=1.47, dye=None, stain=None, tex=None): look[name] = dict(tex=tex, stain=stain, dye=dye, color=color, rough=rough, coat=coat, emit=emit, metal=metal, glass=glass, ior=ior)
 def grid(m, nu, nv, wrapv=True):           # nu rings of nv points -> triangles
     i, j = np.meshgrid(np.arange(nu - 1), np.arange(nv if wrapv else nv - 1), indexing="ij"); j2 = (j + 1) % nv
     a, b, c, d = i * nv + j, i * nv + j2, (i + 1) * nv + j2, (i + 1) * nv + j
@@ -154,10 +154,10 @@ if N == "schlenk" or N[:3] == "fpt":                         # modelled on photo
         lathe("ground", [(.708, zt + .78), (.843, zt + 3.55), (.79, zt + 3.55), (.655, zt + .78)], F)       # 24/40 ground joint: 24 mm across at the top, 40 mm long, 1:10 taper
         lathe("glass", [(1e-3, zt + .70), (.50, zt + .73), (.62, zt + .9), (.775, zt + 3.55), (.80, zt + 3.85), (.56, zt + 4.05), (.56, zt + 4.25), (1.02, zt + 4.42), (1.10, zt + 4.6), (1.07, zt + 4.8), (.85, zt + 4.92), (1e-3, zt + 4.95), (1e-3, zt + 4.82), (.80, zt + 4.80), (.98, zt + 4.64), (.92, zt + 4.52), (.46, zt + 4.30), (.46, zt + 4.0), (.68, zt + 3.80), (.54, zt + .95), (1e-3, zt + .82)], F)       # hollow glass stopper
         pipe("glass", np.array([F + u * k_ for k_ in np.linspace(R - .05, R + 1.35, 12)]), np.linspace(.50, .34, 12), .09, 36); tap(F + u * (R + 1.75), (0, -1, 0), u if is_open else (.67, 0, .74), .8)      # handle along the arm: open; across it: closed; barb(F + u * (R + 2.2), u, 2.1)
-    mat("glass", (1, 1, 1), .015, glass=1); mat("ground", (1, 1, 1), .38, glass=1, ior=1.3); mat("nut", (.05, .20, .55), .4, .4); mat("ring", (.75, .75, .72), .5, .2); mat("hose", (.36, .13, .035), .5, .3, stain=(.14, .05, .02, .5, .1, .5)); mat("hose2", (.52, .47, .36), .45, .4, stain=(.30, .20, .08, .5, .1, .4))
+    mat("glass", (1, 1, 1), .015, glass=1); mat("ground", (1, 1, 1), .38, glass=1, ior=1.3); mat("nut", (.05, .20, .55), .4, .4); mat("ring", (.75, .75, .72), .5, .2); mat("hose", (.36, .13, .035), .5, .3, stain=(.14, .05, .02, .5, .1, .5));
     mat("frost", (.80, .87, .92), .9, 0, stain=(.52, .64, .72, .10, .10, .7)); mat("rimfrost", (.80, .87, .92), .9, 0); mat("ice", (.80, .84, .80), .35, .6); mat("ln2", (1, 1, 1), .02, glass=1, ior=1.03, dye=(.86, .94, 1)); mat("collar", (.06, .16, .34), .45, .4); mat("dry_blue", (.05, .13, .55), .75, .1); mat("dry_pink", (.60, .22, .34), .75, .1); mat("wool", (.75, .75, .72), .95, 0)      # drawn with little refraction: a true index squashes what stands in it
     mat("alu", (.62, .63, .64), .48, .15, metal=.55); mat("silver", (.86, .87, .88), .10, 0, metal=1); mat("tape_gas", (.02, .42, .34), .6, .1); mat("tape_vac", (.24, .12, .62), .6, .1); mat("liquid", (1, 1, 1), .02, glass=1, ior=1.36, dye=(.93, .42, .08)); mat("oil", (1, 1, 1), .02, glass=1, ior=1.42, dye=(.93, .78, .36)); mat("bubble", (1, 1, 1), .02, glass=1, ior=.72); mat("bar", (.9, .9, .9), .35, .5)
-    mat("liner", (.33, .34, .315), .55, .15, stain=(.20, .155, .085, .010, .0022, .8)); mat("slot", (.012, .013, .014), .8, 0); mat("bench", (.030, .032, .036), .30, .5, stain=(.10, .095, .085, .05, .05, .6))
+    mat("liner", (.33, .34, .315), .6, .1, tex="liner"); mat("slot", (.012, .013, .014), .8, 0); mat("bench", (.030, .032, .036), .42, .25, tex="bench")
     mat("cork", (.50, .27, .115), .9, 0, stain=(.13, .055, .02, 1.1, 1.1, .85)); mat("steel", (.55, .56, .58), .32, 0, metal=1); mat("cast", (.20, .21, .22), .5, .2, metal=.6); mat("brass", (.55, .38, .14), .35, 0, metal=1); mat("vinyl", (.42, .045, .03), .55, .2)
 if N == "schlenk":
     GZ, VZ, BZ = 9.4, 7.2, -9.2; GY = 1.3; zc = VZ - 2.4; mr = .82
@@ -176,10 +176,8 @@ if N == "schlenk":
         pipe("glass", ln((x, .0, VZ - .74), (x, -.25, zc + .5), 16), .30, .08); pipe("glass", spline([(x, GY, GZ - .74), (x, GY, VZ - .4), (x, GY - .05, zc + 1.5), (x, .75, zc + .62), (x, .45, zc + .28)], 10), .30, .08)
         pipe("glass", ln((x, -.35, zc - .5), (x, -.35, zc - 1.1), 8), .30, .08); barb((x, -.35, zc - 1.05), (0, 0, -1), 1.9)
     fs = 2.2 / 3; F = V3(2.6, -1.9, BZ + 4.11 * fs); R = 3.0; u = unit((-.74, 0, .67)); port = lambda x: V3(x, -.35, zc - 1.95)
-    # hoses: one feeds the flask, the spares hang in loops with a glass adapter in the end
+    # one hose feeds the flask; the other two ports are bare hose nipples
     e_ = F + u * (R + 2.9) * fs; tube("hose", bez(port(-6), port(-6) - V3(0, 0, 3.6), e_ + u * 3.0, e_), .38, 28)
-    for x, L, b in ((5.6, 3.3, .5), (11.2, 5.0, -.5)):
-        e_ = port(x) + V3(b, -.3, -L); tube("hose2", bez(port(x), port(x) - V3(0, 0, L * .4), e_ + V3(b * .5, 0, L * .4), e_), .44, 28); d = V3(-b * .15, 0, -1); lathe("glass", [(1e-3, -.7), (.26, -.7), (.30, .1), (.52, .2), (.56, .45), (.45, .7), (1e-3, .8)], e_, tuple(unit(d)))      # spare lines are stoppered
     was = {m: len(q[0]) for m, q in parts.items()}; B0 = BZ; BZ = F[2] - 4.11; flask(F, True)
     w = .15; sl = R - w - .02; tl = math.acos(-.22); a3 = np.linspace(math.pi, tl, 50); lathe("liquid", [(max(1e-3, sl * math.sin(q)), sl * math.cos(q)) for q in a3] + [(sl * math.sin(tl) * k_, sl * math.cos(tl)) for k_ in (.98, .6, .3, 1e-3)], F); tube("bar", ln(F + V3(-.75, -.6, -2.42), F + V3(.75, .2, -2.42)), .24, 24)
     # cork ring: as wide as the flask, flat-topped, bevelled inside to seat it, its cut surface rough and flecked
@@ -190,7 +188,7 @@ if N == "schlenk":
         for v_ in q[0][was.get(m, 0):]: v_[:] = F + (v_ - F) * fs      # drawn at R = 3, then brought to a 250 mL flask beside the other glassware
     BZ = B0
     # bubbler: small, oil over a dip tube, held by a three-finger clamp on the lattice
-    B = V3(17.0, -1.6, -2.2); br = .50; pipe("glass", spline([(17.0, GY, GZ - .75), (17.0, .6, 7.4), (17.0, -1.2, 6.2), (17.0, -1.6, 4.4)], 14), .20, .06, 32); tube("hose2", ln((17.0, -1.6, 5.0), (17.0, -1.6, 3.4)), .32, 28)
+    B = V3(17.0, -1.6, -2.2); br = .50; pipe("glass", spline([(17.0, GY, GZ - .75), (17.0, .6, 7.4), (17.0, -1.2, 6.2), (17.0, -1.6, 4.4)], 14), .20, .06, 32); tube("hose", ln((17.0, -1.6, 5.0), (17.0, -1.6, 3.4)), .32, 28)
     # after the usual glassmaker's pattern: a tall slim tube, a small reservoir head that catches oil drawn back, a centre tube almost to the bottom, a short side vent
     lathe("glass", [(.17, 6.0), (.17, 5.35), (.30, 5.2), (.45, 4.95), (.47, 4.7), (.47, 3.75), (.40, 3.6), (.40, 3.5), (br, 3.35), (br, -2.2), (.43, -2.5), (.25, -2.68), (1e-3, -2.74), (1e-3, -2.66), (.21, -2.60), (.36, -2.45), (br - .07, -2.18), (br - .07, 3.28), (.33, 3.46), (.15, 3.40), (.15, -2.2), (.10, -2.2), (.10, 3.46), (.34, 3.66), (.40, 3.8), (.40, 4.68), (.38, 4.9), (.26, 5.12), (.11, 5.3), (.11, 6.0)][::-1], B)
     pipe("glass", ln(B + V3(br - .04, 0, 2.95), B + V3(br + 1.35, 0, 2.95)), .17, .05, 24)
@@ -216,8 +214,8 @@ if N == "schlenk":
     for z_, w0, w1, hh in ((8.35, .56, .60, .26), (7.85, .50, .66, .07), (7.6, .46, .70, .07), (7.35, .50, .66, .07), (6.75, .44, .72, .07), (6.5, .44, .72, .07), (6.1, .50, .66, .14)): a_ = np.linspace(-math.pi * (w1 + .02), -math.pi * (w0 - .02), 24); add("print", np.array([(C[0] + (cr + .035) * math.cos(q), C[1] + (cr + .035) * math.sin(q), C[2] + z_ + dz) for dz in (0, hh) for q in a_]), grid(None, 2, 24, False))
     lo, hi = C + side * (cr - .05) + V3(0, 0, .85), C + side * (cr - .05) + V3(0, 0, ch - 1.35)
     for p_ in (lo, hi): tube("glass", ln(p_, p_ + side * .35), .36, 32); barb(p_ + side * .3, side, 1.1)
-    ho = hi + side * .75; tube("hose2", bez(ho, ho + side * 2.0 + V3(0, 0, .2), (-20.4, GY, GZ), (-17.9, GY, GZ)), .40, 28); pipe("glass", ln((-18.6, GY, GZ), (-16.7, GY, GZ)), .27, .07, 28); lathe("glass", [(.27, -.0), (.5, .12), (mr, .5), (mr - .14, .5), (.4, .22), (.18, .1)], (-16.95, GY, GZ), (1, 0, 0))
-    li = lo + side * .75; tube("hose2", bez(li, li + side * 1.7, li + V3(-.6, -2.2, -2.0), (-27, -2.0, BZ + .5)), .40, 28)
+    ho = hi + side * .75; tube("hose", bez(ho, ho + side * 2.0 + V3(0, 0, .2), (-20.4, GY, GZ), (-17.9, GY, GZ)), .40, 28); pipe("glass", ln((-18.6, GY, GZ), (-16.7, GY, GZ)), .27, .07, 28); lathe("glass", [(.27, -.0), (.5, .12), (mr, .5), (mr - .14, .5), (.4, .22), (.18, .1)], (-16.95, GY, GZ), (1, 0, 0))
+    li = lo + side * .75; tube("hose", bez(li, li + side * 1.7, li + V3(-.6, -2.2, -2.0), (-27, -2.0, BZ + .5)), .40, 28)
     q_ = np.random.default_rng(3); cell = {}; k_ = 0
     for _ in range(120000):                 # granules packed at random, no two overlapping
         z_ = q_.uniform(2.0, ch - 2.2); a_ = q_.uniform(0, 6.283); rr = (cr - .30) * math.sqrt(q_.uniform(.35, 1)); p_ = V3(rr * math.cos(a_), rr * math.sin(a_), z_); c_ = tuple(np.floor(p_ / .34).astype(int))
@@ -240,16 +238,11 @@ if N == "schlenk":
     for x in (-14.7, -12.3, 7.8, 10.2):
         for z_ in (-6.6, 2.4, 5.7): sphere("steel", (x, HY - .02, z_), .20, 12)
     box("bench", (-60, -30, BZ - 2), (60, HY + 1.2, BZ))
-    def spill(m, x, y, r, seed, ring=False):       # a dried spot, or the ring a wet flask leaves
-        q = np.random.default_rng(seed); a = np.linspace(0, 2 * np.pi, 80, endpoint=False); k_ = 1 + sum(q.normal() * (.02 if ring else .12) / f_ * np.cos(f_ * a + q.uniform(0, 6)) for f_ in range(2, 9)); o_ = np.stack([x + r * k_ * np.cos(a), y + r * k_ * np.sin(a), np.full(80, BZ + .015)], -1)
-        if ring: i_ = np.stack([x + r * .90 * k_ * np.cos(a), y + r * .90 * k_ * np.sin(a), np.full(80, BZ + .015)], -1); add(m, np.vstack([i_, o_]), grid(None, 2, 80)[:, ::-1])
-        else: add(m, np.vstack([o_, [[x, y, BZ + .02]]]), [(k2, (k2 + 1) % 80, 80) for k2 in range(80)])
-    for k_, (m, x, y, r, g_) in enumerate((("spill_b", -5.2, -5.5, 1.5, 0), ("spill_b", -3.2, -4.2, .5, 0), ("spill_w", 8.2, -5.0, 1.2, 0), ("spill_w", 9.8, -3.6, .45, 0), ("spill_y", -10.2, -3.6, 1.1, 0), ("spill_b", 11.6, -1.0, 2.0, 1), ("spill_w", -2.4, .6, 1.9, 1), ("spill_y", 14.0, -5.4, .8, 0), ("spill_b", 6.9, -7.0, .35, 0), ("spill_b", -13.6, -6.0, .6, 0), ("spill_w", -7.6, -7.2, .3, 0), ("spill_r", 9.0, 1.5, .9, 0), ("spill_r", -6.6, -1.8, .4, 0))): spill(m, x, y, r, k_ + 40, g_)
     def bottle(m, x, y, R_, H, nk, wall=.12): lathe(m, [(1e-3, 0), (R_ - .15, 0), (R_, .2), (R_, H * .62), (R_ * .9, H * .70), (nk, H * .84), (nk, H * .95), (nk - wall, H * .95), (nk - wall, H * .84), (R_ * .9 - wall, H * .69), (R_ - wall, H * .61), (R_ - wall, .25), (1e-3, .2)], (x, y, BZ))
     AX = 12.4; bottle("amber", AX, 7.7, 2.2, 9.6, .95); lathe("cap", [(1e-3, 0), (1.2, 0), (1.25, 1.4), (1.1, 1.55), (1e-3, 1.55)], (AX, 7.7, BZ + 8.8)); a_ = np.linspace(-math.pi * .95, -.05 * math.pi, 40); add("label", np.array([(AX + 2.23 * math.cos(q), 7.7 + 2.23 * math.sin(q), BZ + z_) for z_ in (1.5, 4.9) for q in a_]), grid(None, 2, 40, False))
     bottle("poly", -6.6, 7.7, 1.9, 8.2, .9); lathe("cap_red", [(1e-3, 0), (1.05, 0), (1.05, 1.0), (.4, 1.3), (1e-3, 1.3)], (-6.6, 7.7, BZ + 7.6)); tube("poly", spline([(-6.6, 7.7, BZ + 8.8), (-6.6, 7.7, BZ + 10.0), (-6.1, 7.7, BZ + 10.7), (-5.0, 7.7, BZ + 10.6), (-4.0, 7.7, BZ + 10.0)]), .16, 14)
     lathe("glass", [(1e-3, 0), (1.75, 0), (1.9, .2), (1.9, 4.6), (2.05, 4.8), (1.92, 4.8), (1.78, 4.6), (1.78, .25), (1e-3, .14)], (8.0, 1.6, BZ)); lathe("residue", [(1e-3, .16), (1.74, .2), (1.74, .9), (1e-3, .88)], (8.0, 1.6, BZ)); tube("poly", ln((6.8, 1.4, BZ + .4), (10.0, 1.9, BZ + 6.8)), .17, 12)
-    mat("spill_b", (.030, .018, .010), .6, .1); mat("spill_w", (.085, .086, .084), .95, 0); mat("spill_y", (.060, .043, .016), .7, .1); mat("spill_r", (.045, .014, .012), .6, .1); mat("amber", (1, 1, 1), .03, glass=1, dye=(.55, .20, .03)); mat("smoke", (1, 1, 1), .05, glass=1, ior=1.3, dye=(.42, .37, .38)); mat("paper", (.62, .62, .58), .8, 0); mat("print", (.05, .06, .09), .8, 0); mat("cap", (.02, .02, .022), .4, .3); mat("cap_red", (.42, .035, .025), .4, .4); mat("label", (.58, .56, .50), .8, 0, stain=(.30, .20, .10, .12, .12, .6)); mat("poly", (.55, .57, .56), .5, .3); mat("residue", (.16, .08, .02), .4, .5)
+    mat("amber", (1, 1, 1), .03, glass=1, dye=(.55, .20, .03)); mat("smoke", (1, 1, 1), .05, glass=1, ior=1.3, dye=(.42, .37, .38)); mat("paper", (.62, .62, .58), .8, 0); mat("print", (.05, .06, .09), .8, 0); mat("cap", (.02, .02, .022), .4, .3); mat("cap_red", (.42, .035, .025), .4, .4); mat("label", (.58, .56, .50), .8, 0, stain=(.30, .20, .10, .12, .12, .6)); mat("poly", (.55, .57, .56), .5, .3); mat("residue", (.16, .08, .02), .4, .5)
     cam = dict(at=(0, -64, 6.0), to=(0, 0, .9), lens=50, focus=62.4, fstop=1.6)
     light((-4, -8, 27), (0, 3, -4), 820, (1, .965, .88), 150); light((-24, -30, 10), (0, 0, 0), 340, (.86, .93, 1), 100); light((26, -18, 8), (6, 0, 0), 170, (.80, .90, 1), 80)
     for n_, p_ in (("gas", (-8.9, GY, GZ)), ("vac", (-8.9, 0, VZ)), ("tap", (5.6, -2.4, zc - .7)), ("port", port(5.6)), ("flask", F), ("flask_R", F + V3(3 * fs, 0, 0)), ("sidetap", F + u * (R + 1.75) * fs), ("bubbler", B), ("bubbler_low", B - V3(0, 0, 2.2)), ("trap", T + V3(0, 0, 3.5)), ("dewar_low", (T[0], T[1] - 3, BZ)), ("dewar_top", (T[0], T[1], 0)), ("column", C + V3(0, 0, 6)), ("column_low", C), ("column_top", C + V3(0, 0, ch + .7)), ("col_in", lo), ("neck", F + V3(0, 0, 5) * fs)): mark(n_, p_)
@@ -398,4 +391,6 @@ for m, (v, f, _) in parts.items():
         np.savetxt(o, v, "v %.4f %.4f %.4f"); np.savetxt(o, n, "vn %.4f %.4f %.4f"); q = f + 1; np.savetxt(o, np.repeat(q, 2, 1), "f %d//%d %d//%d %d//%d")
     print("MESH", m, len(v), len(f))
 missing = set(parts) - set(look); assert not missing, missing
-json.dump(dict(name=N, S=S, parts=list(parts), look={k: look[k] for k in parts}, cam={**cam, "at": flip(cam["at"]), "to": flip(cam["to"]), "focus": cam["focus"] * S}, lights=[{**l, "at": flip(l["at"]), "to": flip(l["to"])} for l in lights]), open(os.path.join(OUT, "scene.json"), "w"))
+if any(look[k]["tex"] for k in parts):
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import hood; [hood.paint(k, os.path.join(OUT, k + ".png")) for k in ("bench", "liner")]
+json.dump(dict(name=N, bench=globals().get("BZ"), S=S, parts=list(parts), look={k: look[k] for k in parts}, cam={**cam, "at": flip(cam["at"]), "to": flip(cam["to"]), "focus": cam["focus"] * S}, lights=[{**l, "at": flip(l["at"]), "to": flip(l["to"])} for l in lights]), open(os.path.join(OUT, "scene.json"), "w"))
