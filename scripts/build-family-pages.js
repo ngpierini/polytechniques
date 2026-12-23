@@ -289,7 +289,7 @@ const FAMILIES = [
     nav: "Conjugated",
     art: { file: "emitter", h: 1097, ph: 735,
       alt: "Many thin blue polymer chains in the dark, each a row of small rings. One chain glows green along part of its length.",
-      caption: "Chains of the light-emitting polymer PPV; one of them glows. Artistic rendering." },
+      caption: "Light a conjugated chain and the energy does not sit on one ring; it spreads over about ten. These are chains of PPV, a light-emitting polymer. Artistic rendering." },
     lede: "Aromatic rings linked ring-to-ring &ndash; conduct electricity if the conjugation is continuous, survive 300 &deg;C if it is not",
     match: e => /^Step-growth \((coupling|aromatic ether or sulfide|polyimide|aromatic heterocycle)\)$|^Addition \(p-xylylene\)$/.test(e.cls),
     intro: [
@@ -315,7 +315,7 @@ const FAMILIES = [
     nav: "Blocks",
     art: { file: "gyroidhall", h: 1097, ph: 705,
       alt: "View along a channel inside a gyroid: one smooth wall winds inward like a snail shell toward a bright opening.",
-      caption: "Inside a gyroid, one of the shapes block copolymers build, looking along a channel. Artistic rendering." },
+      caption: "Looking straight down a channel of a gyroid, one of the shapes block copolymers build. The walls are drawn far thinner than in the real material. Artistic rendering." },
     lede: "Two incompatible polymers tied together, unable to separate &ndash; so they organize instead",
     match: e => /^Block copolymer|^Segmented block/.test(e.cls || ""),
     intro: [
