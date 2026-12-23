@@ -44,7 +44,7 @@
   /* Page-scoped styles for the interactive thermal-analysis charts. Colours are
      pulled from the site's CSS variables so light/dark both work; the extra
      series colours are mid-tones chosen to read on either background. */
-  .ta-controls { display: flex; flex-wrap: wrap; gap: 14px 20px; align-items: flex-end; margin: 4px 0 14px; }
+  .ta-controls { display: flex; flex-wrap: wrap; gap: 14px 20px; align-items: flex-end; margin: 18px 0 14px; }
   .ta-control { display: flex; flex-direction: column; gap: 5px; min-width: 150px; flex: 1 1 150px; }
   .ta-control-label { font-size:var(--fs-xs); font-weight: 600; color: var(--text-dim); display: flex; justify-content: space-between; gap: 8px; }
   .ta-control-label .ta-val { color: var(--primary); font-variant-numeric: tabular-nums; }
@@ -95,7 +95,7 @@
   .ta-export-btn:hover { border-color: var(--primary); }
   .ta-nodma { font-size:var(--fs-sm); color: var(--text-dim); margin: 0 0 10px; }
   .ta-nodma > summary, details.guide-note > summary { cursor: pointer; }
-  details.guide-note > summary { font-weight: 600; }
+  details.guide-note > summary { font-weight: 600; padding: 10px 0; }
   .ta-nodma dl { margin: 8px 0 0; }
   .ta-nodma dt { font-weight: 600; margin-top: 6px; }
   .ta-nodma dd { margin: 0 0 0 14px; line-height: 1.45; }
@@ -134,7 +134,9 @@
   .ta-chart .ta-fill-endo { fill: var(--primary); }
   .ta-chart .ta-fill-exo { fill: #ef6a6a; }
   .ta-chart .ta-marker { stroke: var(--text-dim); stroke-width: 1; stroke-dasharray: 3 3; }
-  .ta-chart .ta-marker-label { fill: var(--text); font-size:var(--fs-4xs); font-weight: 600; }
+  /* The card-colored outline keeps a label readable where another marker's line runs behind it. */
+  .ta-chart .ta-marker-label { fill: var(--text); font-size:var(--fs-4xs); font-weight: 600;
+    paint-order: stroke; stroke: var(--card-bg); stroke-width: 4px; stroke-linejoin: round; }
   .ta-chart .ta-feat { fill: var(--text-dim); font-size:var(--fs-4xs); }
   .ta-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size:var(--fs-xs); color: var(--text-dim); margin: 2px 0 10px; }
   .ta-legend span { display: inline-flex; align-items: center; gap: 6px; }
@@ -813,43 +815,39 @@ Predict a copolymer or blend T<sub>g</sub> before you measure it with the <a hre
     return { yd: [a, b], ticks: tk };
   }
 
-  // Places marker labels without collisions or overflow.
+  // Draws the dashed temperature markers, marks = [[temperature, label], ...].
   //
-  // Two hazards: a marker at the right edge passes the in-bounds test but its
-  // text spills past the viewBox, and two features can sit almost on top of
-  // each other (a melt and a decomposition a degree apart), which a fixed stagger
-  // cannot separate. This walks down the stagger rows and takes the first that
-  // is horizontally clear; if every row is blocked the label is dropped and the
-  // marker line alone is drawn, since an unreadable pile of text is worse than
-  // one missing name.
-  function makeLabeller(f, rows) {
-    var used = [], i;
-    var nRows = rows || 4;
-    // A 10px label measures ~13.5px tall, so rows must be spaced wider than
-    // that or two labels on adjacent rows still touch.
-    var ROW_STEP = 15;
-    for (i = 0; i < nRows; i++) used.push([]);
-    return function (x, label) {
-      var estW = String(label).length * 5.6 + 8;      // ~10px font, deliberately generous
+  // Labels sit ABOVE the plot, so no curve can run through one, and the drawing
+  // grows upward by as many rows as they need. A label takes the first row that
+  // is horizontally clear, and flips to the left of its line at the right edge.
+  // If all four rows are blocked only the line is drawn, since an unreadable
+  // pile of text is worse than one missing name.
+  function drawMarkers(id, f, marks) {
+    var ROW_STEP = 15;                                // a 10px label is ~13.5px tall
+    var used = [[], [], [], []], put = [], n = 0;
+    marks.forEach(function (mk) {
+      var x = f.sx(mk[0]);
+      if (x < f.m.l || x > f.W - f.m.r) return;
+      var estW = String(mk[1]).length * 5.6 + 8;      // ~10px font, deliberately generous
       var flip = (x + estW) > (f.W - f.m.r);
-      var x1 = flip ? (x - 4 - estW) : (x + 3);
-      var x2 = x1 + estW;
-      var r, k, clash, y;
-      for (r = 0; r < nRows; r++) {
-        clash = false;
-        for (k = 0; k < used[r].length; k++) {
-          if (x1 < used[r][k][1] + 4 && used[r][k][0] - 4 < x2) { clash = true; break; }
-        }
-        if (!clash) {
-          used[r].push([x1, x2]);
-          y = f.m.t + 10 + r * ROW_STEP;
-          return { y: y, row: r,
-            svg: '<text class="ta-marker-label" x="' + (flip ? x - 4 : x + 3) + '" y="' + y +
-                 '" text-anchor="' + (flip ? "end" : "start") + '">' + esc(label) + "</text>" };
-        }
+      var x1 = flip ? (x - 4 - estW) : (x + 3), x2 = x1 + estW, r;
+      for (r = 0; r < used.length; r++) {
+        if (!used[r].some(function (u) { return x1 < u[1] + 4 && u[0] - 4 < x2; })) break;
       }
-      return null;                                     // no room: line only
-    };
+      if (r < used.length) { used[r].push([x1, x2]); n = Math.max(n, r + 1); }
+      put.push({ x: x, r: r, flip: flip, label: mk[1] });
+    });
+    function rowY(r) { return f.m.t - 6 - (n - 1 - r) * ROW_STEP; }
+    var lines = "", texts = "";
+    put.forEach(function (p) {
+      var named = p.r < used.length;
+      lines += '<line class="ta-marker" x1="' + p.x + '" y1="' + (named ? rowY(p.r) - 9 : f.m.t) + '" x2="' + p.x + '" y2="' + (f.H - f.m.b) + '"/>';
+      if (named) texts += '<text class="ta-marker-label" x="' + (p.flip ? p.x - 4 : p.x + 3) + '" y="' + rowY(p.r) +
+        '" text-anchor="' + (p.flip ? "end" : "start") + '">' + esc(p.label) + "</text>";
+    });
+    f.parts.push(lines + texts);
+    var top = Math.min(0, rowY(0) - 13);
+    $(id).setAttribute("viewBox", "0 " + top + " " + f.W + " " + (f.H - top));
   }
 
   /* ======================= SHARED MATERIALS LIBRARY ======================= */
@@ -1377,8 +1375,8 @@ Predict a copolymer or blend T<sub>g</sub> before you measure it with the <a hre
       // Label every feature with the component it came from, INCLUDING the
       // glass-transition steps. A binder contributes only a Tg step, so leaving
       // steps out of this loop made the binder invisible in the formulation.
-      var place = makeLabeller(f), live = base;
-      var marks = [];
+      var live = base;
+      var marks = [], named = [];
       for (i = 0; i < live.steps.length; i++) {
         marks.push({ T: live.steps[i].T, from: live.steps[i].from, kind: "Tg" });
       }
@@ -1388,18 +1386,15 @@ Predict a copolymer or blend T<sub>g</sub> before you measure it with the <a hre
       }
       marks.sort(function (a, b) { return a.T - b.T; });
       for (i = 0; i < marks.length; i++) {
-        var x = f.sx(marks[i].T);
-        if (x < f.m.l || x > f.W - f.m.r) continue;
         var who = marks[i].from ? (marks[i].from.abbr || marks[i].from.name) : "";
         var lab = marks[i].kind === "Tg" ? (who + " Tg")
                 : marks[i].kind === "decomp" ? (who + " decomp.")
                 : marks[i].kind === "new" ? "new peak"
                 : marks[i].kind === "Tm" ? (who + " Tm")
                 : who;
-        var put = place(x, lab);
-        f.parts.push('<line class="ta-marker" x1="' + x + '" y1="' + (put ? put.y - 9 : f.m.t) + '" x2="' + x + '" y2="' + (f.H - f.m.b) + '"/>');
-        if (put) f.parts.push(put.svg);
+        named.push([marks[i].T, lab]);
       }
+      drawMarkers("dsc-chart", f, named);
       $("dsc-chart").innerHTML = f.parts.join("");
 
       // ---- read-out ----
@@ -1551,20 +1546,15 @@ Predict a copolymer or blend T<sub>g</sub> before you measure it with the <a hre
 
       path(f, orient(samplePts(cLive, lo, hi, 1)), "ta-curve-e1");
 
-      var place = makeLabeller(f);
-      function mark(t, label) {
-        var x = f.sx(t);
-        if (x < f.m.l || x > f.W - f.m.r) return;
-        var put = place(x, label);
-        f.parts.push('<line class="ta-marker" x1="' + x + '" y1="' + (put ? put.y - 9 : f.m.t) + '" x2="' + x + '" y2="' + (f.H - f.m.b) + '"/>');
-        if (put) f.parts.push(put.svg);
-      }
+      var marks = [];
+      function mark(t, label) { marks.push([t, label]); }
       var live = pureModel;
       for (i = 0; i < live.steps.length; i++) mark(live.steps[i].T, live.steps[i].second ? "Tg (2nd phase)" : "Tg");
       for (i = 0; i < live.peaks.length; i++) {
         var pk = live.peaks[i];
         mark(pk.T, pk.label === "decomp" ? "decomp." : pk.label === "new" ? "new peak" : pk.label);
       }
+      drawMarkers("dsc-chart", f, marks);
       $("dsc-chart").innerHTML = f.parts.join("");
 
       // ---- read-out ----
@@ -2107,14 +2097,8 @@ Predict a copolymer or blend T<sub>g</sub> before you measure it with the <a hre
       f.parts.push('<path class="ta-curve ta-curve-tand" d="' + dtd + '"/>');
 
       // One marker per component's tan-delta peak: the miscibility read.
-      var placeD = makeLabeller(f);
-      parts.slice().sort(function (a, b) { return a.d.tgTand - b.d.tgTand; }).forEach(function (p) {
-        var x = f.sx(p.d.tgTand);
-        if (x < f.m.l || x > f.W - f.m.r) return;
-        var put = placeD(x, p.m.abbr || p.m.name);
-        f.parts.push('<line class="ta-marker" x1="' + x + '" y1="' + (put ? put.y - 9 : f.m.t) + '" x2="' + x + '" y2="' + (f.H - f.m.b) + '"/>');
-        if (put) f.parts.push(put.svg);
-      });
+      drawMarkers("dma-chart", f, parts.slice().sort(function (a, b) { return a.d.tgTand - b.d.tgTand; })
+        .map(function (p) { return [p.d.tgTand, p.m.abbr || p.m.name]; }));
       $("dma-chart").innerHTML = f.parts.join("");
 
       function modStr(v) { return v >= 1e9 ? (v / 1e9).toFixed(1) + " GPa" : v >= 1e6 ? (v / 1e6).toFixed(1) + " MPa" : (v / 1e3).toFixed(0) + " kPa"; }
@@ -2203,18 +2187,9 @@ Predict a copolymer or blend T<sub>g</sub> before you measure it with the <a hre
 
       // Three Tg markers, ordered by construction: E' onset < E'' peak < tan δ peak.
       var tEpp = d.tgEpp, tTand = d.tgTand;
-      var placeS = makeLabeller(f);
-      function mark(t, label) {
-        var x = f.sx(t);
-        if (x < f.m.l || x > f.W - f.m.r) return;
-        var put = placeS(x, label);
-        f.parts.push('<line class="ta-marker" x1="' + x + '" y1="' + (put ? put.y - 9 : f.m.t) + '" x2="' + x + '" y2="' + (f.H - f.m.b) + '"/>');
-        if (put) f.parts.push(put.svg);
-      }
-      mark(d.tgOnset, "E′ onset");
-      mark(tEpp, "E″ peak");
-      mark(tTand, "tan δ peak");
-      if (s === "semicry" && m.tm != null) mark(m.tm, "Tm");
+      var marks = [[d.tgOnset, "E′ onset"], [tEpp, "E″ peak"], [tTand, "tan δ peak"]];
+      if (s === "semicry" && m.tm != null) marks.push([m.tm, "Tm"]);
+      drawMarkers("dma-chart", f, marks);
 
       $("dma-chart").innerHTML = f.parts.join("");
 
