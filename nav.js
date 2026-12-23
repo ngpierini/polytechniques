@@ -1796,10 +1796,12 @@
   function withPictures(panel, done) {
     var s = standaloneSvg(panel);
     var hrefs = [].map.call(panel.querySelectorAll("svg.diagram-svg image"), function (i) { return i.getAttribute("href"); });
-    var font = "fonts/space-grotesk-700.woff";
-    if (s.text.indexOf("Space Grotesk") > 0) {
-      s.text = s.text.replace("<desc>", '<style>@font-face{font-family:"Space Grotesk";font-weight:700;src:url("' + font + '")}</style><desc>');
-      hrefs.push(font);
+    var fonts = ["fonts/source-serif-600.woff2", "fonts/source-serif-600-greek.woff2"];
+    if (s.text.indexOf("Source Serif 4") > 0) {
+      s.text = s.text.replace("<desc>", "<style>" + fonts.map(function (f, i) {
+        return '@font-face{font-family:"Source Serif 4";font-weight:600;src:url("' + f + '")' + (i ? ";unicode-range:U+370-3FF" : "") + "}";
+      }).join("") + "</style><desc>");
+      hrefs = hrefs.concat(fonts);
     }
     Promise.all(hrefs.map(function (h) {
       return fetch(h).then(function (r) { if (!r.ok) throw new Error(h); return r.blob(); }).then(function (b) {

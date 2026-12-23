@@ -1406,10 +1406,10 @@ h4.guide-subhead { margin: 14px 0 8px; font-size: var(--fs-sm); }
 .on-render .pink { --c: #ff9fe0; }
 .on-render .red { --c: #ffa79c; }
 .diagram-svg .on-render .tag text {
-  font: 700 13px "Space Grotesk", system-ui, sans-serif; fill: var(--c);
+  font: 600 13.5px "Source Serif 4", Georgia, serif; fill: var(--c);
   paint-order: stroke; stroke: #04101c; stroke-opacity: 0.6; stroke-width: 3px; stroke-linejoin: round;
 }
-.diagram-svg .on-render .tag .head { font-size: 15px; }
+.diagram-svg .on-render .tag .head { font-size: 15.5px; }
 .diagram-svg .on-render .tag .sub { font: 400 12px system-ui, sans-serif; fill: #c9dced; }
 .diagram-svg .on-render .tag text.num { font-size: 11.5px; fill: #04101c; stroke: none; }
 .on-render circle.num, .on-render .dot { fill: var(--c); }
@@ -4484,11 +4484,19 @@ p, li, .guide-note, .hint {
    label, title and one line on the left, the card's navy drawing on the right,
    an orange rule under the text. The panel is 500 of the card's 1200 px. */
 @font-face {
-  font-family: "Space Grotesk";
-  src: url("fonts/space-grotesk-700.woff") format("woff");
-  font-weight: 700;
+  font-family: "Source Serif 4";
+  src: url("fonts/source-serif-600.woff2") format("woff2");
+  font-weight: 600;
   font-style: normal;
   font-display: swap;
+}
+@font-face {
+  font-family: "Source Serif 4";
+  src: url("fonts/source-serif-600-greek.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0370-03FF;
 }
 .tile-grid {
   display: grid;
@@ -4518,7 +4526,7 @@ p, li, .guide-note, .hint {
   border-bottom: 4px solid var(--logo-accent);
 }
 .tile-label {
-  font-family: "Space Grotesk", system-ui, sans-serif;
+  font-family: inherit;
   font-weight: 700;
   font-size: 0.7rem;
   letter-spacing: 0.12em;
@@ -4535,8 +4543,8 @@ p, li, .guide-note, .hint {
 }
 .tile-title {
   margin-top: 14px;
-  font-family: "Space Grotesk", system-ui, sans-serif;
-  font-weight: 700;
+  font-family: "Source Serif 4", Georgia, serif;
+  font-weight: 600;
   font-size: clamp(1.15rem, 1.3vw, 1.6rem);
   line-height: 1.12;
   letter-spacing: -0.01em;
