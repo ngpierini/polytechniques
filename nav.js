@@ -99,14 +99,16 @@
   window.PT_LOGO_SVG = LOGO_SVG;
   var NO_SIDEBAR = ["polymer-chain-game", "404", "diagnostics"];
 
+  var SEARCH_BUTTON = '<button type="button" class="side-search"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M13 13l4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>' +
+    '<span>Search tools</span><kbd>Ctrl K</kbd></button>';
+
   function buildSidebar(current) {
     if (document.querySelector(".side-nav") || NO_SIDEBAR.indexOf(current) !== -1) return;
     var aside = document.createElement("aside");
     aside.className = "side-nav";
     aside.setAttribute("aria-label", "All tools and guides");
     var h = '<a class="side-brand" href="/">' + LOGO_LOCKUP + '<sup>&trade;</sup></a>' +
-      '<button type="button" class="side-search"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M13 13l4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>' +
-      '<span>Search tools</span><kbd>Ctrl K</kbd></button>';
+      SEARCH_BUTTON;
     var hash = (location.hash || "").toLowerCase();
     SIDEBAR_GROUPS.forEach(function (g) {
       h += '<div class="side-group"><p class="side-group-label">' + g[0] + "</p><ul>";
@@ -1472,6 +1474,13 @@
       floating.classList.remove("theme-toggle-fixed");
       box.appendChild(floating);
       addAccessButtons(floating);
+
+      // and below the sidebar's width this row stands in for its logo and search
+      var bar = document.querySelector(".home-bar");
+      if (bar) {
+        bar.innerHTML = '<a class="side-brand" href="/">' + LOGO_LOCKUP + "<sup>&trade;</sup></a>" + SEARCH_BUTTON;
+        bar.querySelector(".side-search").addEventListener("click", openPalette);
+      }
     }
 
     var topbar = document.querySelector("header.topbar");

@@ -345,7 +345,7 @@ def m_nmr(d):
     run, pts = 0, []
     for x in range(int(MX0), int(MX1)):
         run += sum(h / (1 + ((x - c) / w) ** 2) for c, h, w in peaks)
-        pts.append((x, MY0 + 120 - run * 0.03))
+        pts.append((x, MY0 + 120 - run * 0.013))
     line(d, pts, SLATE, 3)
     d.text(P(MX1 - 44, MY1 + 14), "ppm", font=F_AXIS, fill=SLATE)
 
