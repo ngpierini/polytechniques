@@ -650,13 +650,16 @@
       tok.font = getComputedStyle(canvas).fontFamily;
     }
 
-    // Scene units: the ground runs -1 to 1 each way, height -0.5 to 0.5.
-    var ROOM = 25, EDGE = 1.06, EYE = 3.4;
+    // Scene units: the ground runs -1 to 1 each way, height -TALL to TALL.
+    var ROOM = 25, EDGE = 1.06, EYE = 4.2, TALL = 0.85;
     var tgs = data.points.filter(function (p) { return p.t != null; }).map(function (p) { return p.t; });
     var lo = Math.floor((Math.min.apply(null, tgs.concat(0)) - 20) / 50) * 50, hi = Math.max.apply(null, tgs.concat(100));
-    function zOf(t) { return (t - lo) / (hi - lo) - 0.5; }
+    function zOf(t) { return ((t - lo) / (hi - lo) * 2 - 1) * TALL; }
+    // Most structures sit near the middle of the map. Only who is next to whom carries
+    // meaning there, not the distance, so the middle is opened up; order is kept.
+    function spread(v) { v = v / 500 - 1; return (v < 0 ? -1 : 1) * Math.pow(Math.abs(v), 0.7); }
     var pts = data.points.map(function (p) {
-      return { p: p, x: p.x / 500 - 1, y: p.y / 500 - 1, z: p.t == null ? -0.5 : zOf(p.t) };
+      return { p: p, x: spread(p.x), y: spread(p.y), z: p.t == null ? -TALL : zOf(p.t) };
     });
     var balls = pts.filter(function (o) { return o.p.t != null; });
     var floor = pts.filter(function (o) { return o.p.t == null; });
@@ -664,7 +667,7 @@
     var LEVELS = [];
     for (var lv = Math.ceil(lo / 100) * 100; lv <= hi; lv += 100) if (lv) LEVELS.push(lv);
 
-    var HOME = { yaw: 0.6, tilt: 0.42, zoom: 1 };
+    var HOME = { yaw: 0.6, tilt: 0.3, zoom: 1 };
     var yaw = HOME.yaw, tilt = HOME.tilt, zoom = HOME.zoom;
     var W = 0, H = 0, fit = 1, midY = 0;
     var only = -1;            // the one family picked out, or -1 for all
@@ -679,9 +682,9 @@
       // Fit the whole box, with room for the labels, as if a corner always pointed at the
       // viewer: the worst case, so the scene neither clips nor pulses as it turns.
       var s = Math.sin(tilt), k = Math.cos(tilt), R = EDGE * Math.SQRT2;
-      var wide = R / Math.sqrt(Math.pow(EYE - 0.5 * s, 2) - R * R * k * k);
-      var top = Math.max((0.5 * k + R * s) / (EYE + R * k - 0.5 * s), (0.5 * k - R * s) / (EYE - R * k - 0.5 * s));
-      var bottom = Math.max((0.5 * k + R * s) / (EYE - R * k + 0.5 * s), (R * s - 0.5 * k) / (EYE - R * k - 0.5 * s));
+      var wide = R / Math.sqrt(Math.pow(EYE - TALL * s, 2) - R * R * k * k);
+      var top = Math.max((TALL * k + R * s) / (EYE + R * k - TALL * s), (TALL * k - R * s) / (EYE - R * k - TALL * s));
+      var bottom = Math.max((TALL * k + R * s) / (EYE - R * k + TALL * s), (R * s - TALL * k) / (EYE - R * k - TALL * s));
       fit = Math.min((W / 2 - (W < 560 ? 48 : 86)) / wide, (H - 24) / (top + bottom)) * zoom;
       midY = H / 2 + (top - bottom) / 2 * fit;
     }
@@ -733,7 +736,7 @@
     }
     function stem(o, from, to) {
       var a = project(o.x, o.y, from), b = project(o.x, o.y, to);
-      var foot = project(o.x, o.y, -0.5), top = project(o.x, o.y, o.z), color = colourOf(o.p.f);
+      var foot = project(o.x, o.y, -TALL), top = project(o.x, o.y, o.z), color = colourOf(o.p.f);
       var g = ctx.createLinearGradient(foot.x, foot.y, top.x, top.y + 0.01);
       g.addColorStop(0, color + "22");
       g.addColorStop(1, color);
@@ -747,7 +750,7 @@
     }
     function ball(o) {
       var q = project(o.x, o.y, o.z), color = colourOf(o.p.f);
-      var r = Math.max(3.5, q.f * 0.028) * (o === hover ? 1.35 : 1);
+      var r = Math.max(2.8, q.f * 0.021) * (o === hover ? 1.35 : 1);
       var g = ctx.createRadialGradient(q.x - r * 0.35, q.y - r * 0.4, r * 0.1, q.x, q.y, r * 1.2);
       g.addColorStop(0, shade(color, 0.7));
       g.addColorStop(0.45, color);
@@ -789,9 +792,9 @@
       layout();
       if (!W || !H) return;
       ctx.clearRect(0, 0, W, H);
-      sheet(-0.5, tok.dim, 0.5, tok.bg, 1);
+      sheet(-TALL, tok.dim, 0.5, tok.bg, 1);
       floor.forEach(function (o) {
-        var q = project(o.x, o.y, -0.5);
+        var q = project(o.x, o.y, -TALL);
         trace(ctx, o.p.f, q.x, q.y, o === hover ? 4.5 : Math.max(1.4, q.f * 0.0085));
         ctx.globalAlpha = only < 0 ? 0.4 : shown(o) ? 0.75 : 0.07;
         ctx.fillStyle = colourOf(o.p.f);
@@ -806,7 +809,7 @@
       balls.sort(function (a, b) { return b.d - a.d; });
       var zr = zOf(ROOM);
       balls.forEach(function (o) {
-        stem(o, -0.5, Math.min(o.z, zr));
+        stem(o, -TALL, Math.min(o.z, zr));
         if (o.z < zr) ball(o);
       });
       sheet(zr, tok.amber, 0.9, tok.amber, 0.13);
