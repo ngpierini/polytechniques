@@ -240,16 +240,17 @@ const FAMILIES = [
     title: "Thermosets, lignins, nucleic acids and others",
     nav: "Other",
     lede: "Epoxies and phenolics, polysulfides, lignins, DNA and inorganic chains &ndash; the groups too small for a page of their own",
-    match: e => /^Step-growth \((thermoset resin|polysulfide|polyketal|inorganic)\)$|^Nucleic acid$|^Natural aromatic polymer$/.test(e.cls),
+    match: e => /^Step-growth \((thermoset resin|polysulfide|polyketal|imine or enamine|polyamine|inorganic)\)$|^Nucleic acid$|^Natural aromatic polymer$/.test(e.cls),
     intro: [
       "These entries do not share a chemistry. They are here because each belongs to a group of only a few, and none of them is built by carboxylic ester, amide or urethane links. Most are described in words rather than drawn, because a random network or a sequence of different units has no single repeat unit.",
     ],
     design: [
       "<strong>Thermoset resins</strong> cure into one covalent network that cannot be melted or dissolved again. Phenolics link phenol rings through methylene bridges. Epoxies cure by adding an amine across the epoxide ring, so nothing leaves and shrinkage is small. Cyanate esters join three at a time into triazine rings.",
       "<strong>Polysulfides</strong> have S&ndash;S bonds in the chain. These exchange with one another, so the material can relax, creep and heal, and they give the Thiokol rubbers their resistance to fuel and solvent. The <strong>polyketal</strong> hydrolyzes in mild acid and, unlike a polyester, releases no acid as it does.",
+      "<strong>Imine, enamine and amine links</strong> build poly(azomethine), polydiketoenamine and the polypropylenimine dendrimer. The first two come apart in acid and give back their monomers, which makes them candidates for chemical recycling.",
       "<strong>Lignins and other natural aromatics</strong> have no fixed repeat unit. Lignin forms wherever phenolic radicals meet, condensed tannins join flavonoid units carbon to carbon at varying positions, and sporopollenin is an aliphatic network crosslinked by phenolics. Whether humic acid is a polymer at all is disputed.",
       "<strong>Nucleic acids</strong> have a regular sugar and phosphodiester backbone, but the four bases give four repeat units, so neither DNA nor RNA is drawn. RNA&rsquo;s extra hydroxyl sits where it can attack its own backbone, which is why RNA hydrolyzes in base so much faster than DNA.",
-      "<strong>Inorganic chains and networks</strong> form by condensation with no carbon in the backbone: phosphate into polyphosphate, silicic acid into silicates, and hydrolyzed aluminum salts into charged clusters.",
+      "<strong>Inorganic chains and networks</strong> form by condensation with no carbon in the backbone: phosphate into polyphosphate, silicic acid into silicates, hydrolyzed aluminum salts into charged clusters, and chlorosilanes with ammonia into polysilazane.",
     ],
     related: [
       ["network-formation.html", "Network formation &ndash; gel point and sol fraction of a curing resin"],
@@ -284,10 +285,11 @@ const FAMILIES = [
     title: "Conjugated and high-performance polymers",
     nav: "Conjugated",
     lede: "Aromatic rings linked ring-to-ring &ndash; conduct electricity if the conjugation is continuous, survive 300 &deg;C if it is not",
-    match: e => e.cls === "Step-growth (coupling)" || e.cls === "Step-growth (aromatic ether or sulfide)",
+    match: e => /^Step-growth \((coupling|aromatic ether or sulfide|polyimide|aromatic heterocycle)\)$|^Addition \(p-xylylene\)$/.test(e.cls),
     intro: [
       "The polymers here are built by joining aromatic rings to each other rather than by adding across a double bond, and the resulting backbone is a chain of rings instead of a chain of sp<sup>3</sup> carbons. That makes them stiff, and stiffness is what they have in common. What separates them into two very different technologies is whether the connection between rings preserves conjugation.",
       "Link the rings directly, carbon to carbon, and the p-orbitals overlap continuously along the chain. The result is a delocalised &pi; system running the length of the backbone &ndash; a one-dimensional semiconductor, which on oxidation or reduction becomes a conductor. That discovery, on doped polyacetylene, took the 2000 Nobel Prize in Chemistry. Put an oxygen, a sulfur or a sulfone between the rings instead and the conjugation is broken at every linkage: the chain keeps the rigidity and the thermal stability but is an insulator. Those are the high-performance engineering thermoplastics, and they occupy the other half of this page.",
+      "Two groups are close relatives. The polyimides and the heterocycle polymers, polybenzimidazole and poly(benzoxazole) among them, are stiffened by imide or heteroaromatic rings that are part of the chain. The poly(p-phenylene vinylene)s and the parylenes also carry their rings in the backbone, but they grow by chain polymerization of a p-xylylene intermediate and not by coupling.",
     ],
     design: [
       "The conducting members share one practical problem: a rigid, planar, strongly interacting backbone is neither soluble nor fusible, and unsubstituted polythiophene or poly(<em>p</em>-phenylene) is an intractable powder. Nearly every processable conjugated polymer in this list is therefore a substituted one, where flexible side chains have been hung off the ring for no electronic reason at all &ndash; poly(3-hexylthiophene) is the canonical case, and the alkyl series from butyl to dodecyl here maps how much solubilising chain is needed against how much it dilutes the active material. Poly(3,4-ethylenedioxythiophene) solves the same problem differently, dispersed as a complex with a polyanion to give the transparent conductor used in displays and antistatic coatings. Polyaniline is the outlier: it is switched between insulating and conducting forms by protonation rather than by redox doping, so its conductivity depends on pH.",
