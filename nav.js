@@ -386,7 +386,7 @@
     var topic = SPONSOR_TOPICS.filter(function (t) { return t.pages.indexOf(page) !== -1; })[0];
     if (!topic) return;
     var preview = new URLSearchParams(location.search).has("sponsor-preview");
-    var s = topic.sponsor || (preview ? { name: "Your company" } : null);
+    var s = topic.sponsor || (preview ? { name: "Your company", mascot: "figures/sponsor-preview-santa.svg" } : null);
     if (!s) return;
 
     function credit() {
@@ -405,6 +405,11 @@
       var line = document.createElement("p");
       line.className = "sponsor-line";
       line.append("Supported by ", credit());
+      if (s.mascot) {
+        var small = document.createElement("img");
+        small.src = s.mascot; small.alt = ""; small.className = "sponsor-mascot-small";
+        line.append(small);
+      }
       subtitle.after(line);
     }
     var footer = document.querySelector("footer");
@@ -413,6 +418,11 @@
       note.className = "sponsor-note";
       note.setAttribute("aria-label", "Sponsor");
       note.append("This page is free to use, supported by ", credit(), ". Sponsors have no say in the data, the methods or the recommendations.");
+      if (s.mascot) {                                             // stands in for the sponsor's own artwork, in the preview only
+        var pic = document.createElement("img");
+        pic.src = s.mascot; pic.alt = "Dancing Santa placeholder"; pic.className = "sponsor-mascot";
+        note.prepend(pic);
+      }
       footer.before(note);
     }
   }

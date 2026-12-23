@@ -3430,6 +3430,8 @@ input.input-invalid {
   font-size: var(--fs-sm); color: var(--text-dim);
 }
 .sponsor-note .sponsor-name img { height: 28px; margin: 0 4px; }
+.sponsor-mascot { display: block; height: 170px; width: auto; margin: 0 auto 10px; }
+.sponsor-mascot-small { height: 46px; width: auto; margin-left: 8px; vertical-align: middle; }
 
 /* ---------- Sponsor slot ----------
    One cookieless ad unit, injected by nav.js and only when a publisher id is

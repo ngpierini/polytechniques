@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 220" role="img" aria-label="A cartoon Santa lifting his coat and shaking his belly">
+  <style>
+    .body, .head, .belly, .button, .al, .ar, .fl, .fr, .glow, .pom { transform-box: fill-box; transform-origin: 50% 100%; }
+    .body { animation: sway .7s ease-in-out infinite alternate; transform-origin: 50% 100%; }
+    .head { animation: nod .35s ease-in-out infinite alternate; }
+    .belly { animation: jiggle .28s ease-in-out infinite alternate; transform-origin: 50% 40%; }
+    .button { animation: bob .28s ease-in-out infinite alternate; transform-origin: 50% 50%; }
+    .al { animation: armL .35s ease-in-out infinite alternate; transform-origin: 85% 20%; }
+    .ar { animation: armR .35s ease-in-out infinite alternate; transform-origin: 15% 20%; }
+    .fl { animation: step .7s ease-in-out infinite alternate; }
+    .fr { animation: step .7s ease-in-out -.7s infinite alternate; }
+    .glow { animation: glow .8s ease-in-out infinite alternate; transform-origin: 50% 50%; }
+    .pom { animation: pom .35s ease-in-out infinite alternate; transform-origin: 0% 0%; }
+    @keyframes sway { from { transform: translateX(-7px) rotate(-4deg); } to { transform: translateX(7px) rotate(4deg); } }
+    @keyframes nod { from { transform: rotate(-4deg); } to { transform: rotate(4deg) translateY(-2px); } }
+    @keyframes jiggle { from { transform: translate(-5px, -1px) scale(1.05, .95) rotate(-3deg); } to { transform: translate(5px, 3px) scale(.97, 1.05) rotate(3deg); } }
+    @keyframes bob { from { transform: translate(-7px, -3px); } to { transform: translate(7px, 4px); } }
+    @keyframes armL { from { transform: rotate(-7deg); } to { transform: rotate(6deg); } }
+    @keyframes armR { from { transform: rotate(-6deg); } to { transform: rotate(7deg); } }
+    @keyframes step { from { transform: translateY(0); } to { transform: translateY(-7px); } }
+    @keyframes glow { from { opacity: .35; transform: scale(.8); } to { opacity: 1; transform: scale(1.35); } }
+    @keyframes pom { from { transform: rotate(-10deg); } to { transform: rotate(14deg); } }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  </style>
+  <defs>
+    <radialGradient id="g"><stop offset="0" stop-color="#ff3b30"/><stop offset=".4" stop-color="#ff3b30" stop-opacity=".55"/><stop offset="1" stop-color="#ff3b30" stop-opacity="0"/></radialGradient>
+    <radialGradient id="s" cx=".4" cy=".35" r=".75"><stop offset="0" stop-color="#ffe3cf"/><stop offset="1" stop-color="#eeb48f"/></radialGradient>
+    <linearGradient id="r" x1="0" x2="1"><stop offset="0" stop-color="#d92b2b"/><stop offset="1" stop-color="#a81c1f"/></linearGradient>
+  </defs>
+  <ellipse cx="100" cy="212" rx="58" ry="6" fill="#000" opacity=".15"/>
+  <g class="fl"><rect x="66" y="172" width="26" height="28" rx="6" fill="#a81c1f"/><path d="M58 196h35v14H54c-3 0-3-10 4-14z" fill="#26262b"/></g>
+  <g class="fr"><rect x="108" y="172" width="26" height="28" rx="6" fill="#a81c1f"/><path d="M142 196h-35v14h39c3 0 3-10-4-14z" fill="#26262b"/></g>
+  <g class="body">
+    <path d="M58 112c-14 26-16 50-8 70h100c8-20 6-44-8-70z" fill="url(#r)"/>
+    <rect x="48" y="170" width="104" height="13" rx="4" fill="#26262b"/><rect x="89" y="167" width="22" height="19" rx="3" fill="none" stroke="#e6b422" stroke-width="4"/>
+    <g class="belly"><ellipse cx="100" cy="145" rx="43" ry="30" fill="url(#s)"/><path d="M66 158q34 18 68 0" fill="none" stroke="#d9966e" stroke-width="2" stroke-linecap="round"/></g>
+    <ellipse class="button" cx="100" cy="146" rx="3" ry="4" fill="#b9744f"/>
+    <path d="M56 116q44 14 88 0l3 12q-47 14-94 0z" fill="#fff"/>
+    <g class="al"><path d="M66 100q-32 4-30 26l24 6q4-12 16-14z" fill="url(#r)"/><circle cx="54" cy="128" r="10" fill="#2f7d4f"/><rect x="36" y="117" width="20" height="9" rx="4" transform="rotate(20 46 121)" fill="#fff"/></g>
+    <g class="ar"><path d="M134 100q32 4 30 26l-24 6q-4-12-16-14z" fill="url(#r)"/><circle cx="146" cy="128" r="10" fill="#2f7d4f"/><rect x="144" y="117" width="20" height="9" rx="4" transform="rotate(-20 154 121)" fill="#fff"/></g>
+    <g class="head">
+      <path d="M66 52q2-40 38-40 30 2 42 34-10-8-18-6 6 6 6 14z" fill="url(#r)"/><circle class="pom" cx="147" cy="50" r="9" fill="#fff"/>
+      <circle cx="100" cy="66" r="32" fill="url(#s)"/>
+      <path d="M66 66c-6 34 12 54 34 54s40-20 34-54c-6 14-16 16-34 16s-28-2-34-16z" fill="#fff"/>
+      <rect x="62" y="44" width="76" height="14" rx="7" fill="#fff"/>
+      <circle cx="88" cy="67" r="3.4" fill="#26262b"/><circle cx="112" cy="67" r="3.4" fill="#26262b"/>
+      <circle cx="80" cy="76" r="5" fill="#f29a86" opacity=".7"/><circle cx="120" cy="76" r="5" fill="#f29a86" opacity=".7"/>
+      <path d="M100 84q-12-4-20 6 12 5 20-2 8 7 20 2-8-10-20-6z" fill="#f4f4f4"/><path d="M91 95q9 9 18 0z" fill="#8d2b2b"/>
+      <circle class="glow" cx="100" cy="77" r="17" fill="url(#g)"/><circle cx="100" cy="77" r="7" fill="#f0261c"/><circle cx="97.500" cy="74.500" r="2" fill="#fff" opacity=".85"/>
+    </g>
+  </g>
+</svg>

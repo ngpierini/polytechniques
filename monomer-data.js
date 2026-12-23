@@ -1069,7 +1069,7 @@ window.MONOMER_DB = [
     formula: "C12H19NO2", mass: 209.29, role: "alkene", kind: "vinyl",
     polymers: ["Poly(octyl cyanoacrylate)"],
     atoms: [{"id":2,"el":"C"},{"id":3,"el":"C"},{"id":5,"el":"C"},{"id":6,"el":"N"},{"id":7,"el":"C"},{"id":8,"el":"O"},{"id":9,"el":"O"},{"id":10,"el":"C"},{"id":11,"el":"C"},{"id":12,"el":"C"},{"id":13,"el":"C"},{"id":14,"el":"C"},{"id":15,"el":"C"},{"id":16,"el":"C"},{"id":17,"el":"C"}],
-    bonds: [{"a":2,"b":3,"order":2},{"a":3,"b":5,"order":1},{"a":5,"b":6,"order":3},{"a":3,"b":7,"order":1},{"a":7,"b":8,"order":2},{"a":7,"b":9,"order":1},{"a":9,"b":10,"order":1},{"a":10,"b":11,"order":1},{"a":11,"b":12,"order":1},{"a":12,"b":13,"order":1},{"a":13,"b":14,"order":1},{"a":14,"b":15,"order":1},{"a":15,"b":16,"order":1},{"a":16,"b":17,"order":1}]
+    bonds: [{"a":2,"b":3,"order":2},{"a":3,"b":5,"order":1},{"a":5,"b":6,"order":3},{"a":3,"b":7,"order":1},{"a":7,"b":8,"order":2},{"a":7,"b":9,"order":1},{"a":9,"b":10,"order":1},{"a":10,"b":11,"order":1},{"a":10,"b":12,"order":1},{"a":12,"b":13,"order":1},{"a":13,"b":14,"order":1},{"a":14,"b":15,"order":1},{"a":15,"b":16,"order":1},{"a":16,"b":17,"order":1}]
   },
   {
     name: "2-phenoxyethyl acrylate", aka: [],
@@ -1966,8 +1966,8 @@ window.MONOMER_DB = [
     name: "benzo[1,2-b:4,5-b']dithiophene", aka: [],
     formula: "C10H6S2", mass: 190.28, role: "alkene", kind: "coupling",
     polymers: ["Poly(benzodithiophene)"],
-    atoms: [{"id":3,"el":"C"},{"id":4,"el":"C"},{"id":5,"el":"C"},{"id":6,"el":"C"},{"id":7,"el":"C"},{"id":8,"el":"C"},{"id":9,"el":"C"},{"id":11,"el":"S"},{"id":12,"el":"C"},{"id":13,"el":"C"},{"id":14,"el":"C"},{"id":15,"el":"S"}],
-    bonds: [{"a":3,"b":4,"order":2},{"a":4,"b":5,"order":1},{"a":5,"b":6,"order":2},{"a":6,"b":7,"order":1},{"a":7,"b":8,"order":1},{"a":8,"b":9,"order":2},{"a":9,"b":11,"order":1},{"a":11,"b":12,"order":1},{"a":12,"b":13,"order":1},{"a":13,"b":14,"order":2},{"a":14,"b":15,"order":1},{"a":15,"b":3,"order":1},{"a":14,"b":5,"order":1},{"a":12,"b":7,"order":2}]
+    atoms: [{"id":2,"el":"C"},{"id":3,"el":"C"},{"id":4,"el":"C"},{"id":5,"el":"C"},{"id":6,"el":"C"},{"id":7,"el":"S"},{"id":8,"el":"C"},{"id":10,"el":"C"},{"id":11,"el":"C"},{"id":12,"el":"C"},{"id":13,"el":"C"},{"id":14,"el":"S"}],
+    bonds: [{"a":2,"b":3,"order":2},{"a":3,"b":4,"order":1},{"a":4,"b":5,"order":2},{"a":5,"b":6,"order":1},{"a":6,"b":7,"order":1},{"a":7,"b":8,"order":1},{"a":8,"b":10,"order":2},{"a":10,"b":11,"order":1},{"a":11,"b":12,"order":1},{"a":12,"b":13,"order":2},{"a":13,"b":14,"order":1},{"a":14,"b":2,"order":1},{"a":13,"b":4,"order":1},{"a":11,"b":6,"order":2}]
   },
   {
     name: "benzyl acrylate", aka: [],
@@ -2586,8 +2586,8 @@ window.MONOMER_DB = [
     formula: "C12H18N2O2", mass: 222.29, role: "diisocyanate", kind: "condensation",
     polymers: ["Poly(isophoronylene butylene urethane)"],
     paired: ["Poly(isophoronylene butylene urethane)"],
-    atoms: [{"id":7,"el":"C"},{"id":8,"el":"O"},{"id":9,"el":"N"},{"id":10,"el":"C"},{"id":11,"el":"C"},{"id":12,"el":"C"},{"id":13,"el":"C"},{"id":14,"el":"C"},{"id":15,"el":"C"},{"id":16,"el":"C"},{"id":17,"el":"C"},{"id":18,"el":"C"},{"id":19,"el":"C"},{"id":20,"el":"N"},{"id":21,"el":"C"},{"id":22,"el":"O"}],
-    bonds: [{"a":7,"b":8,"order":2},{"a":7,"b":9,"order":2},{"a":9,"b":10,"order":1},{"a":10,"b":11,"order":1},{"a":11,"b":12,"order":1},{"a":12,"b":13,"order":1},{"a":13,"b":14,"order":1},{"a":14,"b":15,"order":1},{"a":15,"b":10,"order":1},{"a":11,"b":16,"order":1},{"a":11,"b":17,"order":1},{"a":15,"b":18,"order":1},{"a":13,"b":19,"order":1},{"a":19,"b":20,"order":1},{"a":20,"b":21,"order":2},{"a":21,"b":22,"order":2}]
+    atoms: [{"id":8,"el":"C"},{"id":9,"el":"O"},{"id":10,"el":"N"},{"id":11,"el":"C"},{"id":12,"el":"C"},{"id":13,"el":"C"},{"id":14,"el":"C"},{"id":15,"el":"C"},{"id":16,"el":"C"},{"id":17,"el":"C"},{"id":18,"el":"C"},{"id":19,"el":"C"},{"id":20,"el":"N"},{"id":21,"el":"C"},{"id":23,"el":"O"},{"id":24,"el":"C"}],
+    bonds: [{"a":8,"b":9,"order":2},{"a":8,"b":10,"order":2},{"a":10,"b":11,"order":1},{"a":11,"b":12,"order":1},{"a":12,"b":13,"order":1},{"a":13,"b":14,"order":1},{"a":13,"b":15,"order":1},{"a":13,"b":16,"order":1},{"a":16,"b":17,"order":1},{"a":17,"b":18,"order":1},{"a":17,"b":19,"order":1},{"a":19,"b":20,"order":1},{"a":20,"b":21,"order":2},{"a":21,"b":23,"order":2},{"a":17,"b":24,"order":1},{"a":24,"b":11,"order":1}]
   },
   {
     name: "isopropyl 2-cyanoacrylate", aka: [],
@@ -2664,8 +2664,8 @@ window.MONOMER_DB = [
     name: "L-malic acid (microbial)", aka: [],
     formula: "C4H6O5", mass: 134.09, role: "hydroxy acid", kind: "condensation",
     polymers: ["Poly(malic acid)"],
-    atoms: [{"id":2,"el":"O"},{"id":3,"el":"C"},{"id":4,"el":"C"},{"id":5,"el":"C"},{"id":6,"el":"O"},{"id":7,"el":"O"},{"id":8,"el":"C"},{"id":9,"el":"O"},{"id":"__cap0","el":"O"}],
-    bonds: [{"a":2,"b":3,"order":1},{"a":3,"b":4,"order":1},{"a":4,"b":5,"order":1},{"a":5,"b":6,"order":2},{"a":5,"b":7,"order":1},{"a":3,"b":8,"order":1},{"a":8,"b":9,"order":2},{"a":8,"b":"__cap0","order":1}]
+    atoms: [{"id":2,"el":"O"},{"id":3,"el":"C"},{"id":4,"el":"C"},{"id":5,"el":"O"},{"id":6,"el":"O"},{"id":7,"el":"C"},{"id":8,"el":"C"},{"id":10,"el":"O"},{"id":"__cap0","el":"O"}],
+    bonds: [{"a":2,"b":3,"order":1},{"a":3,"b":4,"order":1},{"a":4,"b":5,"order":2},{"a":4,"b":6,"order":1},{"a":3,"b":7,"order":1},{"a":7,"b":8,"order":1},{"a":8,"b":10,"order":2},{"a":8,"b":"__cap0","order":1}]
   },
   {
     name: "L-proline N-carboxyanhydride", aka: [],
@@ -3727,8 +3727,8 @@ window.MONOMER_DB = [
     name: "triptycene", aka: [],
     formula: "C20H14", mass: 254.33, role: "alkene", kind: "coupling",
     polymers: ["Poly(triptycene)"],
-    atoms: [{"id":2,"el":"C"},{"id":3,"el":"C"},{"id":4,"el":"C"},{"id":5,"el":"C"},{"id":6,"el":"C"},{"id":7,"el":"C"},{"id":8,"el":"C"},{"id":9,"el":"C"},{"id":10,"el":"C"},{"id":11,"el":"C"},{"id":12,"el":"C"},{"id":13,"el":"C"},{"id":14,"el":"C"},{"id":15,"el":"C"},{"id":17,"el":"C"},{"id":18,"el":"C"},{"id":19,"el":"C"},{"id":20,"el":"C"},{"id":21,"el":"C"},{"id":22,"el":"C"}],
-    bonds: [{"a":2,"b":3,"order":1},{"a":3,"b":4,"order":2},{"a":4,"b":5,"order":1},{"a":5,"b":6,"order":2},{"a":6,"b":7,"order":1},{"a":7,"b":8,"order":2},{"a":3,"b":8,"order":1},{"a":8,"b":9,"order":1},{"a":9,"b":10,"order":1},{"a":2,"b":10,"order":1},{"a":10,"b":11,"order":2},{"a":11,"b":12,"order":1},{"a":12,"b":13,"order":2},{"a":13,"b":14,"order":1},{"a":14,"b":15,"order":2},{"a":9,"b":15,"order":1},{"a":9,"b":17,"order":1},{"a":17,"b":18,"order":2},{"a":18,"b":19,"order":1},{"a":19,"b":20,"order":2},{"a":20,"b":21,"order":1},{"a":21,"b":22,"order":2},{"a":2,"b":22,"order":1},{"a":17,"b":22,"order":1}]
+    atoms: [{"id":2,"el":"C"},{"id":3,"el":"C"},{"id":4,"el":"C"},{"id":5,"el":"C"},{"id":6,"el":"C"},{"id":7,"el":"C"},{"id":8,"el":"C"},{"id":9,"el":"C"},{"id":10,"el":"C"},{"id":11,"el":"C"},{"id":12,"el":"C"},{"id":13,"el":"C"},{"id":14,"el":"C"},{"id":15,"el":"C"},{"id":16,"el":"C"},{"id":17,"el":"C"},{"id":18,"el":"C"},{"id":20,"el":"C"},{"id":21,"el":"C"},{"id":22,"el":"C"}],
+    bonds: [{"a":2,"b":3,"order":2},{"a":3,"b":4,"order":1},{"a":4,"b":5,"order":2},{"a":5,"b":6,"order":1},{"a":6,"b":7,"order":2},{"a":6,"b":8,"order":1},{"a":8,"b":9,"order":1},{"a":9,"b":10,"order":2},{"a":10,"b":11,"order":1},{"a":11,"b":12,"order":2},{"a":12,"b":13,"order":1},{"a":13,"b":14,"order":2},{"a":14,"b":15,"order":1},{"a":15,"b":16,"order":1},{"a":16,"b":17,"order":2},{"a":17,"b":18,"order":1},{"a":18,"b":20,"order":2},{"a":20,"b":21,"order":1},{"a":21,"b":22,"order":2},{"a":7,"b":2,"order":1},{"a":22,"b":8,"order":1},{"a":15,"b":5,"order":1},{"a":22,"b":16,"order":1},{"a":14,"b":9,"order":1}]
   },
   {
     name: "undecyl methacrylate", aka: [],
