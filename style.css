@@ -4484,10 +4484,20 @@ p, li, .guide-note, .hint {
 }
 .lead-note { grid-column: 1; margin: 0; max-width: 30ch; color: var(--text-dim); font-size: var(--fs-sm); line-height: 1.5; }
 .lead-text { grid-column: 2 / span 2; margin: 0; max-width: 76ch; font-size: var(--fs-base); line-height: 1.55; }
+/* The picture is dark in both themes, so its text colors are fixed. */
+.lead-art { grid-column: 1 / -1; position: relative; margin: 0 0 6px; border-radius: var(--radius); overflow: hidden; background: #04070f; }
+.lead-art img { display: block; width: 100%; height: clamp(280px, 25vw, 440px); object-fit: cover; object-position: 100% 50%; mask-image: linear-gradient(#000 88%, transparent); }
+.lead-art .lead-title { position: absolute; top: clamp(24px, 3vw, 48px); left: clamp(20px, 2.6vw, 40px); max-width: 8.6em; color: #f4f8ff; }
+.lead-art figcaption { padding: 2px clamp(20px, 2.6vw, 40px) 14px; color: #b9cfe2; font-size: var(--fs-2xs); line-height: 1.45; }
+@media (min-width: 1200px) { .lead-art { margin-top: 44px; } }   /* clear of the fixed round buttons */
 @media (min-width: 621px) { .lead-title { text-wrap: wrap; } }   /* keeps "bench guides" on one line */
 @media (max-width: 900px) {
   .lead { grid-template-columns: 1fr; row-gap: 10px; }
   .lead-note, .lead-text { grid-column: 1; max-width: 76ch; }
+}
+@media (max-width: 620px) {
+  .lead-art img { height: 340px; object-position: 50% 0; }
+  .lead-art .lead-title { max-width: 9em; }
 }
 
 /* Each tool is a small version of its link-preview card (og/*.png): topic
