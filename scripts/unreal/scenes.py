@@ -308,6 +308,53 @@ def wander(n, step, amp, d=(1, 0, 0), stiff=.7, seed=0):      # a chain running 
 def fib(n): i = np.arange(n) + .5; q = np.arccos(1 - 2 * i / n); a = np.pi * (1 + 5 ** .5) * i; return np.stack([np.cos(a) * np.sin(q), np.sin(a) * np.sin(q), np.cos(q)], -1)
 STUDIO = lambda k=1: (light((-18, -30, 22), (0, 0, 0), 760 * k, (1, .96, .9), 80), light((24, -14, 2), (0, 0, 0), 260 * k, (.55, .75, 1), 90), light((4, 24, 20), (0, 0, 0), 850 * k, (.45, .8, 1), 100))
 
+if N in ("lamella", "stack"):              # chain-folded crystals after Odian sec. 1-5a: stems parallel, standing across the thin direction, folding back at both faces
+    def crystal(x0, z0, nx, ny, H, a=.82, gold=(), loose=.10, m=("stem", "stem2")):      # one platelet; returns points on its faces where chains leave
+        out = []
+        for j in range(ny):
+            y = (j - (ny - 1) / 2) * a * 1.05; P = []; mt = "chain" if j in gold else m[j % len(m)]; up = True
+            for k in range(nx):
+                x = x0 + (k - (nx - 1) / 2) * a + (j % 2) * a / 2; za, zb = (z0 - H / 2, z0 + H / 2) if up else (z0 + H / 2, z0 - H / 2); s = 1 if up else -1
+                P += [(x, y, za + (zb - za) * q) for q in (0, .25, .5, .75, 1)]
+                if k < nx - 1:
+                    h = a * .55 if rng.random() > loose else rng.uniform(1.6, 2.6); w = rng.uniform(-.5, .5) if h > 1 else 0      # mostly tight folds to the next stem, now and then a loose loop
+                    P += [(x + a * .16, y + w * .5, zb + s * h * .75), (x + a * .5, y + w, zb + s * h), (x + a * .84, y + w * .5, zb + s * h * .75)]
+                up = not up
+            e = V3(*P[0]); f = V3(*P[-1]); sf = 1 if not up else -1; out += [(e, -1), (f, sf)]; tube(mt, spline(P, 4), .20 if mt == "chain" else .17, 10)
+        return out
+    def tangle(m, a, b=None, n=9, amp=1.5, r=.15):      # an amorphous length of chain, from a to b or just wandering off
+        a = V3(*a); d = np.zeros((n, 3)); q = np.linspace(0, 1, n)[:, None]; w_ = rng.normal(size=(n, 3)) * amp * np.sin(np.pi * np.clip(q, 0, 1 if b is not None else .5))
+        P = a + (V3(*b) - a) * q + w_ if b is not None else a + np.cumsum(np.vstack([[0, 0, 0], rng.normal(size=(n - 1, 3)) * amp * .7]), 0); tube(m, spline(P, 6), r, 9)
+    if N == "lamella":
+        H = 11.0; ends = crystal(0, 0, 25, 7, H, gold=(0,)); 
+        for k_, (e, s) in enumerate(ends): tangle("chain" if k_ < 2 else "amor", e, e + V3(np.sign(e[0]) * rng.uniform(2, 5), rng.uniform(-1, 3), s * rng.uniform(1, 5)), 7, .8, .20 if k_ < 2 else .15)
+        frame(47, -.2); cam.update(at=(17, -44, 13), to=(0, 0, -.2)); mark("top", (0, -2.6, H / 2)); mark("bottom", (0, -2.6, -H / 2)); mark("left_top", (-10, -2.6, H / 2)); mark("left_bottom", (-10, -2.6, -H / 2)); mark("fold", (4, -2.6, H / 2 + .5))
+    else:
+        H, G = 4.6, 3.4; zs = [(k - 1) * (H + G) for k in range(3)]; faces = []
+        for k, z in enumerate(zs): crystal(0, z, 29, 6, H, loose=.16)
+        for k in range(2):                 # between the crystals: loops, loose ends, and tie chains that hold neighbouring crystals together
+            zl, zh = zs[k] + H / 2 + .3, zs[k + 1] - H / 2 - .3
+            for _ in range(95): x, y, s = rng.uniform(-11.8, 11.8), rng.uniform(-2.7, 2.4), rng.random() < .5; x2 = np.clip(x + rng.uniform(-3.5, 3.5), -11.8, 11.8); zm = (zl + zh) / 2 + rng.uniform(-.4, .4); tangle("amor", (x, y, zl if s else zh), (x2, rng.uniform(-2.7, 2.4), zm), 7, .75, .13)
+            for x in (-8.2, -1.6, 4.4, 9.6): tangle("chain", (x, -2.4, zl - .3), (x + rng.choice((-1.6, 1.6)), -2.4, zh + .3), 6, .55, .22)
+        frame(66, 0); cam.update(at=(18, -64, 12), to=(0, 0, 0)); mark("crystal", (-11.8, -2.6, 0)); mark("amorphous", (12, -2.6, (H + G) / 2)); mark("tie", (-1.6, -2.4, (H + G) / 2)); mark("h_top", (-12, -2.6, H / 2)); mark("h_low", (-12, -2.6, -H / 2))
+    mat("stem", (.05, .27, .95), .32, .8, .06); mat("stem2", (.09, .42, 1.0), .32, .8, .06); mat("chain", (1.0, .50, .06), .3, .8, .22); mat("amor", (.10, .55, .60), .4, .5, .05); STUDIO(.6)
+
+if N == "spherulite":                      # cut in half: ribbon-like fibrils leave the nucleus, twist together and branch to fill space
+    R = 10.5
+    def ribbon(m, a, d, r0, r1, ph):
+        d = d / np.linalg.norm(d); n_ = max(8, int((r1 - r0) * 5)); s = np.linspace(r0, r1, n_); side = np.cross(d, V3(.3, .2, .93)); side /= np.linalg.norm(side); nn = np.cross(d, side); bend = rng.normal(size=2) * .05
+        c = a + np.outer(s - r0, d) + np.outer((s - r0) ** 2 * bend[0] * .35, side) + np.outer((s - r0) ** 2 * bend[1] * .35, nn); th = 2 * np.pi * s / 3.4 + ph; w = np.cos(th)[:, None] * side + np.sin(th)[:, None] * nn; t_ = np.cross(d, w); hw, ht = .30, .055
+        v = np.stack([c + w * hw + t_ * ht, c - w * hw + t_ * ht, c - w * hw - t_ * ht, c + w * hw - t_ * ht], 1).reshape(-1, 3); f = grid(None, n_, 4); f = np.vstack([np.asarray(f), [(0, 2, 1), (0, 3, 2), (4 * n_ - 4, 4 * n_ - 3, 4 * n_ - 2), (4 * n_ - 4, 4 * n_ - 2, 4 * n_ - 1)]]); add(m, v, f); return c, s
+    D_ = fib(900); D_ = D_[D_[:, 1] > -.02]
+    for k, d in enumerate(D_):
+        lvl = k % 9; start = .5 if lvl == 0 else 3.0 if lvl < 4 else 6.0; m = ("fib1", "fib2", "fib3")[k % 3]; ribbon(m, d * start, d + rng.normal(size=3) * .05, start, R * rng.uniform(.95, 1.0), rng.uniform(-.35, .35))      # branches start further out, so the density stays even
+    P_ = np.linspace(0, 2 * np.pi, 240, endpoint=False)
+    for k, a_ in enumerate(P_):            # the cut face itself, densely packed
+        d = V3(math.cos(a_), .02 * rng.normal(), math.sin(a_)); start = .4 if k % 12 == 0 else 2.0 if k % 6 == 0 else 4.0 if k % 2 == 0 else 6.6; ribbon(("fib1", "fib2", "fib3")[k % 3], d * start, d + V3(rng.normal() * .03, 0, rng.normal() * .03), start, R * rng.uniform(.96, 1.0), rng.uniform(-.3, .3))
+    sphere("nucleus", (0, 0, 0), .55, 40)
+    mat("fib1", (.05, .30, .95), .34, .8, .05); mat("fib2", (.12, .50, 1.0), .34, .8, .05); mat("fib3", (.35, .70, 1.0), .34, .8, .05); mat("nucleus", (1.0, .50, .06), .3, .8, .5)
+    frame(50, 0); cam.update(at=(11, -48, 11), to=(0, 1.5, 0)); STUDIO(.6); mark("nucleus", (0, 0, 0)); mark("edge", (R, 0, 0)); mark("mid", (R * .6, 0, 0))
+
 if N == "mesh":
     c = 6.0; nx, nz = 13, 7; sol = [("small", V3(-2.5 * c, 0, .5 * c), .15 * c), ("mid", V3(-.5 * c, 0, -.5 * c), .4 * c), ("big", V3(2.0 * c, 0, .5 * c), 1.0 * c)]
     sol[2][1][0] = 2.5 * c; sol[2][1][1] = -math.sqrt(max(0, (1.0 * c + .3) ** 2 - (.5 * c) ** 2))          # as deep as a sphere this size gets into a square opening of side c
@@ -391,6 +438,8 @@ if N == "emulsion":
     STUDIO(.65)
     for n_, p in (("micelle", M), ("micelle_low", M - V3(0, 0, 3.1)), ("micelle_R", M + V3(2.4, 0, 1.9)), ("micelle_L", M + V3(-2.6, 0, -1.8)), ("particle", Q), ("particle_low", Q - V3(0, 0, 4.7)), ("particle_top", Q + V3(3.6, 0, 3.2)), ("radical", R0), ("drop", V3(14, 0, -.6)), ("stream", V3(2, 0, -5.4))): mark(n_, p)
 
+own = os.path.join(os.path.dirname(os.path.abspath(__file__)), "scene_%s.py" % N.replace("-", "_"))
+if os.path.exists(own): exec(compile(open(own, encoding="utf-8").read(), own, "exec"))      # scenes kept one to a file use every helper above
 flip = lambda p: [p[0] * S, -p[1] * S, p[2] * S]
 for m, (v, f, _) in parts.items():
     v, f = np.vstack(v) * S, np.vstack(f); n = np.zeros_like(v); fn = np.cross(v[f[:, 1]] - v[f[:, 0]], v[f[:, 2]] - v[f[:, 0]])
@@ -403,3 +452,11 @@ missing = set(parts) - set(look); assert not missing, missing
 if any(look[k]["tex"] for k in parts):
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import hood; [hood.paint(k, os.path.join(OUT, k + ".png")) for k in ("bench", "liner")]
 json.dump(dict(name=N, bench=globals().get("BZ"), S=S, parts=list(parts), look={k: look[k] for k in parts}, cam={**cam, "at": flip(cam["at"]), "to": flip(cam["to"]), "focus": cam["focus"] * S}, lights=[{**l, "at": flip(l["at"]), "to": flip(l["to"])} for l in lights]), open(os.path.join(OUT, "scene.json"), "w"))
+if os.environ.get("QUICK"):                # a few seconds instead of minutes: Blender's workbench view of the same geometry and camera, for composition only -> out/<scene>_quick.png
+    import bpy; bpy.ops.wm.read_factory_settings(use_empty=True); sc = bpy.context.scene
+    for k, (v, f, _) in parts.items():
+        me = bpy.data.meshes.new(k); me.from_pydata(np.vstack(v).tolist(), [], np.vstack(f).tolist()); [setattr(q, "use_smooth", True) for q in me.polygons]; ob = bpy.data.objects.new(k, me); sc.collection.objects.link(ob); a = look[k]; ob.color = (*[min(1, max(0, c)) ** .4545 for c in (a["color"] if not a["glass"] else (.7, .85, .95))], .35 if a["glass"] else 1)
+    from mathutils import Vector
+    cd = bpy.data.cameras.new("c"); cd.lens = cam["lens"]; cd.clip_end = 1000; co = bpy.data.objects.new("c", cd); sc.collection.objects.link(co); co.location = cam["at"]; co.rotation_euler = (Vector(cam["to"]) - Vector(cam["at"])).to_track_quat("-Z", "Y").to_euler(); sc.camera = co
+    sc.render.engine = "BLENDER_WORKBENCH"; sh = sc.display.shading; sh.light = "STUDIO"; sh.color_type = "OBJECT"; sh.show_shadows = True; sh.show_cavity = True; sc.render.resolution_x = 960; sc.render.resolution_y = round(960 * cam.get("aspect", .5625)); w_ = bpy.data.worlds.new("w"); sc.world = w_; w_.color = (.01, .04, .08); sc.view_settings.view_transform = "Standard"
+    sc.render.filepath = os.path.join(os.path.dirname(OUT), "out", N + "_quick.png"); bpy.ops.render.render(write_still=True)
