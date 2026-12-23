@@ -170,6 +170,11 @@ jobs:
       # visible error on the site itself.
       - run: node scripts/check-adsense.js
 
+      # A skipped heading level or a missing skip link looks fine on screen and is
+      # only felt by someone moving through the page with a keyboard or a reader.
+      - name: Heading levels are not skipped and every page has the skip link
+        run: node scripts/check-headings.js
+
       # Backstop for the pre-commit hook, which lives only in a local clone.
       - run: node scripts/check-no-energetic.js
 

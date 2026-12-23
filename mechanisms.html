@@ -31,14 +31,14 @@
 }
 </script>
 <script src="theme.js?v=2"></script>
-<script src="nav.js?v=69" defer></script>
+<script src="nav.js?v=70" defer></script>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="brand/favicon-32.png">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#f5f6f8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#16151a" media="(prefers-color-scheme: dark)">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="stylesheet" href="style.css?v=226">
+<link rel="stylesheet" href="style.css?v=227">
 <style>
   .mech-film { margin: 16px 0 20px; max-width: 760px; }
   .mech-film video { display: block; width: 100%; height: auto; border-radius: var(--radius); background: #000; }
@@ -71,14 +71,14 @@
   </nav>
 
   <div class="card">
-    <h3>The common thread</h3>
+    <h2>The common thread</h2>
     <p class="guide-note">
       ATRP, RAFT, and FRP all propagate through a <span class="radical">free radical</span> chain end (shown in <span class="hue">red</span><span class="hue-cvd">orange</span> below), the same reactive, indiscriminate species in all three. What separates a <em>controlled</em> radical polymerization (ATRP, RAFT) from an uncontrolled one (FRP) is entirely about what happens to that radical between monomer additions: ATRP and RAFT both add a reversible step that keeps most chains "parked" in an unreactive, dormant form (shown in blue) most of the time, so they grow in small, evenly shared increments instead of a few chains racing to completion while others never even start. ROMP is the odd one out mechanistically: it never forms a free radical at all, and gets its living character from a metal (shown in <span class="hue">green</span><span class="hue-cvd">teal</span>) that stays covalently bonded to the growing chain end throughout.
     </p>
   </div>
 
   <div class="card" id="atrp-mech">
-    <h3 data-nav="ATRP">ATRP: Atom Transfer Radical Polymerization</h3>
+    <h2 data-nav="ATRP">ATRP: Atom Transfer Radical Polymerization</h2>
     <p class="guide-note">A dormant alkyl halide chain end is reversibly activated by a transition metal/ligand complex, which abstracts the halogen to briefly generate a radical chain end.</p>
 
     <figure class="mech-film">
@@ -159,7 +159,7 @@
   </div>
 
   <div class="card" id="raft-mech">
-    <h3 data-nav="RAFT">RAFT: Reversible Addition Fragmentation chain Transfer</h3>
+    <h2 data-nav="RAFT">RAFT: Reversible Addition Fragmentation chain Transfer</h2>
     <p class="guide-note">A thiocarbonylthio compound (the RAFT agent) shuttles the radical "identity" rapidly between all growing chains via degenerate chain transfer, rather than suppressing the total radical population the way ATRP does.</p>
 
     <figure class="mech-film">
@@ -238,7 +238,7 @@
   </div>
 
   <div class="card" id="petraft-mech">
-    <h3 data-nav="PET-RAFT">PET-RAFT: Photoinduced Electron Transfer RAFT</h3>
+    <h2 data-nav="PET-RAFT">PET-RAFT: Photoinduced Electron Transfer RAFT</h2>
     <p class="guide-note">The RAFT equilibrium doesn't care where its radicals come from. In PET-RAFT, a visible light photocatalyst (a metal polypyridyl complex, a porphyrin, or an organic dye such as eosin Y at parts per million versus monomer) replaces the thermal initiator entirely: the photoexcited catalyst transfers an electron to the thiocarbonylthio compound, which fragments to release the propagating radical directly from the dormant chain end.</p>
 
     <figure class="mech-film">
@@ -314,7 +314,7 @@
   </div>
 
   <div class="card" id="romp-mech">
-    <h3 data-nav="ROMP">ROMP: Ring Opening Metathesis Polymerization</h3>
+    <h2 data-nav="ROMP">ROMP: Ring Opening Metathesis Polymerization</h2>
     <p class="guide-note">No radicals here at all. ROMP runs on <span class="metal">metal carbene</span> chemistry (the Chauvin mechanism): a metal alkylidene reacts with a strained cyclic olefin through a [2+2]/retro[2+2] cycloaddition sequence, opening the ring and handing the reactive carbene off to the new chain end.</p>
 
     <figure class="mech-film">
@@ -411,7 +411,7 @@
   </div>
 
   <div class="card" id="frp-mech">
-    <h3 data-nav="FRP">Free Radical Polymerization (FRP)</h3>
+    <h2 data-nav="FRP">Free Radical Polymerization (FRP)</h2>
     <p class="guide-note">The baseline case: a radical is generated once and propagates until it dies. There's no reversible step holding chains back, which is exactly why FRP isn't a controlled/living technique.</p>
 
     <figure class="mech-film">
@@ -488,7 +488,7 @@
   </div>
 
   <div class="card" id="pu-mech">
-    <h3 data-nav="Polyurethane">Polyurethane Formation</h3>
+    <h2 data-nav="Polyurethane">Polyurethane Formation</h2>
     <p class="guide-note">This one has nothing in common with the five mechanisms above. There's no radical and no metal carbene, just a step-growth polyaddition: a nucleophile (an alcohol oxygen lone pair) attacks the electrophilic carbon of an isocyanate, and every new bond simply stitches two existing molecules together. It's addition chemistry, but the growing "chain" is built entirely from these individual addition steps between separate molecules rather than a chain end adding one monomer at a time. No small molecule is released, so strictly this is a polyaddition, yet polyurethanes are conventionally grouped with the condensation/step polymers because the urethane linkage (&ndash;NH&ndash;CO&ndash;O&ndash;) is structurally kin to the ester (&ndash;CO&ndash;O&ndash;) and amide (&ndash;NH&ndash;CO&ndash;) linkages.</p>
 
     <figure class="mech-film">
@@ -573,7 +573,7 @@
   </div>
 
   <div class="card" id="emulsion-mech">
-    <h3 data-nav="Emulsion">Emulsion Polymerization</h3>
+    <h2 data-nav="Emulsion">Emulsion Polymerization</h2>
     <p class="guide-note">This isn't a different chain-growth chemistry from FRP above. Once a chain is growing inside a particle, propagation and termination happen exactly the same way they do in bulk. What's different is where and how each chain gets started: the initiator is water soluble and generates radicals in the aqueous phase, not inside the monomer itself, and those radicals have to find and enter a surfactant micelle before a particle even exists.</p>
 
     <figure class="mech-film">
@@ -706,7 +706,7 @@
   </div>
 
   <div class="card">
-    <h3>The same pieces, at speed</h3>
+    <h2>The same pieces, at speed</h2>
     <p class="guide-note">
       Every mechanism above turns on the same handful of roles: something that starts a chain, something that adds to it, something that ends it, and something that hands it on. <a href="polymer-chain-game.html">Build a Polymer Chain</a> is those roles as an arcade game. You collect monomer to grow, avoid the inhibitor, and a chain transfer agent ends your chain and starts a new one, which is the one rule in it that is also the one idea behind controlled radical polymerization.
     </p>
