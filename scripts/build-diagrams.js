@@ -1940,7 +1940,7 @@ function polyamideMelting() {
     // label placement: left of the point for 6,6 and 6,10 (6,10 shares nylon 6's height), below for nylon 6
     const left = p.name === "nylon 6,6" || p.name === "nylon 6,10", below = p.name === "nylon 6";
     const lx = below ? sx(p.x) : sx(p.x) + (left ? -9 : 9), ly = sy(p.tm) + (below ? 20 : p.name === "nylon 12" ? 14 : 4);
-    b += text(lx, ly, p.name + " " + p.tm, "small", below ? ' text-anchor="middle"' : left ? ' text-anchor="end"' : "");
+    b += text(lx, ly, p.name + '<tspan dx="7">' + p.tm + " &#176;C</tspan>", "small", below ? ' text-anchor="middle"' : left ? ' text-anchor="end"' : "");
   });
   // key
   const XK = 500;

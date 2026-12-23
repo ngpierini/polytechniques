@@ -3800,8 +3800,8 @@ tr.sg-current { background: color-mix(in srgb, var(--primary) 12%, transparent);
 .fam-grid .fam-entry,
 .fam-grid .fam-entry:first-of-type,
 .fam-grid .fam-entry:last-child { padding: 14px 0; border-bottom: none; border-top: 1px solid var(--border); }
-/* The repeat-unit drawing (scripts/structure-svg.js): under the name on a
-   phone, in its own column to the right of the text where there is room. Drawn
+/* The repeat-unit drawing (scripts/structure-svg.js): under the name and
+   its values, with the note running beside it where there is room. Drawn
    in currentColor, so it follows the theme; dimmed a touch so it sits behind
    the name rather than competing with it. */
 .fam-svg { display: block; max-width: 100%; height: auto; margin: 6px 0 8px; color: var(--text); opacity: 0.88; }
@@ -3814,11 +3814,24 @@ tr.sg-current { background: color-mix(in srgb, var(--primary) 12%, transparent);
 .fam-fig:hover .fam-svg, .fam-fig:focus-visible .fam-svg { opacity: 1; }
 .fam-fig:focus-visible { outline: 2px solid var(--primary); outline-offset: 4px; }
 @media (prefers-reduced-motion: reduce) { .fam-fig .fam-svg { transition: none; } }
-@media (min-width: 720px) {
-  #guide .fam-entry:has(> .fam-fig) { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 28px; align-items: start; }
-  #guide .fam-entry:has(> .fam-fig) > * { grid-column: 1; }
-  #guide .fam-entry > a.fam-fig { grid-column: 2; grid-row: 1 / span 4; margin: 2px 0 0; }
-  .fam-entry > .fam-fig .fam-svg { width: auto; max-width: min(440px, 45vw); max-height: 200px; }
+/* One letter's entries, two abreast where there is room and never three. An odd
+   one out takes the whole row. Each entry is a container, so its drawing can go
+   beside the text when the entry itself is wide, whatever the screen is. */
+.fam-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(max(400px, 34%), 100%), 1fr)); column-gap: 40px; }
+.fam-list > .fam-entry,
+.fam-list > .fam-entry:last-child { container-type: inline-size; min-width: 0; padding: 12px 0; border-bottom: none; border-top: 1px solid var(--border); }
+.fam-list > .fam-entry:last-child:nth-child(odd) { grid-column: 1 / -1; }
+@media (min-width: 720px) { .fam-entry > .fam-fig .fam-svg { width: auto; max-height: 200px; } }
+#guide .fam-entry a.fam-fig-small { float: right; margin: 0 0 6px 14px; }
+@container (min-width: 390px) {
+  #guide .fam-entry a.fam-fig-medium { float: right; margin: 0 0 6px 14px; }
+}
+@container (min-width: 600px) {
+  #guide .fam-entry a.fam-fig { float: right; max-width: 45%; margin: 0 0 6px 28px; }
+}
+.fam-meta sub { line-height: 0; }
+@media (max-width: 600px) {
+  #guide:has(.fam-list) > .card { padding: 20px 16px; }
 }
 /* On the hub each archetype sits above its family's name in a fixed-height
    slot, foot-aligned, so the names line up across a row and every drawing
