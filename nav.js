@@ -1584,7 +1584,8 @@
   }
 
   // ---- "On this page" sticky jump nav for the long guide pages ----
-  var TOC_PAGES = ["gpc-peak-interpretation.html", "mechanisms.html", "conversion-monitoring.html", "dispersity-predictor.html", "thermal-analysis.html", "thermal-instrument-guide.html", "end-group-analysis.html", "hydrogel-mesh-size.html"];
+  var TOC_PAGES = ["gpc-peak-interpretation.html", "mechanisms.html", "conversion-monitoring.html", "dispersity-predictor.html", "thermal-analysis.html", "thermal-instrument-guide.html", "end-group-analysis.html", "hydrogel-mesh-size.html",
+    "acrylate-polymers.html", "block-copolymers.html", "bottlebrush-polymers.html", "conjugated-polymers.html", "diene-elastomers.html", "methacrylate-polymers.html", "polyamides.html", "polyesters.html", "ring-opening-polymers.html", "silicone-polymers.html", "vinyl-polymers.html"];
 
   function buildSectionNav(current) {
     // Compare through pageKey. The list is written with ".html" for
