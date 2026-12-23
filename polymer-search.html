@@ -39,7 +39,20 @@
 <meta name="theme-color" content="#f5f6f8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#16151a" media="(prefers-color-scheme: dark)">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="stylesheet" href="style.css?v=224">
+<link rel="stylesheet" href="style.css?v=223">
+<style>
+/* The name box is the page's main control, so it outranks the ask box under it. */
+#guide #mol-name-search { min-height: 54px; padding: 12px 16px; border: 2px solid var(--primary); font-size: 1.125rem; }
+/* Nothing searched yet: only the status line shows, as a line of text rather than a card. */
+.card:has(> #mol-results:empty) > h3, #mol-results:empty ~ .mol-suggest-note { display: none; }
+#guide > .card:has(> #mol-results:empty) { background: none; border-color: transparent; box-shadow: none; padding-block: 0; }
+#guide > .card:has(> #mol-results:empty) > #mol-status { margin: 0; max-width: none; color: var(--text-dim); }
+/* style.css dresses button.copy-btn only; this one is a label. */
+label.mol-upload-btn { border: 1px solid var(--border); background: var(--card-bg); color: var(--text); padding: 7px 14px; border-radius: 7px; font-size: var(--fs-xs); font-weight: 600; }
+label.mol-upload-btn:hover { border-color: var(--primary); color: var(--primary); }
+.mol-upload-row { position: relative; margin-top: 12px; }
+#mol-image-upload:focus-visible + .mol-upload-btn { outline: 2px solid var(--primary); outline-offset: 2px; }
+</style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9553775926809206" crossorigin="anonymous"></script>
 </head>
 <body>
@@ -58,6 +71,15 @@
   <div class="card mol-card-in">
     <h3><span class="mol-card-icon mol-card-icon--2">&#127991;&#65039;</span>Search by name or category</h3>
     <input type="search" id="mol-name-search" aria-label="Search polymers by name, abbreviation, CAS number, formula or category" placeholder="&quot;PMMA&quot;, &quot;Teflon&quot;, &quot;biodegradable polyester&quot;&hellip; (press / to focus, Ctrl+K anywhere)">
+    <div class="mol-prop-filter" id="mol-prop-filter" role="group" aria-label="Narrow the library to a glass transition or melting range">
+      <span class="mol-prop-group"><span class="mol-prop-label">T<sub>g</sub></span>
+        <input type="number" id="mol-tg-min" class="mol-prop-input" placeholder="min" step="5" aria-label="Minimum Tg in Celsius"> &ndash;
+        <input type="number" id="mol-tg-max" class="mol-prop-input" placeholder="max" step="5" aria-label="Maximum Tg in Celsius"> &deg;C</span>
+      <span class="mol-prop-group"><span class="mol-prop-label">T<sub>m</sub></span>
+        <input type="number" id="mol-tm-min" class="mol-prop-input" placeholder="min" step="5" aria-label="Minimum Tm in Celsius"> &ndash;
+        <input type="number" id="mol-tm-max" class="mol-prop-input" placeholder="max" step="5" aria-label="Maximum Tm in Celsius"> &deg;C</span>
+      <button type="button" id="mol-prop-clear" class="mol-prop-clear" hidden>Clear</button>
+    </div>
     <div id="mol-recent" class="mol-recent" hidden></div>
     <div class="mol-ask-row">
       <input type="search" id="mol-ask" class="mol-ask-input" maxlength="400"
@@ -82,9 +104,9 @@
       <span class="mol-result-haves" id="mol-result-haves"></span>
       <button type="button" id="mol-export-csv" class="copy-btn" title="Download every result below as a CSV, including the ones still behind &ldquo;show the other…&rdquo;">&#8681; CSV</button>
     </div>
-    <div id="mol-results" class="mol-results" aria-label="Search results"></div>
+    <div id="mol-results" class="mol-results" role="region" aria-label="Search results"></div>
     <div id="mol-publications" class="mol-publications" hidden></div>
-    <p class="guide-note" style="margin-top:12px;">Can't find a polymer that should be here? <a href="https://github.com/ngpierini/polytechniques/issues/new?title=Suggest%20a%20polymer%3A%20&amp;labels=polymer-suggestion&amp;body=Polymer%20name%3A%20%0AMonomer(s)%3A%20%0ACAS%20number%20(if%20known)%3A%20%0ASMILES%20or%20structure%20source%20(if%20known)%3A%20%0A" target="_blank" rel="noopener noreferrer">Suggest it on GitHub</a> and it'll be considered for the reference library.</p>
+    <p class="guide-note mol-suggest-note" style="margin-top:12px;">Can't find a polymer that should be here? <a href="https://github.com/ngpierini/polytechniques/issues/new?title=Suggest%20a%20polymer%3A%20&amp;labels=polymer-suggestion&amp;body=Polymer%20name%3A%20%0AMonomer(s)%3A%20%0ACAS%20number%20(if%20known)%3A%20%0ASMILES%20or%20structure%20source%20(if%20known)%3A%20%0A" target="_blank" rel="noopener noreferrer">Suggest it on GitHub</a> and it'll be considered for the reference library.</p>
   </div>
 
   <div class="card mol-card-in" id="mol-editor-card">
@@ -419,22 +441,13 @@
   </div>
 
   <div class="card mol-card-in">
-    <h3><span class="mol-card-icon mol-card-icon--1">&#129517;</span>Filter by property, or read from an image</h3>
-    <p class="guide-note">Narrow the library to a glass transition or melting range, or upload a photo of a label, textbook page, or datasheet &mdash; any printed polymer name or CAS number in the image gets matched automatically. To browse by category, use <strong>Browse by category</strong> under the search box.</p>
-    <div class="mol-prop-filter" id="mol-prop-filter">
-      <span class="mol-prop-group"><span class="mol-prop-label">T<sub>g</sub></span>
-        <input type="number" id="mol-tg-min" class="mol-prop-input" placeholder="min" step="5" aria-label="Minimum Tg in Celsius"> &ndash;
-        <input type="number" id="mol-tg-max" class="mol-prop-input" placeholder="max" step="5" aria-label="Maximum Tg in Celsius"> &deg;C</span>
-      <span class="mol-prop-group"><span class="mol-prop-label">T<sub>m</sub></span>
-        <input type="number" id="mol-tm-min" class="mol-prop-input" placeholder="min" step="5" aria-label="Minimum Tm in Celsius"> &ndash;
-        <input type="number" id="mol-tm-max" class="mol-prop-input" placeholder="max" step="5" aria-label="Maximum Tm in Celsius"> &deg;C</span>
-      <button type="button" id="mol-prop-clear" class="mol-prop-clear" hidden>Clear</button>
-    </div>
+    <h3><span class="mol-card-icon mol-card-icon--1">&#129517;</span>Read from an image</h3>
+    <p class="guide-note">Upload a photo of a label, textbook page, or datasheet &mdash; any printed polymer name or CAS number in the image gets matched automatically. To browse by category, use <strong>Browse by category</strong> under the search box.</p>
     <div class="mol-upload-row">
+      <input type="file" id="mol-image-upload" accept="image/*,application/pdf,image/heic,image/heif,.pdf,.heic,.heif" class="sr-only">
       <label for="mol-image-upload" class="copy-btn mol-upload-btn">
         <svg viewBox="0 0 20 20" width="14" height="14" style="vertical-align:-2px;margin-right:4px;" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="16" height="12" rx="1.5"/><circle cx="7" cy="9" r="1.6"/><path d="M3.5 15l4.5-4.5 3 3 2.5-2.5 4.5 4.5"/></svg>Upload image
       </label>
-      <input type="file" id="mol-image-upload" accept="image/*,application/pdf,image/heic,image/heif,.pdf,.heic,.heif" hidden>
       <span id="mol-ocr-status" class="mol-ocr-status"></span>
     </div>
     <pre id="mol-ocr-text" class="mol-ocr-text" hidden></pre>
