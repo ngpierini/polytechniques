@@ -32,14 +32,14 @@
 }
 </script>
 <script src="theme.js?v=2"></script>
-<script src="nav.js?v=69" defer></script>
+<script src="nav.js?v=70" defer></script>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="brand/favicon-32.png">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#f5f6f8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#16151a" media="(prefers-color-scheme: dark)">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="stylesheet" href="style.css?v=226">
+<link rel="stylesheet" href="style.css?v=227">
 <style>
   /* The canvas has a fixed 494x390 internal resolution; let it scale down to
      fit narrow screens while keeping its aspect ratio and crisp 8-bit pixels. */
@@ -162,7 +162,7 @@
     user-select: none;
   }
   .game-fold summary::-webkit-details-marker { display: none; }
-  .game-fold summary h3 { margin: 0; }
+  .game-fold summary h2 { margin: 0; }
   .game-fold summary::after {
     content: "\25B8";
     color: var(--text-dim);
@@ -171,7 +171,7 @@
   }
   .game-fold[open] summary::after { transform: rotate(90deg); }
   .game-fold[open] summary { margin-bottom: 10px; }
-  .game-fold summary:hover h3 { color: var(--primary); }
+  .game-fold summary:hover h2 { color: var(--primary); }
 
   /* ---- 8-bit title screen ----
      The overlay in front of the board is the game's title screen, so its
@@ -182,7 +182,6 @@
      get one from a web font without shipping a font file. */
   #game-title-px, #game-btn-px { display: block; image-rendering: pixelated; }
   #game-title-px { margin: 0 auto 2px; max-width: 100%; }
-  .game-overlay h4.px-hidden { display: none; }
   /* The board is a fixed 390px tall and the heading is now a good deal bigger
      than the line of text it replaced, so the overlay has to be able to give
      way rather than push its own button off the bottom edge. */
@@ -208,7 +207,7 @@
      the real words sit beside them for anything that is not a pair of eyes.
      Keeping the button's label in the DOM also means button.textContent still
      reads back exactly what is on it. */
-  .px-sr {
+  .px-sr, .game-overlay h2.px-hidden {
     position: absolute; width: 1px; height: 1px; margin: -1px;
     padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
   }
@@ -345,7 +344,7 @@
       <canvas id="game-canvas"></canvas>
       <div class="game-overlay" id="game-overlay">
         <canvas id="game-title-px" aria-hidden="true"></canvas>
-        <h4 id="game-overlay-title">Build a Polymer Chain</h4>
+        <h2 id="game-overlay-title">Build a Polymer Chain</h2>
         <p id="game-overlay-text">Guide your radical chain end around the maze and collect every monomer bead to complete the polymer. O&#8322; and the inhibitor terminate your chain and cost a life. The chain transfer agent does not kill you &mdash; it hands the radical on, ending the chain you were building and starting a new one where you stand, which widens your dispersity. They start penned up in a holding cage and release one at a time, so the first few seconds of each level are the safest. Grab an initiator ring to make them edible, or the flame for a 10 second speed boost.</p>
         <button type="button" id="game-start-btn"><canvas id="game-btn-px" aria-hidden="true"></canvas><span class="px-sr" id="game-start-label">Start polymerizing</span></button>
       </div>
@@ -376,7 +375,7 @@
   </div>
 
   <details class="card game-fold">
-    <summary><h3>How to play</h3></summary>
+    <summary><h2>How to play</h2></summary>
     <ul class="guide-list">
       <li>Move with the arrow keys or WASD, or use the on screen pad. Every bead you touch attaches to your growing chain, drawn as the beaded strand trailing behind you. Only the most recently added stretch is shown, tapering off into solution, so you're always looking at one chain rather than a tangle. The full count is in the HUD.</li>
       <li>Collect every bead in the maze to win the level. There's no rush, but the clock is running if you want to compare runs.</li>
@@ -400,7 +399,7 @@
   </details>
 
   <details class="card game-fold">
-    <summary><h3>The chemistry behind the joke</h3></summary>
+    <summary><h2>The chemistry behind the joke</h2></summary>
     <p class="guide-note">
       This is a light hearted spin on a real problem in radical polymerization. A propagating chain is a radical, and radicals are indiscriminately reactive: several everyday species can intercept one before it finishes growing.
     </p>
@@ -1709,11 +1708,11 @@
   }
 
   function renderPxTitle() {
-    var cv = $("game-title-px"), h4 = $("game-overlay-title");
-    if (!cv || !h4) return;
-    if (!pxTitleText) { cv.style.display = "none"; h4.classList.remove("px-hidden"); return; }
+    var cv = $("game-title-px"), head = $("game-overlay-title");
+    if (!cv || !head) return;
+    if (!pxTitleText) { cv.style.display = "none"; head.classList.remove("px-hidden"); return; }
     cv.style.display = "block";
-    h4.classList.add("px-hidden");
+    head.classList.add("px-hidden");
     // Two lines, never three: the board is only 390px tall and the heading
     // shares it with the body text and the button.
     var lay = pxLayout(pxTitleText, pxAvailableWidth(), 2, 5);

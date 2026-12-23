@@ -32,14 +32,14 @@
 }
 </script>
 <script src="theme.js?v=2"></script>
-<script src="nav.js?v=69" defer></script>
+<script src="nav.js?v=70" defer></script>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="brand/favicon-32.png">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#f5f6f8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#16151a" media="(prefers-color-scheme: dark)">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="stylesheet" href="style.css?v=226">
+<link rel="stylesheet" href="style.css?v=227">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9553775926809206" crossorigin="anonymous"></script>
 </head>
 <body>
@@ -56,7 +56,7 @@
 <main id="guide">
 
   <div class="card">
-    <h3>Two routes to the same number</h3>
+    <h2>Two routes to the same number</h2>
     <p class="guide-note">
       A cured network has one number that matters more than any other: the molar mass between crosslinks, M<sub>c</sub>. It sets the modulus, the swelling, the tear energy and how far the material can stretch before it breaks. There are two ordinary ways to measure it, and they are worth doing both, because where they disagree is informative rather than annoying.
     </p>
@@ -151,7 +151,7 @@
   </div>
 
   <div class="card">
-    <h3>From equilibrium swelling</h3>
+    <h2>From equilibrium swelling</h2>
     <div class="calc-grid">
       <label>Dry mass (g)
         <input type="number" id="xl-mdry" step="any" min="0" value="0.500">
@@ -180,7 +180,7 @@
   </div>
 
   <div class="card">
-    <h3>From the rubbery plateau</h3>
+    <h2>From the rubbery plateau</h2>
     <div class="calc-grid">
       <label>Plateau modulus
         <input type="number" id="xl-mod" step="any" min="0" value="1.2">
@@ -207,12 +207,12 @@
   </div>
 
   <div class="card">
-    <h3>Comparing the two</h3>
+    <h2>Comparing the two</h2>
     <div id="xl-compare" class="guide-note"></div>
   </div>
 
   <div class="card">
-    <h3>A worked example</h3>
+    <h2>A worked example</h2>
     <p class="guide-note">
       A cured PDMS network, swollen to equilibrium in toluene. The solvent's molar volume is 106.3&nbsp;cm<sup>3</sup>/mol, &chi; for PDMS&ndash;toluene is about 0.465, and the dry polymer density is 0.97&nbsp;g/cm<sup>3</sup>. Suppose the swollen sample settles at a polymer volume fraction v<sub>2</sub>&nbsp;=&nbsp;0.25 &ndash; it has taken up three times its own volume in solvent.
     </p>
@@ -227,7 +227,7 @@
   </div>
 
   <div class="card">
-    <h3>How much the &chi; you chose is worth</h3>
+    <h2>How much the &chi; you chose is worth</h2>
     <p class="guide-note">
       The swelling route has one input nobody measures and everybody looks up, and it dominates the answer. Repeating the calculation above with &chi; moved by &plusmn;0.05 &ndash; well inside the spread between literature sources for a single polymer&ndash;solvent pair:
     </p>
@@ -247,7 +247,7 @@
   </div>
 
   <div class="card">
-    <h3>When the two routes disagree</h3>
+    <h2>When the two routes disagree</h2>
     <p class="guide-note">
       They usually do, and the direction of the disagreement is diagnostic rather than a sign that one measurement failed:
     </p>
@@ -260,7 +260,7 @@
   </div>
 
   <div class="card">
-    <h3>Solvent reference</h3>
+    <h2>Solvent reference</h2>
     <p class="guide-note">
       Molar volume is the solvent's molar mass divided by its density, and is well defined. &chi; is not: it depends on the polymer, on temperature, and mildly on concentration, and a value quoted without naming the polymer is close to meaningless. The figures below are molar volumes and densities only &mdash; take &chi; from a source for your specific polymer&ndash;solvent pair, or fit it from swelling in two solvents.
     </p>
@@ -273,7 +273,7 @@
   </div>
 
   <div class="card">
-    <h3>What to distrust</h3>
+    <h2>What to distrust</h2>
     <p class="guide-note">
       <strong>&chi; dominates the swelling answer.</strong> It enters as &chi;v<sub>2</sub><sup>2</sup> against a logarithm, and moving it from 0.34 to 0.45 can change &nu; by a factor of two without anything about the sample changing. If you only have a guess at &chi;, treat the swelling result as an order of magnitude.
     </p>
@@ -286,7 +286,7 @@
   </div>
 
   <div class="card">
-    <h3>Related tools</h3>
+    <h2>Related tools</h2>
     <p class="guide-note">
       Before the network forms, <a href="calculator.html#sg">Step-Growth &amp; Gel Point</a> predicts when it will, and <a href="network-formation.html">Network Formation</a> extends that to mixed functionalities and predicts the M<sub>c</sub> to compare against. <a href="flory-huggins.html">Flory&ndash;Huggins</a> covers what &chi; actually is, and why 0.5 is where a solvent turns marginal. <a href="thermal-analysis.html">Thermal Analysis</a> is where the plateau modulus is measured, and <a href="chain-dimensions.html">Chain Dimensions</a> covers the uncrosslinked chain in solution. For a gel swollen in water rather than an elastomer in an organic solvent, <a href="hydrogel-mesh-size.html">Hydrogel Mesh Size</a> runs the same measurement through the Peppas&ndash;Merrill form, which carries the relaxed state a hydrogel is crosslinked in, and then turns M<sub>c</sub> into a mesh size. For a polyurethane specifically, <a href="isocyanate-cure.html">Isocyanate Cure Conversion</a> predicts the same M<sub>c</sub> from the formulation and the conversion the cure actually reached, which is the number to set against whatever swelling or the plateau gives here.
     </p>

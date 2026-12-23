@@ -32,14 +32,14 @@
 }
 </script>
 <script src="theme.js?v=2"></script>
-<script src="nav.js?v=69" defer></script>
+<script src="nav.js?v=70" defer></script>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="brand/favicon-32.png">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#f5f6f8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#16151a" media="(prefers-color-scheme: dark)">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="stylesheet" href="style.css?v=226">
+<link rel="stylesheet" href="style.css?v=227">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9553775926809206" crossorigin="anonymous"></script>
 </head>
 <body>
@@ -56,7 +56,7 @@
 <main id="guide">
 
   <div class="card">
-    <h3>How this works</h3>
+    <h2>How this works</h2>
     <p class="guide-note">
       When two monomers copolymerize, the growing chain end usually doesn't add each monomer at the same rate it appears in the feed. The Mayo&ndash;Lewis equation predicts the instantaneous mole fraction of monomer 1 in the copolymer, F<sub>1</sub>, from the feed mole fraction f<sub>1</sub> and the two reactivity ratios r<sub>1</sub> and r<sub>2</sub> (how much each chain end prefers its own monomer over the other one).
     </p>
@@ -78,7 +78,7 @@
   </div>
 
   <div class="card">
-    <h3>Composition calculator</h3>
+    <h2>Composition calculator</h2>
     <div class="grid">
       <div class="field">
         <label for="cc-pair">Common monomer pair</label>
@@ -137,7 +137,7 @@
   </div>
 
   <div class="card">
-    <h3>The word &ldquo;instantaneous&rdquo; is doing the work</h3>
+    <h2>The word &ldquo;instantaneous&rdquo; is doing the work</h2>
     <p class="guide-note">
       The Mayo&ndash;Lewis equation describes the copolymer being formed <em>right now</em>, from the feed as it stands <em>right now</em>. If the copolymer is richer in one monomer than the feed is, then that monomer is being removed faster than the other, the feed shifts toward the slower monomer, and the next chains formed are different from the first. Composition drift is not a side effect &ndash; it is the direct consequence of r<sub>1</sub> and r<sub>2</sub> not both being 1.
     </p>
@@ -163,7 +163,7 @@
   </div>
 
   <div class="card">
-    <h3>Holding the composition constant</h3>
+    <h2>Holding the composition constant</h2>
     <p class="guide-note">
       Three options, in ascending order of effort:
     </p>
@@ -178,7 +178,7 @@
   </div>
 
   <div class="card">
-    <h3>Reference reactivity ratios</h3>
+    <h2>Reference reactivity ratios</h2>
     <p class="guide-note">Representative conventional free-radical values near 60&nbsp;&deg;C, each cross-checked against a second source (Polymer Handbook, Odian, or primary literature). Reactivity ratios are sensitive to temperature, solvent, and the fitting method, so treat these as starting points and verify against a primary source for real formulation work. Of those, temperature is the weakest lever for radical systems (styrene / methyl methacrylate shifts only from 0.52/0.46 at 60&nbsp;&deg;C to 0.59/0.54 at 131&nbsp;&deg;C); solvent, pH for ionizable monomers, and the fitting method move them more, so do not over-attribute the scatter to temperature. Pick a pair to load its ratios above; the Tendency column is computed from r&#8321;&middot;r&#8322; (hover for the note). Acrylic acid / acrylamide in particular shifts strongly with pH.</p>
     <div class="table-scroll">
       <table class="recipe" id="cc-ref-table">
@@ -189,7 +189,7 @@
   </div>
 
   <div class="card">
-    <h3>Related tools</h3>
+    <h2>Related tools</h2>
     <ul class="guide-list">
       <li><a href="conversion-monitoring.html">Conversion monitoring</a>. Composition drift is a function of conversion, so the drift predicted here is only as good as the conversion you actually measured.</li>
       <li><a href="tg-predictor.html">Tg predictor</a>. What the composition does to the glass transition, by Fox, once you know what the copolymer really contains.</li>

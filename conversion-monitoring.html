@@ -31,14 +31,14 @@
 }
 </script>
 <script src="theme.js?v=2"></script>
-<script src="nav.js?v=69" defer></script>
+<script src="nav.js?v=70" defer></script>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="brand/favicon-32.png">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#f5f6f8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#16151a" media="(prefers-color-scheme: dark)">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="stylesheet" href="style.css?v=226">
+<link rel="stylesheet" href="style.css?v=227">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9553775926809206" crossorigin="anonymous"></script>
 </head>
 <body>
@@ -55,14 +55,14 @@
 <main id="guide">
 
   <div class="card">
-    <h3>Why monitor conversion</h3>
+    <h2>Why monitor conversion</h2>
     <p class="guide-note">
       Conversion links the recipe you designed to the polymer you actually get: every "Predicted Mₙ at X% conversion" figure in the calculator is only as good as your knowledge of the real time conversion, <em>p</em>. Tracking it lets you decide when to quench (hit your target Mₙ), catch a stalled reaction early, and, by plotting ln([M]₀/[M]) vs. time, check that the polymerization is behaving as a controlled/living process (a straight line means a roughly constant concentration of propagating chains, the kinetic signature of ATRP/RAFT/ROMP working as intended).
     </p>
   </div>
 
   <div class="card">
-    <h3>Choosing a method</h3>
+    <h2>Choosing a method</h2>
     <div class="table-scroll">
     <table class="recipe">
       <thead><tr><th>Method</th><th>Good for</th><th>Notes</th></tr></thead>
@@ -88,7 +88,7 @@
   </div>
 
   <div class="card" id="why-internal-standard">
-    <h3>Why an internal standard matters</h3>
+    <h2>Why an internal standard matters</h2>
     <p class="guide-note">
       Every time you pull an aliquot, you're taking an uncontrolled microvolume that's hard to reproduce. Needle dead volume, viscosity (which climbs as the reaction proceeds), and solvent evaporation during transfer all mean the aliquot's dilution isn't precisely known. If you just integrate the monomer peak on its own and compare it to a separate, earlier spectrum, differences in how much sample you actually dissolved, how much deuterated solvent you added, or the instrument's receiver gain will masquerade as changes in monomer concentration, and the data becomes unreliable.
     </p>
@@ -107,7 +107,7 @@
   </div>
 
   <div class="card">
-    <h3>Step by step: taking and analyzing an aliquot</h3>
+    <h2>Step by step: taking and analyzing an aliquot</h2>
     <ol class="guide-steps">
       <li>
         <strong>Add the internal standard up front.</strong> Weigh it in with the monomer/solvent charge (degassed along with everything else), at a molar ratio to monomer that gives a convenient peak size, commonly 2 to 10&nbsp;mol% relative to monomer. Record the exact ratio; you'll need it (or just the t&nbsp;=&nbsp;0 spectrum) as your reference point.
@@ -137,7 +137,7 @@
   </div>
 
   <div class="card">
-    <h3>Choosing an internal standard</h3>
+    <h2>Choosing an internal standard</h2>
     <p class="guide-note">A good standard is chemically inert to your monomer/catalyst/radicals, gives a sharp well resolved signal (a singlet is ideal), doesn't overlap the monomer, polymer backbone, solvent, or initiator/CTA peaks, and isn't so volatile that it evaporates preferentially versus the monomer during handling.</p>
     <div class="table-scroll">
     <table class="recipe">
@@ -155,7 +155,7 @@
   </div>
 
   <div class="card">
-    <h3>Worked example</h3>
+    <h2>Worked example</h2>
     <p class="guide-note">
       ATRP of methyl methacrylate, with 1,3,5-trioxane added at a 1:20 molar ratio to monomer (5&nbsp;mol%). In each spectrum, set the trioxane singlet (5.14&nbsp;ppm, 6H) to 6.00, so one of its protons counts 1.00. Each MMA vinyl line (6.10 and 5.57&nbsp;ppm) is one proton per monomer, so at t&nbsp;=&nbsp;0 it integrates to 20.00, the molar ratio itself (I<sub>M,0</sub>/I<sub>std,0</sub>&nbsp;=&nbsp;20.00/6.00&nbsp;=&nbsp;3.33). At t&nbsp;=&nbsp;2&nbsp;h the same line integrates to 9.00 (I<sub>M,t</sub>/I<sub>std,t</sub>&nbsp;=&nbsp;9.00/6.00&nbsp;=&nbsp;1.50).
     </p>
@@ -175,7 +175,7 @@
   </div>
 
   <div class="card">
-    <h3>Kinetics plot</h3>
+    <h2>Kinetics plot</h2>
     <p class="guide-note">
       Enter your (time, conversion) data points from a series of aliquots below. This plots ln([M]&#8320;/[M]) = &minus;ln(1&minus;<em>p</em>) against time. For a well behaved controlled/living polymerization with a roughly constant concentration of propagating chains, this should be a straight line through the origin. The slope is k<sub>p</sub>[active chains], so curvature tells you that concentration is changing, and the direction says which way: curving <em>upward</em> (accelerating) means active chains are still building up, from slow or continuing initiation, or an induction period while the ATRP/RAFT equilibrium sets up; curving <em>downward</em> (flattening out) means active chains are being lost, from termination (chains dying off) or simply from the monomer running low near high conversion.
     </p>
@@ -206,7 +206,7 @@
   </div>
 
   <div class="card">
-    <h3>Related tools</h3>
+    <h2>Related tools</h2>
     <ul class="guide-list">
       <li><a href="calculator.html">Calculator</a>. Every molecular weight target it gives is conditional on conversion, so the number measured here is the one that decides whether the recipe delivered what it promised.</li>
       <li><a href="radical-kinetics.html">Radical kinetics</a>. Where a conversion-time curve comes from, and why it flattens when it does.</li>

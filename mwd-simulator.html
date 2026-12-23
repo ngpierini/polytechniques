@@ -32,14 +32,14 @@
 }
 </script>
 <script src="theme.js?v=2"></script>
-<script src="nav.js?v=69" defer></script>
+<script src="nav.js?v=70" defer></script>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="brand/favicon-32.png">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#f5f6f8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#16151a" media="(prefers-color-scheme: dark)">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="stylesheet" href="style.css?v=226">
+<link rel="stylesheet" href="style.css?v=227">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9553775926809206" crossorigin="anonymous"></script>
 </head>
 <body>
@@ -56,7 +56,7 @@
 <main id="guide">
 
   <div class="card">
-    <h3>Why a shape and not a number</h3>
+    <h2>Why a shape and not a number</h2>
     <p class="guide-note">
       The <a href="dispersity-predictor.html">dispersity predictor</a> tells you what &#272; a controlled polymerization should reach. That is the right number to design against, but it is a summary, and two very different reactions can summarize to the same one. A living population at &#272;&nbsp;=&nbsp;1.24 and a tight population at &#272;&nbsp;=&nbsp;1.05 carrying a fifth of its chains dead both read 1.24 on a report and look nothing alike on a trace. One is a slow-exchange problem you fix with a better RAFT agent; the other is a termination problem you fix with lower radical flux. The single number cannot tell you which you have. The shape can.
     </p>
@@ -80,7 +80,7 @@
   </div>
 
   <div class="card">
-    <h3>Simulate a distribution</h3>
+    <h2>Simulate a distribution</h2>
 
     <div class="subsection">
       <div class="subsection-title">The polymerization</div>
@@ -158,7 +158,7 @@
   </div>
 
   <div class="card">
-    <h3>Three things the shape tells you that &#272; does not</h3>
+    <h2>Three things the shape tells you that &#272; does not</h2>
 
     <p class="guide-note">
       <strong>Termination hides from M<sub>w</sub>.</strong> Take a RAFT polymerization sitting at &#272;&nbsp;=&nbsp;1.05 and kill a tenth of its chains. &#272; goes to 1.131 and M&#8345; falls by 8.1%, but M<sub>w</sub> moves only 1.0%, because the dead chains are short and weigh almost nothing. If you are tracking a reaction by M<sub>w</sub>, a termination problem is close to invisible; it shows up in M&#8345; and in &#272;, which is a good reason to report all three rather than the one the instrument prints largest.
@@ -189,7 +189,7 @@
   </div>
 
   <div class="card">
-    <h3>What this model does not include</h3>
+    <h2>What this model does not include</h2>
     <ul class="guide-list">
       <li><strong>Slow initiation.</strong> Chains that start late are short at any given moment. This model starts every living chain at the same time, so it will under-predict the low-molecular-weight side for a system whose initiator is sluggish relative to propagation, a common problem with mismatched RAFT agents and one more reason a real trace can be broader than the equation says.</li>
       <li><strong>Chain transfer to monomer, solvent or polymer.</strong> Transfer to small molecules makes a separate low-molecular-weight population; transfer to polymer makes branches, which elute early and are covered on the <a href="gpc-calibration.html">calibration page</a>.</li>
@@ -199,7 +199,7 @@
   </div>
 
   <div class="card">
-    <h3>Related tools</h3>
+    <h2>Related tools</h2>
     <ul class="guide-list">
       <li><a href="dispersity-predictor.html">Dispersity predictor</a>. The equation behind the living-chain population, and what sets C for each mechanism.</li>
       <li><a href="gpc-trace.html">GPC trace analyzer</a>. Integrate the chromatogram this page exports, and see what the limits cost.</li>

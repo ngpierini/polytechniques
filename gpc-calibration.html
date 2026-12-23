@@ -32,14 +32,14 @@
 }
 </script>
 <script src="theme.js?v=2"></script>
-<script src="nav.js?v=69" defer></script>
+<script src="nav.js?v=70" defer></script>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="brand/favicon-32.png">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#f5f6f8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#16151a" media="(prefers-color-scheme: dark)">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="stylesheet" href="style.css?v=226">
+<link rel="stylesheet" href="style.css?v=227">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9553775926809206" crossorigin="anonymous"></script>
 </head>
 <body>
@@ -56,7 +56,7 @@
 <main id="guide">
 
   <div class="card">
-    <h3>How this works</h3>
+    <h2>How this works</h2>
     <p class="guide-note">
       Most GPC/SEC systems are calibrated with narrow polystyrene (or PMMA) standards, so the molecular weight your software reports is a "PS equivalent" value, the molecular weight a polystyrene chain would need to elute at the same retention time. Your actual polymer almost never has the same relationship between chain length and hydrodynamic size as polystyrene, so that number is only a true molecular weight if your sample happens to be polystyrene too.
     </p>
@@ -99,7 +99,7 @@
   </div>
 
   <div class="card">
-    <h3>Conversion calculator</h3>
+    <h2>Conversion calculator</h2>
 
     <div class="subsection">
       <div class="subsection-title">Calibration standard (what the GPC was calibrated against)</div>
@@ -164,7 +164,7 @@
   </div>
 
   <div class="card">
-    <h3>A worked example, and how big the error is</h3>
+    <h2>A worked example, and how big the error is</h2>
     <p class="guide-note">
       Take the page's defaults: a PMMA sample run against polystyrene standards in THF, with K<sub>PS</sub>&nbsp;=&nbsp;1.14&nbsp;&times;&nbsp;10<sup>&minus;4</sup>&nbsp;dL/g, &alpha;<sub>PS</sub>&nbsp;=&nbsp;0.716, K<sub>PMMA</sub>&nbsp;=&nbsp;1.28&nbsp;&times;&nbsp;10<sup>&minus;4</sup>&nbsp;dL/g and &alpha;<sub>PMMA</sub>&nbsp;=&nbsp;0.69 (Rudin and Hoegy&rsquo;s fit to the light-scattered fractions of Grubi&scaron;i&cacute;, Rempp and Beno&icirc;t, as listed in Wagner&rsquo;s critical review, <i>J. Phys. Chem. Ref. Data</i> 16 (1987) 165). Feeding a reported peak of 45,500&nbsp;g/mol through the expression above returns about 50,100&nbsp;g/mol. The GPC was under-reporting by about a tenth.
     </p>
@@ -191,7 +191,7 @@
   </div>
 
   <div class="card">
-    <h3>When this conversion does not rescue the number</h3>
+    <h2>When this conversion does not rescue the number</h2>
     <ul class="guide-list">
       <li><strong>Branching.</strong> A branched chain is more compact than a linear one of the same molecular weight, so it elutes late and reads low &ndash; and universal calibration cannot see the difference, because it only knows hydrodynamic volume. Mark&ndash;Houwink constants are measured on linear chains, so applying them to a branched sample corrects one error while leaving a larger one in place. Long-chain branching needs a light-scattering or viscometry detector, not a better calibration.</li>
       <li><strong>Constants from the wrong conditions.</strong> K and &alpha; are specific to a polymer <em>in a solvent at a temperature</em>. Values measured in THF at 30&nbsp;&deg;C do not apply to a DMF run at 50&nbsp;&deg;C, and using them will introduce an error of its own. The two sets also have to come from the same solvent as each other, not merely from the same paper. The picker above enforces this: choose two reference polymers characterised in different eluents and the converter refuses rather than returning a number, because there is no approximation on offer &ndash; universal calibration equates hydrodynamic volume between chains in the same liquid, and across two liquids there is no equality to work from.</li>
@@ -202,7 +202,7 @@
   </div>
 
   <div class="card">
-    <h3>Reference Mark Houwink parameters</h3>
+    <h2>Reference Mark Houwink parameters</h2>
     <p class="guide-note">Representative literature values, typically THF near room temperature unless noted. Polystyrene's constants are very well established; the others vary more across sources depending on tacticity, microstructure, and exact conditions. Always use your own column supplier's or a primary literature source's values for quantitative work.</p>
     <div class="table-scroll">
       <table class="recipe" id="gpc-ref-table">

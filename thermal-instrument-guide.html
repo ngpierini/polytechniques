@@ -31,14 +31,14 @@
 }
 </script>
 <script src="theme.js?v=2"></script>
-<script src="nav.js?v=69" defer></script>
+<script src="nav.js?v=70" defer></script>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="brand/favicon-32.png">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#f5f6f8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#16151a" media="(prefers-color-scheme: dark)">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="stylesheet" href="style.css?v=226">
+<link rel="stylesheet" href="style.css?v=227">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9553775926809206" crossorigin="anonymous"></script>
 </head>
 <body>
@@ -55,7 +55,7 @@
 <main id="guide">
 
   <div class="card">
-    <h3>How to use this guide</h3>
+    <h2>How to use this guide</h2>
     <p class="guide-note">
       The <a href="thermal-analysis.html">thermal analysis page</a> explains what DSC, TGA and DMA measure and how to read the curves. This page is the bench companion to it: what settings to use, why, and how to put them into the two software packages most polymer labs run, <strong>TRIOS</strong> (TA Instruments Discovery DSC, TGA and DMA 850) and <strong>STARe</strong> (Mettler Toledo DSC 3, TGA/DSC 3+ and DMA 1). The settings come from the current ASTM and ISO methods and from the manufacturers&rsquo; own training material and application notes; each is cited where it is used.
     </p>
@@ -71,7 +71,7 @@
   </div>
 
   <div class="card" id="calibration">
-    <h3>Before any run: calibration and verification</h3>
+    <h2>Before any run: calibration and verification</h2>
     <p class="guide-note">
       A measurement is only as good as the last calibration made under the same conditions: same pan type, purge gas, flow and heating rate. Calibrate when the instrument is installed, moved, or serviced, and whenever a check standard drifts; verify routinely with a reference material run as an ordinary sample. Calibration <em>measures</em> the error; adjustment <em>changes</em> the instrument&rsquo;s parameters to remove it, and only trained users should accept an adjustment.
     </p>
@@ -91,7 +91,7 @@
   </div>
 
   <div class="card" id="dsc">
-    <h3>DSC: a standard heat&ndash;cool&ndash;heat run</h3>
+    <h2>DSC: a standard heat&ndash;cool&ndash;heat run</h2>
     <p class="guide-note">
       Nearly every polymer DSC measurement starts from the same program, and the two governing methods, ASTM D3418-21 and ISO 11357 (parts 1 to 3), agree on its shape. The settings below are the defaults to start from; change them only for a reason you can write down.
     </p>
@@ -120,7 +120,7 @@
     </div>
     <!-- diagram:dsc-program:end -->
 
-    <h4>Preparing the sample</h4>
+    <h3>Preparing the sample</h3>
     <ol class="guide-steps">
       <li>Tare an empty pan and lid on a microbalance, add the sample, and record the <em>sample-only</em> mass to 0.01&nbsp;mg.</li>
       <li>Press the sample flat against the pan floor so heat reaches all of it; crimp or seal the lid with the press and die that match the pan.</li>
@@ -130,7 +130,7 @@
 
     <div class="vendor-grid">
       <div class="vendor-col" data-vendor="ta">
-        <h4>On TA Instruments: TRIOS (Discovery DSC)</h4>
+        <h3>On TA Instruments: TRIOS (Discovery DSC)</h3>
         <ol class="guide-steps">
           <li>Check the instrument is idle, the cooler is running, the purge is on, and a calibration for your pan and gas is active.</li>
           <li>In the <strong>Experiment</strong> view, enter the sample name, the sample mass, the pan type (for example Tzero aluminium) and the tray positions of sample and reference. Set the file name and folder.</li>
@@ -141,7 +141,7 @@
         <p class="guide-note">Legacy Q-series instruments run on Advantage (Experiment &rarr; Summary for sample details, Procedure &rarr; Editor for segments) and are analysed in Universal Analysis 2000; TRIOS can open those files.</p>
       </div>
       <div class="vendor-col" data-vendor="mt">
-        <h4>On Mettler Toledo: STARe (DSC 3)</h4>
+        <h3>On Mettler Toledo: STARe (DSC 3)</h3>
         <ol class="guide-steps">
           <li>Check the module is ready, the cooler and gas controller are on, and the adjustment (FlexCal) for your crucible and gas is current.</li>
           <li>Open the <strong>Method</strong> window, pick the technique and crucible (for example 40&nbsp;&micro;L aluminium), and build the program from segments: <em>Dynamic</em> for every heating or cooling, <em>Isothermal</em> for every hold. Set the purge gas and flow for the segments. Save the method.</li>
@@ -153,7 +153,7 @@
       </div>
     </div>
 
-    <h4>Reading the curve</h4>
+    <h3>Reading the curve</h3>
     <!-- diagram:dsc-reading:start -->
     <div class="diagram-panel" data-figure="dsc-reading">
       <svg class="diagram-svg" width="680" height="240" viewBox="0 0 680 240" role="img" aria-label="A DSC first heat of quenched PET, exotherm up: a glass transition step near 78 degrees, a cold crystallization exotherm near 134 degrees and a melting endotherm near 250 degrees, each peak shaded where it is integrated, with the crystallinity worked out beside it.">
@@ -177,7 +177,7 @@
     </div>
     <p class="guide-note">Values from TA Instruments note TN048 (after Wunderlich), and for PLA the widely used literature value. They are estimates for an idealised crystal, not certified constants; cite the one you used.</p>
 
-    <h4>Which glass transition temperature?</h4>
+    <h3>Which glass transition temperature?</h3>
     <!-- diagram:tg-definitions:start -->
     <div class="diagram-panel" data-figure="tg-definitions">
       <svg class="diagram-svg" width="680" height="240" viewBox="0 0 680 240" role="img" aria-label="A DSC glass transition step with an enthalpy relaxation overshoot, plotted as apparent heat capacity, with five constructions marked: fictive temperature, extrapolated onset, half step height, inflection and extrapolated end, each with its computed temperature.">
@@ -201,7 +201,7 @@
   </div>
 
   <div class="card" id="tga">
-    <h3>TGA: stability and composition</h3>
+    <h2>TGA: stability and composition</h2>
     <p class="guide-note">
       TGA has two standard jobs. A <strong>stability</strong> run heats the sample in nitrogen and reports where mass loss begins; a <strong>compositional</strong> run (ASTM E1131) uses nitrogen and then air to split a compound into volatiles, polymer, carbon and ash. ISO 11358-1 covers the general conditions, and E2550 the stability reading.
     </p>
@@ -251,7 +251,7 @@
 
     <div class="vendor-grid">
       <div class="vendor-col" data-vendor="ta">
-        <h4>On TA Instruments: TRIOS (Discovery TGA)</h4>
+        <h3>On TA Instruments: TRIOS (Discovery TGA)</h3>
         <ol class="guide-steps">
           <li>Put the clean, <em>empty</em> crucible in its tray position and run <strong>Instrument &rarr; Tare</strong> for that position.</li>
           <li>Add the sample to the same crucible and return it to the same position; enter the sample name, pan type and file name. The balance measures the mass.</li>
@@ -262,7 +262,7 @@
         <p class="guide-note">Where fitted (standard on the TGA 5500, an upgrade on the 550), the <em>High resolution ramp</em> slows the heating automatically while mass is being lost, separating steps that a constant rate merges.</p>
       </div>
       <div class="vendor-col" data-vendor="mt">
-        <h4>On Mettler Toledo: STARe (TGA/DSC 3+)</h4>
+        <h3>On Mettler Toledo: STARe (TGA/DSC 3+)</h3>
         <ol class="guide-steps">
           <li>Configure the gas controller in the Install window: with a GC 10 the software selects between two gases and you set the flow; a GC 200 also regulates the flow.</li>
           <li>Build the method from <em>Dynamic</em> segments: nitrogen to 600&nbsp;&deg;C, then a segment with the method gas changed to air up to 750&nbsp;&deg;C. A change of gas between segments switches the valves.</li>
@@ -273,7 +273,7 @@
       </div>
     </div>
 
-    <h4>Reading the curve</h4>
+    <h3>Reading the curve</h3>
     <ul class="guide-list">
       <li><strong>Say which decomposition temperature.</strong> The extrapolated onset, the temperature at 5% loss (T<sub>5%</sub>) and the DTG peak (T<sub>max</sub>) can differ by tens of kelvin. Report the definition with the number.</li>
       <li><strong>The air step is combustible residue, not automatically carbon black.</strong> Char left by the polymer burns there too; E1131 says so itself.</li>
@@ -282,7 +282,7 @@
   </div>
 
   <div class="card" id="dma">
-    <h3>DMA: a temperature ramp at 1&nbsp;Hz</h3>
+    <h2>DMA: a temperature ramp at 1&nbsp;Hz</h2>
     <p class="guide-note">
       The workhorse DMA experiment heats a clamped specimen while oscillating it at one frequency, recording storage modulus E&#8242;, loss modulus E&#8243; and tan&nbsp;&#948;. ASTM D4065 is the general practice; the geometry methods are D5418 (dual cantilever), D5023 (three-point bending) and D5026 (tension); ASTM E1640 assigns T<sub>g</sub>. ISO 6721 is the international equivalent.
     </p>
@@ -299,7 +299,7 @@
     </table>
     </div>
 
-    <h4>Choosing the clamp</h4>
+    <h3>Choosing the clamp</h3>
     <div class="table-scroll">
     <table class="recipe">
       <thead><tr><th>Clamp</th><th>Use it for</th><th>Typical specimen (DMA 850 limits)</th></tr></thead>
@@ -346,7 +346,7 @@
 
     <div class="vendor-grid">
       <div class="vendor-col" data-vendor="ta">
-        <h4>On TA Instruments: TRIOS (DMA 850)</h4>
+        <h3>On TA Instruments: TRIOS (DMA 850)</h3>
         <ol class="guide-steps">
           <li>Install the clamp, select the same clamp and mode in TRIOS, and run its calibration (mass, zero, compliance as the wizard asks).</li>
           <li>Measure the specimen with calipers (length or span, width, thickness) and enter the dimensions; mount it centrally and tighten as the clamp instructions say. Place the thermocouple close to the specimen without touching it.</li>
@@ -356,7 +356,7 @@
         </ol>
       </div>
       <div class="vendor-col" data-vendor="mt">
-        <h4>On Mettler Toledo: STARe (DMA 1)</h4>
+        <h3>On Mettler Toledo: STARe (DMA 1)</h3>
         <ol class="guide-steps">
           <li>Choose the deformation mode and fit the matching clamp; measure the specimen and mount it by the clamp&rsquo;s instructions.</li>
           <li>In the method, set the temperature program, frequency (or frequencies), force or displacement amplitude and any offset. Find the linear range with an amplitude sweep first.</li>
@@ -369,12 +369,12 @@
   </div>
 
   <div class="card" id="advanced">
-    <h3>Beyond the standard run</h3>
+    <h2>Beyond the standard run</h2>
     <p class="guide-note">
       Three extensions answer questions the standard runs cannot: modulated DSC separates events that overlap, a set of TGA runs at several heating rates gives decomposition kinetics, and DMA at several frequencies tells a glass transition from a secondary relaxation. Each figure below simulates the raw measurement and then runs the same analysis the software does, so you can see what the method recovers.
     </p>
 
-    <h4>Modulated DSC: separating overlapping events</h4>
+    <h3>Modulated DSC: separating overlapping events</h3>
     <div class="table-scroll">
     <table class="recipe">
       <thead><tr><th>Setting</th><th>Starting point</th><th>Why</th></tr></thead>
@@ -399,14 +399,14 @@
     <!-- diagram:mdsc-signals:end -->
     <div class="vendor-grid">
       <div class="vendor-col" data-vendor="ta">
-        <h4>On TA Instruments: TRIOS</h4>
+        <h3>On TA Instruments: TRIOS</h3>
         <ol class="guide-steps">
           <li>In the procedure, add a <em>Modulate</em> segment (amplitude and period) before the <em>Ramp</em> it applies to; a short <em>Isothermal</em> first lets the modulation settle.</li>
           <li>After the run, plot the <em>Reversing heat flow</em> (or reversing heat capacity) and the <em>Non-reversing heat flow</em> alongside the total, and analyse T<sub>g</sub> on the reversing signal.</li>
         </ol>
       </div>
       <div class="vendor-col" data-vendor="mt">
-        <h4>On Mettler Toledo: STARe</h4>
+        <h3>On Mettler Toledo: STARe</h3>
         <ol class="guide-steps">
           <li>ADSC and TOPEM are software options: check your licence. Build the method with the modulation parameters in the dynamic segment, and run the blank and sapphire calibration measurements the option asks for.</li>
           <li>Evaluate the reversing and non-reversing curves the option produces; for TOPEM also the quasi-static heat capacity.</li>
@@ -414,7 +414,7 @@
       </div>
     </div>
 
-    <h4>Decomposition kinetics from TGA</h4>
+    <h3>Decomposition kinetics from TGA</h3>
     <div class="table-scroll">
     <table class="recipe">
       <thead><tr><th>Setting</th><th>Starting point</th><th>Why</th></tr></thead>
@@ -437,7 +437,7 @@
     <!-- diagram:tga-kinetics:end -->
     <p class="guide-note">Software: TA&rsquo;s decomposition-kinetics analysis follows ASTM E1641. STARe offers nth-order kinetics and two model-free options (Model Free Kinetics and Advanced Model Free Kinetics, based on Vyazovkin&rsquo;s method), each needing at least three curves. Check what your licence includes.</p>
 
-    <h4>DMA at several frequencies</h4>
+    <h3>DMA at several frequencies</h3>
     <div class="table-scroll">
     <table class="recipe">
       <thead><tr><th>Setting</th><th>Starting point</th><th>Why</th></tr></thead>
@@ -462,7 +462,7 @@
   </div>
 
   <div class="card" id="methods-builder">
-    <h3>Write it up: a methods-section builder</h3>
+    <h2>Write it up: a methods-section builder</h2>
     <p class="guide-note">Fill in what you actually ran and copy the paragraph into your notebook or paper. Everything a reader needs to repeat the measurement goes in: instrument, sample mass and pan, gas and flow, program, and how each number was read.</p>
     <div class="grid" id="mb-form">
       <div class="field"><label for="mb-tech">Technique</label><select id="mb-tech"><option value="dsc">DSC</option><option value="tga">TGA</option><option value="dma">DMA</option></select></div>
@@ -479,7 +479,7 @@
   </div>
 
   <div class="card" id="checklist">
-    <h3>Reporting checklist</h3>
+    <h2>Reporting checklist</h2>
     <ul class="guide-list">
       <li><strong>Every technique:</strong> instrument model and software version, calibration standard and date, sample mass or dimensions and how it was prepared, pan or clamp, gas and flow, full temperature program with holds.</li>
       <li><strong>DSC:</strong> which heat each number comes from; for MDSC the amplitude, period and underlying rate, and which signal T<sub>g</sub> was read from; the T<sub>g</sub> construction; whether T<sub>m</sub> is peak or onset; the integration limits and baseline; the &#916;H<sub>m</sub><sup>0</sup> used for crystallinity; and the plot direction (exo up or endo up).</li>
@@ -489,7 +489,7 @@
   </div>
 
   <div class="card" id="sources">
-    <h3>Sources</h3>
+    <h2>Sources</h2>
     <ul class="guide-list">
       <li>ASTM D3418-21 (polymer DSC); ISO 11357-1:2023, -2:2020, -3:2025; ASTM E1356-25 (T<sub>g</sub> by DSC), E793-24, E794-24, E967-18 and E968-25 (calibration).</li>
       <li>NIST SRM 2232a certificate (2024), indium for DSC temperature and enthalpy calibration: 156.5985&nbsp;&deg;C, 28.58&nbsp;&plusmn;&nbsp;0.17&nbsp;J/g.</li>
@@ -503,7 +503,7 @@
   </div>
 
   <div class="card">
-    <h3>Related tools</h3>
+    <h2>Related tools</h2>
     <ul class="guide-list">
       <li><a href="thermal-analysis.html">Thermal analysis</a>: what DSC, TGA and DMA measure, with live curves for 82 materials.</li>
       <li><a href="tg-predictor.html">T<sub>g</sub> predictor</a>: Fox and Gordon&ndash;Taylor estimates for copolymers and blends.</li>
