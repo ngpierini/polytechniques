@@ -515,7 +515,7 @@ function hubHtml(groups) {
   h += '<meta name="twitter:title" content="Polymer families: PolyTechniques">\n';
   h += '<meta name="twitter:description" content="' + esc(desc) + '">\n';
   h += '<meta name="twitter:image" content="' + SITE + 'og/' + url.replace(SITE, "").replace(/\.html$/, "") + '.png?v=2">\n';
-  h += '<script src="structure-map.js?v=6" defer><\/script>\n';
+  h += '<script src="structure-map.js?v=7" defer><\/script>\n';
   h += '<script src="theme.js?v=2"><\/script>\n';
   h += '<script src="nav.js?v=64" defer><\/script>\n';
   h += '<link rel="icon" type="image/svg+xml" href="favicon.svg">\n';

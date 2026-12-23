@@ -5526,24 +5526,14 @@ window.POLYMER_DB = [
     note: "One more ketone per repeat than PEEK, which stiffens the chain and lifts the melting point above 360 °C. The whole polyaryletherketone family is a single design variable played out: ethers are the flexible joints and ketones the rigid ones, and the ratio between them sets the melt and glass transitions almost linearly. More ketone also means a narrower processing window."
   },
   {
-    name: "Poly(phenylene sulfide ketone)", aka: ["PPSK", "poly(phenylene sulfide ketone)"],
+    name: "Poly(phenylene sulfide ketone)", aka: ["PPSK", "poly(phenylene sulfide ketone)", "PTK", "poly(thioether ketone)", "PEKS"],
     noScheme: "built by nucleophilic aromatic substitution, where a difluoro or dichloro aromatic displaces a bisphenoxide or thiolate, so the two leaving groups are the whole reaction and the repeat unit keeps no trace of them",
     monomer: "sodium sulfide + dichlorobenzophenone", cls: "Step-growth (polyester)", cas: null, tg: "144 °C", tgSource: "Phillips Petroleum patent EP0258866A2, Example (Run 5): 144 °C, DSC 20 °C/min. Second source: Kirk-Othmer, Sulfur-Containing Polymers: 152 °C; EP0552977A2 comparative examples: 135 °C.",
     tags: ["high-temperature", "engineering", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "S" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "C" }, { id: 7, el: "C" }, { id: 8, el: "C" }, { id: 9, el: "C" }, { id: 10, el: "O" }, { id: 11, el: "C" }, { id: 12, el: "C" }, { id: 13, el: "C" }, { id: 14, el: "C" }, { id: 15, el: "C" }, { id: 16, el: "C" }, { id: "S1", el: "*" }],
     bonds: [{ a: "S0", b: 2, order: 1 }, { a: 2, b: 3, order: 1 }, { a: 3, b: 4, order: 2 }, { a: 4, b: 5, order: 1 }, { a: 5, b: 6, order: 2 }, { a: 6, b: 7, order: 1 }, { a: 7, b: 8, order: 2 }, { a: 3, b: 8, order: 1 }, { a: 6, b: 9, order: 1 }, { a: 9, b: 10, order: 2 }, { a: 9, b: 11, order: 1 }, { a: 11, b: 12, order: 2 }, { a: 12, b: 13, order: 1 }, { a: 13, b: 14, order: 2 }, { a: 14, b: 15, order: 1 }, { a: 15, b: 16, order: 2 }, { a: 11, b: 16, order: 1 }, { a: 14, b: "S1", order: 1 }],
-    note: "PPS with a ketone inserted between phenylenes, giving a melting point near 350 °C against PPS's 280 °C. It sits in the gap between commodity PPS and the far more expensive PEEK, and the sulfur retains PPS's near-total resistance to solvents - there is no known solvent for it below 200 °C."
-  },
-  {
-    name: "Poly(thioether ketone)", aka: ["PTK", "poly(thioether ketone)", "PEKS"],
-    noScheme: "built by nucleophilic aromatic substitution, where a difluoro or dichloro aromatic displaces a bisphenoxide or thiolate, so the two leaving groups are the whole reaction and the repeat unit keeps no trace of them",
-    monomer: "4-mercaptobenzoic acid derivative", cls: "Step-growth (polyester)", cas: null,
-    tags: ["high-temperature", "engineering", "specialty"],
-    verified: false,
-    atoms: [{ id: "S0", el: "*" }, { id: 2, el: "S" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "C" }, { id: 7, el: "C" }, { id: 8, el: "C" }, { id: 9, el: "C" }, { id: 10, el: "O" }, { id: "S1", el: "*" }],
-    bonds: [{ a: "S0", b: 2, order: 1 }, { a: 2, b: 3, order: 1 }, { a: 3, b: 4, order: 2 }, { a: 4, b: 5, order: 1 }, { a: 5, b: 6, order: 2 }, { a: 6, b: 7, order: 1 }, { a: 7, b: 8, order: 2 }, { a: 3, b: 8, order: 1 }, { a: 6, b: 9, order: 1 }, { a: 9, b: 10, order: 2 }, { a: 9, b: "S1", order: 1 }],
-    note: "The thioether analogue of a polyetherketone, and of interest because the C-S bond is weaker than C-O and can be broken deliberately: thioether-linked networks exchange bonds at temperature, so a thermoset built this way can be reshaped and reprocessed. That is the vitrimer idea applied to a high-temperature backbone."
+    note: "PPS with a ketone inserted between phenylenes, giving a melting point near 350 °C against PPS's 280 °C. It sits in the gap between commodity PPS and the far more expensive PEEK, and the sulfur retains PPS's near-total resistance to solvents - there is no known solvent for it below 200 °C. Also listed as poly(thioether ketone), the thioether analogue of a polyetherketone."
   },
   {
     name: "PIM-1", aka: ["polymer of intrinsic microporosity", "PIM-1", "poly(benzodioxane nitrile)"],
@@ -6222,7 +6212,7 @@ window.POLYMER_DB = [
     note: "The most hindered of the common vinyl ethers, and glassy near 90 °C where the methyl version is a rubber below room temperature - the whole difference is how freely the pendant group can rotate. Acid cleaves the tert-butyl ether cleanly to poly(vinyl alcohol), so it also serves as a protected precursor that dissolves in hydrocarbons."
   },
   {
-    name: "Poly(hexafluoroisopropylidene oxide)", aka: ["hexafluoroisopropylidene polyether"],
+    name: "Poly(2,2-bis(trifluoromethyl)oxetane)", aka: ["hexafluoroisopropylidene polyether"],
     monomer: "2,2-bis(trifluoromethyl)oxetane", cls: "Ring-opening", cas: null,
     tags: ["fluoropolymer", "specialty"],
     verified: false,
