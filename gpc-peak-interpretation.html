@@ -31,14 +31,14 @@
 }
 </script>
 <script src="theme.js?v=2"></script>
-<script src="nav.js?v=62" defer></script>
+<script src="nav.js?v=63" defer></script>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="brand/favicon-32.png">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#f5f6f8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#16151a" media="(prefers-color-scheme: dark)">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="stylesheet" href="style.css?v=219">
+<link rel="stylesheet" href="style.css?v=220">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9553775926809206" crossorigin="anonymous"></script>
 </head>
 <body>
@@ -402,23 +402,16 @@
     </p>
 
     <div class="diagram-panel">
-      <svg role="img" aria-label="Two growing chains joining by combination termination into one chain of about twice the length." class="diagram-svg" width="480" height="120" viewBox="0 0 480 120">
-        <path d="M10,60 Q25,40 40,60 T70,60" fill="none" stroke="#5b8def" stroke-width="3" stroke-linecap="round"/>
-        <circle cx="75" cy="60" r="6" fill="var(--danger, #ef6a6a)"/>
-        <text x="42" y="90" text-anchor="middle" class="small dim">chain A&#8226;</text>
-
-        <text x="100" y="65" text-anchor="middle" class="small dim">+</text>
-
-        <circle cx="125" cy="60" r="6" fill="var(--danger, #ef6a6a)"/>
-        <path d="M130,60 Q145,80 160,60 T190,60" fill="none" stroke="var(--accent, #37c98f)" stroke-width="3" stroke-linecap="round"/>
-        <text x="160" y="90" text-anchor="middle" class="small dim">chain B&#8226;</text>
-
-        <text x="215" y="65" text-anchor="middle" class="dim">&rarr;</text>
-        <text x="215" y="82" text-anchor="middle" class="small dim">coupling</text>
-
-        <path d="M250,60 Q265,40 280,60 T310,60 Q325,80 340,60 T400,60 Q420,40 440,60 T470,60" fill="none" stroke="#a78bfa" stroke-width="3" stroke-linecap="round"/>
-        <circle cx="310" cy="60" r="3.5" fill="var(--text-dim)"/>
-        <text x="360" y="90" text-anchor="middle" class="small dim">one chain, roughly 2&#215; the length, no radical</text>
+      <svg class="diagram-svg" width="680" height="382" viewBox="0 0 680 382" role="img" aria-label="Two growing chains, each with a radical at its end, joining by combination termination into one chain of about twice the length with no radical.">
+        <image href="figures/chain-coupling.webp" width="680" height="382.5"/>
+        <g class="on-render">
+          <path d="M340,140 L340,226 M333,216 L340,227 L347,216" fill="none" stroke="#f2b84b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="340" y="88" text-anchor="middle" class="small">+</text>
+          <text x="160" y="184" text-anchor="middle" class="small">chain A radical (A&#8226;)</text>
+          <text x="545" y="184" text-anchor="middle" class="small">chain B radical (B&#8226;)</text>
+          <text x="354" y="188" class="small">coupling</text>
+          <text x="340" y="370" text-anchor="middle" class="small">one chain, roughly 2&#215; the length, no radical</text>
+        </g>
       </svg>
       <p class="diagram-caption">Combination termination joins two propagating chain ends into one, which is why coupling shows up as a shoulder near twice the main peak's molecular weight.</p>
     </div>

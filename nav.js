@@ -594,16 +594,14 @@
     box.select();
   });
 
-  // ---- The structure map ----
+  // ---- The structure landscape ----
   //
-  // Draws window.STRUCTURE_MAP, which is generated offline and checked in CI.
-  // Canvas rather than SVG or a chart library: 746 points redrawn on every
-  // mouse move is trivial for a canvas and would be 746 DOM nodes otherwise,
-  // and nothing here needs a dependency.
+  // Draws window.STRUCTURE_MAP, which is generated offline and checked in CI, as a
+  // 3D scene: the ground is the structure map, height is the glass transition
+  // temperature. Only sourced values get a ball; everything else stays a dot on the
+  // floor, and nothing is drawn between points, because nothing is known there.
   //
-  // Hit-testing is linear over the points. At this size that is well under a
-  // millisecond, and a quadtree would be a structure to maintain for no
-  // measurable gain.
+  // Plain canvas and linear hit-testing: under a thousand points, no dependency needed.
   function drawStructureMap() {
     var canvas = document.getElementById("smap");
     var data = window.STRUCTURE_MAP;
@@ -624,7 +622,7 @@
     var CVD = ["#1f5fc4", "#c23b00", "#5cc4e8", "#a0379b", "#e0a800"];
     var SIDES = [0, 4, 3];                                            // circle, square, triangle
     function cvd() { return document.documentElement.hasAttribute("data-cvd"); }
-    function colourOf(f) { return cvd() ? CVD[f % CVD.length] : COLOURS[f % COLOURS.length]; }
+    function colourOf(f) { return f < 0 ? tok.dim : cvd() ? CVD[f % CVD.length] : COLOURS[f % COLOURS.length]; }
     function trace(c, f, x, y, r) {
       var n = cvd() && f >= 0 ? SIDES[Math.floor(f / CVD.length) % SIDES.length] : 0;
       c.beginPath();
@@ -635,125 +633,346 @@
       }
       c.closePath();
     }
-    var css = getComputedStyle(document.documentElement);
-    var dim = (css.getPropertyValue("--text-dim") || "#666").trim();
-    var border = (css.getPropertyValue("--border") || "#ccc").trim();
+    // A hex color moved toward white (k > 0) or black (k < 0), for shading the balls.
+    function shade(hex, k) {
+      return "rgb(" + [1, 3, 5].map(function (i) {
+        var v = parseInt(hex.slice(i, i + 2), 16);
+        return Math.round(k > 0 ? v + (255 - v) * k : v * (1 + k));
+      }).join(",") + ")";
+    }
+    var tok = {};
+    function readTokens() {
+      var css = getComputedStyle(document.documentElement);
+      [["dim", "--text-dim"], ["text", "--text"], ["card", "--card-bg"], ["bg", "--bg"],
+       ["border", "--border"], ["amber", "--amber-ink"]].forEach(function (t) {
+        tok[t[0]] = css.getPropertyValue(t[1]).trim();
+      });
+      tok.font = getComputedStyle(canvas).fontFamily;
+    }
 
-    var PAD = 26;
-    var hidden = {};          // family index -> true when switched off
+    // Scene units: the ground runs -1 to 1 each way, height -TALL to TALL.
+    var ROOM = 25, EDGE = 1.06, EYE = 4.2, TALL = 0.85;
+    var tgs = data.points.filter(function (p) { return p.t != null; }).map(function (p) { return p.t; });
+    var lo = Math.floor((Math.min.apply(null, tgs.concat(0)) - 20) / 50) * 50, hi = Math.max.apply(null, tgs.concat(100));
+    function zOf(t) { return ((t - lo) / (hi - lo) * 2 - 1) * TALL; }
+    // Most structures sit near the middle of the map. Only who is next to whom carries
+    // meaning there, not the distance, so the middle is opened up; order is kept.
+    function spread(v) { v = v / 500 - 1; return (v < 0 ? -1 : 1) * Math.pow(Math.abs(v), 0.7); }
+    var pts = data.points.map(function (p) {
+      return { p: p, x: spread(p.x), y: spread(p.y), z: p.t == null ? -TALL : zOf(p.t) };
+    });
+    var balls = pts.filter(function (o) { return o.p.t != null; });
+    var floor = pts.filter(function (o) { return o.p.t == null; });
+    // 0 °C is left off the scale: it would sit on top of the room-temperature sheet.
+    var LEVELS = [];
+    for (var lv = Math.ceil(lo / 100) * 100; lv <= hi; lv += 100) if (lv) LEVELS.push(lv);
+
+    var HOME = { yaw: 0.6, tilt: 0.3, zoom: 1 };
+    var yaw = HOME.yaw, tilt = HOME.tilt, zoom = HOME.zoom;
+    var W = 0, H = 0, fit = 1, midY = 0;
+    var only = -1;            // the one family picked out, or -1 for all
     var hover = null;
 
     function layout() {
-      var rect = canvas.getBoundingClientRect();
-      var dpr = window.devicePixelRatio || 1;
-      // Match the backing store to the CSS size, or the points land in the
-      // wrong place the moment the canvas is scaled by its container.
-      canvas.width = Math.round(rect.width * dpr);
-      canvas.height = Math.round(rect.height * dpr);
+      var rect = canvas.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
+      W = rect.width; H = rect.height;
+      var bw = Math.round(W * dpr), bh = Math.round(H * dpr);
+      if (canvas.width !== bw || canvas.height !== bh) { canvas.width = bw; canvas.height = bh; }
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      return { w: rect.width, h: rect.height };
+      // Fit the whole box, with room for the labels, as if a corner always pointed at the
+      // viewer: the worst case, so the scene neither clips nor pulses as it turns.
+      var s = Math.sin(tilt), k = Math.cos(tilt), R = EDGE * Math.SQRT2;
+      var wide = R / Math.sqrt(Math.pow(EYE - TALL * s, 2) - R * R * k * k);
+      var top = Math.max((TALL * k + R * s) / (EYE + R * k - TALL * s), (TALL * k - R * s) / (EYE - R * k - TALL * s));
+      var bottom = Math.max((TALL * k + R * s) / (EYE - R * k + TALL * s), (R * s - TALL * k) / (EYE - R * k - TALL * s));
+      fit = Math.min((W / 2 - (W < 560 ? 48 : 86)) / wide, (H - 24) / (top + bottom)) * zoom;
+      midY = H / 2 + (top - bottom) / 2 * fit;
     }
+    function project(x, y, z) {
+      var a = Math.cos(yaw), b = Math.sin(yaw), s = Math.sin(tilt), k = Math.cos(tilt);
+      var X = x * a - y * b, Y = x * b + y * a;
+      var d = EYE + Y * k - z * s;
+      var f = fit / d;
+      return { x: W / 2 + X * f, y: midY - (z * k + Y * s) * f, d: d, f: f };
+    }
+    function shown(o) { return only < 0 || o.p.f === only; }
+    function corners(z) {
+      return [[-EDGE, -EDGE], [EDGE, -EDGE], [EDGE, EDGE], [-EDGE, EDGE]].map(function (c) { return project(c[0], c[1], z); });
+    }
+    function sheet(z, line, lineAlpha, fill, fillAlpha) {
+      ctx.beginPath();
+      corners(z).forEach(function (c, i) { ctx[i ? "lineTo" : "moveTo"](c.x, c.y); });
+      ctx.closePath();
+      if (fill) { ctx.globalAlpha = fillAlpha; ctx.fillStyle = fill; ctx.fill(); }
+      ctx.globalAlpha = lineAlpha;
+      ctx.strokeStyle = line;
+      ctx.lineWidth = 1;
+      ctx.stroke();
+      ctx.globalAlpha = 1;
+    }
+    // The scale hangs off the leftmost corner, room temperature off the rightmost, so the
+    // two never meet. Once zoomed past the frame, a label rides the front edge at the margin.
+    function sheetLabel(z, text, color, side, used) {
+      ctx.font = "12px " + tok.font;
+      var room = ctx.measureText(text).width + 10, cs = corners(z), i = 0;
+      cs.forEach(function (c, j) { if (side * c.x > side * cs[i].x) i = j; });
+      var c = cs[i], p = cs[(i + 1) % 4], q = cs[(i + 3) % 4], n = p.d < q.d ? p : q;
+      var x = c.x, y = c.y, limit = side > 0 ? W - room : room;
+      if (side * x > side * limit) {
+        if (side * n.x > side * limit) return;
+        y += (n.y - y) * (limit - x) / (n.x - x);
+        x = limit;
+      }
+      if (y < 12 || y > H - 12 || used.some(function (u) { return Math.abs(u - y) < 14; })) return;
+      used.push(y);
+      ctx.textAlign = side > 0 ? "left" : "right";
+      ctx.textBaseline = "middle";
+      ctx.lineJoin = "round";
+      ctx.lineWidth = 4;
+      ctx.strokeStyle = tok.card;
+      ctx.strokeText(text, x + side * 6, y);
+      ctx.fillStyle = color;
+      ctx.fillText(text, x + side * 6, y);
+    }
+    function stem(o, from, to) {
+      var a = project(o.x, o.y, from), b = project(o.x, o.y, to);
+      var foot = project(o.x, o.y, -TALL), top = project(o.x, o.y, o.z), color = colourOf(o.p.f);
+      var g = ctx.createLinearGradient(foot.x, foot.y, top.x, top.y + 0.01);
+      g.addColorStop(0, color + "22");
+      g.addColorStop(1, color);
+      ctx.globalAlpha = shown(o) ? 1 : 0.08;
+      ctx.strokeStyle = g;
+      ctx.lineWidth = o === hover ? 2.5 : 1.4;
+      ctx.beginPath();
+      ctx.moveTo(a.x, a.y);
+      ctx.lineTo(b.x, b.y);
+      ctx.stroke();
+    }
+    function ball(o) {
+      var q = project(o.x, o.y, o.z), color = colourOf(o.p.f);
+      var r = Math.max(2.8, q.f * 0.021) * (o === hover ? 1.35 : 1);
+      var g = ctx.createRadialGradient(q.x - r * 0.35, q.y - r * 0.4, r * 0.1, q.x, q.y, r * 1.2);
+      g.addColorStop(0, shade(color, 0.7));
+      g.addColorStop(0.45, color);
+      g.addColorStop(1, shade(color, -0.35));
+      ctx.globalAlpha = shown(o) ? 1 : 0.1;
+      trace(ctx, o.p.f, q.x, q.y, r);
+      ctx.fillStyle = g;
+      ctx.fill();
+      if (o === hover) ring();
+    }
+    function ring() { ctx.globalAlpha = 1; ctx.lineWidth = 2; ctx.strokeStyle = tok.text; ctx.stroke(); }
+    function tgText(p) { return p.t == null ? "no sourced Tg in the library" : "Tg " + (p.s || p.t + " °C").replace("-", "−"); }
 
-    function place(p, box) {
-      return {
-        x: PAD + (p.x / 1000) * (box.w - 2 * PAD),
-        y: PAD + (1 - p.y / 1000) * (box.h - 2 * PAD),
-      };
+    function nameTag(o) {
+      var q = project(o.x, o.y, o.z), name = o.p.n, sub = tgText(o.p), max = W - 36;
+      ctx.globalAlpha = 1;
+      ctx.font = "600 13px " + tok.font;
+      if (ctx.measureText(name).width > max) {
+        while (name.length > 1 && ctx.measureText(name + "…").width > max) name = name.slice(0, -1);
+        name += "…";                                              // the line under the canvas has it in full
+      }
+      var w = ctx.measureText(name).width;
+      ctx.font = "12px " + tok.font;
+      w = Math.max(w, ctx.measureText(sub).width) + 20;
+      var x = Math.max(4, Math.min(W - w - 4, q.x - w / 2)), y = q.y - 58;
+      if (y < 4) y = Math.min(H - 48, q.y + 14);
+      ctx.beginPath();
+      ctx.rect(x, y, w, 44);
+      ctx.fillStyle = tok.card; ctx.fill();
+      ctx.lineWidth = 1; ctx.strokeStyle = tok.dim; ctx.stroke();
+      ctx.textAlign = "left";
+      ctx.textBaseline = "middle";
+      ctx.fillStyle = tok.dim; ctx.fillText(sub, x + 10, y + 31);
+      ctx.font = "600 13px " + tok.font;
+      ctx.fillStyle = tok.text; ctx.fillText(name, x + 10, y + 14);
     }
 
     function draw() {
-      var box = layout();
-      ctx.clearRect(0, 0, box.w, box.h);
-      ctx.strokeStyle = border;
-      ctx.lineWidth = 1;
-      ctx.strokeRect(0.5, 0.5, box.w - 1, box.h - 1);
-
-      data.points.forEach(function (p) {
-        if (p.f >= 0 && hidden[p.f]) return;
-        var at = place(p, box);
-        trace(ctx, p.f, at.x, at.y, hover === p ? 5.5 : 3);
-        ctx.fillStyle = p.f >= 0 ? colourOf(p.f) : dim;
-        ctx.globalAlpha = hover && hover !== p ? 0.35 : 0.8;
+      layout();
+      if (!W || !H) return;
+      ctx.clearRect(0, 0, W, H);
+      sheet(-TALL, tok.dim, 0.5, tok.bg, 1);
+      floor.forEach(function (o) {
+        var q = project(o.x, o.y, -TALL);
+        trace(ctx, o.p.f, q.x, q.y, o === hover ? 4.5 : Math.max(1.4, q.f * 0.0085));
+        ctx.globalAlpha = only < 0 ? 0.4 : shown(o) ? 0.75 : 0.07;
+        ctx.fillStyle = colourOf(o.p.f);
         ctx.fill();
-        if (hover === p) {
-          ctx.globalAlpha = 1;
-          ctx.lineWidth = 2;
-          ctx.strokeStyle = (css.getPropertyValue("--text") || "#000").trim();
-          ctx.stroke();
-        }
+        if (o === hover) ring();
       });
+      LEVELS.forEach(function (t) { sheet(zOf(t), tok.dim, 0.3); });
+
+      // Back to front, with the sheet between what is under it and what is over it. The
+      // tilt never drops low enough to put the eye below the sheet, so that order holds.
+      balls.forEach(function (o) { o.d = project(o.x, o.y, o.z).d; });
+      balls.sort(function (a, b) { return b.d - a.d; });
+      var zr = zOf(ROOM);
+      balls.forEach(function (o) {
+        stem(o, -TALL, Math.min(o.z, zr));
+        if (o.z < zr) ball(o);
+      });
+      sheet(zr, tok.amber, 0.9, tok.amber, 0.13);
+      balls.forEach(function (o) { if (o.z >= zr) { stem(o, zr, o.z); ball(o); } });
       ctx.globalAlpha = 1;
+
+      var used = [];
+      // From nearly overhead the levels stack up and the scale says nothing.
+      if (tilt < 1.1) LEVELS.forEach(function (t) { sheetLabel(zOf(t), (t < 0 ? "−" + -t : t) + " °C", tok.dim, -1, used); });
+      sheetLabel(zr, W < 560 ? ROOM + " °C" : "room, " + ROOM + " °C", tok.amber, 1, []);
+      if (hover) nameTag(hover);
     }
 
+    // One frame at a time. It only asks for another while the opening spin runs, and that
+    // ends for good at the first interaction and pauses whenever the canvas is off screen.
+    var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)");
+    var spin = true, onScreen = !("IntersectionObserver" in window), queued = false, last = 0;
+    function frame(now) {
+      queued = false;
+      var turning = spin && onScreen && !(still && still.matches);
+      if (turning && last) yaw += Math.min(now - last, 100) * 0.00012;
+      last = turning ? now : 0;
+      draw();
+      if (turning) queue();
+    }
+    function queue() { if (!queued) { queued = true; requestAnimationFrame(frame); } }
+    if (!onScreen) new IntersectionObserver(function (es) { onScreen = es[es.length - 1].isIntersecting; if (onScreen) queue(); }).observe(canvas);
+
+    function turn(dYaw, dTilt) {
+      spin = false;
+      yaw += dYaw;
+      tilt = Math.max(0.14, Math.min(1.45, tilt + dTilt));
+      queue();
+    }
+    function zoomBy(k) {
+      var was = zoom;
+      spin = false;
+      zoom = Math.max(0.7, Math.min(3, zoom * k));
+      queue();
+      return zoom !== was;
+    }
+
+    // Balls win over the floor dots behind them, which only answer to a close pointer.
     function nearest(mx, my, radius) {
-      var box = { w: canvas.getBoundingClientRect().width, h: canvas.getBoundingClientRect().height };
-      var best = null, bestD = (radius || 14) * (radius || 14);
-      data.points.forEach(function (p) {
-        if (p.f >= 0 && hidden[p.f]) return;
-        var at = place(p, box);
-        var d = (at.x - mx) * (at.x - mx) + (at.y - my) * (at.y - my);
-        if (d < bestD) { bestD = d; best = p; }
-      });
-      return best;
+      function pick(list, reach) {
+        var best = null;
+        list.forEach(function (o) {
+          if (!shown(o)) return;
+          var q = project(o.x, o.y, o.z), d = Math.hypot(q.x - mx, q.y - my);
+          if (d < reach) { reach = d; best = o; }
+        });
+        return best;
+      }
+      return pick(balls, radius) || pick(floor, radius * 0.6);
     }
 
     // A touch screen has no hover, so a tap would jump to a search for whichever point was
     // nearest before its name was ever shown. There the first tap names the point and a
     // second tap on the same point opens it, with a finger-sized hit radius.
     var noHover = window.matchMedia && window.matchMedia("(hover: none)").matches;
-    var PROMPT = noHover ? "Tap a point to name it, then tap it again to search for it." : "Hover a point to name it. Click to search for it.";
-    function show(p) {
-      hover = p;
-      canvas.style.cursor = p ? "pointer" : "default";
+    var PROMPT = noHover ? "Swipe sideways to spin. Tap a ball to name it, then tap it again to search for it."
+      : "Drag to spin. Hover a ball to name it, click to search for it.";
+    function show(o) {
+      hover = o;
+      canvas.style.cursor = o ? "pointer" : "";
       if (readout) {
-        readout.textContent = p
-          ? p.n + (p.f >= 0 ? " — " + data.families[p.f] : "") + (p.t ? " — has a measured Tg" : "") + (noHover ? " (tap again to search)" : "")
+        readout.textContent = o
+          ? o.p.n + (o.p.f >= 0 ? ", " + data.families[o.p.f] : "") + ": " + tgText(o.p) + (noHover ? " (tap again to search)" : "")
           : PROMPT;
       }
-      draw();
+      queue();
     }
     if (readout) readout.textContent = PROMPT;
-    canvas.addEventListener("mousemove", function (e) {
+
+    var drag = null, dragged = false, touch = false;
+    function at(e, radius) {
       var r = canvas.getBoundingClientRect();
-      var p = nearest(e.clientX - r.left, e.clientY - r.top);
-      if (p !== hover) show(p);
+      return nearest(e.clientX - r.left, e.clientY - r.top, radius);
+    }
+    canvas.addEventListener("pointerdown", function (e) {
+      if (e.button || !e.isPrimary) return;
+      spin = false;
+      touch = e.pointerType !== "mouse";
+      dragged = false;
+      drag = { x: e.clientX, y: e.clientY };
+      canvas.setPointerCapture(e.pointerId);
     });
-    canvas.addEventListener("mouseleave", function () { show(null); });
+    canvas.addEventListener("pointermove", function (e) {
+      if (!e.isPrimary) return;
+      if (drag) {
+        var dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+        // A finger has to set off sideways; the browser is about to scroll with the others.
+        if (!dragged && (touch ? Math.abs(dx) < 8 || Math.abs(dx) < Math.abs(dy) : Math.hypot(dx, dy) < 4)) return;
+        dragged = true;
+        drag = { x: e.clientX, y: e.clientY };
+        canvas.classList.add("is-dragging");
+        turn(dx * 0.006, dy * 0.005);
+        return;
+      }
+      if (e.pointerType !== "mouse") return;
+      spin = false;                                               // a moving target cannot be hovered
+      var o = at(e, 14);
+      if (o !== hover) show(o);
+    });
+    // pointercancel is the browser taking a vertical swipe to scroll the page.
+    ["pointerup", "pointercancel"].forEach(function (t) {
+      canvas.addEventListener(t, function () { drag = null; canvas.classList.remove("is-dragging"); });
+    });
+    canvas.addEventListener("pointerleave", function (e) { if (e.pointerType === "mouse" && hover) show(null); });
     canvas.addEventListener("click", function (e) {
-      var r = canvas.getBoundingClientRect();
-      var touch = e.pointerType === "touch" || e.pointerType === "pen";
-      var p = nearest(e.clientX - r.left, e.clientY - r.top, touch ? 24 : 14);
-      if (touch && p !== hover) { show(p); return; }
-      if (p) window.location.href = "polymer-search.html?q=" + encodeURIComponent(p.n);
+      if (dragged) return;
+      var o = at(e, touch ? 24 : 14);
+      if (touch && o !== hover) { show(o); return; }
+      if (o) window.location.href = "polymer-search.html?q=" + encodeURIComponent(o.p.n);
+    });
+    // The wheel scrolls the page unless the canvas was asked for, and again at either zoom limit.
+    canvas.addEventListener("wheel", function (e) {
+      if (!e.ctrlKey && document.activeElement !== canvas) return;
+      if (zoomBy(Math.exp(-e.deltaY * (e.deltaMode ? 0.03 : 0.0015))) || e.ctrlKey) e.preventDefault();
+    }, { passive: false });
+    canvas.addEventListener("keydown", function (e) {
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      if (e.key === "ArrowLeft") turn(-0.12, 0);
+      else if (e.key === "ArrowRight") turn(0.12, 0);
+      else if (e.key === "ArrowUp") turn(0, 0.08);
+      else if (e.key === "ArrowDown") turn(0, -0.08);
+      else if (e.key === "+" || e.key === "=") zoomBy(1.2);
+      else if (e.key === "-" || e.key === "_") zoomBy(1 / 1.2);
+      else return;
+      e.preventDefault();
+    });
+    document.querySelectorAll("[data-smap-zoom]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var k = +b.dataset.smapZoom;
+        if (k) { zoomBy(k); return; }
+        yaw = HOME.yaw; tilt = HOME.tilt; zoom = HOME.zoom;
+        turn(0, 0);
+      });
     });
 
-    // A key that also filters. Clicking a family isolates it, which is the only
-    // way to read an overlapping region.
+    // A key that also filters: a family picked here stands out and the rest fade back.
     if (keyBox) {
-      var counts = {};
-      data.points.forEach(function (p) { if (p.f >= 0) counts[p.f] = (counts[p.f] || 0) + 1; });
       data.families.forEach(function (name, i) {
-        if (!counts[i]) return;
+        var all = pts.filter(function (o) { return o.p.f === i; }).length;
+        if (!all) return;
         var b = document.createElement("button");
         b.type = "button";
         b.className = "smap-key-item";
-        b.innerHTML = '<canvas class="smap-dot" width="27" height="27" data-f="' + i + '"></canvas>' +
-          name + ' <span class="smap-count">' + counts[i] + "</span>";
-        b.setAttribute("aria-pressed", "true");
+        b.innerHTML = '<canvas class="smap-dot" width="27" height="27" data-f="' + i + '"></canvas>' + name +
+          ' <span class="smap-count">' + balls.filter(function (o) { return o.p.f === i; }).length + " of " + all + "</span>";
+        b.setAttribute("aria-pressed", "false");
         b.addEventListener("click", function () {
-          hidden[i] = !hidden[i];
-          b.classList.toggle("is-off", !!hidden[i]);
-          b.setAttribute("aria-pressed", hidden[i] ? "false" : "true");
-          draw();
+          only = only === i ? -1 : i;
+          spin = false;
+          keyBox.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b && only === i)); });
+          show(null);
         });
         keyBox.appendChild(b);
       });
     }
 
     function paint() {
-      css = getComputedStyle(document.documentElement);
-      dim = (css.getPropertyValue("--text-dim") || "#666").trim();
-      border = (css.getPropertyValue("--border") || "#ccc").trim();
+      readTokens();
       if (keyBox) keyBox.querySelectorAll(".smap-dot").forEach(function (d) {
         var c = d.getContext("2d");
         c.clearRect(0, 0, 27, 27);
@@ -761,10 +980,10 @@
         c.fillStyle = colourOf(+d.dataset.f);
         c.fill();
       });
-      draw();
+      queue();
     }
     paint();
-    window.addEventListener("resize", draw);
+    window.addEventListener("resize", queue);
     // The canvas inherits theme colours, so a theme or palette flip has to redraw it.
     new MutationObserver(paint).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme", "data-cvd"] });
     if (window.matchMedia) {

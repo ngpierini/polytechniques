@@ -70,7 +70,7 @@ const FAMILIES = [
       "Poly(methyl methacrylate) is the reference point at 105&nbsp;&deg;C: hard, glass-clear, weatherable, and rigid enough to be sold as a sheet glazing material. The acrylate with the identical ester, poly(methyl acrylate), is a soft solid at 10&nbsp;&deg;C. Nothing distinguishes them but that methyl.",
     ],
     design: [
-      "The ester series behaves the way it does in the acrylates, just displaced upward. Poly(methyl methacrylate) at 105&nbsp;&deg;C falls to poly(ethyl methacrylate) at 65&nbsp;&deg;C, and continues down through the butyl and hexyl esters into the rubbery range. Ring-containing esters push the other way by adding their own stiffness &ndash; poly(cyclohexyl methacrylate) recovers to about 92&nbsp;&deg;C. Polar esters raise T<sub>g</sub> through interchain attraction rather than sterics: poly(2-hydroxyethyl methacrylate) sits at 55&nbsp;&deg;C dry despite a flexible two-carbon ester, and poly(methacrylic acid) reaches 185&nbsp;&deg;C dry because every repeat unit can hydrogen-bond to its neighbour.",
+      "The ester series behaves the way it does in the acrylates, just displaced upward. Poly(methyl methacrylate) at 105&nbsp;&deg;C falls to poly(ethyl methacrylate) at 65&nbsp;&deg;C, and continues down through the butyl and hexyl esters into the rubbery range. Ring-containing esters push the other way by adding their own stiffness &ndash; poly(cyclohexyl methacrylate) recovers to about 92&nbsp;&deg;C. Polar esters raise T<sub>g</sub> through interchain attraction rather than sterics: poly(2-hydroxyethyl methacrylate) sits at 85&nbsp;&deg;C dry despite a flexible two-carbon ester, and poly(methacrylic acid) reaches 170&nbsp;&deg;C dry because every repeat unit can hydrogen-bond to its neighbour.",
       "The same crowding that raises T<sub>g</sub> also makes methacrylates unusual at high temperature. A methacrylate propagating radical is tertiary and comparatively stabilised, which lowers the propagation rate relative to an acrylate and largely suppresses the backbiting that broadens acrylate distributions &ndash; helpful for controlled polymerisation, and part of why methacrylates were among the first monomers polymerised well by ATRP and RAFT. It also lowers the ceiling temperature. Heated far enough, poly(methyl methacrylate) unzips cleanly back to monomer rather than charring, which is the basis of the depolymerisation route used to recycle acrylic sheet.",
     ],
     diagram: "acrylicTg",
@@ -118,7 +118,7 @@ const FAMILIES = [
       "The commodity plastics cluster here because the chemistry is cheap and tolerant: free-radical initiation, no rigorous exclusion of water, monomers that come straight off a cracker. That is also why the family is where most controlled-polymerisation methods were developed and tested, and why so many of the entries below are specialty monomers made to give a familiar backbone one unfamiliar property.",
     ],
     design: [
-      "Three things about the substituent set the properties. Size and stiffness govern T<sub>g</sub>: hydrogen leaves the chain free to rotate and polyethylene sits at &minus;110&nbsp;&deg;C, a methyl group raises polypropylene to &minus;10&nbsp;&deg;C, and a phenyl ring raises polystyrene to 100&nbsp;&deg;C. Polarity adds interchain attraction on top &ndash; chlorine is not much larger than a methyl group, but poly(vinyl chloride) reaches 80&nbsp;&deg;C because the C&ndash;Cl dipoles pull neighbouring chains together. Hydrogen bonding does more again: poly(vinyl alcohol) reaches 85&nbsp;&deg;C and poly(N-vinylpyrrolidone) 175&nbsp;&deg;C dry.",
+      "Three things about the substituent set the properties. Size and stiffness govern T<sub>g</sub>: hydrogen leaves the chain free to rotate and polyethylene sits at &minus;125&nbsp;&deg;C, a methyl group raises polypropylene to &minus;10&nbsp;&deg;C, and a phenyl ring raises polystyrene to 100&nbsp;&deg;C. Polarity adds interchain attraction on top &ndash; chlorine is not much larger than a methyl group, but poly(vinyl chloride) reaches 81&nbsp;&deg;C because the C&ndash;Cl dipoles pull neighbouring chains together. Hydrogen bonding does more again: poly(vinyl alcohol) reaches 85&nbsp;&deg;C and poly(N-vinylpyrrolidone) 175&nbsp;&deg;C dry.",
       "Regularity decides whether the polymer can crystallise at all, and that is a question about stereochemistry rather than about the substituent. Any carbon carrying X is a stereocentre, so an ordinary radical polymerisation gives an atactic chain that cannot pack &ndash; which is why commercial polystyrene is a transparent glass with no melting point, while the isotactic form crystallises. Polypropylene is the commercial case that matters: atactic polypropylene is a tacky material of no structural use, and isotactic polypropylene, melting at 165&nbsp;&deg;C, is one of the most-produced plastics on earth. Nothing separates them but the arrangement of successive units.",
       "Two entries here are made by a route the drawing does not reveal. Poly(vinyl alcohol) cannot be made from vinyl alcohol, which tautomerises to acetaldehyde faster than it could ever polymerise; it is made by polymerising vinyl acetate and then hydrolysing the ester, so the degree of hydrolysis is a formulation variable and commercial grades are really vinyl alcohol&ndash;vinyl acetate copolymers. Fluorinated members behave unusually for a different reason: fluorine is small enough not to disrupt the chain but forms a continuous sheath around it, which is why polytetrafluoroethylene melts at 327&nbsp;&deg;C, dissolves in nothing, and has the lowest surface energy of any bulk polymer.",
     ],
@@ -133,14 +133,14 @@ const FAMILIES = [
     diagram: "dieneTransitions",
     title: "Diene elastomers",
     nav: "Dienes",
-    lede: "The rubbers &ndash; and the reason natural rubber and gutta-percha, chemically identical, are a tyre and a golf ball shell",
+    lede: "The rubbers &ndash; and the reason natural rubber and gutta-percha, chemically identical, are a tire and a golf ball shell",
     match: e => e.cls === "Addition (diene)" || e.cls === "Copolymer (addition, diene)",
     intro: [
       "A 1,3-diene has two double bonds, and polymerisation consumes only one of them. Add across carbons 1 and 4 and the remaining double bond ends up in the backbone; add across 1 and 2 and it ends up as a pendant vinyl group. Every polymer on this page therefore keeps unsaturation that the vinyl polymers do not have, and that surviving double bond is the whole story of the family &ndash; it is what lets these materials be vulcanised into rubbers, and it is also what makes them age.",
       "The double bond in the chain has a geometry, and the difference between the two options is startling. <em>cis</em>-1,4-polyisoprene has a glass transition of &minus;73&nbsp;&deg;C and melts at 28&nbsp;&deg;C: it is natural rubber, soft and highly elastic at room temperature. <em>trans</em>-1,4-polyisoprene is gutta-percha, a hard horn-like solid that melts at 74&nbsp;&deg;C. The molecular formula, the repeat unit, and the molecular weight can all be identical. The <em>cis</em> kink prevents the chain from packing; the <em>trans</em> chain is straight and crystallises readily.",
     ],
     design: [
-      "The same split runs through polybutadiene. The <em>cis</em>-1,4 polymer has a T<sub>g</sub> of about &minus;95&nbsp;&deg;C, the lowest of the hydrocarbon rubbers and the reason it is blended into tyre treads for cold-weather grip; the <em>trans</em>-1,4 polymer sits at &minus;83&nbsp;&deg;C and melts at 145&nbsp;&deg;C, behaving like a semicrystalline plastic instead. Controlling that ratio &ndash; and the fraction of 1,2 addition alongside it &ndash; is the central problem of diene polymerisation, and is why the catalyst matters far more here than in an ordinary vinyl polymerisation. Substituting the diene shifts the whole set: the chlorine in polychloroprene raises T<sub>g</sub> to &minus;43&nbsp;&deg;C and buys the oil and weather resistance that makes it a sealant and wetsuit rubber.",
+      "The same split runs through polybutadiene. The <em>cis</em>-1,4 polymer has a T<sub>g</sub> of about &minus;95&nbsp;&deg;C, the lowest of the hydrocarbon rubbers and the reason it is blended into tyre treads for cold-weather grip; the <em>trans</em>-1,4 polymer sits at &minus;83&nbsp;&deg;C and melts at 145&nbsp;&deg;C, behaving like a semicrystalline plastic instead. Controlling that ratio &ndash; and the fraction of 1,2 addition alongside it &ndash; is the central problem of diene polymerisation, and is why the catalyst matters far more here than in an ordinary vinyl polymerisation. Substituting the diene shifts the whole set: the chlorine in polychloroprene raises T<sub>g</sub> to &minus;46&nbsp;&deg;C and buys the oil and weather resistance that makes it a sealant and wetsuit rubber.",
       "Because the backbone double bonds survive, these polymers can be crosslinked through them, which is what vulcanisation does &ndash; sulfur bridges struck between chains at the alkene sites, converting a tacky flowing material into an elastic network. A rubber's useful properties are properties of that network rather than of the chain, so crosslink density, not molecular weight, is the design variable. The same reactivity is the family's weakness: an alkene is attacked by ozone and by oxygen, so diene rubbers crack and harden on exposure unless they are protected by antiozonants, and the saturated elastomers on other pages exist largely to sidestep that.",
     ],
     related: [
@@ -154,15 +154,15 @@ const FAMILIES = [
     diagram: "carothers",
     title: "Polyesters",
     nav: "Polyesters",
-    lede: "An ester in the backbone &ndash; rigid enough for a bottle, hydrolysable enough for a dissolving suture",
+    lede: "An ester in the backbone &ndash; rigid enough for a bottle, hydrolyzable enough for a dissolving suture",
     match: e => e.cls === "Step-growth (polyester)" || e.cls === "Copolymer (ring-opening, polyester)",
     intro: [
       "A polyester carries the ester group &ndash;C(=O)O&ndash; in the main chain rather than hanging off it, which is the distinction that separates this family from the acrylates. Put the linkage in the backbone and it stops being a side group that modifies the chain and becomes a structural member of it: every property below follows from what sits between successive esters, and from the fact that the linkage itself can be hydrolysed apart.",
       "Most of these are made by step-growth &ndash; a diol and a diacid (or its ester) condensed with removal of water or a small alcohol. That mechanism has consequences the chain-growth families do not share. High molecular weight arrives only at very high conversion, so stoichiometry has to be near-exact and the condensate has to be stripped continuously; and because the reaction is an equilibrium, it also runs backwards. Wet poly(ethylene terephthalate) melt-processed without drying will hydrolyse in the extruder and come out with a lower molecular weight than it went in with, which is why drying is not an optional step.",
     ],
     design: [
-      "Backbone rigidity sets the thermal properties, and an aromatic ring is the stiffest thing you can put between two esters. Poly(ethylene terephthalate) has a T<sub>g</sub> of 75&nbsp;&deg;C and melts at 260&nbsp;&deg;C; replace the benzene with the larger fused naphthalene unit and poly(ethylene naphthalate) rises to 120&nbsp;&deg;C and 265&nbsp;&deg;C. Take the ring out entirely and everything collapses: poly(ethylene adipate), an all-aliphatic polyester of the same ester density, has a T<sub>g</sub> of &minus;50&nbsp;&deg;C and melts at 50&nbsp;&deg;C. That is the whole aromatic&ndash;aliphatic divide in the family, and it is why the aromatic polyesters are engineering plastics and fibres while the aliphatic ones are soft segments, adhesives and degradable materials.",
-      "Lengthening the diol softens the chain without changing the chemistry, and does something more useful besides. Poly(butylene terephthalate) sits at 40&nbsp;&deg;C and 225&nbsp;&deg;C against PET's 75 and 260 &ndash; but the extra flexibility also lets it crystallise far faster, which is why PBT is the injection-moulding grade and PET, which can be quenched to a clear amorphous solid, is the bottle and fibre grade. The same two polymers, differing by two methylene groups, end up in entirely different processes for reasons of crystallisation kinetics rather than of equilibrium properties.",
+      "Backbone rigidity sets the thermal properties, and an aromatic ring is the stiffest thing you can put between two esters. Poly(ethylene terephthalate) has a T<sub>g</sub> of 69&nbsp;&deg;C and melts at 260&nbsp;&deg;C; replace the benzene with the larger fused naphthalene unit and poly(ethylene naphthalate) rises to 122&nbsp;&deg;C and 265&nbsp;&deg;C. Take the ring out entirely and everything collapses: poly(ethylene adipate), an all-aliphatic polyester of the same ester density, has a T<sub>g</sub> of &minus;46&nbsp;&deg;C and melts at 50&nbsp;&deg;C. That is the whole aromatic&ndash;aliphatic divide in the family, and it is why the aromatic polyesters are engineering plastics and fibres while the aliphatic ones are soft segments, adhesives and degradable materials.",
+      "Lengthening the diol softens the chain without changing the chemistry, and does something more useful besides. Poly(butylene terephthalate) sits at 47&nbsp;&deg;C and 225&nbsp;&deg;C against PET's 69 and 260 &ndash; but the extra flexibility also lets it crystallise far faster, which is why PBT is the injection-moulding grade and PET, which can be quenched to a clear amorphous solid, is the bottle and fibre grade. The same two polymers, differing by two methylene groups, end up in entirely different processes for reasons of crystallisation kinetics rather than of equilibrium properties.",
       "The ester link is hydrolysable, and that is a feature as often as a liability. It is why the aliphatic polyesters dominate degradable medicine &ndash; polylactide, polyglycolide, poly(caprolactone) and their copolymers, whose degradation rate is tuned by the ratio &ndash; and why polyester-based polyurethane soft segments fail in humid service where a polyether would survive. Those lactone-derived polyesters are made by ring-opening rather than condensation and so live on the <a href=\"ring-opening-polymers.html\">ring-opening page</a>, even though the linkage is identical.",
     ],
     related: [
@@ -206,7 +206,7 @@ const FAMILIES = [
     ],
     design: [
       "Many of these polymerisations can be run as living systems, with every chain initiated at once and no inherent termination. That gives a narrow distribution and, more usefully, a chain end that is still active when the monomer runs out &ndash; so molecular weight is set by the monomer-to-initiator ratio, blocks can be added in sequence, and the ends can be capped with whatever functional group the next step needs. Nearly every telechelic and multi-arm prepolymer in this library comes from here for that reason: the poly(ethylene glycol) diols, thiols, azides, maleimides and 4- and 8-arm stars used to build hydrogels are all ring-opened ethylene oxide with a defined end group installed deliberately.",
-      "Backbone flexibility across the family is unusually high, because an ether oxygen in the chain has a low rotational barrier and no substituent at all. Poly(ethylene oxide) has a T<sub>g</sub> of &minus;60&nbsp;&deg;C and melts at 65&nbsp;&deg;C; poly(tetrahydrofuran), with four methylenes between oxygens to its two, falls to &minus;84&nbsp;&deg;C. Symmetry decides whether the chain crystallises: poly(ethylene oxide) is regular and crystalline, while poly(propylene oxide) &ndash; identical but for a methyl on every repeat, which also creates a stereocentre &ndash; is an amorphous liquid at the same T<sub>g</sub>. That pairing is why PEO is the water-soluble crystalline block and PPO the hydrophobic amorphous one in the Pluronic surfactants.",
+      "Backbone flexibility across the family is unusually high, because an ether oxygen in the chain has a low rotational barrier and no substituent at all. Poly(ethylene oxide) has a T<sub>g</sub> of &minus;60&nbsp;&deg;C and melts at 65&nbsp;&deg;C; poly(tetrahydrofuran), with four methylenes between oxygens to its two, falls to &minus;84&nbsp;&deg;C. Symmetry decides whether the chain crystallises: poly(ethylene oxide) is regular and crystalline, while poly(propylene oxide) &ndash; identical but for a methyl on every repeat, which also creates a stereocentre &ndash; is an amorphous liquid with a T<sub>g</sub> of &minus;75&nbsp;&deg;C. That pairing is why PEO is the water-soluble crystalline block and PPO the hydrophobic amorphous one in the Pluronic surfactants.",
       "Poly(ethylene oxide) is also the family's naming trap. Above roughly 20,000&nbsp;g/mol it is conventionally called poly(ethylene oxide) and below it poly(ethylene glycol), for the same polymer &ndash; the older name simply reflects that short chains were made as glycols. Both names appear in this library against the entries the trade uses them for.",
     ],
     related: [
@@ -241,7 +241,7 @@ const FAMILIES = [
     diagram: "blockPhases",
     title: "Block copolymers",
     nav: "Blocks",
-    lede: "Two incompatible polymers tied together, unable to separate &ndash; so they organise instead",
+    lede: "Two incompatible polymers tied together, unable to separate &ndash; so they organize instead",
     match: e => /^Block copolymer|^Segmented block/.test(e.cls || ""),
     intro: [
       "Almost all pairs of polymers are immiscible. Blend two of them and they separate into domains large enough to see, and the blend is weak at every interface. Join the same two chemistries end to end with a covalent bond and they still try to separate &ndash; but a junction point cannot travel, so the separation can only run as far as the length of a single chain. What would have been a macroscopic phase split becomes microphase separation, into domains of ten to a hundred nanometres.",
@@ -404,13 +404,13 @@ function pageHtml(fam, entries) {
     publisher: { "@type": "Organization", name: "PolyTechniques" },
   }, null, 2) + "\n<\/script>\n";
   h += '<script src="theme.js?v=2"><\/script>\n';
-  h += '<script src="nav.js?v=62" defer><\/script>\n';
+  h += '<script src="nav.js?v=63" defer><\/script>\n';
   h += '<link rel="icon" type="image/svg+xml" href="favicon.svg">\n<link rel="icon" type="image/png" sizes="32x32" href="brand/favicon-32.png">\n';
   h += '<link rel="manifest" href="manifest.json">\n';
   h += '<meta name="theme-color" content="#f5f6f8" media="(prefers-color-scheme: light)">\n';
   h += '<meta name="theme-color" content="#16151a" media="(prefers-color-scheme: dark)">\n';
   h += '<link rel="apple-touch-icon" href="apple-touch-icon.png">\n';
-  h += '<link rel="stylesheet" href="style.css?v=219">\n';
+  h += '<link rel="stylesheet" href="style.css?v=220">\n';
   h += '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9553775926809206" crossorigin="anonymous"><\/script>\n';
   h += "</head>\n<body>\n\n";
 
@@ -515,16 +515,16 @@ function hubHtml(groups) {
   h += '<meta name="twitter:title" content="Polymer families: PolyTechniques">\n';
   h += '<meta name="twitter:description" content="' + esc(desc) + '">\n';
   h += '<meta name="twitter:image" content="' + SITE + 'og/' + url.replace(SITE, "").replace(/\.html$/, "") + '.png?v=2">\n';
-  h += '<script src="structure-map.js?v=4" defer><\/script>\n';
+  h += '<script src="structure-map.js?v=5" defer><\/script>\n';
   h += '<script src="theme.js?v=2"><\/script>\n';
-  h += '<script src="nav.js?v=62" defer><\/script>\n';
+  h += '<script src="nav.js?v=63" defer><\/script>\n';
   h += '<link rel="icon" type="image/svg+xml" href="favicon.svg">\n';
   h += '<link rel="icon" type="image/png" sizes="32x32" href="brand/favicon-32.png">\n';
   h += '<link rel="manifest" href="manifest.json">\n';
   h += '<meta name="theme-color" content="#f5f6f8" media="(prefers-color-scheme: light)">\n';
   h += '<meta name="theme-color" content="#16151a" media="(prefers-color-scheme: dark)">\n';
   h += '<link rel="apple-touch-icon" href="apple-touch-icon.png">\n';
-  h += '<link rel="stylesheet" href="style.css?v=219">\n';
+  h += '<link rel="stylesheet" href="style.css?v=220">\n';
   h += '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9553775926809206" crossorigin="anonymous"><\/script>\n';
   h += "</head>\n<body>\n\n";
 
@@ -534,39 +534,42 @@ function hubHtml(groups) {
   h += "    </div>\n  </div>\n</header>\n\n";
 
   h += '<main id="guide">\n\n';
-  h += '  <div class="card">\n    <h3>How this is organised</h3>\n';
-  h += "    <p>The library behind the <a href=\"polymer-search.html\">structure search</a> holds "
-    + DB.length + " polymers. These pages lay it out by family, so you can read a whole class at once "
-    + "rather than querying it one structure at a time &ndash; useful when you are choosing between "
-    + "esters in a series, or want to see what else shares a backbone with the polymer you have.</p>\n";
-  h += "    <p>Grouping is by polymerisation chemistry rather than by application, because that is what "
-    + "the structure&ndash;property arguments actually turn on: every acrylate answers to the same rules "
-    + "about ester length and backbone rotation, whether it ends up in an adhesive or a photoresist. "
-    + "Each polymer appears on exactly one page.</p>\n";
-  h += "  </div>\n\n";
+  // Its data lives in structure-map.js, generated by scripts/build-structure-map.js, so
+  // every count below is read from there. Run that script first.
+  const w = {};
+  new Function("window", fs.readFileSync(path.join(__dirname, "..", "structure-map.js"), "utf8"))(w);
+  const MAP = w.STRUCTURE_MAP;
+  const num = (n) => n.toLocaleString("en-US");
+  const deg = (t) => String(t).replace("-", "&minus;") + "&nbsp;&deg;C";
+  const known = MAP.points.filter((p) => p.t != null).sort((a, b) => a.t - b.t);
+  const low = known[0], high = known[known.length - 1];
+  const perFamily = MAP.families
+    .map((name, i) => [name, known.filter((p) => p.f === i).length])
+    .filter(([, n]) => n).map(([name, n]) => name + " " + n).join(", ");
 
-  // The structure map. Its data lives in structure-map.js, generated by
-  // scripts/build-structure-map.js and checked in CI, so this markup is inert
-  // until that has run.
-  h += '  <div class="card">\n    <h3>The library as a map</h3>\n';
-  h += '    <p>Every structure in the library placed next to the ones it chemically resembles. Nothing is predicted here and no property was used to build it: each repeat unit becomes thirty descriptors read straight off its atoms and bonds &ndash; what elements it contains, how branched it is, whether it is aromatic, what links its backbone &ndash; and those are projected onto two dimensions. Polymers that sit together sit together because they are built alike.</p>\n';
-  // The map only holds entries with a drawn repeat unit, so its key counts run below the
-  // family cards; say so, with the count read from the generated data so it cannot drift.
-  {
-    const w = {};
-    new Function("window", fs.readFileSync(path.join(__dirname, "..", "structure-map.js"), "utf8"))(w);
-    const nMap = w.STRUCTURE_MAP.points.length;
-    h += '    <p class="guide-note">It holds the ' + nMap.toLocaleString("en-US") + ' of the ' + total.toLocaleString("en-US") + ' polymers that have a drawn repeat unit; the rest, including every block copolymer, are described in words rather than drawn, which is why the counts in its key run below those on the family cards further down.</p>\n';
-  }
+  h += '  <div class="card">\n    <h3>The glass transition landscape</h3>\n';
+  h += "    <p>Polymers that stand close together have similar structures, and height is the glass transition temperature. "
+    + num(known.length) + " of the " + num(MAP.points.length) + " polymers shown have a sourced value and stand on a stem; the rest are dots on the floor. "
+    + '<a href="#families">Skip to the family list</a>.</p>\n';
   h += '    <div class="smap-wrap">\n';
-  h += '      <canvas id="smap" width="900" height="560" aria-label="A map of the polymer library, each point one structure, coloured by family"></canvas>\n';
-  h += '      <p id="smap-readout" class="guide-note smap-readout" role="status" aria-live="polite">Hover a point to name it. Click to search for it.</p>\n';
-  h += '      <div id="smap-key" class="smap-key"></div>\n';
-  h += '    </div>\n';
-  h += '    <p class="guide-note">How well does it work? Take each structure&rsquo;s eight nearest neighbours on the map and ask how often they come from the same family: <strong>45&nbsp;%</strong>, against <strong>13&nbsp;%</strong> if the points were scattered at random &ndash; a 3.4&times; lift. In the full thirty-dimensional descriptor space that figure is 54&nbsp;%, so flattening it to a picture costs about a fifth of the structure it found. That gap is the honest limit of any two-dimensional map, and it is why this one is for browsing rather than for drawing conclusions from a distance.</p>\n';
-  h += '    <p class="guide-note">The families overlap, and that is chemistry rather than a failure of the method: an acrylate and a methacrylate differ by one methyl group, a polyester and a polyamide by a single atom in the linkage. Where the map does separate them cleanly, it is telling you the backbones really are different.</p>\n';
-  h += '  </div>\n\n';
-  h += '  <div class="card">\n    <h3>Families</h3>\n    <div class="fam-grid">\n';
+  h += '      <canvas id="smap" width="900" height="560" tabindex="0" role="img" aria-describedby="smap-help" aria-label="Three-dimensional chart of '
+    + num(MAP.points.length) + " polymers placed by structural similarity, with height showing glass transition temperature. " + num(known.length)
+    + " have a sourced value, from " + deg(low.t) + " for " + esc(low.n) + " to " + deg(high.t) + " for " + esc(high.n)
+    + ". Sourced values by family: " + esc(perFamily) + '. The family list below links to every polymer as text."></canvas>\n';
+  h += '      <div class="smap-bar">\n';
+  h += '        <p id="smap-readout" class="guide-note smap-readout" role="status" aria-live="polite"></p>\n';
+  h += '        <div class="smap-zoom" role="group" aria-label="View">\n';
+  h += '          <button type="button" class="smap-key-item" data-smap-zoom="0.77" aria-label="Zoom out">&minus;</button>\n';
+  h += '          <button type="button" class="smap-key-item" data-smap-zoom="1.3" aria-label="Zoom in">+</button>\n';
+  h += '          <button type="button" class="smap-key-item" data-smap-zoom="0">Reset</button>\n';
+  h += "        </div>\n      </div>\n";
+  h += '      <div id="smap-key" class="smap-key" role="group" aria-label="Pick out one family"></div>\n';
+  h += '      <p id="smap-help" class="guide-note">Each family button gives the number with a sourced value out of the number shown. '
+    + "The amber sheet is room temperature, 25&nbsp;&deg;C: polymers above it are glassy there, and those below it are past their glass transition. "
+    + "With the chart in focus, the arrow keys spin it and + and &minus; zoom.</p>\n";
+  h += "    </div>\n  </div>\n\n";
+
+  h += '  <div class="card">\n    <h3 id="families">Families</h3>\n    <p>The library behind the <a href="polymer-search.html">structure search</a>, grouped by the chemistry that makes each polymer. Each one appears on exactly one page.</p>\n    <div class="fam-grid">\n';
   // Each family headed by its archetype's repeat unit. Block copolymers and
   // bottlebrushes have no single unit to stand for them, so they go without.
   const ARCHETYPE = {
@@ -590,10 +593,18 @@ function hubHtml(groups) {
   });
   h += "    </div>\n  </div>\n\n";
 
+  h += '  <div class="card">\n    <h3>How the landscape is made</h3>\n';
+  h += "    <p>Each repeat unit becomes thirty descriptors read straight off its atoms and bonds: what elements it contains, how branched it is, whether it is aromatic, what links its backbone. "
+    + "Those are projected onto the floor, so polymers that sit together are built alike. No property is used to place them, and no glass transition is predicted: a value is plotted only where the library records its source, and the space between two stems says nothing.</p>\n";
+  h += '    <p class="guide-note">It shows the ' + num(MAP.points.length) + " of " + num(total) + " polymers that have a drawn repeat unit. The rest, including every block copolymer, are described in words, so the counts here run below those on the family cards.</p>\n";
+  h += '    <p class="guide-note">Of each structure&rsquo;s eight nearest neighbors on the floor, <strong>' + MAP.neighbors.map + "&nbsp;%</strong> come from the same family, against <strong>"
+    + MAP.neighbors.chance + "&nbsp;%</strong> by chance and " + MAP.neighbors.full + "&nbsp;% using all thirty descriptors. Flattening loses some of the pattern, so use the floor for browsing and do not read much into long distances.</p>\n";
+  h += "  </div>\n\n";
+
   h += '  <div class="card">\n    <h3>Related</h3>\n    <ul class="fam-related">\n';
   h += relItem("polymer-search.html", "Structure search &ndash; draw a repeat unit and identify it against this library");
   h += relItem("glossary.html", "Glossary &ndash; the terms used throughout these pages");
-  h += relItem("mechanisms.html", "Mechanisms &ndash; how each polymerisation in this list actually runs");
+  h += relItem("mechanisms.html", "Mechanisms &ndash; how each polymerization in this list actually runs");
   h += "    </ul>\n  </div>\n\n";
 
   h += "</main>\n\n";
@@ -627,16 +638,16 @@ const CITED = [
   ["Poly(methyl methacrylate)", "tg", "105 °C"],
   ["Poly(ethyl methacrylate)", "tg", "65 °C"],
   ["Poly(cyclohexyl methacrylate)", "tg", "~92 °C"],
-  ["Poly(2-hydroxyethyl methacrylate)", "tg", "55 °C"],
-  ["Poly(methacrylic acid)", "tg", "185 °C (dry)"],
+  ["Poly(2-hydroxyethyl methacrylate)", "tg", "85 °C (dry)"],
+  ["Poly(methacrylic acid)", "tg", "170 °C (dry)"],
   ["Poly(dimethylsiloxane)", "tg", "-125 °C"],
   // vinyl
-  ["Polyethylene", "tg", "-110 °C"],
+  ["Polyethylene", "tg", "-125 °C"],
   ["Polyethylene", "tm", "130 °C (HDPE)"],
   ["Polypropylene", "tg", "-10 °C"],
   ["Polypropylene", "tm", "165 °C (isotactic)"],
   ["Polystyrene", "tg", "100 °C"],
-  ["Poly(vinyl chloride)", "tg", "80 °C"],
+  ["Poly(vinyl chloride)", "tg", "81 °C"],
   ["Poly(vinyl alcohol)", "tg", "85 °C"],
   ["Poly(N-vinylpyrrolidone)", "tg", "175 °C (dry)"],
   ["Polytetrafluoroethylene", "tm", "327 °C"],
@@ -644,18 +655,18 @@ const CITED = [
   ["Polyisoprene (cis-1,4)", "tg", "-70 °C"],
   ["Polyisoprene (cis-1,4)", "tm", "28 °C"],
   ["Polyisoprene (trans-1,4)", "tm", "74 °C"],
-  ["Polybutadiene (cis-1,4)", "tg", "-100 °C"],
+  ["Polybutadiene (cis-1,4)", "tg", "-95 °C"],
   ["Polybutadiene (trans-1,4)", "tg", "-83 °C"],
   ["Polybutadiene (trans-1,4)", "tm", "145 °C"],
-  ["Polychloroprene", "tg", "-43 °C"],
+  ["Polychloroprene", "tg", "-46 °C"],
   // polyesters
-  ["Poly(ethylene terephthalate)", "tg", "75 °C"],
+  ["Poly(ethylene terephthalate)", "tg", "69 °C"],
   ["Poly(ethylene terephthalate)", "tm", "260 °C"],
-  ["Poly(ethylene naphthalate)", "tg", "120 °C"],
+  ["Poly(ethylene naphthalate)", "tg", "122 °C"],
   ["Poly(ethylene naphthalate)", "tm", "265 °C"],
-  ["Poly(ethylene adipate)", "tg", "-50 °C"],
+  ["Poly(ethylene adipate)", "tg", "-46 °C"],
   ["Poly(ethylene adipate)", "tm", "50 °C"],
-  ["Poly(butylene terephthalate)", "tg", "40 °C"],
+  ["Poly(butylene terephthalate)", "tg", "47 °C"],
   ["Poly(butylene terephthalate)", "tm", "225 °C"],
   // polyamides
   ["Nylon 6", "tm", "220 °C"],
@@ -669,7 +680,7 @@ const CITED = [
   ["Poly(ethylene oxide)", "tg", "-60 °C"],
   ["Poly(ethylene oxide)", "tm", "65 °C"],
   ["Poly(tetrahydrofuran)", "tg", "-84 °C"],
-  ["Poly(propylene oxide)", "tg", "-60 °C"],
+  ["Poly(propylene oxide)", "tg", "-75 °C"],
   // conjugated / high-performance
   ["Poly(ether ether ketone)", "tg", "143 °C"],
   ["Poly(ether ether ketone)", "tm", "343 °C"],

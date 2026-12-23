@@ -29,7 +29,7 @@ window.POLYMER_DB = [
     // both abbreviations ambiguous, which suppressed the "how it is made" panel
     // on precisely the two cards that carry the sourced conditions.
     name: "Polyethylene", aka: ["PE", "polyethene"], monomer: "Ethylene",
-    cls: "Addition (vinyl)", cas: "9002-88-4", tg: "-110 °C", tm: "130 °C (HDPE)",
+    cls: "Addition (vinyl)", cas: "9002-88-4", tg: "-125 °C", tgSource: "Odian, Principles of Polymerization, 4th ed., Table 1-3 (p. 31), which tabulates Brandrup et al. (1999); read from the page image. The assignment has long been debated because polyethylene crystallizes so readily; values near -80 and -30 °C are also proposed.", tm: "130 °C (HDPE)",
     tags: ["commodity", "packaging"],
     note: "The melting point given here is for high-density PE; branching drops it, and ordinary LDPE melts nearer 110 °C. The glass transition is the disputed one — assignments range from about −125 °C (Odian's Table 1-3) to −20 °C depending on which relaxation is called Tg.",
     atoms: [{ id: 1, el: "C" }, { id: 2, el: "C" }, { id: "S0", el: "*" }, { id: "S1", el: "*" }],
@@ -43,7 +43,7 @@ window.POLYMER_DB = [
       source: "Odian, Principles of Polymerization (4th ed.), §8-11a"
     },
     name: "Polypropylene", aka: ["PP", "polypropene"], monomer: "Propylene",
-    cls: "Addition (vinyl)", cas: "9003-07-0", tg: "-10 °C", tm: "165 °C (isotactic)", tmSource: "Odian, Principles of Polymerization, 4th ed., Sec. 8-2a-1 (p. 633), which calls isotactic polypropene a high-melting (165 °C), strong, crystalline polymer. Odian's Table 1-3 prints 176 °C without naming a tacticity.",
+    cls: "Addition (vinyl)", cas: "9003-07-0", tg: "-10 °C", tgSource: "Polymer Science and Technology, Table 4.4: -10 °C. Second source: Mlynarczyk, Kansas State thesis, experimental column: PP -10 °C (Gerdeen 2012).", tm: "165 °C (isotactic)", tmSource: "Odian, Principles of Polymerization, 4th ed., Sec. 8-2a-1 (p. 633), which calls isotactic polypropene a high-melting (165 °C), strong, crystalline polymer. Odian's Table 1-3 prints 176 °C without naming a tacticity.",
     tags: ["commodity", "packaging"],
     note: "The melting point here is for ordinary commercial isotactic PP; Odian's Table 1-3 gives 176 °C, which is closer to the perfectly isotactic crystal than to a moulding grade. The glass transition moves with tacticity too — that table quotes −1 °C against the −10 °C here.",
     atoms: [{ id: 1, el: "C" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: "S0", el: "*" }, { id: "S1", el: "*" }],
@@ -67,7 +67,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Syndiotactic polystyrene", aka: ["sPS", "syndiotactic PS"],
-    monomer: "styrene (metallocene catalysis)", cls: "Addition (vinyl)", cas: null,
+    monomer: "styrene (metallocene catalysis)", cls: "Addition (vinyl)", cas: null, tg: "100 °C", tgSource: "Tailored chain sequences of brominated syndiotactic polystyrene, Virginia Tech dissertation, Table 2.1: 100 °C by DSC. Second source: Polymer J. (2010), pj2010127: 98.4 °C by DSC.",
     tags: ["specialty", "engineering"],
     verified: true,
     tacticity: "syndiotactic",
@@ -82,7 +82,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Isotactic polystyrene", aka: ["iPS", "isotactic PS"],
-    monomer: "styrene (Ziegler-Natta catalysis)", cls: "Addition (vinyl)", cas: null,
+    monomer: "styrene (Ziegler-Natta catalysis)", cls: "Addition (vinyl)", cas: null, tg: "100 °C", tgSource: "Schneider, Rev. Roum. Chim. (2002), Table 2, quoting Polymer Handbook: 373 K. Second source: Sigma-Aldrich, Thermal Transitions of Homopolymers: 100 °C.",
     tags: ["specialty"],
     verified: true,
     tacticity: "isotactic",
@@ -101,7 +101,7 @@ window.POLYMER_DB = [
       source: "Odian, Principles of Polymerization (4th ed.), §3-14c-1"
     },
     name: "Poly(vinyl chloride)", aka: ["PVC"], monomer: "Vinyl chloride", cls: "Addition (vinyl)",
-    cas: "9002-86-2", tg: "80 °C", tags: ["commodity", "vinyl-halide", "packaging"],
+    cas: "9002-86-2", tg: "81 °C", tgSource: "Andrews and Grulke, Glass Transition Temperatures of Polymers, in Polymer Handbook 4th ed., p. VI/215 (1999), Table 1: 354 K. Second source: Sigma-Aldrich, Thermal Transitions of Homopolymers: 81 °C.", tags: ["commodity", "vinyl-halide", "packaging"],
     note: "Commercial PVC is nearly amorphous (only slight crystallinity), so it is used for its Tg; the 273 °C melting point in Odian's Table 1-3 is for the crystalline form.",
     atoms: [{ id: 1, el: "C" }, { id: 2, el: "C" }, { id: 3, el: "Cl" }, { id: "S0", el: "*" }, { id: "S1", el: "*" }],
     bonds: [{ a: "S0", b: 1, order: 1 }, { a: 1, b: 2, order: 1 }, { a: 2, b: 3, order: 1 }, { a: 2, b: "S1", order: 1 }]
@@ -128,7 +128,7 @@ window.POLYMER_DB = [
       source: "Odian, Principles of Polymerization (4th ed.), §3-14e"
     },
     name: "Polytetrafluoroethylene", aka: ["PTFE", "Teflon"], monomer: "Tetrafluoroethylene",
-    cls: "Addition (vinyl)", cas: "9002-84-0", tm: "327 °C", tmSource: "Odian, Principles of Polymerization, 4th ed., Table 1-3 (p. 31), which tabulates Brandrup et al. (1999). Transcribed from the page image: a -layout text extraction of this table interleaves its rows and has already produced one wrong value here.", tags: ["engineering", "fluoropolymer"],
+    cls: "Addition (vinyl)", cas: "9002-84-0", tg: "117 °C", tgSource: "Odian, Principles of Polymerization, 4th ed., Table 1-3 (p. 31), which tabulates Brandrup et al. (1999); read from the page image. PTFE also has crystal transitions at 19 and 30 °C and a relaxation near -100 °C.", tm: "327 °C", tmSource: "Odian, Principles of Polymerization, 4th ed., Table 1-3 (p. 31), which tabulates Brandrup et al. (1999). Transcribed from the page image: a -layout text extraction of this table interleaves its rows and has already produced one wrong value here.", tags: ["engineering", "fluoropolymer"],
     note: "Multiple sub-ambient and near-ambient transitions are reported instead of a single clean Tg. Standard handbook tables (Brandrup, Odian's Table 1-3) nonetheless quote a Tg near 117 °C.",
     atoms: [{ id: 1, el: "C" }, { id: 2, el: "C" }, { id: 3, el: "F" }, { id: 4, el: "F" }, { id: 5, el: "F" }, { id: 6, el: "F" }, { id: "S0", el: "*" }, { id: "S1", el: "*" }],
     bonds: [{ a: "S0", b: 1, order: 1 }, { a: 1, b: 2, order: 1 }, { a: 1, b: 3, order: 1 }, { a: 1, b: 4, order: 1 }, { a: 2, b: 5, order: 1 }, { a: 2, b: 6, order: 1 }, { a: 2, b: "S1", order: 1 }]
@@ -141,7 +141,7 @@ window.POLYMER_DB = [
       source: "Odian, Principles of Polymerization (4th ed.), §3-14e"
     },
     name: "Poly(vinylidene fluoride)", aka: ["PVDF"], monomer: "Vinylidene fluoride", cls: "Addition (vinyl)",
-    cas: "24937-79-9", tg: "-35 °C", tm: "170 °C", tags: ["engineering", "fluoropolymer"],
+    cas: "24937-79-9", tg: "-40 °C", tgSource: "Schneider, Rev. Roum. Chim. (2002), Table 3, quoting Polymer Handbook: 233 K. Second source: Sigma-Aldrich, Thermal Transitions of Homopolymers: -40 °C.", tm: "170 °C", tags: ["engineering", "fluoropolymer"],
     note: "Odian's Table 1-3 quotes 185 °C for the melting point against the 170 °C here. PVDF is polymorphic — the α, β and γ crystal forms melt at different temperatures — so a single figure is always a simplification of which phase was measured.",
     atoms: [{ id: 1, el: "C" }, { id: 2, el: "C" }, { id: 3, el: "F" }, { id: 4, el: "F" }, { id: "S0", el: "*" }, { id: "S1", el: "*" }],
     bonds: [{ a: "S0", b: 1, order: 1 }, { a: 1, b: 2, order: 1 }, { a: 2, b: 3, order: 1 }, { a: 2, b: 4, order: 1 }, { a: 2, b: "S1", order: 1 }]
@@ -154,7 +154,7 @@ window.POLYMER_DB = [
       source: "Odian, Principles of Polymerization (4th ed.), §3-14e"
     },
     name: "Poly(vinyl fluoride)", aka: ["PVF"], monomer: "Vinyl fluoride", cls: "Addition (vinyl)",
-    cas: "24981-14-4", tg: "-20 °C", tm: "200 °C", tmSource: "Odian, Principles of Polymerization, 4th ed., Table 1-3 (p. 31), which tabulates Brandrup et al. (1999). Transcribed from the page image: a -layout text extraction of this table interleaves its rows and has already produced one wrong value here.", tags: ["fluoropolymer"],
+    cas: "24981-14-4", tg: "41 °C", tgSource: "Odian, Principles of Polymerization, 4th ed., Table 1-3 (p. 31), which tabulates Brandrup et al. (1999); read from the page image.", tm: "200 °C", tmSource: "Odian, Principles of Polymerization, 4th ed., Table 1-3 (p. 31), which tabulates Brandrup et al. (1999). Transcribed from the page image: a -layout text extraction of this table interleaves its rows and has already produced one wrong value here.", tags: ["fluoropolymer"],
     note: "Handbook values for the glass transition disagree sharply: Odian's Table 1-3 quotes 41 °C where this entry carries −20 °C. PVF is about half crystalline and shows more than one relaxation, so the two numbers come from different assignments rather than from one of them being wrong. Treat either as approximate and say which you used.",
     atoms: [{ id: 1, el: "C" }, { id: 2, el: "C" }, { id: 3, el: "F" }, { id: "S0", el: "*" }, { id: "S1", el: "*" }],
     bonds: [{ a: "S0", b: 1, order: 1 }, { a: 1, b: 2, order: 1 }, { a: 2, b: 3, order: 1 }, { a: 2, b: "S1", order: 1 }]
@@ -167,7 +167,7 @@ window.POLYMER_DB = [
       source: "Odian, Principles of Polymerization (4th ed.), §3-14c-2"
     },
     name: "Poly(vinyl acetate)", aka: ["PVAc"], monomer: "Vinyl acetate", cls: "Addition (vinyl)",
-    cas: "9003-20-7", tg: "30 °C", tags: ["coating", "adhesive"],
+    cas: "9003-20-7", tg: "32 °C", tgSource: "Andrews and Grulke, Glass Transition Temperatures of Polymers, in Polymer Handbook 4th ed., p. VI/213 (1999), Table 1: 305 K. Second source: Sigma-Aldrich, Thermal Transitions of Homopolymers: 30 °C.", tags: ["coating", "adhesive"],
     note: "Odian's Table 1-3 gives Tg 32 °C, 2 K above the figure here, and lists no melting point - poly(vinyl acetate) is atactic and amorphous as ordinarily made.",
     atoms: [{ id: 1, el: "C" }, { id: 2, el: "C" }, { id: 3, el: "O" }, { id: 4, el: "C" }, { id: 5, el: "O" }, { id: 6, el: "C" }, { id: "S0", el: "*" }, { id: "S1", el: "*" }],
     bonds: [{ a: "S0", b: 1, order: 1 }, { a: 1, b: 2, order: 1 }, { a: 2, b: 3, order: 1 }, { a: 3, b: 4, order: 1 }, { a: 4, b: 5, order: 2 }, { a: 4, b: 6, order: 1 }, { a: 2, b: "S1", order: 1 }]
@@ -187,7 +187,7 @@ window.POLYMER_DB = [
       source: "Odian, Principles of Polymerization (4th ed.), §3-14d-2"
     },
     name: "Polyacrylonitrile", aka: ["PAN"], monomer: "Acrylonitrile", cls: "Addition (vinyl)",
-    cas: "25014-41-9", tg: "95 °C", tags: ["fiber", "engineering"],
+    cas: "25014-41-9", tg: "97 °C", tgSource: "Andrews and Grulke, Glass Transition Temperatures of Polymers, in Polymer Handbook 4th ed., p. VI/215 (1999), Table 1: 370 K. Second source: ACS supporting information ma00020a005, Table II: 373 K by DSC (alpha-deuterated).", tags: ["fiber", "engineering"],
     atoms: [{ id: 1, el: "C" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: 4, el: "N" }, { id: "S0", el: "*" }, { id: "S1", el: "*" }],
     bonds: [{ a: "S0", b: 1, order: 1 }, { a: 1, b: 2, order: 1 }, { a: 2, b: 3, order: 1 }, { a: 3, b: 4, order: 3 }, { a: 2, b: "S1", order: 1 }]
   },
@@ -230,27 +230,27 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(methacrylic acid)", aka: ["PMAA"], monomer: "Methacrylic acid", cls: "Addition (methacrylate)",
-    cas: "25087-26-7", tg: "185 °C (dry)", tags: ["acrylic", "water-soluble"],
+    cas: "25087-26-7", tg: "170 °C (dry)", tgSource: "Huang et al., Polymer 44, 2965 (2003), doi:10.1016/S0032-3861(03)00188-5: 170 °C, DSC second scan, 20 °C/min. Second source: Polymer Source P4644A-MAA (Mn 488 000): 165 °C, DSC; Andrade-Melecio et al., Polymers 14, 1195 (2022): 155-179 °C, DSC.", tags: ["acrylic", "water-soluble"],
     atoms: [{ id: 1, el: "C" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "O" }, { id: 6, el: "O" }, { id: "S0", el: "*" }, { id: "S1", el: "*" }],
     bonds: [{ a: "S0", b: 1, order: 1 }, { a: 1, b: 2, order: 1 }, { a: 2, b: 3, order: 1 }, { a: 2, b: 4, order: 1 }, { a: 4, b: 5, order: 2 }, { a: 4, b: 6, order: 1 }, { a: 2, b: "S1", order: 1 }]
   },
   {
     name: "Poly(N-isopropylacrylamide)", aka: ["PNIPAM", "PNIPAAm"], monomer: "N-isopropylacrylamide",
-    cls: "Addition (vinyl)", cas: "25189-55-3", tg: "130 °C (dry)", tags: ["acrylic", "biomedical", "water-soluble"],
+    cls: "Addition (vinyl)", cas: "25189-55-3", tg: "138 °C (dry)", tgSource: "Thermal analyses of poly(N-isopropylacrylamide) in aqueous solutions and in nanocomposite gels, Colloid Polym. Sci. (2012), doi:10.1007/s00396-012-2694-y: 138 °C, dried. Second source: Preparation and thermal study of polymers derived from acrylamide (2000), Table 4: 135 °C by DSC.", tags: ["acrylic", "biomedical", "water-soluble"],
     note: "Best known for its LCST (~32 °C in water), a solution cloud point, not the same property as Tg.",
     atoms: [{ id: 1, el: "C" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: 4, el: "O" }, { id: 5, el: "N" }, { id: 6, el: "C" }, { id: 7, el: "C" }, { id: 8, el: "C" }, { id: "S0", el: "*" }, { id: "S1", el: "*" }],
     bonds: [{ a: "S0", b: 1, order: 1 }, { a: 1, b: 2, order: 1 }, { a: 2, b: 3, order: 1 }, { a: 3, b: 4, order: 2 }, { a: 3, b: 5, order: 1 }, { a: 5, b: 6, order: 1 }, { a: 6, b: 7, order: 1 }, { a: 6, b: 8, order: 1 }, { a: 2, b: "S1", order: 1 }]
   },
   {
     name: "Poly(2-hydroxyethyl methacrylate)", aka: ["PHEMA"], monomer: "2-Hydroxyethyl methacrylate",
-    cls: "Addition (methacrylate)", cas: "25249-16-5", tg: "55 °C", tags: ["acrylic", "methacrylate", "biomedical"],
+    cls: "Addition (methacrylate)", cas: "25249-16-5", tg: "85 °C (dry)", tgSource: "Andrews & Grulke, Glass Transition Temperatures of Polymers, in Polymer Handbook, 4th ed., Wiley (1999), Sect. VI, Table 1: 358 K. Second source: Morita, Front. Chem. 2, 10 (2014): 80 °C, DSC; Van Krevelen, Properties of Polymers, Table 6.6: 359 K, atactic.", tags: ["acrylic", "methacrylate", "biomedical"],
     note: "Common hydrogel-forming polymer (contact lenses) once hydrated.",
     atoms: [{ id: 1, el: "C" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "O" }, { id: 6, el: "O" }, { id: 7, el: "C" }, { id: 8, el: "C" }, { id: 9, el: "O" }, { id: "S0", el: "*" }, { id: "S1", el: "*" }],
     bonds: [{ a: "S0", b: 1, order: 1 }, { a: 1, b: 2, order: 1 }, { a: 2, b: 3, order: 1 }, { a: 2, b: 4, order: 1 }, { a: 4, b: 5, order: 2 }, { a: 4, b: 6, order: 1 }, { a: 6, b: 7, order: 1 }, { a: 7, b: 8, order: 1 }, { a: 8, b: 9, order: 1 }, { a: 2, b: "S1", order: 1 }]
   },
   {
     name: "Poly(N-vinylpyrrolidone)", aka: ["PVP", "povidone"], monomer: "N-Vinylpyrrolidone", cls: "Addition (vinyl)",
-    cas: "9003-39-8", tg: "175 °C (dry)", tags: ["water-soluble", "biomedical"],
+    cas: "9003-39-8", tg: "175 °C (dry)", tgSource: "Andrews and Grulke, Glass Transition Temperatures of Polymers, in Polymer Handbook 4th ed., p. VI/216 (1999), Table 1: 448 K. Second source: DergiPark article 1727503: 172.7 °C by DSC.", tags: ["water-soluble", "biomedical"],
     atoms: [{ id: 1, el: "C" }, { id: 2, el: "C" }, { id: 3, el: "N" }, { id: 4, el: "C" }, { id: 5, el: "O" }, { id: 6, el: "C" }, { id: 7, el: "C" }, { id: 8, el: "C" }, { id: "S0", el: "*" }, { id: "S1", el: "*" }],
     bonds: [{ a: "S0", b: 1, order: 1 }, { a: 1, b: 2, order: 1 }, { a: 2, b: 3, order: 1 }, { a: 3, b: 4, order: 1 }, { a: 4, b: 5, order: 2 }, { a: 4, b: 6, order: 1 }, { a: 6, b: 7, order: 1 }, { a: 7, b: 8, order: 1 }, { a: 8, b: 3, order: 1 }, { a: 2, b: "S1", order: 1 }]
   },
@@ -268,7 +268,7 @@ window.POLYMER_DB = [
       source: "Odian, Principles of Polymerization (4th ed.), §5-2i-1"
     },
     name: "Polyisobutylene", aka: ["PIB", "butyl rubber base"], monomer: "Isobutylene", cls: "Addition (vinyl)",
-    cas: "9003-27-4", tg: "-70 °C", tags: ["elastomer"],
+    cas: "9003-27-4", tg: "-73 °C", tgSource: "Andrews and Grulke, Glass Transition Temperatures of Polymers, in Polymer Handbook 4th ed., p. VI/205 (1999), Table 1: 200 K. Second source: Sigma-Aldrich, Thermal Transitions of Homopolymers: -73 °C.", tags: ["elastomer"],
     note: "Amorphous at rest, so only Tg applies in ordinary use; the 44 °C melting point in Odian's Table 1-3 is for the strain-crystallised form, which is why a stretched butyl rubber behaves differently from a relaxed one.",
     atoms: [{ id: 1, el: "C" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: "S0", el: "*" }, { id: "S1", el: "*" }],
     bonds: [{ a: "S0", b: 1, order: 1 }, { a: 1, b: 2, order: 1 }, { a: 2, b: 3, order: 1 }, { a: 2, b: 4, order: 1 }, { a: 2, b: "S1", order: 1 }]
@@ -281,7 +281,7 @@ window.POLYMER_DB = [
       source: "Odian, Principles of Polymerization (4th ed.), §8-11g"
     },
     name: "Polychloroprene", aka: ["CR", "Neoprene"], monomer: "Chloroprene", cls: "Addition (diene)",
-    cas: "9010-98-4", tg: "-43 °C", tm: "45 °C", tags: ["elastomer", "vinyl-halide"],
+    cas: "9010-98-4", tg: "-46 °C", tgSource: "Andrews and Grulke, Glass Transition Temperatures of Polymers, in Polymer Handbook 4th ed., p. VI/207 (1999), Table 1: 227 K. Second source: Wiley excerpt 9781119768890, Table 1.1: -45 °C.", tm: "45 °C", tags: ["elastomer", "vinyl-halide"],
     atoms: [{ id: 1, el: "C" }, { id: 2, el: "C" }, { id: 3, el: "Cl" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: "S0", el: "*" }, { id: "S1", el: "*" }],
     bonds: [{ a: "S0", b: 1, order: 1 }, { a: 1, b: 2, order: 1 }, { a: 2, b: 3, order: 1 }, { a: 2, b: 4, order: 2 }, { a: 4, b: 5, order: 1 }, { a: 5, b: "S1", order: 1 }]
   },
@@ -293,7 +293,7 @@ window.POLYMER_DB = [
       source: "Odian, Principles of Polymerization (4th ed.), §8-2a-2, §8-10b, §8-11g"
     },
     name: "Polyisoprene (cis-1,4)", aka: ["Natural rubber", "NR"], monomer: "Isoprene", cls: "Addition (diene)",
-    cas: "9003-31-0", tg: "-70 °C", tm: "28 °C", tmSource: "Odian, Principles of Polymerization, 4th ed., Table 1-3 (p. 31), which tabulates Brandrup et al. (1999). Transcribed from the page image: a -layout text extraction of this table interleaves its rows and has already produced one wrong value here.", tags: ["elastomer"],
+    cas: "9003-31-0", tg: "-70 °C", tgSource: "Andrews and Grulke, Glass Transition Temperatures of Polymers, in Polymer Handbook 4th ed., p. VI/207 (1999), Table 1: 203 K. Second source: Wiley excerpt 9781119768890, Table 1.1: -70 °C.", tm: "28 °C", tmSource: "Odian, Principles of Polymerization, 4th ed., Table 1-3 (p. 31), which tabulates Brandrup et al. (1999). Transcribed from the page image: a -layout text extraction of this table interleaves its rows and has already produced one wrong value here.", tags: ["elastomer"],
     note: "Nearly amorphous at room temperature (crystalline Tm near 28 °C, Odian's Table 8-1). The trans-1,4 isomer, gutta-percha, is a harder, more crystalline, thermoplastic-like material (Tg near -58 °C, Tm near 74 °C).",
     atoms: [{ id: 1, el: "C" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: "S0", el: "*" }, { id: "S1", el: "*" }],
     bonds: [{ a: "S0", b: 1, order: 1 }, { a: 1, b: 2, order: 1 }, { a: 2, b: 3, order: 1 }, { a: 2, b: 4, order: 2, stereo: "cis" }, { a: 4, b: 5, order: 1 }, { a: 5, b: "S1", order: 1 }]
@@ -306,7 +306,7 @@ window.POLYMER_DB = [
       source: "Odian, Principles of Polymerization (4th ed.), §8-10b, §8-10d, §8-11g"
     },
     name: "Polybutadiene (cis-1,4)", aka: ["BR", "butadiene rubber"], monomer: "1,3-Butadiene", cls: "Addition (diene)",
-    cas: "9003-17-2", tg: "-100 °C", tm: "6 °C", tmSource: "Odian, Principles of Polymerization, 4th ed., Table 8-1 (p. 633), which tabulates Brandrup et al. (1999). Transcribed from the page image, because a -layout text extraction collapses the two isomer rows under one polymer name.", tags: ["elastomer"],
+    cas: "9003-17-2", tg: "-95 °C", tgSource: "Odian, Principles of Polymerization, 4th ed., Table 8-1 (p. 633), which tabulates Brandrup et al. (1999).", tm: "6 °C", tmSource: "Odian, Principles of Polymerization, 4th ed., Table 8-1 (p. 633), which tabulates Brandrup et al. (1999). Transcribed from the page image, because a -layout text extraction collapses the two isomer rows under one polymer name.", tags: ["elastomer"],
     note: "The trans-1,4 isomer is markedly more crystalline (Tg near -83 °C, Tm near 145 °C, Odian's Table 8-1). Sources spread on the cis Tg: Odian's Table 8-1 gives -95 °C where -100 °C is also widely quoted, and the real value moves with cis content, so treat anything in that range as the same material rather than a disagreement.",
     atoms: [{ id: 1, el: "C" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: "S0", el: "*" }, { id: "S1", el: "*" }],
     bonds: [{ a: "S0", b: 1, order: 1 }, { a: 1, b: 2, order: 1 }, { a: 2, b: 3, order: 2, stereo: "cis" }, { a: 3, b: 4, order: 1 }, { a: 4, b: "S1", order: 1 }]
@@ -334,7 +334,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(propylene oxide)", aka: ["PPO", "polypropylene glycol", "PPG"], monomer: "Propylene oxide",
-    cls: "Ring-opening", cas: "25322-69-4", tg: "-60 °C", tags: ["polyether"],
+    cls: "Ring-opening", cas: "25322-69-4", tg: "-75 °C", tgSource: "Heat Capacity of Linear Macromolecules III. Polyoxides, J. Phys. Chem. Ref. Data, doi:10.1063/1.555649, Table 24: 198 K. Second source: Sigma-Aldrich Thermal Transitions of Homopolymers: -75; PMC12854761: 204 K (-69) by DSC.", tags: ["polyether"],
     atoms: [{ id: 1, el: "C" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: 4, el: "O" }, { id: "S0", el: "*" }, { id: "S1", el: "*" }],
     bonds: [{ a: "S0", b: 1, order: 1 }, { a: 1, b: 2, order: 1 }, { a: 2, b: 3, order: 1 }, { a: 2, b: 4, order: 1 }, { a: 4, b: "S1", order: 1 }]
   },
@@ -361,7 +361,7 @@ window.POLYMER_DB = [
     },
     name: "Poly(dimethylsiloxane)", aka: ["PDMS", "silicone rubber"], monomer: "Dimethylsiloxane / D4 or D3 cyclics",
     noScheme: "the monomer is a cyclic siloxane - D4, D3 or a substituted ring - and one repeat unit is only a quarter or a third of it, so closing this unit would draw a two-membered ring that does not exist rather than the cyclotetrasiloxane that was actually charged",
-    cls: "Ring-opening (silicone)", cas: "9016-00-6", tg: "-125 °C", tm: "-40 °C", tmSource: "Odian, Principles of Polymerization, 4th ed., Table 1-3 (p. 31), which tabulates Brandrup et al. (1999). Transcribed from the page image: a -layout text extraction of this table interleaves its rows and has already produced one wrong value here.", tags: ["silicone", "elastomer"],
+    cls: "Ring-opening (silicone)", cas: "9016-00-6", tg: "-125 °C", tgSource: "'The Synthesis of New Fluoropolymers for 157 nm Microlithography' (Willson group, University of Texas at Austin, 2001), Table 1, Tg data for polydiorganosiloxanes: -125 °C. Second source: Fox, CRC Handbook of Chemistry and Physics, section 13: 148 K (-125 °C), DSC; linear PDMS of Mn 9430: 149 K (https://re.public.polimi.it/bitstream/11311/1078081/4/11311-1078081_Ganozzoli.pdf, Table 1).", tm: "-40 °C", tmSource: "Odian, Principles of Polymerization, 4th ed., Table 1-3 (p. 31), which tabulates Brandrup et al. (1999). Transcribed from the page image: a -layout text extraction of this table interleaves its rows and has already produced one wrong value here.", tags: ["silicone", "elastomer"],
     note: "Crystallises only well below room temperature, so its melting point (Odian's Table 1-3) is far sub-ambient.",
     atoms: [{ id: 1, el: "Si" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: 4, el: "O" }, { id: "S0", el: "*" }, { id: "S1", el: "*" }],
     bonds: [{ a: "S0", b: 1, order: 1 }, { a: 1, b: 2, order: 1 }, { a: 1, b: 3, order: 1 }, { a: 1, b: 4, order: 1 }, { a: 4, b: "S1", order: 1 }]
@@ -374,7 +374,7 @@ window.POLYMER_DB = [
       source: "Odian, Principles of Polymerization (4th ed.), §7-3b"
     },
     name: "Nylon 6", aka: ["Polycaprolactam", "PA6"], monomer: "Caprolactam", cls: "Ring-opening (polyamide)",
-    cas: "25038-54-4", tg: "47 °C", tm: "220 °C", tmSource: "BASF, Ultramid B3K (PA6) Product Information: melting temperature 220 °C by DSC, ISO 11357-1/-3.", tags: ["polyamide", "engineering", "fiber"],
+    cas: "25038-54-4", tg: "53 °C", tgSource: "Greco and Nicolais, Polymer 17, 1049 (1976), doi:10.1016/0032-3861(76)90005-7, table: 53 °C by DSC. Second source: Sigma-Aldrich Thermal Transitions of Homopolymers: 52; Illers, Polymer 18, 551 (1977): 47 (quenched, DSC).", tm: "220 °C", tmSource: "BASF, Ultramid B3K (PA6) Product Information: melting temperature 220 °C by DSC, ISO 11357-1/-3.", tags: ["polyamide", "engineering", "fiber"],
     note: "Odian's Table 1-3 gives Tg 40 °C and Tm 223 °C. The Tm here is BASF's datasheet value; the Tg is 7 K above Odian's and not yet attributed to a source.",
     atoms: [{ id: 1, el: "N" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "C" }, { id: 7, el: "C" }, { id: 8, el: "O" }, { id: "S0", el: "*" }, { id: "S1", el: "*" }],
     bonds: [{ a: "S0", b: 1, order: 1 }, { a: 1, b: 2, order: 1 }, { a: 2, b: 3, order: 1 }, { a: 3, b: 4, order: 1 }, { a: 4, b: 5, order: 1 }, { a: 5, b: 6, order: 1 }, { a: 6, b: 7, order: 1 }, { a: 7, b: 8, order: 2 }, { a: 7, b: "S1", order: 1 }]
@@ -387,7 +387,7 @@ window.POLYMER_DB = [
       source: "Odian, Principles of Polymerization (4th ed.), §2-8"
     },
     name: "Nylon 6,6", aka: ["Polyhexamethylene adipamide", "PA66"], monomer: "Hexamethylenediamine + adipic acid",
-    cls: "Step-growth (polyamide)", cas: "32131-17-2", tg: "57 °C", tm: "265 °C", tmSource: "Odian, Principles of Polymerization, 4th ed., Table 1-3 (p. 31), which tabulates Brandrup et al. (1999). Transcribed from the page image: a -layout text extraction of this table interleaves its rows and has already produced one wrong value here.", tags: ["polyamide", "engineering", "fiber"],
+    cls: "Step-growth (polyamide)", cas: "32131-17-2", tg: "57 °C", tgSource: "Greco and Nicolais, Polymer 17, 1049 (1976), doi:10.1016/0032-3861(76)90005-7, table: 57 °C by DSC. Second source: Sigma-Aldrich Thermal Transitions of Homopolymers: 50; CRC Handbook: ca 323 K (50).", tm: "265 °C", tmSource: "Odian, Principles of Polymerization, 4th ed., Table 1-3 (p. 31), which tabulates Brandrup et al. (1999). Transcribed from the page image: a -layout text extraction of this table interleaves its rows and has already produced one wrong value here.", tags: ["polyamide", "engineering", "fiber"],
     note: "Odian's Table 1-3 gives Tg 50 °C, 7 K below the figure here. The melting point here does match the table and now cites it.",
     atoms: [{ id: 1, el: "N" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "C" }, { id: 7, el: "C" },
       { id: 8, el: "N" }, { id: 9, el: "C" }, { id: 10, el: "O" }, { id: 11, el: "C" }, { id: 12, el: "C" }, { id: 13, el: "C" }, { id: 14, el: "C" },
@@ -405,7 +405,7 @@ window.POLYMER_DB = [
       source: "Odian, Principles of Polymerization (4th ed.), §2-8d"
     },
     name: "Poly(ethylene terephthalate)", aka: ["PET", "PETE"], monomer: "Ethylene glycol + terephthalic acid",
-    cls: "Step-growth (polyester)", cas: "25038-59-9", tg: "75 °C", tm: "260 °C", tags: ["polyester", "commodity", "packaging", "fiber"],
+    cls: "Step-growth (polyester)", cas: "25038-59-9", tg: "69 °C", tgSource: "Encyclopedia of Polymer Science and Technology vol 12, 'Thermodynamic Properties of Polymers', Table 1 (ATHAS data): 342 K, fully amorphous. Second source: van Krevelen table: 342/350 K (69-77 °C); Sigma-Aldrich homopolymer table 72 °C.", tm: "260 °C", tags: ["polyester", "commodity", "packaging", "fiber"],
     note: "Both transitions move with crystallinity, which is why sources spread: Odian's Table 1-3 gives 61 °C and 270 °C against the 75 °C and 260 °C here. Quenched amorphous PET reads at the low end of Tg, drawn and crystallised PET at the high end.",
     atoms: [{ id: 1, el: "O" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: 4, el: "O" }, { id: 5, el: "C" }, { id: 6, el: "O" },
       { id: 7, el: "C" }, { id: 8, el: "C" }, { id: 9, el: "C" }, { id: 10, el: "C" }, { id: 11, el: "C" }, { id: 12, el: "C" },
@@ -436,7 +436,7 @@ window.POLYMER_DB = [
   {
     // AUTO-GENERATED by scripts/discover-polymers.js (vinyl addition (single non-ring C=C)) - verify structure before trusting
     name: "Poly(tert-butyl acrylate)", aka: ["PtBA"], monomer: "tert-butyl acrylate",
-    cls: "Addition (acrylate)", cas: "25232-27-3",
+    cls: "Addition (acrylate)", cas: "25232-27-3", tg: "43 °C", tgSource: "Acrylic Ester Polymers, Encyclopedia of Polymer Science and Technology, Vol. 1, Table 1: 43 °C. Second source: Polymer Handbook: 316 K (43 °C); BASF: 44 °C.",
     tags: ["acrylic"],
     verified: false,
     atoms: [{ id: 1, el: "C" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "O" }, { id: 6, el: "C" }, { id: 7, el: "O" }, { id: 8, el: "C" }, { id: 9, el: "C" }, { id: "S0", el: "*" }, { id: "S1", el: "*" }],
@@ -472,7 +472,7 @@ window.POLYMER_DB = [
   {
     // AUTO-GENERATED by scripts/discover-polymers.js (vinyl addition (single non-ring C=C)) - verify structure before trusting
     name: "Poly(glycidyl methacrylate)", aka: ["PGMA"], monomer: "glycidyl methacrylate",
-    cls: "Addition (methacrylate)", cas: "25067-05-4",
+    cls: "Addition (methacrylate)", cas: "25067-05-4", tg: "74 °C", tgSource: "Andrews & Grulke, Glass Transition Temperatures of Polymers, in Polymer Handbook, 4th ed., Wiley (1999), Sect. VI, Table 1: 347 K. Second source: Vijayanand et al., J. Appl. Polym. Sci. 108, 1523 (2008): 74 °C, DSC; Tzoumani et al., Int. J. Mol. Sci. 23, 8118 (2022): 70 °C, DSC.",
     tags: ["acrylic", "methacrylate", "specialty"],
     verified: false,
     atoms: [{ id: 1, el: "C" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "O" }, { id: 6, el: "O" }, { id: 7, el: "C" }, { id: 8, el: "C" }, { id: 9, el: "C" }, { id: 10, el: "O" }, { id: "S0", el: "*" }, { id: "S1", el: "*" }],
@@ -481,7 +481,7 @@ window.POLYMER_DB = [
   {
     // AUTO-GENERATED by scripts/discover-polymers.js (vinyl addition (single non-ring C=C)) - verify structure before trusting
     name: "Poly(2-(dimethylamino)ethyl methacrylate)", aka: ["PDMAEMA"], monomer: "2-(dimethylamino)ethyl methacrylate",
-    cls: "Addition (methacrylate)", cas: "25154-86-3",
+    cls: "Addition (methacrylate)", cas: "25154-86-3", tg: "19 °C", tgSource: "Andrews & Grulke, Glass Transition Temperatures of Polymers, in Polymer Handbook, 4th ed., Wiley (1999), Sect. VI, Table 1: 292 K. Second source: CRC Handbook of Chemistry and Physics, Sect. 13, Tg table (R. B. Fox): 292 K; Sigma-Aldrich Thermal Transitions of Homopolymers: 19 °C.",
     tags: ["acrylic", "methacrylate", "water-soluble", "biomedical"],
     verified: false,
     atoms: [{ id: 1, el: "C" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "O" }, { id: 6, el: "O" }, { id: 7, el: "C" }, { id: 8, el: "C" }, { id: 9, el: "N" }, { id: 10, el: "C" }, { id: 11, el: "C" }, { id: "S0", el: "*" }, { id: "S1", el: "*" }],
@@ -490,7 +490,7 @@ window.POLYMER_DB = [
   {
     // AUTO-GENERATED by scripts/discover-polymers.js (vinyl addition (single non-ring C=C)) - verify structure before trusting
     name: "Poly(alpha-methylstyrene)", aka: ["PAMS"], monomer: "alpha-methylstyrene",
-    cls: "Addition (vinyl)", cas: "25014-31-7",
+    cls: "Addition (vinyl)", cas: "25014-31-7", tg: "180 °C", tgSource: "Andrews and Grulke, Glass Transition Temperatures of Polymers, in Polymer Handbook 4th ed., p. VI/209 (1999), Table 1: 453 K. Second source: Springer 978-94-010-2355-9, Appendix I: 453 K.",
     tags: ["specialty"],
     verified: false,
     atoms: [{ id: 1, el: "C" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "C" }, { id: 7, el: "C" }, { id: 8, el: "C" }, { id: 9, el: "C" }, { id: "S0", el: "*" }, { id: "S1", el: "*" }],
@@ -499,7 +499,7 @@ window.POLYMER_DB = [
   {
     // AUTO-GENERATED by scripts/discover-polymers.js (vinyl addition (single non-ring C=C)) - verify structure before trusting
     name: "Poly(4-methylstyrene)", aka: ["P4MS"], monomer: "4-methylstyrene",
-    cls: "Addition (vinyl)", cas: "24936-41-2",
+    cls: "Addition (vinyl)", cas: "24936-41-2", tg: "101 °C", tgSource: "Andrews and Grulke, Glass Transition Temperatures of Polymers, in Polymer Handbook 4th ed., p. VI/209 (1999), Table 1: 374 K. Second source: Sigma-Aldrich, Thermal Transitions of Homopolymers: 97 °C.",
     tags: ["specialty"],
     verified: false,
     atoms: [{ id: 1, el: "C" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "C" }, { id: 7, el: "C" }, { id: 8, el: "C" }, { id: 9, el: "C" }, { id: "S0", el: "*" }, { id: "S1", el: "*" }],
@@ -508,7 +508,7 @@ window.POLYMER_DB = [
   {
     // AUTO-GENERATED by scripts/discover-polymers.js (vinyl addition (single non-ring C=C)) - verify structure before trusting
     name: "Poly(4-tert-butylstyrene)", aka: ["PtBS"], monomer: "4-tert-butylstyrene",
-    cls: "Addition (vinyl)", cas: "26009-55-2",
+    cls: "Addition (vinyl)", cas: "26009-55-2", tg: "128 °C", tgSource: "Andrews and Grulke, Glass Transition Temperatures of Polymers, in Polymer Handbook 4th ed., p. VI/209 (1999), Table 1: 399 to 404 K, DSC midpoint. Second source: Sigma-Aldrich, Thermal Transitions of Homopolymers: 127 °C.",
     tags: ["specialty"],
     verified: false,
     atoms: [{ id: 1, el: "C" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "C" }, { id: 7, el: "C" }, { id: 8, el: "C" }, { id: 9, el: "C" }, { id: 10, el: "C" }, { id: 11, el: "C" }, { id: 12, el: "C" }, { id: "S0", el: "*" }, { id: "S1", el: "*" }],
@@ -523,7 +523,7 @@ window.POLYMER_DB = [
       source: "Odian, Principles of Polymerization (4th ed.), §3-14e"
     },
     name: "Poly(chlorotrifluoroethylene)", aka: ["PCTFE"], monomer: "chlorotrifluoroethylene",
-    cls: "Addition (vinyl)", cas: "9002-83-9", tg: "45 °C", tm: "220 °C", tmSource: "Odian, Principles of Polymerization, 4th ed., Table 1-3 (p. 31), which tabulates Brandrup et al. (1999). Transcribed from the page image: a -layout text extraction of this table interleaves its rows and has already produced one wrong value here.",
+    cls: "Addition (vinyl)", cas: "9002-83-9", tg: "52 °C", tgSource: "NIST, Dielectric properties of semicrystalline polychlorotrifluoroethylene: 52 °C. Second source: Polymer Handbook 4th ed., p. VI/214: 325 K.", tm: "220 °C", tmSource: "Odian, Principles of Polymerization, 4th ed., Table 1-3 (p. 31), which tabulates Brandrup et al. (1999). Transcribed from the page image: a -layout text extraction of this table interleaves its rows and has already produced one wrong value here.",
     tags: ["engineering", "fluoropolymer"],
     verified: false,
     atoms: [{ id: 1, el: "C" }, { id: 2, el: "C" }, { id: 3, el: "F" }, { id: 4, el: "Cl" }, { id: 5, el: "F" }, { id: 6, el: "F" }, { id: "S0", el: "*" }, { id: "S1", el: "*" }],
@@ -532,7 +532,7 @@ window.POLYMER_DB = [
   {
     // AUTO-GENERATED by scripts/discover-polymers.js (vinyl addition (single non-ring C=C)) - verify structure before trusting
     name: "Poly(N-vinylcaprolactam)", aka: ["PVCL"], monomer: "N-vinylcaprolactam",
-    cls: "Addition (vinyl)", cas: "25189-83-7",
+    cls: "Addition (vinyl)", cas: "25189-83-7", tg: "147 °C", tgSource: "Modulation of the Lower Critical Solution Temperature of poly-N-vinylcaprolactam (2023), PMC10096650: 147 °C, cited value. Second source: Univ. Helsinki thesis on PNVCL nanoparticles: about 149 °C, dry.",
     tags: ["water-soluble", "biomedical"],
     verified: false,
     atoms: [{ id: 1, el: "C" }, { id: 2, el: "C" }, { id: 3, el: "N" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "C" }, { id: 7, el: "C" }, { id: 8, el: "C" }, { id: 9, el: "C" }, { id: 10, el: "O" }, { id: "S0", el: "*" }, { id: "S1", el: "*" }],
@@ -541,7 +541,7 @@ window.POLYMER_DB = [
   {
     // AUTO-GENERATED by scripts/discover-polymers.js (vinyl addition (single non-ring C=C)) - verify structure before trusting
     name: "Poly(vinyl propionate)", aka: ["PVPr"], monomer: "vinyl propionate",
-    cls: "Addition (vinyl)", cas: "25035-84-1",
+    cls: "Addition (vinyl)", cas: "25035-84-1", tg: "10 °C", tgSource: "Andrews and Grulke, Glass Transition Temperatures of Polymers, in Polymer Handbook 4th ed., p. VI/213 (1999), Table 1: 283 K. Second source: Sigma-Aldrich, Thermal Transitions of Homopolymers: 10 °C.",
     tags: ["coating"],
     verified: false,
     atoms: [{ id: 1, el: "C" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: 4, el: "O" }, { id: 5, el: "O" }, { id: 6, el: "C" }, { id: 7, el: "C" }, { id: "S0", el: "*" }, { id: "S1", el: "*" }],
@@ -550,7 +550,7 @@ window.POLYMER_DB = [
   {
     // AUTO-GENERATED by scripts/discover-polymers.js (vinyl addition (single non-ring C=C)) - verify structure before trusting
     name: "Poly(methyl vinyl ether)", aka: ["PMVE"], monomer: "methyl vinyl ether",
-    cls: "Addition (vinyl)", cas: "9003-09-2",
+    cls: "Addition (vinyl)", cas: "9003-09-2", tg: "-31 °C", tgSource: "Andrews and Grulke, Glass Transition Temperatures of Polymers, in Polymer Handbook 4th ed., p. VI/214 (1999), Table 1: 242 K. Second source: Sigma-Aldrich, Thermal Transitions of Homopolymers: -31 °C.",
     tags: ["specialty"],
     verified: false,
     atoms: [{ id: 1, el: "C" }, { id: 2, el: "O" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: "S0", el: "*" }, { id: "S1", el: "*" }],
@@ -559,7 +559,7 @@ window.POLYMER_DB = [
   {
     // AUTO-GENERATED by scripts/discover-polymers.js (vinyl addition (single non-ring C=C)) - verify structure before trusting
     name: "Poly(ethyl vinyl ether)", aka: ["PEVE"], monomer: "ethyl vinyl ether",
-    cls: "Addition (vinyl)", cas: "25104-37-4",
+    cls: "Addition (vinyl)", cas: "25104-37-4", tg: "-43 °C", tgSource: "Andrews and Grulke, Glass Transition Temperatures of Polymers, in Polymer Handbook 4th ed., p. VI/214 (1999), Table 1: 230 K. Second source: Sigma-Aldrich, Thermal Transitions of Homopolymers: -43 °C.",
     tags: ["specialty"],
     verified: false,
     atoms: [{ id: 1, el: "C" }, { id: 2, el: "C" }, { id: 3, el: "O" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: "S0", el: "*" }, { id: "S1", el: "*" }],
@@ -568,7 +568,7 @@ window.POLYMER_DB = [
   {
     // AUTO-GENERATED by scripts/discover-polymers.js (vinyl addition (single non-ring C=C)) - verify structure before trusting
     name: "Poly(N-vinylformamide)", aka: ["PNVF"], monomer: "N-vinylformamide",
-    cls: "Addition (vinyl)", cas: "72018-12-3",
+    cls: "Addition (vinyl)", cas: "72018-12-3", tg: "122 °C", tgSource: "Kinetics and modeling of free radical polymerization of N-vinylformamide, Polymer (2001), PII S0032386100006546, abstract: approximately 122 °C by DSC at 10 °C/min. Second source: McMaster thesis (MacSphere) Table 1.3: 126.0 °C, DSC, citing Mitsubishi 1998.",
     tags: ["water-soluble"],
     verified: false,
     atoms: [{ id: 1, el: "C" }, { id: 2, el: "C" }, { id: 3, el: "N" }, { id: 4, el: "C" }, { id: 5, el: "O" }, { id: "S0", el: "*" }, { id: "S1", el: "*" }],
@@ -577,7 +577,7 @@ window.POLYMER_DB = [
   {
     // AUTO-GENERATED by scripts/discover-polymers.js (conjugated diene, 1,4-addition) - verify structure before trusting
     name: "Poly(2,3-dimethylbutadiene)", aka: [], monomer: "2,3-dimethyl-1,3-butadiene",
-    cls: "Addition (diene)", cas: "25034-65-5",
+    cls: "Addition (diene)", cas: "25034-65-5", tg: "-11 °C", tgSource: "Andrews and Grulke, Glass Transition Temperatures of Polymers, in Polymer Handbook 4th ed., p. VI/207 (1999), Table 1: 262 K.",
     tags: ["elastomer"],
     verified: false,
     atoms: [{ id: 1, el: "C" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "C" }, { id: "S0", el: "*" }, { id: "S1", el: "*" }],
@@ -592,7 +592,7 @@ window.POLYMER_DB = [
       source: "Odian, Principles of Polymerization (4th ed.), §7-5a"
     },
     name: "Poly(caprolactone)", aka: ["PCL", "polycaprolactone", "poly(ε-caprolactone)"], monomer: "epsilon-caprolactone",
-    cls: "Ring-opening", cas: "24980-41-4",
+    cls: "Ring-opening", cas: "24980-41-4", tg: "-64 °C", tgSource: "Varma-Nair and Wunderlich, J. Phys. Chem. Ref. Data (1991), doi:10.1063/1.555882, ATHAS table: 209 K. Second source: Sigma-Aldrich Thermal Transitions of Homopolymers: -60.",
     tags: ["biodegradable", "biomedical"],
     verified: false,
     atoms: [{ id: 1, el: "C" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "O" }, { id: 6, el: "O" }, { id: 7, el: "C" }, { id: 8, el: "C" }, { id: "S0", el: "*" }, { id: "S1", el: "*" }],
@@ -601,7 +601,7 @@ window.POLYMER_DB = [
   {
     // AUTO-GENERATED by scripts/discover-polymers.js (ring-opening (lactam/lactone/carbonate)) - verify structure before trusting
     name: "Poly(glycolide)", aka: ["PGA"], monomer: "glycolide",
-    cls: "Ring-opening", cas: "26202-08-4",
+    cls: "Ring-opening", cas: "26202-08-4", tg: "40 °C", tgSource: "Tsuji, table of biodegradable polyester properties (Biodegradable Polymer Blends and Composites from Renewable Resources, Table 7-2): 40 °C. Second source: ATHAS (doi:10.1063/1.555882): 318 K (45); reviews: 35-40.",
     tags: ["biodegradable", "biomedical"],
     verified: false,
     atoms: [{ id: 1, el: "C" }, { id: 2, el: "C" }, { id: 3, el: "O" }, { id: 4, el: "O" }, { id: 5, el: "C" }, { id: 6, el: "C" }, { id: 7, el: "O" }, { id: 8, el: "O" }, { id: "S0", el: "*" }, { id: "S1", el: "*" }],
@@ -616,7 +616,7 @@ window.POLYMER_DB = [
       source: "Odian, Principles of Polymerization (4th ed.), §7-5a"
     },
     name: "Poly(lactide)", aka: ["PLA", "polylactide", "poly(lactic acid)"], monomer: "lactide",
-    cls: "Ring-opening", cas: "26680-10-4",
+    cls: "Ring-opening", cas: "26680-10-4", tg: "60 °C", tgSource: "Chemically recyclable thermoplastics, Science (2021), doi:10.1126/science.abh0626: poly(lactic acid) Tg = 60 °C. Second source: doi:10.1007/s10856-009-3851-9, Table 1: 57-61 by DSC across L and D,L grades.",
     tags: ["biodegradable", "biomedical", "commodity"],
     verified: false,
     atoms: [{ id: 1, el: "C" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: 4, el: "O" }, { id: 5, el: "O" }, { id: 6, el: "C" }, { id: 7, el: "C" }, { id: 8, el: "O" }, { id: 9, el: "O" }, { id: 10, el: "C" }, { id: "S0", el: "*" }, { id: "S1", el: "*" }],
@@ -624,7 +624,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(L-lactide)", aka: ["PLLA", "poly(L-lactic acid)", "L-PLA"],
-    monomer: "L-lactide", cls: "Ring-opening", cas: "33135-50-1",
+    monomer: "L-lactide", cls: "Ring-opening", cas: "33135-50-1", tg: "61 °C", tgSource: "Time-dependent failure of amorphous polylactides, J. Mater. Sci.: Mater. Med. 21, 89 (2010), doi:10.1007/s10856-009-3851-9, Table 1: 61 °C by DSC. Second source: UBC thesis BVAU-42697: 61 by DSC.",
     tags: ["biodegradable", "biomedical", "commodity"],
     verified: true,
     tacticity: "isotactic",
@@ -636,7 +636,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(D,L-lactide)", aka: ["PDLLA", "poly(D,L-lactic acid)", "amorphous PLA", "racemic PLA"],
-    monomer: "D,L-lactide (racemic)", cls: "Ring-opening", cas: null,
+    monomer: "D,L-lactide (racemic)", cls: "Ring-opening", cas: null, tg: "57 °C", tgSource: "Time-dependent failure of amorphous polylactides, J. Mater. Sci.: Mater. Med. 21, 89 (2010), doi:10.1007/s10856-009-3851-9, Table 1: 57 °C by DSC. Second source: Polymer Source P6463B: 55 by DSC; Penn State abstract: 54-57.",
     tags: ["biodegradable", "biomedical"],
     verified: true,
     tacticity: "atactic",
@@ -659,7 +659,7 @@ window.POLYMER_DB = [
   {
     // AUTO-GENERATED by scripts/discover-polymers.js (ring-opening (lactam/lactone/carbonate)) - verify structure before trusting
     name: "Poly(valerolactone)", aka: ["PVL"], monomer: "delta-valerolactone",
-    cls: "Ring-opening", cas: "26354-94-9",
+    cls: "Ring-opening", cas: "26354-94-9", tg: "-66 °C", tgSource: "Varma-Nair and Wunderlich, J. Phys. Chem. Ref. Data (1991), doi:10.1063/1.555882, ATHAS table: 207 K. Second source: Biodegradable Polymers in the Circular Plastics Economy, ch. 7: -67 to -60.",
     tags: ["biodegradable"],
     verified: false,
     atoms: [{ id: 1, el: "C" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: 4, el: "O" }, { id: 5, el: "C" }, { id: 6, el: "O" }, { id: 7, el: "C" }, { id: "S0", el: "*" }, { id: "S1", el: "*" }],
@@ -668,7 +668,7 @@ window.POLYMER_DB = [
   {
     // AUTO-GENERATED by scripts/discover-polymers.js (ring-opening (lactam/lactone/carbonate)) - verify structure before trusting
     name: "Poly(propiolactone)", aka: [], monomer: "beta-propiolactone",
-    cls: "Ring-opening", cas: "25037-58-5",
+    cls: "Ring-opening", cas: "25037-58-5", tg: "-24 °C", tgSource: "Varma-Nair and Wunderlich, J. Phys. Chem. Ref. Data (1991), doi:10.1063/1.555882, ATHAS table: 249 K. Second source: Biodegradable Polymers in the Circular Plastics Economy, ch. 7: around -20.",
     tags: ["biodegradable"],
     verified: false,
     atoms: [{ id: 1, el: "C" }, { id: 2, el: "C" }, { id: 3, el: "O" }, { id: 4, el: "C" }, { id: 5, el: "O" }, { id: "S0", el: "*" }, { id: "S1", el: "*" }],
@@ -677,7 +677,7 @@ window.POLYMER_DB = [
   {
     // AUTO-GENERATED by scripts/discover-polymers.js (ring-opening (lactam/lactone/carbonate)) - verify structure before trusting
     name: "Poly(trimethylene carbonate)", aka: ["PTMC"], monomer: "trimethylene carbonate",
-    cls: "Ring-opening", cas: "31852-84-3",
+    cls: "Ring-opening", cas: "31852-84-3", tg: "-17 °C", tgSource: "Homopolymerization of 1,3-Dioxan-2-one to High Molecular Weight Poly(Trimethylene Carbonate), J. Macromol. Sci. A 29(1), doi:10.1080/10101329208054106: -17 °C. Second source: Song et al., Acta Biomater. (2010): about -17 by DSC.",
     tags: ["biodegradable", "biomedical"],
     verified: false,
     atoms: [{ id: 1, el: "C" }, { id: 2, el: "C" }, { id: 3, el: "O" }, { id: 4, el: "C" }, { id: 5, el: "O" }, { id: 6, el: "O" }, { id: 7, el: "C" }, { id: "S0", el: "*" }, { id: "S1", el: "*" }],
@@ -686,7 +686,7 @@ window.POLYMER_DB = [
   {
     // AUTO-GENERATED by scripts/discover-polymers.js (ring-opening (epoxide)) - verify structure before trusting
     name: "Poly(epichlorohydrin)", aka: ["PECH"], monomer: "epichlorohydrin",
-    cls: "Ring-opening", cas: "24969-06-0",
+    cls: "Ring-opening", cas: "24969-06-0", tg: "-27 °C", tgSource: "Effect of Monomer Polarity on Polyether Electrolytes, PMC12854761 (2026), Table 1: 246 K by DSC, neat. Second source: Sigma-Aldrich Thermal Transitions of Homopolymers: -22.",
     tags: ["elastomer"],
     verified: false,
     atoms: [{ id: 1, el: "C" }, { id: 2, el: "C" }, { id: 3, el: "O" }, { id: 4, el: "C" }, { id: 5, el: "Cl" }, { id: "S0", el: "*" }, { id: "S1", el: "*" }],
@@ -695,7 +695,7 @@ window.POLYMER_DB = [
   {
     // AUTO-GENERATED by scripts/discover-polymers.js (ring-opening (epoxide)) - verify structure before trusting
     name: "Poly(butylene oxide)", aka: ["PBO"], monomer: "1,2-butylene oxide",
-    cls: "Ring-opening", cas: "24969-07-1",
+    cls: "Ring-opening", cas: "24969-07-1", tg: "-71 °C", tgSource: "Effect of Monomer Polarity on Polyether Electrolytes, PMC12854761 (2026), Table 1: 202 K by DSC, neat. Second source: Sigma-Aldrich Thermal Transitions of Homopolymers (1,2-epoxybutane): -70.",
     tags: ["polyether"],
     verified: false,
     atoms: [{ id: 1, el: "C" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "O" }, { id: "S0", el: "*" }, { id: "S1", el: "*" }],
@@ -704,7 +704,7 @@ window.POLYMER_DB = [
   {
     // AUTO-GENERATED by scripts/discover-polymers.js (ring-opening (epoxide)) - verify structure before trusting
     name: "Poly(styrene oxide)", aka: [], monomer: "styrene oxide",
-    cls: "Ring-opening", cas: "25189-69-9",
+    cls: "Ring-opening", cas: "25189-69-9", tg: "34 °C", tgSource: "Living ROP of styrene oxide with t-Bu-P4, Macromolecules (2011), doi:10.1021/ma202115w: 34 °C.",
     tags: ["specialty"],
     verified: false,
     atoms: [{ id: 1, el: "C" }, { id: 2, el: "C" }, { id: 3, el: "O" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "C" }, { id: 7, el: "C" }, { id: 8, el: "C" }, { id: 9, el: "C" }, { id: "S0", el: "*" }, { id: "S1", el: "*" }],
@@ -720,7 +720,7 @@ window.POLYMER_DB = [
     name: "Polycarbonate (bisphenol A)", aka: ["PC", "BPA-PC", "Lexan", "Makrolon"],
     noScheme: "the diol half is recoverable but the carbonyl half is not - a polycarbonate is made from phosgene, diphenyl carbonate or dimethyl carbonate, and all three leave the same -O-CO-O- behind, so the repeat unit cannot say which was used",
     monomer: "Bisphenol A + phosgene (or diphenyl carbonate)", cls: "Step-growth (polyester)",
-    cas: "25037-45-0", tg: "145 °C", tags: ["engineering"],
+    cas: "25037-45-0", tg: "151 °C", tgSource: "Varma-Nair and Wunderlich, J. Phys. Chem. Ref. Data 20, 349-404 (1991), doi:10.1063/1.555882, recommended data table: 424 K. Second source: CRC Handbook table (Fox) 422 K (149 °C); van Krevelen 414/423 K.", tags: ["engineering"],
     note: "Amorphous; the carbonate linkage makes it a polyester of carbonic acid.",
     atoms: [{ id: 1, el: "O" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "C" },
       { id: 6, el: "C" }, { id: 7, el: "C" }, { id: 8, el: "C" }, { id: 9, el: "C" }, { id: 10, el: "C" },
@@ -734,7 +734,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(butylene terephthalate)", aka: ["PBT"], monomer: "1,4-Butanediol + terephthalic acid",
-    cls: "Step-growth (polyester)", cas: "24968-12-5", tg: "40 °C", tm: "225 °C",
+    cls: "Step-growth (polyester)", cas: "24968-12-5", tg: "47 °C", tgSource: "Varma-Nair and Wunderlich, J. Phys. Chem. Ref. Data 20, 349-404 (1991), doi:10.1063/1.555882, Table 42: 320 K, semicrystalline. Second source: CRC Handbook table (Fox) 323 K (50 °C); DSC 46.0 °C in PMC11857895 Table 2.", tm: "225 °C",
     tags: ["polyester", "engineering", "fiber"],
     atoms: [{ id: 1, el: "O" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "C" },
       { id: 6, el: "O" }, { id: 7, el: "C" }, { id: 8, el: "O" }, { id: 9, el: "C" }, { id: 10, el: "C" },
@@ -747,7 +747,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(3-hydroxybutyrate)", aka: ["PHB", "P3HB", "PHA"], monomer: "3-Hydroxybutyrate / beta-butyrolactone",
-    cls: "Ring-opening", cas: "29435-48-1", tg: "4 °C", tm: "175 °C",
+    cls: "Ring-opening", cas: "29435-48-1", tg: "4 °C", tgSource: "Characterization of P3HB from Alternative Feedstocks, PMC10740857 (2023), Table 3: 4.02 and 4.43 °C by DSC. Second source: Tsuji Table 7-2: 5.", tm: "175 °C",
     tags: ["polyester", "biodegradable", "biomedical"],
     note: "The archetypal bacterial polyhydroxyalkanoate; also made by ROP of beta-butyrolactone.",
     atoms: [{ id: 1, el: "O" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "O" }, { id: "S0", el: "*" }, { id: "S1", el: "*" }],
@@ -755,7 +755,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(butylene succinate)", aka: ["PBS"], monomer: "1,4-Butanediol + succinic acid",
-    cls: "Step-growth (polyester)", cas: "25777-14-4", tg: "-32 °C", tm: "114 °C",
+    cls: "Step-growth (polyester)", cas: "25777-14-4", tg: "-32 °C", tgSource: "Bikiaris et al., Macromol 2, 58-77 (2022), doi:10.3390/macromol2010004, Table 2: -32.2 °C, DSC. Second source: Jiang et al., Polym. Chem. 6, 5451-5463 (2015), doi:10.1039/C5PY00660K, Table S2: -30 °C second heating.", tm: "114 °C",
     tags: ["polyester", "biodegradable"],
     atoms: [{ id: 1, el: "O" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "O" },
       { id: 7, el: "C" }, { id: 8, el: "O" }, { id: 9, el: "C" }, { id: 10, el: "C" }, { id: 11, el: "C" }, { id: 12, el: "O" }, { id: "S0", el: "*" }, { id: "S1", el: "*" }],
@@ -772,7 +772,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Nylon 11", aka: ["PA11", "Polyundecanamide", "Rilsan"], monomer: "11-Aminoundecanoic acid",
-    cls: "Step-growth (polyamide)", cas: "25035-04-5", tg: "46 °C", tm: "189 °C", tmSource: "Arkema, RILSAN BMNO (PA11) Technical Data Sheet: melting temperature 189 °C at 10 °C/min, ISO 11357-1/-3. Arkema's PA11 powder grades list 183-188 °C.", tags: ["polyamide", "engineering"],
+    cls: "Step-growth (polyamide)", cas: "25035-04-5", tg: "42 °C", tgSource: "Greco and Nicolais, Polymer 17, 1049 (1976), doi:10.1016/0032-3861(76)90005-7, table: 42 °C by DSC. Second source: ATHAS: 316 K (43); Sigma-Aldrich Thermal Transitions of Homopolymers: 42.", tm: "189 °C", tmSource: "Arkema, RILSAN BMNO (PA11) Technical Data Sheet: melting temperature 189 °C at 10 °C/min, ISO 11357-1/-3. Arkema's PA11 powder grades list 183-188 °C.", tags: ["polyamide", "engineering"],
     note: "Bio-based (castor oil); lower moisture uptake than nylon 6 or 6,6.",
     atoms: [{ id: 1, el: "N" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "C" },
       { id: 7, el: "C" }, { id: 8, el: "C" }, { id: 9, el: "C" }, { id: 10, el: "C" }, { id: 11, el: "C" }, { id: 12, el: "C" }, { id: 13, el: "O" }, { id: "S0", el: "*" }, { id: "S1", el: "*" }],
@@ -782,7 +782,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Nylon 12", aka: ["PA12", "Polylaurolactam"], monomer: "Laurolactam",
-    cls: "Ring-opening (polyamide)", cas: "24937-16-4", tg: "41 °C", tm: "178 °C", tmSource: "Evonik, VESTAMID L2140 (PA12) datasheet on Material Data Center: melting temperature 178 °C at 10 °C/min, ISO 11357-1/-3.", tags: ["polyamide", "engineering", "coating"],
+    cls: "Ring-opening (polyamide)", cas: "24937-16-4", tg: "41 °C", tgSource: "Varma-Nair and Wunderlich, J. Phys. Chem. Ref. Data (1991), doi:10.1063/1.555882, ATHAS table: 314 K, amorphous, calorimetry. Second source: Sigma-Aldrich Thermal Transitions of Homopolymers: 41; Greco and Nicolais 1976: 43 by DSC.", tm: "178 °C", tmSource: "Evonik, VESTAMID L2140 (PA12) datasheet on Material Data Center: melting temperature 178 °C at 10 °C/min, ISO 11357-1/-3.", tags: ["polyamide", "engineering", "coating"],
     atoms: [{ id: 1, el: "N" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "C" },
       { id: 7, el: "C" }, { id: 8, el: "C" }, { id: 9, el: "C" }, { id: 10, el: "C" }, { id: 11, el: "C" }, { id: 12, el: "C" }, { id: 13, el: "C" }, { id: 14, el: "O" }, { id: "S0", el: "*" }, { id: "S1", el: "*" }],
     bonds: [{ a: "S0", b: 1, order: 1 }, { a: 1, b: 2, order: 1 }, { a: 2, b: 3, order: 1 }, { a: 3, b: 4, order: 1 }, { a: 4, b: 5, order: 1 },
@@ -792,7 +792,7 @@ window.POLYMER_DB = [
   {
     name: "Poly(2-ethyl-2-oxazoline)", aka: ["PEtOx", "PEOX"], monomer: "2-Ethyl-2-oxazoline",
     noScheme: "a 2-oxazoline rearranges as it polymerises: the five-membered ring becomes an amide-linked backbone, so closing this repeat unit gives a three-membered acetylaziridine with the right molecular formula and the wrong structure entirely",
-    cls: "Ring-opening", cas: "25805-17-8", tg: "~60 °C", tags: ["water-soluble", "biomedical"],
+    cls: "Ring-opening", cas: "25805-17-8", tg: "59 °C", tgSource: "Eindhoven University of Technology thesis 200513223, Table 3.5: 59 °C. Second source: University of Reading (poly(2-oxazoline) solid dispersions), DSC second heating: 58.9; PMC9483731: 62.2 by MDSC.", tags: ["water-soluble", "biomedical"],
     note: "A pseudo-polypeptide; studied as a stealth alternative to PEG.",
     atoms: [{ id: 1, el: "N" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "O" }, { id: 6, el: "C" }, { id: 7, el: "C" }, { id: "S0", el: "*" }, { id: "S1", el: "*" }],
     bonds: [{ a: "S0", b: 1, order: 1 }, { a: 1, b: 2, order: 1 }, { a: 2, b: 3, order: 1 }, { a: 3, b: "S1", order: 1 }, { a: 1, b: 4, order: 1 }, { a: 4, b: 5, order: 2 }, { a: 4, b: 6, order: 1 }, { a: 6, b: 7, order: 1 }]
@@ -826,7 +826,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(vinyl methyl ketone)", aka: ["PVMK"], monomer: "Methyl vinyl ketone",
-    cls: "Addition (vinyl)", cas: "25038-87-3", tg: "~40 °C", tags: ["specialty"],
+    cls: "Addition (vinyl)", cas: "25038-87-3", tg: "35 °C", tgSource: "Miscibility of poly(acrylic acid)/poly(methyl vinyl ketone) blend (2018), PMC6161612: 35 °C by DSC.", tags: ["specialty"],
     atoms: [{ id: 1, el: "C" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: 4, el: "O" }, { id: 5, el: "C" }, { id: "S0", el: "*" }, { id: "S1", el: "*" }],
     bonds: [{ a: "S0", b: 1, order: 1 }, { a: 1, b: 2, order: 1 }, { a: 2, b: "S1", order: 1 }, { a: 2, b: 3, order: 1 }, { a: 3, b: 4, order: 2 }, { a: 3, b: 5, order: 1 }]
   },
@@ -856,7 +856,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Nylon 6,10", aka: ["PA610", "Polyhexamethylene sebacamide"], monomer: "Hexamethylenediamine + sebacic acid",
-    cls: "Step-growth (polyamide)", cas: "9008-66-6", tg: "50 °C", tm: "220 °C", tmSource: "BASF, Ultramid (PA) Product Range (Europe), Ultramid S Balance grades: PA610 melting temperature 220 °C by DSC, ISO 11357-1/-3. DuPont lists 225 °C for Zytel RS LC3030.", tags: ["polyamide", "engineering"],
+    cls: "Step-growth (polyamide)", cas: "9008-66-6", tg: "50 °C", tgSource: "CRC Handbook of Chemistry and Physics, section 13, Glass Transition Temperature for Selected Polymers: 323 K by DSC. Second source: ATHAS (doi:10.1063/1.555882): 323 K; Greco and Nicolais 1976: 45 by DSC.", tm: "220 °C", tmSource: "BASF, Ultramid (PA) Product Range (Europe), Ultramid S Balance grades: PA610 melting temperature 220 °C by DSC, ISO 11357-1/-3. DuPont lists 225 °C for Zytel RS LC3030.", tags: ["polyamide", "engineering"],
     atoms: [{ id: 1, el: "N" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "C" }, { id: 7, el: "C" },
       { id: 8, el: "N" }, { id: 9, el: "C" }, { id: 10, el: "O" }, { id: 11, el: "C" }, { id: 12, el: "C" }, { id: 13, el: "C" }, { id: 14, el: "C" },
       { id: 15, el: "C" }, { id: 16, el: "C" }, { id: 17, el: "C" }, { id: 18, el: "C" }, { id: 19, el: "C" }, { id: 20, el: "O" }, { id: "S0", el: "*" }, { id: "S1", el: "*" }],
@@ -866,7 +866,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(ethylene naphthalate)", aka: ["PEN"], monomer: "Ethylene glycol + 2,6-naphthalenedicarboxylic acid",
-    cls: "Step-growth (polyester)", cas: "24968-11-4", tg: "120 °C", tm: "265 °C", tags: ["polyester", "engineering", "fiber"],
+    cls: "Step-growth (polyester)", cas: "24968-11-4", tg: "122 °C", tgSource: "Papageorgiou and Karayannidis, Polymer 40, 5325-5332 (1999), doi:10.1016/S0032-3861(98)00746-0, Table 1: 122 °C, DSC of melt-quenched film at 20 °C/min. Second source: Varma-Nair and Wunderlich, J. Phys. Chem. Ref. Data 20, 349-404 (1991), doi:10.1063/1.555882: 390 K (117 °C).", tm: "265 °C", tags: ["polyester", "engineering", "fiber"],
     note: "Stiffer, higher-barrier cousin of PET; the naphthalene ring raises Tg and modulus.",
     atoms: [{ id: 1, el: "O" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: 4, el: "O" }, { id: 5, el: "C" }, { id: 6, el: "O" },
       { id: 7, el: "C" }, { id: 8, el: "C" }, { id: 9, el: "C" }, { id: 10, el: "C" }, { id: 11, el: "C" }, { id: 12, el: "C" },
@@ -877,7 +877,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(trimethylene terephthalate)", aka: ["PTT", "3GT"], monomer: "1,3-Propanediol + terephthalic acid",
-    cls: "Step-growth (polyester)", cas: "26590-75-0", tg: "45 °C", tm: "228 °C", tags: ["polyester", "fiber"],
+    cls: "Step-growth (polyester)", cas: "26590-75-0", tg: "42 °C", tgSource: "Encyclopedia of Polymer Science and Technology vol 12, 'Thermodynamic Properties of Polymers', Table 1 (ATHAS data): 315 K, fully amorphous. Second source: Pyda et al. 1998 (doi:10.1002/(SICI)1099-0488(199810)36:14<2499::AID-POLB4>3.0.CO;2-O): amorphous 310-315 K, semicrystalline 331 K.", tm: "228 °C", tags: ["polyester", "fiber"],
     note: "The 'odd' methylene count gives a kinked chain and good elastic recovery in fibers.",
     atoms: [{ id: 1, el: "O" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "O" }, { id: 6, el: "C" }, { id: 7, el: "O" },
       { id: 8, el: "C" }, { id: 9, el: "C" }, { id: 10, el: "C" }, { id: 11, el: "C" }, { id: 12, el: "C" }, { id: 13, el: "C" }, { id: 14, el: "C" }, { id: 15, el: "O" }, { id: "S0", el: "*" }, { id: "S1", el: "*" }],
@@ -895,7 +895,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(m-phenylene isophthalamide)", aka: ["MPIA", "Nomex", "meta-aramid"], monomer: "m-Phenylenediamine + isophthaloyl chloride",
-    cls: "Step-growth (polyamide)", cas: "24938-60-1", tags: ["polyamide", "fiber"],
+    cls: "Step-growth (polyamide)", cas: "24938-60-1", tg: "280 °C", tgSource: "US DOE report 948581 (OSTI), PBI membranes, polymer table: 280 °C. Second source: Brown and Ennis, Text. Res. J. (1977), doi:10.1177/004051757704700113: region of 300 by DTA/TMA.", tags: ["polyamide", "fiber"],
     note: "Meta-linked aramid; flexible chains give flame-resistant fiber rather than high stiffness.",
     atoms: [{ id: 1, el: "N" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "C" }, { id: 7, el: "C" },
       { id: 8, el: "N" }, { id: 9, el: "C" }, { id: 10, el: "O" }, { id: 11, el: "C" }, { id: 12, el: "C" }, { id: 13, el: "C" }, { id: 14, el: "C" }, { id: 15, el: "C" }, { id: 16, el: "C" }, { id: 17, el: "C" }, { id: 18, el: "O" }, { id: "S0", el: "*" }, { id: "S1", el: "*" }],
@@ -941,7 +941,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(dioxanone)", aka: ["PDO", "PDS", "poly(p-dioxanone)"], monomer: "p-Dioxanone (1,4-dioxan-2-one)",
-    cls: "Ring-opening", cas: "31621-87-1", tg: "-10 °C", tm: "110 °C", tags: ["biodegradable", "biomedical"],
+    cls: "Ring-opening", cas: "31621-87-1", tg: "-10 °C", tgSource: "Effects of Additive Manufacturing and Sterilization on Poly(p-Dioxanone), J. Biomed. Mater. Res. A, doi:10.1002/jbm.a.37957: around -10 °C by DSC. Second source: PMC8963038: -9.5.", tm: "110 °C", tags: ["biodegradable", "biomedical"],
     note: "The ether oxygen in the backbone gives the flexibility used in monofilament absorbable sutures.",
     atoms: [{ id: 1, el: "O" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: 4, el: "O" }, { id: 5, el: "C" }, { id: 6, el: "C" }, { id: 7, el: "O" }, { id: "S0", el: "*" }, { id: "S1", el: "*" }],
     bonds: [{ a: "S0", b: 1, order: 1 }, { a: 1, b: 2, order: 1 }, { a: 2, b: 3, order: 1 }, { a: 3, b: 4, order: 1 }, { a: 4, b: 5, order: 1 }, { a: 5, b: 6, order: 1 }, { a: 6, b: 7, order: 2 }, { a: 6, b: "S1", order: 1 }]
@@ -949,14 +949,14 @@ window.POLYMER_DB = [
   {
     noScheme: "made biologically from 3-hydroxyvaleryl-CoA, not by opening a lactone, so the ring this repeat unit closes to is not the monomer that was used",
     name: "Poly(3-hydroxyvalerate)", aka: ["PHV", "P3HV"], monomer: "3-Hydroxyvalerate",
-    cls: "Ring-opening", cas: "26744-04-7", tg: "-15 °C", tm: "108 °C", tags: ["polyester", "biodegradable"],
+    cls: "Ring-opening", cas: "26744-04-7", tg: "-16 °C", tgSource: "Production and characterization of homopolymer PHV by Aeromonas hydrophila 4AK4 (2009), PubMed 19395256: -15.8 °C.", tm: "108 °C", tags: ["polyester", "biodegradable"],
     note: "The ethyl-branched PHA; copolymerized with PHB (as PHBV) to toughen it.",
     atoms: [{ id: 1, el: "O" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "C" }, { id: 7, el: "O" }, { id: "S0", el: "*" }, { id: "S1", el: "*" }],
     bonds: [{ a: "S0", b: 1, order: 1 }, { a: 1, b: 2, order: 1 }, { a: 2, b: 3, order: 1 }, { a: 3, b: 4, order: 1 }, { a: 2, b: 5, order: 1 }, { a: 5, b: 6, order: 1 }, { a: 6, b: 7, order: 2 }, { a: 6, b: "S1", order: 1 }]
   },
   {
     name: "Poly(ethylene adipate)", aka: ["PEA"], monomer: "Ethylene glycol + adipic acid",
-    cls: "Step-growth (polyester)", cas: "24938-37-2", tg: "-50 °C", tm: "50 °C", tags: ["polyester", "biodegradable"],
+    cls: "Step-growth (polyester)", cas: "24938-37-2", tg: "-46 °C", tgSource: "Onder, Peters and Spark, Polymer 13, 133-139 (1972), doi:10.1016/S0032-3861(72)80008-9, Table 3: -46.0 °C by dilatometry and DTA, Mn 18000. Second source: Sigma-Aldrich homopolymer table -45 °C; Odelius group DSC -46.8 °C (doi:10.1002/app.36842).", tm: "50 °C", tags: ["polyester", "biodegradable"],
     note: "Low-melting aliphatic polyester used as a polyol soft segment in polyurethanes.",
     atoms: [{ id: 1, el: "O" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: 4, el: "O" }, { id: 5, el: "C" }, { id: 6, el: "O" },
       { id: 7, el: "C" }, { id: 8, el: "C" }, { id: 9, el: "C" }, { id: 10, el: "C" }, { id: 11, el: "C" }, { id: 12, el: "O" }, { id: "S0", el: "*" }, { id: "S1", el: "*" }],
@@ -965,7 +965,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(ethylene succinate)", aka: ["PESu"], monomer: "Ethylene glycol + succinic acid",
-    cls: "Step-growth (polyester)", cas: "25569-53-3", tg: "-4 °C", tm: "104 °C", tags: ["polyester", "biodegradable"],
+    cls: "Step-growth (polyester)", cas: "25569-53-3", tg: "-15 °C", tgSource: "Bikiaris et al., Macromol 2, 58-77 (2022), doi:10.3390/macromol2010004, Table 2: -15.1 °C, DSC. Second source: Neo and Goh, Polymer 33, 3203-3209 (1992), doi:10.1016/0032-3861(92)90235-O, Table 1: -16 °C; doi:10.1002/app.36842: -13.4 °C.", tm: "104 °C", tags: ["polyester", "biodegradable"],
     atoms: [{ id: 1, el: "O" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: 4, el: "O" }, { id: 5, el: "C" }, { id: 6, el: "O" },
       { id: 7, el: "C" }, { id: 8, el: "C" }, { id: 9, el: "C" }, { id: 10, el: "O" }, { id: "S0", el: "*" }, { id: "S1", el: "*" }],
     bonds: [{ a: "S0", b: 1, order: 1 }, { a: 1, b: 2, order: 1 }, { a: 2, b: 3, order: 1 }, { a: 3, b: 4, order: 1 }, { a: 4, b: 5, order: 1 }, { a: 5, b: 6, order: 2 }, { a: 5, b: 7, order: 1 },
@@ -981,7 +981,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(geranyl methacrylate)", aka: ["poly(geraniol methacrylate)", "PGerMA", "geraniol methacrylate polymer"],
-    monomer: "geranyl methacrylate (geraniol methacrylate)", cls: "Addition (methacrylate)",
+    monomer: "geranyl methacrylate (geraniol methacrylate)", cls: "Addition (methacrylate)", tg: "24 °C", tgSource: "Worzakowska, Polymers 13, 1659 (2021), doi:10.3390/polym13101659, Table 8: 24.1 °C, DSC. Second source: PMC13307291 (2026), citing earlier work: 29.3 °C.",
     tags: ["acrylic", "methacrylate", "bio-based", "terpene"], verified: false,
     note: "A bio-based methacrylate: the methacrylate ester of the terpene alcohol geraniol. The pendant geranyl group keeps its two C=C double bonds (2,6-diene), which remain available for post-polymerisation crosslinking. Studied for greener coatings and binders. Monomer C14H22O2, ~222.3 g/mol.",
     atoms: [{ id: 1, el: "C" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "O" }, { id: 6, el: "O" }, { id: 7, el: "C" }, { id: 8, el: "C" }, { id: 9, el: "C" }, { id: 10, el: "C" }, { id: 11, el: "C" }, { id: 12, el: "C" }, { id: 13, el: "C" }, { id: 14, el: "C" }, { id: 15, el: "C" }, { id: 16, el: "C" }, { id: "S0", el: "*" }, { id: "S1", el: "*" }],
@@ -989,7 +989,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(tetrahydrogeranyl methacrylate)", aka: ["poly(tetrahydrogeraniol methacrylate)", "poly(3,7-dimethyloctyl methacrylate)", "PTHGMA"],
-    monomer: "tetrahydrogeranyl methacrylate (3,7-dimethyloctyl methacrylate)", cls: "Addition (methacrylate)",
+    monomer: "tetrahydrogeranyl methacrylate (3,7-dimethyloctyl methacrylate)", cls: "Addition (methacrylate)", tg: "-30 °C", tgSource: "Noppalit et al., as quoted in a University of Nottingham paper on renewable triblock copolymers: -30 °C, DSC. Second source: Same Nottingham paper: -13 °C, dynamic mechanical analysis.",
     tags: ["acrylic", "methacrylate", "bio-based", "terpene"], verified: false,
     note: "The fully hydrogenated version of poly(geranyl methacrylate): the ester of tetrahydrogeraniol (3,7-dimethyl-1-octanol), so the branched C10 pendant is saturated with no residual C=C. A bio-derived, flexible, hydrophobic side group. Monomer C14H26O2, ~226.4 g/mol.",
     atoms: [{ id: 1, el: "C" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "O" }, { id: 6, el: "O" }, { id: 7, el: "C" }, { id: 8, el: "C" }, { id: 9, el: "C" }, { id: 10, el: "C" }, { id: 11, el: "C" }, { id: 12, el: "C" }, { id: 13, el: "C" }, { id: 14, el: "C" }, { id: 15, el: "C" }, { id: 16, el: "C" }, { id: "S0", el: "*" }, { id: "S1", el: "*" }],
@@ -1256,7 +1256,7 @@ window.POLYMER_DB = [
 ,
   {
     name: "Polynorbornene", aka: ["PNB", "poly(norbornene)", "polynorbornylene"], monomer: "norbornene (bicyclo[2.2.1]hept-2-ene)",
-    cls: "Ring-opening", cas: "25038-76-0",
+    cls: "Ring-opening", cas: "25038-76-0", tg: "37 °C", tgSource: "New multiblock copolymers of norbornene and 5-hydroxycyclooctene, Mendeleev Commun. (2015): 37 °C for ROMP homopolymer. Second source: PMC8231190: 37.3 by DSC.",
     tags: ["elastomer", "specialty"],
     verified: false,
     atoms: [{ id: 1, el: "C" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "C" }, { id: 7, el: "C" }, { id: "S0", el: "*" }, { id: "S1", el: "*" }],
@@ -1386,7 +1386,7 @@ window.POLYMER_DB = [
   {
     name: "Poly(oligo(ethylene glycol) methyl ether methacrylate)", aka: ["POEGMA", "POEGMEMA", "PEGMA brush", "oligo(ethylene glycol) methacrylate brush", "PEG methacrylate brush"],
     arch: "bottlebrush",
-    monomer: "oligo(ethylene glycol) methyl ether methacrylate", cls: "Addition (methacrylate)", cas: "25736-86-1",
+    monomer: "oligo(ethylene glycol) methyl ether methacrylate", cls: "Addition (methacrylate)", cas: "25736-86-1", tg: "-65 °C", tgSource: "University of Massachusetts Amherst thesis, Designing Stimuli-Responsive Nanocomposites, Fig. A6: -65 °C, DSC, POEGMA300. Second source: Pipertzis et al., J. Phys. Chem. B 128, 11267 (2024): 211 K (-62 °C), modulated DSC; Tzoumani et al., Int. J. Mol. Sci. 23, 8118 (2022): -70 °C.",
     tags: ["bottlebrush", "methacrylate", "polyether", "water-soluble", "biomedical", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 1, el: "C" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: "S1", el: "*" }, { id: 4, el: "C" }, { id: 5, el: "O" }, { id: 6, el: "O" }, { id: 7, el: "C" }, { id: 8, el: "C" }, { id: 9, el: "O" }, { id: 10, el: "C" }],
@@ -1660,7 +1660,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(3-hexylthiophene)", aka: ["P3HT", "poly(3-hexylthiophene-2,5-diyl)", "regioregular P3HT"],
-    monomer: "3-hexylthiophene", cls: "Step-growth (coupling)", cas: null, tm: "~227 °C", tmSource: "Yazawa, Inoue, Yamamoto & Asakawa, Phys. Rev. B 74 (2006) 094204: regioregular head-to-tail sample from Rieke Metals, DSC first heating at 10 K/min, melting endotherm near 500 K. Melting points of poly(3-alkylthiophene)s move by tens of kelvin with molar mass and regioregularity.",
+    monomer: "3-hexylthiophene", cls: "Step-growth (coupling)", cas: null, tg: "12 °C", tgSource: "'Challenge and solution of characterizing glass transition temperature for conjugated polymers by differential scanning calorimetry' (OSTI 1599384): 11.7 °C by DSC, mobile amorphous fraction. Second source: 'Glass transition temperature from the chemical structure of conjugated polymers', Nature Communications 11 (2020), doi:10.1038/s41467-020-14656-8, Supplementary Table 1: 10 to 14 °C by rheology, regioregular, Mn 21-37 kDa.", tm: "~227 °C", tmSource: "Yazawa, Inoue, Yamamoto & Asakawa, Phys. Rev. B 74 (2006) 094204: regioregular head-to-tail sample from Rieke Metals, DSC first heating at 10 K/min, melting endotherm near 500 K. Melting points of poly(3-alkylthiophene)s move by tens of kelvin with molar mass and regioregularity.",
     tags: ["conductive", "optical", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "S" }, { id: "S1", el: "*" }, { id: 8, el: "C" }, { id: 9, el: "C" }, { id: 10, el: "C" }, { id: 11, el: "C" }, { id: 12, el: "C" }, { id: 13, el: "C" }],
@@ -1715,7 +1715,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(9,9-dioctylfluorene)", aka: ["PFO", "polyfluorene", "F8"],
-    monomer: "9,9-dioctylfluorene", cls: "Step-growth (coupling)", cas: null,
+    monomer: "9,9-dioctylfluorene", cls: "Step-growth (coupling)", cas: null, tg: "71 °C", tgSource: "'Glass transition temperature from the chemical structure of conjugated polymers', Nature Communications 11 (2020), doi:10.1038/s41467-020-14656-8, Supplementary Information: PF8 71 °C by rheology (G'' peak, 1 rad/s). Second source: Qian et al., Macromol. Chem. Phys. (2019), doi:10.1002/macp.201900062: 72 °C.",
     tags: ["conductive", "optical", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "C" }, { id: 7, el: "C" }, { id: 8, el: "C" }, { id: 9, el: "C" }, { id: 10, el: "C" }, { id: 11, el: "C" }, { id: 12, el: "C" }, { id: 13, el: "C" }, { id: 14, el: "C" }, { id: 15, el: "C" }, { id: 16, el: "C" }, { id: 17, el: "C" }, { id: 18, el: "C" }, { id: 19, el: "C" }, { id: 20, el: "C" }, { id: 21, el: "C" }, { id: 22, el: "C" }, { id: 23, el: "C" }, { id: 24, el: "C" }, { id: 25, el: "C" }, { id: 26, el: "C" }, { id: 27, el: "C" }, { id: 28, el: "C" }, { id: 29, el: "C" }, { id: 30, el: "C" }, { id: "S1", el: "*" }],
@@ -1744,7 +1744,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Polyethylenimine", aka: ["PEI", "poly(ethylene imine)", "polyaziridine", "branched PEI"],
-    monomer: "aziridine (branched) or 2-oxazoline then hydrolysis (linear)", cls: "Ring-opening", cas: null,
+    monomer: "aziridine (branched) or 2-oxazoline then hydrolysis (linear)", cls: "Ring-opening", cas: null, tg: "-23 °C", tgSource: "University of Oklahoma dissertation on polyethylenimine electrolytes: linear PEI -23.5 °C. Second source: DTIC ADA183933, Table I: LPEI -23 by DSC.",
     tags: ["water-soluble", "polyelectrolyte", "drug delivery", "biomedical", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "N" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: "S1", el: "*" }],
@@ -1773,7 +1773,7 @@ window.POLYMER_DB = [
   {
     name: "Poly(2-methyl-2-oxazoline)", aka: ["PMeOx", "PMOXA", "poly(2-methyl oxazoline)"],
     noScheme: "a 2-oxazoline rearranges as it polymerises: the five-membered ring becomes an amide-linked backbone, so closing this repeat unit gives a three-membered acetylaziridine with the right molecular formula and the wrong structure entirely",
-    monomer: "2-methyl-2-oxazoline", cls: "Ring-opening (polyamide)", cas: null,
+    monomer: "2-methyl-2-oxazoline", cls: "Ring-opening (polyamide)", cas: null, tg: "79 °C", tgSource: "Eindhoven University of Technology thesis 200513223, Table 3.5: 79 °C. Second source: University of Reading (poly(2-oxazoline) solid dispersions), DSC second heating: 82.7.",
     tags: ["water-soluble", "biomedical", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "N" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "O" }, { id: 6, el: "C" }, { id: 7, el: "C" }, { id: "S1", el: "*" }],
@@ -1783,7 +1783,7 @@ window.POLYMER_DB = [
   {
     name: "Poly(2-isopropyl-2-oxazoline)", aka: ["PiPrOx", "PIPOZ", "poly(2-isopropyl oxazoline)"],
     noScheme: "a 2-oxazoline rearranges as it polymerises: the five-membered ring becomes an amide-linked backbone, so closing this repeat unit gives a three-membered acetylaziridine with the right molecular formula and the wrong structure entirely",
-    monomer: "2-isopropyl-2-oxazoline", cls: "Ring-opening (polyamide)", cas: null,
+    monomer: "2-isopropyl-2-oxazoline", cls: "Ring-opening (polyamide)", cas: null, tg: "69 °C", tgSource: "University of Reading (poly(2-oxazoline) solid dispersions), DSC second heating: 69.3 °C. Second source: Macromolecules (2019), doi:10.1021/acs.macromol.9b01234, Table 1: 66.9.",
     tags: ["water-soluble", "thermoresponsive", "biomedical", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "N" }, { id: 3, el: "C" }, { id: 4, el: "O" }, { id: 5, el: "C" }, { id: 6, el: "C" }, { id: 7, el: "C" }, { id: 8, el: "C" }, { id: 9, el: "C" }, { id: "S1", el: "*" }],
@@ -1792,7 +1792,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(N-vinylimidazole)", aka: ["PVI", "poly(1-vinylimidazole)"],
-    monomer: "1-vinylimidazole", cls: "Addition (vinyl)", cas: null,
+    monomer: "1-vinylimidazole", cls: "Addition (vinyl)", cas: null, tg: "175 °C", tgSource: "Thermal Behavior, Stability, and Decomposition Mechanism of Poly(N-vinylimidazole), Macromolecules (2012), doi:10.1021/ma301712k: 448 K, as extracted in the Chicago 3PDB Tg database. Second source: PMC12694089: reported range 148 to 175 °C.",
     tags: ["water-soluble", "polyelectrolyte", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: "S1", el: "*" }, { id: 5, el: "N" }, { id: 6, el: "C" }, { id: 7, el: "C" }, { id: 8, el: "N" }, { id: 9, el: "C" }],
@@ -1810,7 +1810,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(sulfobetaine methacrylate)", aka: ["PSBMA", "polysulfobetaine", "poly(sulfobetaine methacrylate)"],
-    monomer: "sulfobetaine methacrylate", cls: "Addition (methacrylate)", cas: null,
+    monomer: "sulfobetaine methacrylate", cls: "Addition (methacrylate)", cas: null, tg: "237 °C", tgSource: "Thomas et al., Thermochim. Acta 730, 179617 (2023), doi:10.1016/j.tca.2023.179617: 237 °C, dried polymer.",
     tags: ["methacrylate", "water-soluble", "zwitterionic", "biomedical", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: "S1", el: "*" }, { id: 6, el: "C" }, { id: 7, el: "O" }, { id: 8, el: "O" }, { id: 9, el: "C" }, { id: 10, el: "C" }, { id: 11, el: "N", charge: 1 }, { id: 12, el: "C" }, { id: 13, el: "C" }, { id: 14, el: "C" }, { id: 15, el: "C" }, { id: 16, el: "C" }, { id: 17, el: "S" }, { id: 18, el: "O" }, { id: 19, el: "O" }, { id: 20, el: "O", charge: -1 }],
@@ -1888,7 +1888,7 @@ window.POLYMER_DB = [
   {
     name: "Dextran", aka: ["dextran", "alpha-1,6-glucan"],
     noScheme: "the backbone is a glycosidic linkage built by enzymes from an activated sugar nucleotide, not by condensing the free sugar, so a monomer derived by cutting the linkage would name a reagent no organism uses",
-    monomer: "D-glucose (alpha-1,6 linked)", cls: "Step-growth (polyester)", cas: "9004-54-0",
+    monomer: "D-glucose (alpha-1,6 linked)", cls: "Step-growth (polyester)", cas: "9004-54-0", tg: "223 °C", tgSource: "Scandola et al., Int. J. Biol. Macromol. 13, 254-260 (1991), doi:10.1016/0141-8130(91)90069-7: 223 °C, DSC. Second source: Dextran 70 kDa about 224 °C, quoted in a pullulan/trehalose paper (pure.rug.nl/ws/portalfiles/portal/48246636).",
     tags: ["biopolymer", "water-soluble", "biomedical", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "O" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "O" }, { id: 6, el: "C" }, { id: "S1", el: "*" }, { id: 8, el: "C" }, { id: 9, el: "O" }, { id: 10, el: "C" }, { id: 11, el: "O" }, { id: 12, el: "C" }, { id: 13, el: "O" }],
@@ -1927,7 +1927,7 @@ window.POLYMER_DB = [
   {
     name: "Poly(gamma-benzyl-L-glutamate)", aka: ["PBLG", "poly(benzyl glutamate)"],
     noScheme: "made by polymerising an N-carboxyanhydride, which expels carbon dioxide as it opens, so the repeat unit is a whole CO2 lighter than the monomer and closing it would draw an alpha-lactam that was never in the flask",
-    monomer: "gamma-benzyl-L-glutamate N-carboxyanhydride", cls: "Ring-opening (polyamide)", cas: null,
+    monomer: "gamma-benzyl-L-glutamate N-carboxyanhydride", cls: "Ring-opening (polyamide)", cas: null, tg: "20 °C", tgSource: "Thermomechanical Properties of Solid Liquid Crystalline Films from Hot-Pressed Synthetic Polypeptides (Cheng group): near 20 °C by DSC for DP 128, 301 and 826. Second source: Dilatometric study, Polym. J. (1975), pj197587: break at 16.",
     tags: ["biopolymer", "liquid crystalline", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "N" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "C" }, { id: 7, el: "O" }, { id: 8, el: "O" }, { id: 9, el: "C" }, { id: 10, el: "C" }, { id: 11, el: "C" }, { id: 12, el: "C" }, { id: 13, el: "C" }, { id: 14, el: "C" }, { id: 15, el: "C" }, { id: 16, el: "C" }, { id: 17, el: "O" }, { id: "S1", el: "*" }],
@@ -1963,7 +1963,7 @@ window.POLYMER_DB = [
   {
     name: "Polyimide (PMDA-ODA)", aka: ["PI", "Kapton", "PMDA-ODA polyimide", "poly(pyromellitimide)", "aromatic polyimide"],
     noScheme: "an imide is closed in a second step: the dianhydride and diamine first give a poly(amic acid), which is then cyclodehydrated, so reversing this repeat unit cuts inside the imide ring and returns a macrocyclic amic acid nobody makes",
-    monomer: "pyromellitic dianhydride + 4,4'-oxydianiline", cls: "Step-growth (polyamide)", cas: null,
+    monomer: "pyromellitic dianhydride + 4,4'-oxydianiline", cls: "Step-growth (polyamide)", cas: null, tg: "383 °C", tgSource: "Polymers 17, 1385 (2025), doi:10.3390/polym17101385: 383.2 °C by DSC, second scan, film from DMAc. Second source: PMC11991488: 396 by DMA; US DOE report 948581: 360-410.",
     tags: ["engineering", "high-temperature", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "N" }, { id: 3, el: "C" }, { id: 4, el: "O" }, { id: 5, el: "C" }, { id: 6, el: "C" }, { id: 7, el: "C" }, { id: 8, el: "C" }, { id: 9, el: "C" }, { id: 10, el: "C" }, { id: 11, el: "C" }, { id: 12, el: "O" }, { id: 13, el: "C" }, { id: 14, el: "O" }, { id: 15, el: "N" }, { id: 16, el: "C" }, { id: 17, el: "O" }, { id: 18, el: "C" }, { id: 19, el: "C" }, { id: 20, el: "C" }, { id: 21, el: "C" }, { id: 22, el: "C" }, { id: 23, el: "C" }, { id: 24, el: "O" }, { id: 25, el: "C" }, { id: 26, el: "C" }, { id: 27, el: "C" }, { id: 28, el: "C" }, { id: 29, el: "C" }, { id: 30, el: "C" }, { id: "S1", el: "*" }],
@@ -1973,7 +1973,7 @@ window.POLYMER_DB = [
   {
     name: "Polybenzimidazole", aka: ["PBI", "poly(2,2'-m-phenylene-5,5'-bibenzimidazole)", "Celazole"],
     noScheme: "made by condensing a bis(o-diamine) with a diacid or its diphenyl ester: each amide that forms closes onto the neighbouring amine and loses a second water to become the imidazole ring, so the ring holds atoms of both monomers and no single cut returns them",
-    monomer: "3,3'-diaminobenzidine + isophthalic acid", cls: "Step-growth (polyamide)", cas: "32075-68-6",
+    monomer: "3,3'-diaminobenzidine + isophthalic acid", cls: "Step-growth (polyamide)", cas: "32075-68-6", tg: "427 °C", tgSource: "PBI Performance Products, Celazole U-60 Typical Properties: 427 °C by DMA. Second source: US DOE report 948581: about 427.",
     tags: ["engineering", "high-temperature", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "C" }, { id: 3, el: "N" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "C" }, { id: 7, el: "C" }, { id: 8, el: "C" }, { id: 9, el: "C" }, { id: 10, el: "N" }, { id: 11, el: "C" }, { id: 12, el: "N" }, { id: 13, el: "C" }, { id: 14, el: "C" }, { id: 15, el: "C" }, { id: 16, el: "C" }, { id: 17, el: "C" }, { id: 18, el: "C" }, { id: 19, el: "N" }, { id: 20, el: "C" }, { id: 21, el: "C" }, { id: 22, el: "C" }, { id: 23, el: "C" }, { id: 24, el: "C" }, { id: 25, el: "C" }, { id: "S1", el: "*" }],
@@ -1989,7 +1989,7 @@ window.POLYMER_DB = [
     },
     name: "Poly(phenylene ether ketone)", aka: ["PEK", "poly(ether ketone)", "polyetherketone"],
     noScheme: "built by nucleophilic aromatic substitution, where a difluoro or dichloro aromatic displaces a bisphenoxide or thiolate, so the two leaving groups are the whole reaction and the repeat unit keeps no trace of them",
-    monomer: "4,4'-difluorobenzophenone + hydroquinone", cls: "Step-growth (polyester)", cas: null,
+    monomer: "4,4'-difluorobenzophenone + hydroquinone", cls: "Step-growth (polyester)", cas: null, tg: "154 °C", tgSource: "Smith et al., RSC Adv. 6, 13809-13819 (2016), doi:10.1039/C5RA25253A, Table 1 (literature values): 154 °C. Second source: PAEK comparison table, peekmfg.com: about 152 °C; Virginia Tech thesis Table 1.1: 154 °C.",
     tags: ["engineering", "high-temperature", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "O" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "C" }, { id: 7, el: "C" }, { id: 8, el: "C" }, { id: 9, el: "C" }, { id: 10, el: "O" }, { id: 11, el: "C" }, { id: 12, el: "C" }, { id: 13, el: "C" }, { id: 14, el: "C" }, { id: 15, el: "C" }, { id: 16, el: "C" }, { id: "S1", el: "*" }],
@@ -2013,7 +2013,7 @@ window.POLYMER_DB = [
       source: "Odian, Principles of Polymerization (4th ed.), §2-12e"
     },
     name: "Polyurethane (MDI-butanediol)", aka: ["PU", "polyurethane", "MDI-BDO hard segment"],
-    monomer: "4,4'-methylenediphenyl diisocyanate + 1,4-butanediol", cls: "Step-growth (polyester)", cas: null,
+    monomer: "4,4'-methylenediphenyl diisocyanate + 1,4-butanediol", cls: "Step-growth (polyester)", cas: null, tg: "109 °C", tgSource: "MacKnight, Yang and Kajiyama, in Analytical Calorimetry, Plenum, 99-105 (1968), doi:10.1007/978-1-4757-0001-5_14, Table I: D.P. series, x = 4, 109 °C, DSC. Second source: Chen et al., Macromolecules 30, 5068 (1997), doi:10.1021/ma9618639: 108 °C; CRC Handbook table (Fox) 382 K.",
     tags: ["elastomer", "engineering", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "O" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "C" }, { id: 7, el: "O" }, { id: 8, el: "C" }, { id: 9, el: "O" }, { id: 10, el: "N" }, { id: 11, el: "C" }, { id: 12, el: "C" }, { id: 13, el: "C" }, { id: 14, el: "C" }, { id: 15, el: "C" }, { id: 16, el: "C" }, { id: 17, el: "C" }, { id: 18, el: "C" }, { id: 19, el: "C" }, { id: 20, el: "C" }, { id: 21, el: "C" }, { id: 22, el: "C" }, { id: 23, el: "C" }, { id: 24, el: "N" }, { id: 25, el: "C" }, { id: 26, el: "O" }, { id: "S1", el: "*" }],
@@ -2033,7 +2033,7 @@ window.POLYMER_DB = [
   {
     name: "Poly(propylene carbonate)", aka: ["PPC", "poly(propylene carbonate)"],
     noScheme: "made by alternating copolymerisation of an epoxide with carbon dioxide; the five-membered cyclic carbonate this repeat unit closes into is the by-product of that reaction, and it does not ring-open back to this polymer without losing CO2",
-    monomer: "propylene oxide + carbon dioxide", cls: "Ring-opening", cas: null,
+    monomer: "propylene oxide + carbon dioxide", cls: "Ring-opening", cas: null, tg: "42 °C", tgSource: "Catalysts for CO2/Epoxide Copolymerisation (Kember et al.), Table 6: 42 °C by DSC. Second source: ChemSusChem (2025), Della Monica, Table 1: 25-45 (40).",
     tags: ["biodegradable", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "O" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "O" }, { id: 7, el: "C" }, { id: 8, el: "O" }, { id: "S1", el: "*" }],
@@ -2062,7 +2062,7 @@ window.POLYMER_DB = [
   {
     name: "Poly(methylphenylsiloxane)", aka: ["PMPS", "poly(methyl phenyl siloxane)", "phenyl silicone"],
     noScheme: "the monomer is a cyclic siloxane - D4, D3 or a substituted ring - and one repeat unit is only a quarter or a third of it, so closing this unit would draw a two-membered ring that does not exist rather than the cyclotetrasiloxane that was actually charged",
-    monomer: "methylphenyldichlorosilane or its cyclic trimer", cls: "Ring-opening (silicone)", cas: null,
+    monomer: "methylphenyldichlorosilane or its cyclic trimer", cls: "Ring-opening (silicone)", cas: null, tg: "-28 °C", tgSource: "Stern, Shah & Hardy, J. Polym. Sci. B 25, 1263-1298 (1987), doi:10.1002/polb.1987.090250607, Table I: -28 °C, measured at Dow Corning. Second source: Macromolecules 22, 4416-4421 (1989): -26 °C by DSC at 20 K/min, M 28500.",
     tags: ["silicone", "high-temperature", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "O" }, { id: 3, el: "Si" }, { id: 4, el: "C" }, { id: "S1", el: "*" }, { id: 6, el: "C" }, { id: 7, el: "C" }, { id: 8, el: "C" }, { id: 9, el: "C" }, { id: 10, el: "C" }, { id: 11, el: "C" }],
@@ -2082,7 +2082,7 @@ window.POLYMER_DB = [
   {
     name: "Poly(dichlorophosphazene)", aka: ["polyphosphazene", "poly(dichlorophosphazene)", "inorganic rubber"],
     noScheme: "made by ring-opening hexachlorocyclotriphosphazene, which is three of these repeat units in one ring, so a single unit closes to a two-membered ring that does not exist",
-    monomer: "hexachlorocyclotriphosphazene", cls: "Ring-opening", cas: "26085-02-9",
+    monomer: "hexachlorocyclotriphosphazene", cls: "Ring-opening", cas: "26085-02-9", tg: "-66 °C", tgSource: "Inorganic Polymers (textbook), polyphosphazene chapter: -66 °C. Second source: Russ. Chem. Rev., open-chain poly(organophosphazenes), RCR342: about -60 to -58.",
     tags: ["elastomer", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "N" }, { id: 3, el: "P" }, { id: 4, el: "Cl" }, { id: 5, el: "Cl" }, { id: "S1", el: "*" }],
@@ -2091,7 +2091,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(1-butene)", aka: ["PB-1", "polybutene-1", "poly(butene-1)"],
-    monomer: "1-butene", cls: "Addition (vinyl)", cas: "9003-28-5",
+    monomer: "1-butene", cls: "Addition (vinyl)", cas: "9003-28-5", tg: "-24 °C", tgSource: "Andrews and Grulke, Glass Transition Temperatures of Polymers, in Polymer Handbook 4th ed., p. VI/205 (1999), Table 1: 249 K. Second source: Sigma-Aldrich, Thermal Transitions of Homopolymers: -24 °C.",
     tags: ["commodity", "packaging", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: "S1", el: "*" }],
@@ -2100,7 +2100,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(4-methyl-1-pentene)", aka: ["PMP", "TPX", "poly(4-methylpentene-1)"],
-    monomer: "4-methyl-1-pentene", cls: "Addition (vinyl)", cas: "25068-26-2",
+    monomer: "4-methyl-1-pentene", cls: "Addition (vinyl)", cas: "25068-26-2", tg: "29 °C", tgSource: "Andrews and Grulke, Glass Transition Temperatures of Polymers, in Polymer Handbook 4th ed., p. VI/205 (1999), Table 1: 302 K. Second source: Sigma-Aldrich, Thermal Transitions of Homopolymers: 29 °C.",
     tags: ["commodity", "optical", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "C" }, { id: 7, el: "C" }, { id: "S1", el: "*" }],
@@ -2109,7 +2109,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(4-hydroxystyrene)", aka: ["PHS", "poly(vinylphenol)", "poly(4-vinylphenol)"],
-    monomer: "4-hydroxystyrene (usually via the acetoxy monomer)", cls: "Addition (vinyl)", cas: null,
+    monomer: "4-hydroxystyrene (usually via the acetoxy monomer)", cls: "Addition (vinyl)", cas: null, tg: "155 °C", tgSource: "Andrews and Grulke, Glass Transition Temperatures of Polymers, in Polymer Handbook 4th ed., p. VI/214 (1999), Table 1: 428 K. Second source: Heriot-Watt thesis: 154 °C by DSC, dried.",
     tags: ["optical", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: "S1", el: "*" }, { id: 5, el: "C" }, { id: 6, el: "C" }, { id: 7, el: "C" }, { id: 8, el: "C" }, { id: 9, el: "O" }, { id: 10, el: "C" }, { id: 11, el: "C" }],
@@ -2118,7 +2118,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(4-chlorostyrene)", aka: ["P4ClS", "poly(p-chlorostyrene)"],
-    monomer: "4-chlorostyrene", cls: "Addition (vinyl)", cas: "24991-47-7",
+    monomer: "4-chlorostyrene", cls: "Addition (vinyl)", cas: "24991-47-7", tg: "110 °C", tgSource: "Andrews and Grulke, Glass Transition Temperatures of Polymers, in Polymer Handbook 4th ed., p. VI/209 (1999), Table 1: 383 K. Second source: Sigma-Aldrich, Thermal Transitions of Homopolymers: 110 °C.",
     tags: ["styrenic", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: "S1", el: "*" }, { id: 5, el: "C" }, { id: 6, el: "C" }, { id: 7, el: "C" }, { id: 8, el: "C" }, { id: 9, el: "Cl" }, { id: 10, el: "C" }, { id: 11, el: "C" }],
@@ -2127,7 +2127,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(pentafluorostyrene)", aka: ["PPFS", "poly(2,3,4,5,6-pentafluorostyrene)"],
-    monomer: "2,3,4,5,6-pentafluorostyrene", cls: "Addition (vinyl)", cas: null,
+    monomer: "2,3,4,5,6-pentafluorostyrene", cls: "Addition (vinyl)", cas: null, tg: "105 °C", tgSource: "Andrews and Grulke, Glass Transition Temperatures of Polymers, in Polymer Handbook 4th ed., p. VI/209 (1999), Table 1: 378 K.",
     tags: ["styrenic", "fluoropolymer", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: "S1", el: "*" }, { id: 5, el: "C" }, { id: 6, el: "C" }, { id: 7, el: "F" }, { id: 8, el: "C" }, { id: 9, el: "F" }, { id: 10, el: "C" }, { id: 11, el: "F" }, { id: 12, el: "C" }, { id: 13, el: "F" }, { id: 14, el: "C" }, { id: 15, el: "F" }],
@@ -2136,7 +2136,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(vinyl carbazole)", aka: ["PVK", "poly(N-vinylcarbazole)"],
-    monomer: "N-vinylcarbazole", cls: "Addition (vinyl)", cas: null,
+    monomer: "N-vinylcarbazole", cls: "Addition (vinyl)", cas: null, tg: "227 °C", tgSource: "Andrews and Grulke, Glass Transition Temperatures of Polymers, in Polymer Handbook 4th ed., p. VI/216 (1999), Table 1: 500 K. Second source: Sigma-Aldrich, Thermal Transitions of Homopolymers: 227 °C.",
     tags: ["conductive", "optical", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: "S1", el: "*" }, { id: 5, el: "N" }, { id: 6, el: "C" }, { id: 7, el: "C" }, { id: 8, el: "C" }, { id: 9, el: "C" }, { id: 10, el: "C" }, { id: 11, el: "C" }, { id: 12, el: "C" }, { id: 13, el: "C" }, { id: 14, el: "C" }, { id: 15, el: "C" }, { id: 16, el: "C" }, { id: 17, el: "C" }],
@@ -2145,7 +2145,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(vinyl butyrate)", aka: ["PVB (butyrate)", "poly(vinyl butanoate)"],
-    monomer: "vinyl butyrate", cls: "Addition (vinyl)", cas: null,
+    monomer: "vinyl butyrate", cls: "Addition (vinyl)", cas: null, tg: "-9 °C", tgSource: "Block copolymers of poly(N-vinyl pyrrolidone) and poly(vinyl esters) (2024), PMC11398064: -8.5 °C by DSC. Second source: RSC supporting information c5py01409c: -21 °C DSC onset.",
     tags: ["specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: "S1", el: "*" }, { id: 5, el: "O" }, { id: 6, el: "C" }, { id: 7, el: "O" }, { id: 8, el: "C" }, { id: 9, el: "C" }, { id: 10, el: "C" }],
@@ -2154,7 +2154,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(2-hydroxyethyl acrylate)", aka: ["PHEA", "poly(hydroxyethyl acrylate)"],
-    monomer: "2-hydroxyethyl acrylate", cls: "Addition (acrylate)", cas: null,
+    monomer: "2-hydroxyethyl acrylate", cls: "Addition (acrylate)", cas: null, tg: "-15 °C", tgSource: "BASF, Technical Data: Specialty Monomers (2016), column Polymer Tg: -15 °C. Second source: FDM polymer index (dried polymer): Tg=-15.",
     tags: ["acrylate", "water-soluble", "biomedical", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: "S1", el: "*" }, { id: 5, el: "C" }, { id: 6, el: "O" }, { id: 7, el: "O" }, { id: 8, el: "C" }, { id: 9, el: "C" }, { id: 10, el: "O" }],
@@ -2172,7 +2172,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(trifluoroethyl methacrylate)", aka: ["PTFEMA", "poly(2,2,2-trifluoroethyl methacrylate)"],
-    monomer: "2,2,2-trifluoroethyl methacrylate", cls: "Addition (methacrylate)", cas: null,
+    monomer: "2,2,2-trifluoroethyl methacrylate", cls: "Addition (methacrylate)", cas: null, tg: "74 °C", tgSource: "AIChE 2008 proceedings P130166, fluorinated methacrylic polymers for stone conservation: 74 °C, DSC. Second source: EP 0094057 B1, Copolymers for optical fibers, homopolymer Tg by DSC at 10 °C/min: 73 °C; Aldrich fluoromonomer bulletin (literature homopolymer Tg): 69 °C.",
     tags: ["methacrylate", "fluoropolymer", "optical", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: "S1", el: "*" }, { id: 6, el: "C" }, { id: 7, el: "O" }, { id: 8, el: "O" }, { id: 9, el: "C" }, { id: 10, el: "C" }, { id: 11, el: "F" }, { id: 12, el: "F" }, { id: 13, el: "F" }],
@@ -2191,7 +2191,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(ethylene furanoate)", aka: ["PEF", "poly(ethylene 2,5-furandicarboxylate)"],
-    monomer: "2,5-furandicarboxylic acid + ethylene glycol", cls: "Step-growth (polyester)", cas: "28728-19-0",
+    monomer: "2,5-furandicarboxylic acid + ethylene glycol", cls: "Step-growth (polyester)", cas: "28728-19-0", tg: "78 °C", tgSource: "Papamokos et al., Macromolecules 52, 6533-6546 (2019), (doi:10.1021/acs.macromol.9b01320, Table S4): 351.5 K, DSC 10 K/min. Second source: Green Chem. 16, 1957 (2014), doi:10.1039/c3gc42184h, Table 2: 79 °C second heating.",
     tags: ["bio-based", "packaging", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "O" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "O" }, { id: 6, el: "C" }, { id: 7, el: "O" }, { id: 8, el: "C" }, { id: 9, el: "C" }, { id: 10, el: "C" }, { id: 11, el: "C" }, { id: 12, el: "O" }, { id: 13, el: "C" }, { id: 14, el: "O" }, { id: "S1", el: "*" }],
@@ -2245,7 +2245,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(N,N-diethylacrylamide)", aka: ["PDEAAm", "poly(diethylacrylamide)"],
-    monomer: "N,N-diethylacrylamide", cls: "Addition (acrylate)", cas: null,
+    monomer: "N,N-diethylacrylamide", cls: "Addition (acrylate)", cas: null, tg: "87 °C", tgSource: "ACS Macro Lett. supporting information mz6c00300: 87.0 °C, DSC. Second source: Polymer Source P18100-DEAMD: 81 °C, DSC midpoint.",
     tags: ["acrylate", "water-soluble", "thermoresponsive", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: "S1", el: "*" }, { id: 5, el: "C" }, { id: 6, el: "O" }, { id: 7, el: "N" }, { id: 8, el: "C" }, { id: 9, el: "C" }, { id: 10, el: "C" }, { id: 11, el: "C" }],
@@ -2254,7 +2254,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(2-vinylnaphthalene)", aka: ["P2VN", "poly(2-vinyl naphthalene)"],
-    monomer: "2-vinylnaphthalene", cls: "Addition (vinyl)", cas: null,
+    monomer: "2-vinylnaphthalene", cls: "Addition (vinyl)", cas: null, tg: "151 °C", tgSource: "Andrews and Grulke, Glass Transition Temperatures of Polymers, in Polymer Handbook 4th ed., p. VI/216 (1999), Table 1: 424 K. Second source: Sigma-Aldrich, Thermal Transitions of Homopolymers: 151 °C.",
     tags: ["styrenic", "optical", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: "S1", el: "*" }, { id: 5, el: "C" }, { id: 6, el: "C" }, { id: 7, el: "C" }, { id: 8, el: "C" }, { id: 9, el: "C" }, { id: 10, el: "C" }, { id: 11, el: "C" }, { id: 12, el: "C" }, { id: 13, el: "C" }, { id: 14, el: "C" }],
@@ -2264,7 +2264,7 @@ window.POLYMER_DB = [
   {
     name: "Poly(vinyl formal)", aka: ["PVFM", "Formvar", "poly(vinyl formal)"],
     noScheme: "made by treating poly(vinyl alcohol) with formaldehyde, so the acetal rings form on a finished chain - and PVA itself cannot be made from its own monomer either, which puts this two steps away from any real monomer",
-    monomer: "poly(vinyl alcohol) + formaldehyde", cls: "Addition (vinyl)", cas: null,
+    monomer: "poly(vinyl alcohol) + formaldehyde", cls: "Addition (vinyl)", cas: null, tg: "105 °C", tgSource: "Polymer Science and Technology, chapter 4 problem: 105 °C. Second source: Mlynarczyk, Kansas State thesis, experimental column: 378 K; Sigma-Aldrich 105 °C.",
     tags: ["specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: "S1", el: "*" }, { id: 7, el: "O" }, { id: 8, el: "C" }, { id: 9, el: "O" }],
@@ -2301,7 +2301,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(furfuryl methacrylate)", aka: ["PFMA", "poly(furfuryl methacrylate)"],
-    monomer: "furfuryl methacrylate", cls: "Addition (methacrylate)", cas: null,
+    monomer: "furfuryl methacrylate", cls: "Addition (methacrylate)", cas: null, tg: "50 °C", tgSource: "Furan Polymers and their Reactions, Wiley (2023), Ch. 4: 50 °C. Second source: Polymers 12, 258 (2020), Fig. S2: 50-75 °C region, DSC.",
     tags: ["methacrylate", "bio-based", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: "S1", el: "*" }, { id: 6, el: "C" }, { id: 7, el: "O" }, { id: 8, el: "O" }, { id: 9, el: "C" }, { id: 10, el: "C" }, { id: 11, el: "C" }, { id: 12, el: "C" }, { id: 13, el: "C" }, { id: 14, el: "O" }],
@@ -2310,7 +2310,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(butylene adipate)", aka: ["PBA (polyester)", "poly(butylene adipate)"],
-    monomer: "1,4-butanediol + adipic acid", cls: "Step-growth (polyester)", cas: "25103-87-1",
+    monomer: "1,4-butanediol + adipic acid", cls: "Step-growth (polyester)", cas: "25103-87-1", tg: "-59 °C", tgSource: "Jiang et al., Polym. Chem. 6, 5451-5463 (2015), doi:10.1039/C5PY00660K, Table S2: -59 °C, DSC second heating. Second source: PMC11857895 Table 2: -58.0 °C; Zhang 2021 review: -61 °C.",
     tags: ["biodegradable", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "O" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "C" }, { id: 7, el: "O" }, { id: 8, el: "C" }, { id: 9, el: "O" }, { id: 10, el: "C" }, { id: 11, el: "C" }, { id: 12, el: "C" }, { id: 13, el: "C" }, { id: 14, el: "C" }, { id: 15, el: "O" }, { id: "S1", el: "*" }],
@@ -2365,7 +2365,7 @@ window.POLYMER_DB = [
   {
     name: "Poly(ether ketone ketone)", aka: ["PEKK", "poly(ether ketone ketone)"],
     noScheme: "made by Friedel-Crafts acylation of diphenyl ether with terephthaloyl and isophthaloyl chloride: each new link is a carbon-carbon bond between a ketone and a ring, which is not a bond this tool reverses",
-    monomer: "diphenyl ether + terephthaloyl/isophthaloyl chloride", cls: "Step-growth (polyester)", cas: null,
+    monomer: "diphenyl ether + terephthaloyl/isophthaloyl chloride", cls: "Step-growth (polyester)", cas: null, tg: "165 °C", tgSource: "Smith et al., RSC Adv. 6, 13809-13819 (2016), doi:10.1039/C5RA25253A, Table 1 (literature values): 165 °C, all-para. Second source: Arkema Kepstan 8000 datasheet: 165 °C, DSC 20 °C/min.",
     tags: ["engineering", "high-temperature", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "O" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "C" }, { id: 7, el: "C" }, { id: 8, el: "C" }, { id: 9, el: "C" }, { id: 10, el: "O" }, { id: 11, el: "C" }, { id: 12, el: "C" }, { id: 13, el: "C" }, { id: 14, el: "C" }, { id: 15, el: "C" }, { id: 16, el: "C" }, { id: 17, el: "C" }, { id: 18, el: "O" }, { id: 19, el: "C" }, { id: 20, el: "C" }, { id: 21, el: "C" }, { id: 22, el: "C" }, { id: 23, el: "C" }, { id: 24, el: "C" }, { id: "S1", el: "*" }],
@@ -2375,7 +2375,7 @@ window.POLYMER_DB = [
   {
     name: "Poly(amide-imide)", aka: ["PAI", "Torlon", "poly(amide imide)"],
     noScheme: "an imide is closed in a second step: the dianhydride and diamine first give a poly(amic acid), which is then cyclodehydrated, so reversing this repeat unit cuts inside the imide ring and returns a macrocyclic amic acid nobody makes",
-    monomer: "trimellitic anhydride chloride + aromatic diamine", cls: "Step-growth (polyamide)", cas: null,
+    monomer: "trimellitic anhydride chloride + aromatic diamine", cls: "Step-growth (polyamide)", cas: null, tg: "275 °C", tgSource: "Solvay Torlon PAI Design Guide v5.0, Table 9: 275 °C. Second source: Polymer Data Handbook, Torlon: 550 K (277).",
     tags: ["engineering", "high-temperature", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "N" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "C" }, { id: 7, el: "C" }, { id: 8, el: "C" }, { id: 9, el: "N" }, { id: 10, el: "C" }, { id: 11, el: "O" }, { id: 12, el: "C" }, { id: 13, el: "C" }, { id: 14, el: "C" }, { id: 15, el: "C" }, { id: 16, el: "C" }, { id: 17, el: "C" }, { id: 18, el: "C" }, { id: 19, el: "O" }, { id: 20, el: "C" }, { id: 21, el: "O" }, { id: "S1", el: "*" }],
@@ -2405,7 +2405,7 @@ window.POLYMER_DB = [
   {
     name: "Poly(bis(trifluoroethoxy)phosphazene)", aka: ["PTFEP", "fluorophosphazene", "poly(bis(trifluoroethoxy)phosphazene)"],
     noScheme: "made by substituting poly(dichlorophosphazene) after it is formed, so the side groups on this repeat unit were never part of a monomer - the chain existed before they were attached",
-    monomer: "poly(dichlorophosphazene) + trifluoroethoxide", cls: "Ring-opening", cas: null,
+    monomer: "poly(dichlorophosphazene) + trifluoroethoxide", cls: "Ring-opening", cas: null, tg: "-66 °C", tgSource: "Choy and Magill, Thermomechanical Transitions in Polyphosphazenes, DTIC ADA088119 (1980), Table 8: -66 °C, extrapolated to zero heating rate. Second source: US Patent 5,457,160 (Visscher and Allcock): -66.",
     tags: ["fluoropolymer", "elastomer", "biomedical", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "N" }, { id: 3, el: "P" }, { id: 4, el: "O" }, { id: 5, el: "C" }, { id: 6, el: "C" }, { id: 7, el: "F" }, { id: 8, el: "F" }, { id: 9, el: "F" }, { id: 10, el: "O" }, { id: 11, el: "C" }, { id: 12, el: "C" }, { id: 13, el: "F" }, { id: 14, el: "F" }, { id: 15, el: "F" }, { id: "S1", el: "*" }],
@@ -2415,7 +2415,7 @@ window.POLYMER_DB = [
   {
     name: "Cellulose acetate", aka: ["CA", "acetylated cellulose", "cellulose triacetate"],
     noScheme: "the backbone is a glycosidic linkage built by enzymes from an activated sugar nucleotide, not by condensing the free sugar, so a monomer derived by cutting the linkage would name a reagent no organism uses",
-    monomer: "cellulose + acetic anhydride", cls: "Step-growth (polyester)", cas: null,
+    monomer: "cellulose + acetic anhydride", cls: "Step-growth (polyester)", cas: null, tg: "200 °C", tgSource: "Kamide and Saito, Polym. J. 17, 919-928 (1985), doi:10.1295/polymj.17.919: 472.5 K average for DS 2.46, DSC. Second source: DMA alpha relaxation 197 °C (Polymer 1985, pii 0032386185901740); HAL thesis tel-01186696: 190 °C at DS 2.5.",
     tags: ["biopolymer", "bio-based", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "O" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "O" }, { id: 7, el: "C" }, { id: 8, el: "C" }, { id: 9, el: "O" }, { id: 10, el: "O" }, { id: 11, el: "C" }, { id: "S1", el: "*" }, { id: 13, el: "C" }, { id: 14, el: "O" }, { id: 15, el: "C" }, { id: 16, el: "C" }, { id: 17, el: "O" }, { id: 18, el: "C" }, { id: 19, el: "O" }, { id: 20, el: "C" }, { id: 21, el: "C" }, { id: 22, el: "O" }],
@@ -2497,7 +2497,7 @@ window.POLYMER_DB = [
   {
     name: "Poly(ethylene-alt-tetrafluoroethylene)", aka: ["ETFE", "Tefzel", "ethylene tetrafluoroethylene"],
     noScheme: "an alternating copolymer: the repeat unit spans one of each monomer, so cutting it in half is the whole question and the drawing does not say where the join was",
-    monomer: "ethylene + tetrafluoroethylene", cls: "Addition (vinyl)", cas: "25038-71-5",
+    monomer: "ethylene + tetrafluoroethylene", cls: "Addition (vinyl)", cas: "25038-71-5", tg: "110 °C", tgSource: "Starkweather, J. Polym. Sci. Polym. Phys. Ed. 11 (1973), doi:10.1002/pol.1973.180110315: alpha relaxation at 110 °C, 1 Hz mechanical. Second source: PMC5087394, Table 1: 110 °C listed among ETFE transitions.",
     tags: ["fluoropolymer", "engineering", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "F" }, { id: 6, el: "F" }, { id: 7, el: "C" }, { id: 8, el: "F" }, { id: 9, el: "F" }, { id: "S1", el: "*" }],
@@ -2507,7 +2507,7 @@ window.POLYMER_DB = [
   {
     name: "Poly(ethylene-alt-chlorotrifluoroethylene)", aka: ["ECTFE", "Halar"],
     noScheme: "an alternating copolymer: the repeat unit spans one of each monomer, so cutting it in half is the whole question and the drawing does not say where the join was",
-    monomer: "ethylene + chlorotrifluoroethylene", cls: "Addition (vinyl)", cas: null,
+    monomer: "ethylene + chlorotrifluoroethylene", cls: "Addition (vinyl)", cas: null, tg: "85 °C", tgSource: "Solvay, Halar ECTFE Typical Properties: 85 °C, DMTA. Second source: Sibilia, J. Polym. Sci. Polym. Phys. Ed. 14 (1976): beta peak 88 °C, assigned to Tg.",
     tags: ["fluoropolymer", "engineering", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "F" }, { id: 6, el: "F" }, { id: 7, el: "C" }, { id: 8, el: "F" }, { id: 9, el: "Cl" }, { id: "S1", el: "*" }],
@@ -2553,7 +2553,7 @@ window.POLYMER_DB = [
   {
     name: "Poly(trifluoropropylmethylsiloxane)", aka: ["FVMQ", "fluorosilicone", "poly(3,3,3-trifluoropropylmethylsiloxane)"],
     noScheme: "the monomer is a cyclic siloxane - D4, D3 or a substituted ring - and one repeat unit is only a quarter or a third of it, so closing this unit would draw a two-membered ring that does not exist rather than the cyclotetrasiloxane that was actually charged",
-    monomer: "trifluoropropylmethylcyclotrisiloxane", cls: "Ring-opening (silicone)", cas: null,
+    monomer: "trifluoropropylmethylcyclotrisiloxane", cls: "Ring-opening (silicone)", cas: null, tg: "-70 °C", tgSource: "Dvornic, in Jones, Ando & Chojnowski (eds.), Silicon-Containing Polymers, Springer, pp. 185-212 (2000), doi:10.1007/978-94-011-3939-7_7, Table I: -70 °C. Second source: Virginia Tech thesis on nitrile polysiloxanes, Table 4.8: -67 °C by DSC (Mn 41000); Gelest fluids -74 °C.",
     tags: ["silicone", "fluoropolymer", "elastomer", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "O" }, { id: 3, el: "Si" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "C" }, { id: 7, el: "C" }, { id: 8, el: "F" }, { id: 9, el: "F" }, { id: 10, el: "F" }, { id: "S1", el: "*" }],
@@ -2563,7 +2563,7 @@ window.POLYMER_DB = [
   {
     name: "Poly(diphenylsiloxane)", aka: ["PDPS", "poly(diphenyl siloxane)"],
     noScheme: "made by hydrolysing a chlorosilane and condensing the silanol it forms, so the species that polymerises is generated in situ and the repeat unit keeps no trace of the chloride that left",
-    monomer: "diphenyldichlorosilane", cls: "Ring-opening (silicone)", cas: null,
+    monomer: "diphenyldichlorosilane", cls: "Ring-opening (silicone)", cas: null, tg: "40 °C", tgSource: "Meier, in Mark (ed.), Polymer Data Handbook, Oxford University Press (1999), Poly(diphenylsiloxane): 313 and 322 K by DSC. Second source: Dvornic Table I: 40 °C.",
     tags: ["silicone", "high-temperature", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "O" }, { id: 3, el: "Si" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "C" }, { id: 7, el: "C" }, { id: 8, el: "C" }, { id: 9, el: "C" }, { id: 10, el: "C" }, { id: 11, el: "C" }, { id: 12, el: "C" }, { id: 13, el: "C" }, { id: 14, el: "C" }, { id: 15, el: "C" }, { id: "S1", el: "*" }],
@@ -2573,7 +2573,7 @@ window.POLYMER_DB = [
   {
     name: "Poly(methylhydrosiloxane)", aka: ["PMHS", "poly(methylhydrosiloxane)", "polymethylhydrosiloxane"],
     noScheme: "made by hydrolysing a chlorosilane and condensing the silanol it forms, so the species that polymerises is generated in situ and the repeat unit keeps no trace of the chloride that left",
-    monomer: "methyldichlorosilane", cls: "Ring-opening (silicone)", cas: null,
+    monomer: "methyldichlorosilane", cls: "Ring-opening (silicone)", cas: null, tg: "-138 °C", tgSource: "Dvornic, in Jones, Ando & Chojnowski (eds.), Silicon-Containing Polymers, Springer, pp. 185-212 (2000), doi:10.1007/978-94-011-3939-7_7, Table I: -138 °C. Second source: Hoyt-Lalli, Virginia Tech dissertation, Table 5.1: -141 °C by DSC, Mn 4410; Southern Methodist University thesis: -139.7 °C.",
     tags: ["silicone", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "O" }, { id: 3, el: "Si" }, { id: 4, el: "C" }, { id: "S1", el: "*" }],
@@ -2584,7 +2584,7 @@ window.POLYMER_DB = [
     name: "Poly(methylvinylsiloxane)", aka: ["PMVS", "vinyl silicone", "poly(methylvinylsiloxane)"],
     noScheme: "the monomer is a cyclic siloxane - D4, D3 or a substituted ring - and one repeat unit is only a quarter or a third of it, so closing this unit would draw a two-membered ring that does not exist rather than the cyclotetrasiloxane that was actually charged",
     queryTerms: ["methylvinylsiloxane silicone vinyl crosslink"],
-    monomer: "methylvinylcyclosiloxane", cls: "Ring-opening (silicone)", cas: null,
+    monomer: "methylvinylcyclosiloxane", cls: "Ring-opening (silicone)", cas: null, tg: "-132 °C", tgSource: "Juhari, dissertation, University of Mainz, Fig. 3.26: -131.8 °C by DSC, homopolymer Mn 14500. Second source: Vadala, Virginia Tech dissertation: -137 °C by DSC, homopolymer of 1000 g/mol.",
     tags: ["silicone", "elastomer", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "O" }, { id: 3, el: "Si" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "C" }, { id: "S1", el: "*" }],
@@ -2593,7 +2593,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Nylon 4", aka: ["PA 4", "poly(2-pyrrolidone)", "polyamide 4"],
-    monomer: "2-pyrrolidone", cls: "Ring-opening (polyamide)", cas: null,
+    monomer: "2-pyrrolidone", cls: "Ring-opening (polyamide)", cas: null, tg: "86 °C", tgSource: "Crystallization behaviour of polyamide 4 and its effect on melting point, Polymer (2024), S0032386123009436: 86 °C by DMA (tan delta), dry foil. Second source: Same paper lists literature DSC values of 80, 90 and 110.",
     tags: ["engineering", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "N" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "C" }, { id: 7, el: "O" }, { id: "S1", el: "*" }],
@@ -2602,7 +2602,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Nylon 7", aka: ["PA 7", "polyamide 7", "poly(7-aminoheptanoic acid)"],
-    monomer: "7-aminoheptanoic acid", cls: "Step-growth (polyamide)", cas: null,
+    monomer: "7-aminoheptanoic acid", cls: "Step-growth (polyamide)", cas: null, tg: "52 °C", tgSource: "CRC Handbook of Chemistry and Physics, section 13, Glass Transition Temperature for Selected Polymers: 325 K by DSC. Second source: Illers, Polymer 18, 551 (1977): 35 quenched, 57-60 after crystallising.",
     tags: ["engineering", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "N" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "C" }, { id: 7, el: "C" }, { id: 8, el: "C" }, { id: 9, el: "C" }, { id: 10, el: "O" }, { id: "S1", el: "*" }],
@@ -2611,7 +2611,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Nylon 4,6", aka: ["PA 46", "Stanyl", "polyamide 4,6"],
-    monomer: "1,4-diaminobutane + adipic acid", cls: "Step-growth (polyamide)", cas: null,
+    monomer: "1,4-diaminobutane + adipic acid", cls: "Step-growth (polyamide)", cas: null, tg: "78 °C", tgSource: "Preparation and properties of high molar mass nylon-4,6, Polymer (1985), doi:10.1016/0032-3861(85)90098-9: 78 °C by torsion pendulum loss modulus at 0.2 Hz, thoroughly dried. Second source: Nylon Plastics Handbook value quoted in an Aalto University thesis: 80.",
     tags: ["engineering", "high-temperature", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "N" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "C" }, { id: 7, el: "N" }, { id: 8, el: "C" }, { id: 9, el: "O" }, { id: 10, el: "C" }, { id: 11, el: "C" }, { id: 12, el: "C" }, { id: 13, el: "C" }, { id: 14, el: "C" }, { id: 15, el: "O" }, { id: "S1", el: "*" }],
@@ -2620,7 +2620,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Nylon 6,12", aka: ["PA 612", "polyamide 6,12"],
-    monomer: "hexamethylenediamine + dodecanedioic acid", cls: "Step-growth (polyamide)", cas: null,
+    monomer: "hexamethylenediamine + dodecanedioic acid", cls: "Step-growth (polyamide)", cas: null, tg: "46 °C", tgSource: "Varma-Nair and Wunderlich, J. Phys. Chem. Ref. Data (1991), doi:10.1063/1.555882, ATHAS table: 319 K, amorphous, calorimetry. Second source: Sigma-Aldrich Thermal Transitions of Homopolymers: 46; CRC Handbook: 319 K.",
     tags: ["engineering", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "N" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "C" }, { id: 7, el: "C" }, { id: 8, el: "C" }, { id: 9, el: "N" }, { id: 10, el: "C" }, { id: 11, el: "O" }, { id: 12, el: "C" }, { id: 13, el: "C" }, { id: 14, el: "C" }, { id: 15, el: "C" }, { id: 16, el: "C" }, { id: 17, el: "C" }, { id: 18, el: "C" }, { id: 19, el: "C" }, { id: 20, el: "C" }, { id: 21, el: "C" }, { id: 22, el: "C" }, { id: 23, el: "O" }, { id: "S1", el: "*" }],
@@ -2629,7 +2629,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Nylon 10,10", aka: ["PA 1010", "polyamide 10,10", "castor oil nylon"],
-    monomer: "1,10-diaminodecane + sebacic acid", cls: "Step-growth (polyamide)", cas: null,
+    monomer: "1,10-diaminodecane + sebacic acid", cls: "Step-growth (polyamide)", cas: null, tg: "37 °C", tgSource: "Indorama Mobility, bio-based polyamide yarn article, Table 1 (source: DSM): 37 °C.",
     tags: ["engineering", "bio-based", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "N" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "C" }, { id: 7, el: "C" }, { id: 8, el: "C" }, { id: 9, el: "C" }, { id: 10, el: "C" }, { id: 11, el: "C" }, { id: 12, el: "C" }, { id: 13, el: "N" }, { id: 14, el: "C" }, { id: 15, el: "O" }, { id: 16, el: "C" }, { id: 17, el: "C" }, { id: 18, el: "C" }, { id: 19, el: "C" }, { id: 20, el: "C" }, { id: 21, el: "C" }, { id: 22, el: "C" }, { id: 23, el: "C" }, { id: 24, el: "C" }, { id: 25, el: "O" }, { id: "S1", el: "*" }],
@@ -2638,7 +2638,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(2-methylstyrene)", aka: ["P2MS", "poly(ortho-methylstyrene)"],
-    monomer: "2-methylstyrene", cls: "Addition (vinyl)", cas: null,
+    monomer: "2-methylstyrene", cls: "Addition (vinyl)", cas: null, tg: "136 °C", tgSource: "Andrews and Grulke, Glass Transition Temperatures of Polymers, in Polymer Handbook 4th ed., p. VI/209 (1999), Table 1: 409 K. Second source: Mlynarczyk, Kansas State thesis, experimental column: 409 K.",
     tags: ["styrenic", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: "S1", el: "*" }, { id: 5, el: "C" }, { id: 6, el: "C" }, { id: 7, el: "C" }, { id: 8, el: "C" }, { id: 9, el: "C" }, { id: 10, el: "C" }, { id: 11, el: "C" }],
@@ -2647,7 +2647,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(3-methylstyrene)", aka: ["P3MS", "poly(meta-methylstyrene)"],
-    monomer: "3-methylstyrene", cls: "Addition (vinyl)", cas: null,
+    monomer: "3-methylstyrene", cls: "Addition (vinyl)", cas: null, tg: "97 °C", tgSource: "Andrews and Grulke, Glass Transition Temperatures of Polymers, in Polymer Handbook 4th ed., p. VI/209 (1999), Table 1: 370 K. Second source: Sigma-Aldrich, Thermal Transitions of Homopolymers: 97 °C.",
     tags: ["styrenic", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: "S1", el: "*" }, { id: 5, el: "C" }, { id: 6, el: "C" }, { id: 7, el: "C" }, { id: 8, el: "C" }, { id: 9, el: "C" }, { id: 10, el: "C" }, { id: 11, el: "C" }],
@@ -2656,7 +2656,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(4-methoxystyrene)", aka: ["P4MOS", "poly(para-methoxystyrene)"],
-    monomer: "4-methoxystyrene", cls: "Addition (vinyl)", cas: null,
+    monomer: "4-methoxystyrene", cls: "Addition (vinyl)", cas: null, tg: "113 °C", tgSource: "Andrews and Grulke, Glass Transition Temperatures of Polymers, in Polymer Handbook 4th ed., p. VI/209 (1999), Table 1: 386 K. Second source: Sigma-Aldrich, Thermal Transitions of Homopolymers: 113 °C.",
     tags: ["styrenic", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: "S1", el: "*" }, { id: 5, el: "C" }, { id: 6, el: "C" }, { id: 7, el: "C" }, { id: 8, el: "C" }, { id: 9, el: "O" }, { id: 10, el: "C" }, { id: 11, el: "C" }, { id: 12, el: "C" }],
@@ -2665,7 +2665,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(4-acetoxystyrene)", aka: ["PAcOS", "poly(4-acetoxystyrene)"],
-    monomer: "4-acetoxystyrene", cls: "Addition (vinyl)", cas: null,
+    monomer: "4-acetoxystyrene", cls: "Addition (vinyl)", cas: null, tg: "113 °C", tgSource: "Effect of substituent groups on hydrogen bonding of polyhydroxystyrene derivatives, Polymer J. 15, 361 (1983), Table I: 386 K by DSC. Second source: Sigma-Aldrich, Thermal Transitions of Homopolymers: 116 °C.",
     tags: ["styrenic", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: "S1", el: "*" }, { id: 5, el: "C" }, { id: 6, el: "C" }, { id: 7, el: "C" }, { id: 8, el: "C" }, { id: 9, el: "O" }, { id: 10, el: "C" }, { id: 11, el: "C" }, { id: 12, el: "O" }, { id: 13, el: "C" }, { id: 14, el: "C" }],
@@ -2692,7 +2692,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(4-vinylbenzyl chloride)", aka: ["PVBC", "poly(vinylbenzyl chloride)", "chloromethylated polystyrene"],
-    monomer: "4-vinylbenzyl chloride", cls: "Addition (vinyl)", cas: null,
+    monomer: "4-vinylbenzyl chloride", cls: "Addition (vinyl)", cas: null, tg: "112 °C", tgSource: "MDPI Energies 11, 369 (2018) SI: 112 °C; DTIC ADA624370: 109 °C; DTIC ADA616678: 121 °C; Express Polym. Lett. EPL-0012781: linear about 101 °C.",
     tags: ["styrenic", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: "S1", el: "*" }, { id: 5, el: "C" }, { id: 6, el: "C" }, { id: 7, el: "C" }, { id: 8, el: "C" }, { id: 9, el: "C" }, { id: 10, el: "Cl" }, { id: 11, el: "C" }, { id: 12, el: "C" }],
@@ -2730,7 +2730,7 @@ window.POLYMER_DB = [
   {
     name: "Parylene C", aka: ["poly(chloro-p-xylylene)", "parylene C coating"],
     noScheme: "the same vapour-phase diradical route as Parylene N, from dichloro[2.2]paracyclophane, so closing this repeat unit names a cyclophane rather than the diradical that actually polymerises",
-    monomer: "dichloro[2.2]paracyclophane", cls: "Addition (vinyl)", cas: null,
+    monomer: "dichloro[2.2]paracyclophane", cls: "Addition (vinyl)", cas: null, tg: "53 °C", tgSource: "Caltech thesis 7053, Chapter 5: 53.4 °C by DMA, as deposited. Second source: Purdue, MEMS 2017 paper: about 52 °C by DSC.",
     tags: ["engineering", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "C" }, { id: 7, el: "C" }, { id: 8, el: "C" }, { id: 9, el: "Cl" }, { id: 10, el: "C" }, { id: "S1", el: "*" }],
@@ -2739,7 +2739,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(oxetane)", aka: ["poly(trimethylene oxide)", "POX", "poly(oxetane)"],
-    monomer: "oxetane", cls: "Ring-opening", cas: null,
+    monomer: "oxetane", cls: "Ring-opening", cas: null, tg: "-78 °C", tgSource: "Heat Capacity of Linear Macromolecules III. Polyoxides, J. Phys. Chem. Ref. Data, doi:10.1063/1.555649: 195 K, amorphous, calorimetry. Second source: Sigma-Aldrich Thermal Transitions of Homopolymers (trimethylene oxide): -78; CRC Handbook: 195 K.",
     tags: ["specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "O" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: "S1", el: "*" }],
@@ -2748,7 +2748,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(glycidol)", aka: ["polyglycidol", "polyglycerol", "PG"],
-    monomer: "glycidol", cls: "Ring-opening", cas: null,
+    monomer: "glycidol", cls: "Ring-opening", cas: null, tg: "-8 °C", tgSource: "Metal-free ring opening polymerization of glycidol by frustrated Lewis pairs, Table 1: linear polyglycidol -8 °C by DSC. Second source: Biomacromolecules (2014), doi:10.1021/bm5002608: -8 to -27 for linear polyglycerol.",
     tags: ["water-soluble", "biomedical", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "O" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "O" }, { id: "S1", el: "*" }],
@@ -2757,7 +2757,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(propylene sulfide)", aka: ["PPS (sulfide)", "poly(propylene sulphide)"],
-    monomer: "propylene sulfide", cls: "Ring-opening", cas: null,
+    monomer: "propylene sulfide", cls: "Ring-opening", cas: null, tg: "-47 °C", tgSource: "CRC Handbook of Chemistry and Physics, section 13, Glass Transition Temperature for Selected Polymers: 226 K by DSC. Second source: ACS Appl. Polym. Mater. SI (acsapm.4c02761), Table S1: -40 by DSC.",
     tags: ["biomedical", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "S" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: "S1", el: "*" }],
@@ -2766,7 +2766,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(ethylene sulfide)", aka: ["poly(thiirane)", "polyethylene sulphide"],
-    monomer: "ethylene sulfide (thiirane)", cls: "Ring-opening", cas: null,
+    monomer: "ethylene sulfide (thiirane)", cls: "Ring-opening", cas: null, tg: "-50 °C", tgSource: "CRC Handbook of Chemistry and Physics, section 13, Glass Transition Temperature for Selected Polymers: 223 K by DSC. Second source: Polymer Data Handbook: 223 K.",
     tags: ["specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "S" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: "S1", el: "*" }],
@@ -2784,7 +2784,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(vinyl pivalate)", aka: ["PVPi", "poly(vinyl trimethylacetate)"],
-    monomer: "vinyl pivalate", cls: "Addition (vinyl)", cas: null,
+    monomer: "vinyl pivalate", cls: "Addition (vinyl)", cas: null, tg: "86 °C", tgSource: "Andrews and Grulke, Glass Transition Temperatures of Polymers, in Polymer Handbook 4th ed., p. VI/213 (1999), Table 1: 359 K. Second source: Sigma-Aldrich, Thermal Transitions of Homopolymers: 86 °C.",
     tags: ["specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: "S1", el: "*" }, { id: 5, el: "O" }, { id: 6, el: "C" }, { id: 7, el: "O" }, { id: 8, el: "C" }, { id: 9, el: "C" }, { id: 10, el: "C" }, { id: 11, el: "C" }],
@@ -2793,7 +2793,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(vinyl trifluoroacetate)", aka: ["PVTFA", "poly(vinyl trifluoroacetate)"],
-    monomer: "vinyl trifluoroacetate", cls: "Addition (vinyl)", cas: null,
+    monomer: "vinyl trifluoroacetate", cls: "Addition (vinyl)", cas: null, tg: "46 °C", tgSource: "Andrews and Grulke, Glass Transition Temperatures of Polymers, in Polymer Handbook 4th ed., p. VI/213 (1999), Table 1: 319 K. Second source: Sigma-Aldrich, Thermal Transitions of Homopolymers: 46 °C.",
     tags: ["fluoropolymer", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: "S1", el: "*" }, { id: 5, el: "O" }, { id: 6, el: "C" }, { id: 7, el: "O" }, { id: 8, el: "C" }, { id: 9, el: "F" }, { id: 10, el: "F" }, { id: 11, el: "F" }],
@@ -2849,7 +2849,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(hydroxypropyl methacrylate)", aka: ["PHPMA", "poly(2-hydroxypropyl methacrylate)"],
-    monomer: "2-hydroxypropyl methacrylate", cls: "Addition (methacrylate)", cas: null,
+    monomer: "2-hydroxypropyl methacrylate", cls: "Addition (methacrylate)", cas: null, tg: "76 °C", tgSource: "Andrews & Grulke, Glass Transition Temperatures of Polymers, in Polymer Handbook, 4th ed., Wiley (1999), Sect. VI, Table 1: 349 K. Second source: Inaba et al., Polym. Chem. 15, 2354 (2024): 70 °C, DSC (3-hydroxypropyl isomer); FDM polymer index: 73 °C.",
     tags: ["methacrylate", "water-soluble", "biomedical", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: "S1", el: "*" }, { id: 6, el: "C" }, { id: 7, el: "O" }, { id: 8, el: "O" }, { id: 9, el: "C" }, { id: 10, el: "C" }, { id: 11, el: "C" }, { id: 12, el: "O" }],
@@ -2858,7 +2858,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(isopropyl acrylate)", aka: ["PiPA", "poly(isopropyl acrylate)"],
-    monomer: "isopropyl acrylate", cls: "Addition (acrylate)", cas: null,
+    monomer: "isopropyl acrylate", cls: "Addition (acrylate)", cas: null, tg: "-6 °C", tgSource: "Andrews & Grulke, Glass Transition Temperatures of Polymers, in Polymer Handbook, 4th ed., Wiley (1999), Sect. VI, Table 1: 267-270 K. Second source: Kalogeras, Encyclopedia of Polymer Blends Vol. 3, Table 1.1: atactic -6 °C; CRC Handbook of Chemistry and Physics, Sect. 13, Tg table (R. B. Fox): 267-270 K.",
     tags: ["acrylate", "thermoresponsive", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: "S1", el: "*" }, { id: 5, el: "C" }, { id: 6, el: "O" }, { id: 7, el: "O" }, { id: 8, el: "C" }, { id: 9, el: "C" }, { id: 10, el: "C" }],
@@ -2885,7 +2885,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(2-(dimethylamino)ethyl acrylate)", aka: ["PDMAEA", "poly(dimethylaminoethyl acrylate)"],
-    monomer: "2-(dimethylamino)ethyl acrylate", cls: "Addition (acrylate)", cas: null,
+    monomer: "2-(dimethylamino)ethyl acrylate", cls: "Addition (acrylate)", cas: null, tg: "-38 °C", tgSource: "Self-healing and shape-memory multiphase thermoplastic elastomers (Ghent University repository copy), Fig. S17a: -38 °C, DSC. Second source: Ghent University thesis: -46 °C, DSC; US patent 12781100 homopolymer table: -39 °C.",
     tags: ["acrylate", "water-soluble", "polyelectrolyte", "drug delivery", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: "S1", el: "*" }, { id: 5, el: "C" }, { id: 6, el: "O" }, { id: 7, el: "O" }, { id: 8, el: "C" }, { id: 9, el: "C" }, { id: 10, el: "N" }, { id: 11, el: "C" }, { id: 12, el: "C" }],
@@ -2894,7 +2894,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(N-acryloylmorpholine)", aka: ["PNAM", "poly(4-acryloylmorpholine)", "PAcM"],
-    monomer: "4-acryloylmorpholine", cls: "Addition (acrylate)", cas: null,
+    monomer: "4-acryloylmorpholine", cls: "Addition (acrylate)", cas: null, tg: "147 °C", tgSource: "Andrews & Grulke, Glass Transition Temperatures of Polymers, in Polymer Handbook, 4th ed., Wiley (1999), Sect. VI, Table 1: 420 K. Second source: Du et al., Polymers 17, 3125 (2025), doi:10.3390/polym17233125: 155 °C, DSC; ACS Macro Lett. SI mz6c00300: 135.1 °C, DSC.",
     tags: ["acrylate", "water-soluble", "biomedical", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: "S1", el: "*" }, { id: 5, el: "C" }, { id: 6, el: "O" }, { id: 7, el: "N" }, { id: 8, el: "C" }, { id: 9, el: "C" }, { id: 10, el: "O" }, { id: 11, el: "C" }, { id: 12, el: "C" }],
@@ -2931,7 +2931,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(3-octylthiophene)", aka: ["P3OT", "poly(3-octylthiophene-2,5-diyl)"],
-    monomer: "3-octylthiophene", cls: "Step-growth (coupling)", cas: null,
+    monomer: "3-octylthiophene", cls: "Step-growth (coupling)", cas: null, tg: "-17 °C", tgSource: "'Glass transition temperature from the chemical structure of conjugated polymers', Nature Communications 11 (2020), doi:10.1038/s41467-020-14656-8, Supplementary Table 1: -17 °C, regioregular, rheology (G'' peak, 1 rad/s). Second source: Qian et al., Macromol. Chem. Phys. (2019), doi:10.1002/macp.201900062: -13 °C by DMA; regiorandom DSC -22 °C.",
     tags: ["conductive", "optical", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "S" }, { id: "S1", el: "*" }, { id: 8, el: "C" }, { id: 9, el: "C" }, { id: 10, el: "C" }, { id: 11, el: "C" }, { id: 12, el: "C" }, { id: 13, el: "C" }, { id: 14, el: "C" }, { id: 15, el: "C" }],
@@ -2941,7 +2941,7 @@ window.POLYMER_DB = [
   {
     name: "Poly(2-methoxy-5-(2-ethylhexyloxy)-p-phenylene vinylene)", aka: ["MEH-PPV", "MEH PPV"],
     noScheme: "the same precursor-polymer elimination route as unsubstituted PPV - a substituted p-xylylene precursor is polymerised and then eliminated, so no monomer closes to this repeat unit",
-    monomer: "substituted p-xylylene precursor", cls: "Addition (vinyl)", cas: null,
+    monomer: "substituted p-xylylene precursor", cls: "Addition (vinyl)", cas: null, tg: "66 °C", tgSource: "Solvent effects on MEH-PPV thin films, Rutgers thesis 45092, Table 3.1: 64 to 68 °C by DSC. Second source: OSTI 1657243, table: 65 and 66 °C by DSC.",
     tags: ["conductive", "optical", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "C" }, { id: 7, el: "C" }, { id: 8, el: "C" }, { id: 9, el: "C" }, { id: 10, el: "O" }, { id: 11, el: "C" }, { id: "S1", el: "*" }, { id: 13, el: "O" }, { id: 14, el: "C" }, { id: 15, el: "C" }, { id: 16, el: "C" }, { id: 17, el: "C" }, { id: 18, el: "C" }, { id: 19, el: "C" }, { id: 20, el: "C" }, { id: 21, el: "C" }],
@@ -2979,7 +2979,7 @@ window.POLYMER_DB = [
   {
     name: "Polyetherimide", aka: ["PEI (Ultem)", "Ultem", "poly(ether imide)"],
     noScheme: "an imide is closed in a second step: the dianhydride and diamine first give a poly(amic acid), which is then cyclodehydrated, so reversing this repeat unit cuts inside the imide ring and returns a macrocyclic amic acid nobody makes",
-    monomer: "bisphenol A dianhydride + m-phenylenediamine", cls: "Step-growth (polyamide)", cas: "61128-46-9",
+    monomer: "bisphenol A dianhydride + m-phenylenediamine", cls: "Step-growth (polyamide)", cas: "61128-46-9", tg: "217 °C", tgSource: "SABIC ULTEM Resin 1000 data sheet: 217 °C. Second source: Curbell Plastics thermoplastics guide: about 217.",
     tags: ["engineering", "high-temperature", "specialty"],
     verified: false,
     atoms: [{"id":"S0","el":"*"},{"id":1,"el":"C"},{"id":2,"el":"C"},{"id":3,"el":"C"},{"id":4,"el":"C"},{"id":5,"el":"C"},{"id":6,"el":"C"},{"id":7,"el":"C"},{"id":8,"el":"O"},{"id":9,"el":"C"},{"id":10,"el":"O"},{"id":11,"el":"N"},{"id":12,"el":"O"},{"id":13,"el":"C"},{"id":14,"el":"C"},{"id":15,"el":"C"},{"id":16,"el":"C"},{"id":17,"el":"C"},{"id":18,"el":"C"},{"id":19,"el":"C"},{"id":20,"el":"O"},{"id":21,"el":"C"},{"id":22,"el":"O"},{"id":23,"el":"N"},{"id":24,"el":"O"},{"id":25,"el":"C"},{"id":26,"el":"C"},{"id":27,"el":"C"},{"id":28,"el":"C"},{"id":29,"el":"C"},{"id":30,"el":"C"},{"id":31,"el":"C"},{"id":32,"el":"C"},{"id":33,"el":"C"},{"id":34,"el":"C"},{"id":35,"el":"C"},{"id":36,"el":"C"},{"id":37,"el":"C"},{"id":38,"el":"C"},{"id":39,"el":"C"},{"id":40,"el":"C"},{"id":41,"el":"C"},{"id":42,"el":"C"},{"id":43,"el":"C"},{"id":44,"el":"C"},{"id":45,"el":"C"},{"id":"S1","el":"*"}], bonds: [{"a":1,"b":2,"order":2},{"a":2,"b":3,"order":1},{"a":3,"b":4,"order":2},{"a":4,"b":5,"order":1},{"a":5,"b":6,"order":2},{"a":6,"b":1,"order":1},{"a":1,"b":7,"order":1},{"a":7,"b":8,"order":2},{"a":7,"b":11,"order":1},{"a":11,"b":9,"order":1},{"a":9,"b":10,"order":2},{"a":9,"b":2,"order":1},{"a":4,"b":12,"order":1},{"a":13,"b":14,"order":2},{"a":14,"b":15,"order":1},{"a":15,"b":16,"order":2},{"a":16,"b":17,"order":1},{"a":17,"b":18,"order":2},{"a":18,"b":13,"order":1},{"a":13,"b":19,"order":1},{"a":19,"b":20,"order":2},{"a":19,"b":23,"order":1},{"a":23,"b":21,"order":1},{"a":21,"b":22,"order":2},{"a":21,"b":14,"order":1},{"a":16,"b":24,"order":1},{"a":25,"b":26,"order":2},{"a":26,"b":27,"order":1},{"a":27,"b":28,"order":2},{"a":28,"b":29,"order":1},{"a":29,"b":30,"order":2},{"a":30,"b":25,"order":1},{"a":31,"b":32,"order":2},{"a":32,"b":33,"order":1},{"a":33,"b":34,"order":2},{"a":34,"b":35,"order":1},{"a":35,"b":36,"order":2},{"a":36,"b":31,"order":1},{"a":12,"b":25,"order":1},{"a":28,"b":37,"order":1},{"a":37,"b":38,"order":1},{"a":37,"b":39,"order":1},{"a":37,"b":31,"order":1},{"a":34,"b":24,"order":1},{"a":40,"b":41,"order":2},{"a":41,"b":42,"order":1},{"a":42,"b":43,"order":2},{"a":43,"b":44,"order":1},{"a":44,"b":45,"order":2},{"a":45,"b":40,"order":1},{"a":23,"b":40,"order":1},{"a":"S0","b":11,"order":1},{"a":42,"b":"S1","order":1}],
@@ -2998,7 +2998,7 @@ window.POLYMER_DB = [
   {
     name: "Poly(aryl ether nitrile)", aka: ["PEN (nitrile)", "poly(phthalazinone ether nitrile)", "PAEN"],
     noScheme: "built by nucleophilic aromatic substitution, where a difluoro or dichloro aromatic displaces a bisphenoxide or thiolate, so the two leaving groups are the whole reaction and the repeat unit keeps no trace of them",
-    monomer: "bisphenol + 2,6-dichlorobenzonitrile", cls: "Step-growth (polyester)", cas: null,
+    monomer: "bisphenol + 2,6-dichlorobenzonitrile", cls: "Step-growth (polyester)", cas: null, tg: "216 °C", tgSource: "Liu et al., J. Appl. Polym. Sci. 138, 50522 (2021), doi:10.1002/app.50522: 216 °C, biphenol-based. Second source: PMC13029975: 204.9 °C for untreated PEN film.",
     tags: ["engineering", "high-temperature", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "O" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "C" }, { id: 7, el: "C" }, { id: 8, el: "C" }, { id: 9, el: "C" }, { id: 10, el: "C" }, { id: 11, el: "C" }, { id: 12, el: "C" }, { id: 13, el: "C" }, { id: 14, el: "C" }, { id: 15, el: "O" }, { id: 16, el: "C" }, { id: 17, el: "C" }, { id: 18, el: "C" }, { id: 19, el: "C" }, { id: 20, el: "C" }, { id: 21, el: "C" }, { id: 22, el: "C" }, { id: 23, el: "N" }, { id: "S1", el: "*" }],
@@ -3018,7 +3018,7 @@ window.POLYMER_DB = [
   {
     name: "Poly(phenylene sulfide sulfone)", aka: ["PPSS", "poly(phenylene sulfide sulfone)"],
     noScheme: "built by nucleophilic aromatic substitution, where a difluoro or dichloro aromatic displaces a bisphenoxide or thiolate, so the two leaving groups are the whole reaction and the repeat unit keeps no trace of them",
-    monomer: "4,4'-dichlorodiphenyl sulfone + sodium sulfide", cls: "Step-growth (polyester)", cas: null,
+    monomer: "4,4'-dichlorodiphenyl sulfone + sodium sulfide", cls: "Step-growth (polyester)", cas: null, tg: "215 °C", tgSource: "Seo et al., Polymer 34, 2524-2527 (1993), doi:10.1016/0032-3861(93)90583-V, Table 1: 214.9 °C, DSC. Second source: US5298574A Table 1: 220 °C; doi:10.1039/C7RA04627H: 206 °C measured, 215 °C cited.",
     tags: ["engineering", "high-temperature", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "S" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "C" }, { id: 7, el: "C" }, { id: 8, el: "C" }, { id: 9, el: "S" }, { id: 10, el: "O" }, { id: 11, el: "O" }, { id: 12, el: "C" }, { id: 13, el: "C" }, { id: 14, el: "C" }, { id: 15, el: "C" }, { id: 16, el: "C" }, { id: 17, el: "C" }, { id: "S1", el: "*" }],
@@ -3027,7 +3027,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(ethylene oxalate)", aka: ["PEOx (oxalate)", "poly(ethylene oxalate)"],
-    monomer: "ethylene glycol + oxalic acid", cls: "Step-growth (polyester)", cas: "27615-22-1",
+    monomer: "ethylene glycol + oxalic acid", cls: "Step-growth (polyester)", cas: "27615-22-1", tg: "40 °C", tgSource: "Tu et al., Macromolecules 56, 3149-3159 (2023), doi:10.1021/acs.macromol.3c00003, Table S2: 39.9 °C, DSC. Second source: Varma-Nair and Wunderlich, J. Phys. Chem. Ref. Data 20, 349-404 (1991), doi:10.1063/1.555882: 306 K (33 °C).",
     tags: ["biodegradable", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "O" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "O" }, { id: 6, el: "C" }, { id: 7, el: "O" }, { id: 8, el: "C" }, { id: 9, el: "O" }, { id: "S1", el: "*" }],
@@ -3036,7 +3036,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(hexamethylene adipate)", aka: ["PHA (adipate)", "poly(hexamethylene adipate)"],
-    monomer: "1,6-hexanediol + adipic acid", cls: "Step-growth (polyester)", cas: "25212-06-0",
+    monomer: "1,6-hexanediol + adipic acid", cls: "Step-growth (polyester)", cas: "25212-06-0", tg: "-65 °C", tgSource: "Woo et al., Polym. J. 42, 391-400 (2010), doi:10.1038/pj.2010.18: -65 °C (Mw 15000).",
     tags: ["biodegradable", "elastomer", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "O" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "C" }, { id: 7, el: "C" }, { id: 8, el: "C" }, { id: 9, el: "O" }, { id: 10, el: "C" }, { id: 11, el: "O" }, { id: 12, el: "C" }, { id: 13, el: "C" }, { id: 14, el: "C" }, { id: 15, el: "C" }, { id: 16, el: "C" }, { id: 17, el: "O" }, { id: "S1", el: "*" }],
@@ -3045,7 +3045,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(propylene fumarate)", aka: ["PPF", "poly(propylene fumarate)"],
-    monomer: "propylene glycol + fumaric acid", cls: "Step-growth (polyester)", cas: null,
+    monomer: "propylene glycol + fumaric acid", cls: "Step-growth (polyester)", cas: null, tg: "29 °C", tgSource: "Wang et al., Biomacromolecules 7, 1976-1982 (2006), doi:10.1021/bm060096a, sample 8: 28.9 °C, DSC midpoint, Mn 11200. Second source: Same paper's infinite-molar-mass limit: 31.9 °C.",
     tags: ["biodegradable", "biomedical", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "O" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "O" }, { id: 7, el: "C" }, { id: 8, el: "O" }, { id: 9, el: "C" }, { id: 10, el: "C" }, { id: 11, el: "C" }, { id: 12, el: "O" }, { id: "S1", el: "*" }],
@@ -3054,7 +3054,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(cyclohexylenedimethylene terephthalate)", aka: ["PCT", "poly(1,4-cyclohexylenedimethylene terephthalate)"],
-    monomer: "1,4-cyclohexanedimethanol + terephthalic acid", cls: "Step-growth (polyester)", cas: null,
+    monomer: "1,4-cyclohexanedimethanol + terephthalic acid", cls: "Step-growth (polyester)", cas: null, tg: "88 °C", tgSource: "Turner, J. Polym. Sci. A 42, 5847-5852 (2004), doi:10.1002/pola.20460: 88 °C. Second source: Wang et al. 2018 (doi:10.1002/macp.201800172): 73 to 92 °C as trans content rises from 10 to 96%.",
     tags: ["engineering", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "O" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "C" }, { id: 7, el: "C" }, { id: 11, el: "C" }, { id: 12, el: "C" }, { id: 8, el: "C" }, { id: 9, el: "O" }, { id: 13, el: "C" }, { id: 14, el: "O" }, { id: 15, el: "C" }, { id: 16, el: "C" }, { id: 17, el: "C" }, { id: 18, el: "C" }, { id: 19, el: "C" }, { id: 20, el: "C" }, { id: 21, el: "C" }, { id: 22, el: "O" }, { id: "S1", el: "*" }],
@@ -3082,7 +3082,7 @@ window.POLYMER_DB = [
   {
     name: "Poly(styrene-alt-maleic anhydride)", aka: ["SMA", "poly(styrene-maleic anhydride)", "SMA copolymer"],
     noScheme: "an alternating copolymer: the repeat unit spans one of each monomer, so cutting it in half is the whole question and the drawing does not say where the join was",
-    monomer: "styrene + maleic anhydride", cls: "Addition (vinyl)", cas: null,
+    monomer: "styrene + maleic anhydride", cls: "Addition (vinyl)", cas: null, tg: "218 °C", tgSource: "Patent CN111269343A (2020), Example 9: 217.5 °C by DSC, alternating copolymer.",
     tags: ["copolymer", "styrenic", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "C" }, { id: 7, el: "C" }, { id: 8, el: "C" }, { id: 9, el: "C" }, { id: 10, el: "C" }, { id: 11, el: "C" }, { id: 12, el: "O" }, { id: 13, el: "O" }, { id: 14, el: "C" }, { id: 15, el: "O" }, { id: 16, el: "C" }, { id: "S1", el: "*" }],
@@ -3119,7 +3119,7 @@ window.POLYMER_DB = [
   {
     name: "Poly(butadiene) (1,2-vinyl)", aka: ["1,2-polybutadiene", "vinyl polybutadiene", "syndiotactic 1,2-PBd"],
     noScheme: "the 1,2 addition mode: butadiene adds through one double bond and leaves the other hanging as a pendant vinyl, so the backbone bond that formed is not the one a 1,4-addition rule looks for",
-    monomer: "1,3-butadiene (1,2-addition)", cls: "Addition (diene)", cas: null,
+    monomer: "1,3-butadiene (1,2-addition)", cls: "Addition (diene)", cas: null, tg: "-4 °C", tgSource: "Andrews and Grulke, Glass Transition Temperatures of Polymers, in Polymer Handbook 4th ed., p. VI/207 (1999), Table 1: 269 K.",
     tags: ["elastomer", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: "S1", el: "*" }, { id: 5, el: "C" }, { id: 6, el: "C" }],
@@ -3310,7 +3310,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(malic acid)", aka: ["PMLA", "polymalic acid", "poly(beta-L-malic acid)"],
-    monomer: "L-malic acid (microbial)", cls: "Step-growth (polyester)", cas: null,
+    monomer: "L-malic acid (microbial)", cls: "Step-growth (polyester)", cas: null, tg: "110 °C", tgSource: "Lanz-Landazuri et al., Macromol. Biosci. 14, 1325-1336 (2014), doi:10.1002/mabi.201400124, Table 1: 110 °C, DSC. Second source: Same group's earlier thesis chapter (tdx.cat 10803/6468): 110 °C.",
     tags: ["biopolymer", "water-soluble", "polyelectrolyte", "biodegradable", "drug delivery", "biomedical", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "O" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "O" }, { id: 7, el: "O" }, { id: 8, el: "C" }, { id: 9, el: "O" }, { id: "S1", el: "*" }],
@@ -3400,7 +3400,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(3-hydroxyhexanoate)", aka: ["PHHx", "P3HHx", "poly(3-hydroxyhexanoate)"],
-    monomer: "3-hydroxyhexanoate (bacterial)", cls: "Step-growth (polyester)", cas: null,
+    monomer: "3-hydroxyhexanoate (bacterial)", cls: "Step-growth (polyester)", cas: null, tg: "-28 °C", tgSource: "Prieto et al., Environ. Microbiol. 18, 341-357 (2016), doi:10.1111/1462-2920.12760, Table 1 (data of Wang et al. 2011, doi:10.1007/s00253-010-2964-x): -28.19 °C, DSC. Second source: PMC3442986 Table 2: -28.2 °C (same laboratory).",
     tags: ["biopolymer", "bio-based", "biodegradable", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "O" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "C" }, { id: 7, el: "C" }, { id: 8, el: "C" }, { id: 9, el: "O" }, { id: "S1", el: "*" }],
@@ -3409,7 +3409,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(4-hydroxybutyrate)", aka: ["P4HB", "poly(4-hydroxybutyrate)", "Phasix", "poly(gamma-butyrolactone)", "PgBL"],
-    monomer: "4-hydroxybutyrate (bacterial)", cls: "Step-growth (polyester)", cas: null,
+    monomer: "4-hydroxybutyrate (bacterial)", cls: "Step-growth (polyester)", cas: null, tg: "-46 °C", tgSource: "Prieto et al., Environ. Microbiol. 18, 341-357 (2016), doi:10.1111/1462-2920.12760, Table 1 (data of Wang et al. 2011, doi:10.1007/s00253-010-2964-x): -45.67 °C, DSC. Second source: PMC8767415 Table 2 (Meng 2012): -47 °C; PMC4456503: -48 °C.",
     tags: ["biopolymer", "biodegradable", "biomedical", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "O" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "C" }, { id: 7, el: "O" }, { id: "S1", el: "*" }],
@@ -3428,7 +3428,7 @@ window.POLYMER_DB = [
   {
     name: "Poly(vinyl methyl ether-alt-maleic anhydride)", aka: ["PVM/MA", "Gantrez", "poly(methyl vinyl ether-alt-maleic anhydride)"],
     noScheme: "an alternating copolymer: the repeat unit spans one of each monomer, so cutting it in half is the whole question and the drawing does not say where the join was",
-    monomer: "methyl vinyl ether + maleic anhydride", cls: "Addition (vinyl)", cas: null,
+    monomer: "methyl vinyl ether + maleic anhydride", cls: "Addition (vinyl)", cas: null, tg: "153 °C", tgSource: "Glass transition temperatures of PMVEMA and PMVEMAC, J. Appl. Polym. Sci. 41 (1990), doi:10.1002/app.1990.070410326: 153 °C, limiting value. Second source: Ashland Performance Specialties guide, Gantrez AN: 151 to 154 °C.",
     tags: ["copolymer", "water-soluble", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "C" }, { id: 3, el: "O" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "C" }, { id: 7, el: "C" }, { id: 8, el: "O" }, { id: 9, el: "O" }, { id: 10, el: "C" }, { id: 11, el: "O" }, { id: 12, el: "C" }, { id: "S1", el: "*" }],
@@ -3486,7 +3486,7 @@ window.POLYMER_DB = [
   {
     name: "Hydroxyethylcellulose", aka: ["HEC", "hydroxyethyl cellulose"],
     noScheme: "the backbone is a glycosidic linkage built by enzymes from an activated sugar nucleotide, not by condensing the free sugar, so a monomer derived by cutting the linkage would name a reagent no organism uses",
-    monomer: "cellulose + ethylene oxide", cls: "Step-growth (polyester)", cas: null,
+    monomer: "cellulose + ethylene oxide", cls: "Step-growth (polyester)", cas: null, tg: "115 °C", tgSource: "McMullen et al., Cosmetics 9, 52 (2022), doi:10.3390/cosmetics9030052, Table 7: 115 °C, DSC after drying step. Second source: Kararli et al. 1990 (doi:10.1002/jps.2600790922): 120 °C, DMA.",
     tags: ["biopolymer", "bio-based", "water-soluble", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "O" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "O" }, { id: 7, el: "C" }, { id: 8, el: "C" }, { id: 9, el: "O" }, { id: 10, el: "O" }, { id: 11, el: "C" }, { id: "S1", el: "*" }, { id: 13, el: "C" }, { id: 14, el: "O" }, { id: 15, el: "C" }, { id: 16, el: "C" }, { id: 17, el: "O" }, { id: 18, el: "C" }, { id: 19, el: "O" }, { id: 20, el: "C" }, { id: 21, el: "C" }, { id: 22, el: "O" }],
@@ -3505,7 +3505,7 @@ window.POLYMER_DB = [
   {
     name: "Ethylcellulose", aka: ["EC", "ethyl cellulose"],
     noScheme: "the backbone is a glycosidic linkage built by enzymes from an activated sugar nucleotide, not by condensing the free sugar, so a monomer derived by cutting the linkage would name a reagent no organism uses",
-    monomer: "cellulose + ethyl chloride", cls: "Step-growth (polyester)", cas: null,
+    monomer: "cellulose + ethyl chloride", cls: "Step-growth (polyester)", cas: null, tg: "130 °C", tgSource: "Characterisation of the thermal properties of ethylcellulose, UEA (2010), PubMed 19932159: about 128-130 °C, MTDSC. Second source: Sakellariou et al. 1985 (doi:10.1016/0378-5173(85)90075-4): 133 °C by DSC and DTA.",
     tags: ["biopolymer", "bio-based", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "O" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "O" }, { id: 7, el: "C" }, { id: 8, el: "C" }, { id: 9, el: "O" }, { id: 10, el: "C" }, { id: "S1", el: "*" }, { id: 12, el: "C" }, { id: 13, el: "O" }, { id: 14, el: "C" }, { id: 15, el: "C" }, { id: 16, el: "C" }, { id: 17, el: "O" }, { id: 18, el: "C" }, { id: 19, el: "C" }],
@@ -3727,7 +3727,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(3-hydroxyoctanoate)", aka: ["PHO", "P3HO", "poly(3-hydroxyoctanoate)"],
-    monomer: "3-hydroxyoctanoate (bacterial)", cls: "Step-growth (polyester)", cas: null,
+    monomer: "3-hydroxyoctanoate (bacterial)", cls: "Step-growth (polyester)", cas: null, tg: "-35 °C", tgSource: "PMC12339601 review Table 1, homopolymer of Rai et al. 2011 (doi:10.1021/bm2001999): -36 to -34 °C. Second source: Westminster thesis 1628: -32.9 °C, DSC; Prieto et al., Environ. Microbiol. 18, 341-357 (2016), doi:10.1111/1462-2920.12760, Table 1 (data of Wang et al. 2011, doi:10.1007/s00253-010-2964-x): -38.4 °C (98% 3HO).",
     tags: ["biopolymer", "bio-based", "biodegradable", "elastomer", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "O" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "C" }, { id: 7, el: "C" }, { id: 8, el: "C" }, { id: 9, el: "C" }, { id: 10, el: "C" }, { id: 11, el: "O" }, { id: "S1", el: "*" }],
@@ -3807,7 +3807,7 @@ window.POLYMER_DB = [
   {
     name: "Polysulfide rubber", aka: ["Thiokol", "polysulfide sealant", "poly(alkylene sulfide)"],
     noScheme: "made by displacing halide from a dihalide with a polysulfide salt, so both leaving groups are gone from the repeat unit and the sulfur rank in the chain is set by the salt rather than by anything the drawing shows",
-    monomer: "bis(2-chloroethyl) formal + sodium polysulfide", cls: "Step-growth (polyester)", cas: null,
+    monomer: "bis(2-chloroethyl) formal + sodium polysulfide", cls: "Step-growth (polyester)", cas: null, tg: "-59 °C", tgSource: "Usmani, Polym.-Plast. Technol. Eng. 19, 165-199 (1982), doi:10.1080/03602558208067730, Table 6, poly(ethyl formal disulfide): -59 °C. Second source: EP2881418 Table 1, Thiokol LP-3/LP-2 blend: -57 °C.",
     tags: ["elastomer", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "S" }, { id: 3, el: "S" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "O" }, { id: 7, el: "C" }, { id: 8, el: "O" }, { id: 9, el: "C" }, { id: 10, el: "C" }, { id: "S1", el: "*" }],
@@ -3862,7 +3862,7 @@ window.POLYMER_DB = [
   {
     name: "Aliphatic polyketone", aka: ["POK", "Carilon", "poly(ethylene-alt-carbon monoxide)"],
     noScheme: "an alternating copolymer: the repeat unit spans one of each monomer, so cutting it in half is the whole question and the drawing does not say where the join was",
-    monomer: "carbon monoxide + ethylene", cls: "Addition (vinyl)", cas: null,
+    monomer: "carbon monoxide + ethylene", cls: "Addition (vinyl)", cas: null, tg: "7 °C", tgSource: "PerkinElmer application note, Characterization of Polyketone Copolymer by High Speed DSC: onset 7 °C. Second source: Russ. Chem. Rev., RCR840: 12 °C for the terpolymer with 6 mol% propylene.",
     tags: ["engineering", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "O" }, { id: "S1", el: "*" }],
@@ -3889,7 +3889,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(m-xylylene adipamide)", aka: ["MXD6", "PA MXD6", "nylon MXD6"],
-    monomer: "m-xylylenediamine + adipic acid", cls: "Step-growth (polyamide)", cas: null,
+    monomer: "m-xylylenediamine + adipic acid", cls: "Step-growth (polyamide)", cas: null, tg: "85 °C", tgSource: "Mitsubishi Gas Chemical, Nylon-MXD6 Basic Properties, Table 1: 85 °C by DSC. Second source: Polymer Data Handbook, Nylon MXD6: 358 K by DSC.",
     tags: ["engineering", "packaging", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "N" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "C" }, { id: 7, el: "C" }, { id: 8, el: "C" }, { id: 9, el: "C" }, { id: 10, el: "N" }, { id: 11, el: "C" }, { id: 12, el: "O" }, { id: 13, el: "C" }, { id: 14, el: "C" }, { id: 15, el: "C" }, { id: 16, el: "C" }, { id: 17, el: "C" }, { id: 18, el: "O" }, { id: "S1", el: "*" }, { id: 20, el: "C" }],
@@ -3907,7 +3907,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Nylon 9", aka: ["PA 9", "polyamide 9"],
-    monomer: "9-aminononanoic acid", cls: "Step-growth (polyamide)", cas: null,
+    monomer: "9-aminononanoic acid", cls: "Step-growth (polyamide)", cas: null, tg: "46 °C", tgSource: "CRC Handbook of Chemistry and Physics, section 13, Glass Transition Temperature for Selected Polymers: 319 K by DSC. Second source: Illers, Polymer 18, 551 (1977): 27 quenched, 50-65 after crystallising.",
     tags: ["engineering", "bio-based", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "N" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "C" }, { id: 7, el: "C" }, { id: 8, el: "C" }, { id: 9, el: "C" }, { id: 10, el: "C" }, { id: 11, el: "C" }, { id: 12, el: "O" }, { id: "S1", el: "*" }],
@@ -3916,7 +3916,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Nylon 6,9", aka: ["PA 69", "polyamide 6,9"],
-    monomer: "hexamethylenediamine + azelaic acid", cls: "Step-growth (polyamide)", cas: null,
+    monomer: "hexamethylenediamine + azelaic acid", cls: "Step-growth (polyamide)", cas: null, tg: "58 °C", tgSource: "Varma-Nair and Wunderlich, J. Phys. Chem. Ref. Data (1991), doi:10.1063/1.555882, ATHAS table: 331 K, amorphous, calorimetry. Second source: Sigma-Aldrich Thermal Transitions of Homopolymers: 58; CRC Handbook: 331 K.",
     tags: ["engineering", "bio-based", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "N" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "C" }, { id: 7, el: "C" }, { id: 8, el: "C" }, { id: 9, el: "N" }, { id: 10, el: "C" }, { id: 11, el: "O" }, { id: 12, el: "C" }, { id: 13, el: "C" }, { id: 14, el: "C" }, { id: 15, el: "C" }, { id: 16, el: "C" }, { id: 17, el: "C" }, { id: 18, el: "C" }, { id: 19, el: "C" }, { id: 20, el: "O" }, { id: "S1", el: "*" }],
@@ -3925,7 +3925,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Nylon 12,12", aka: ["PA 1212", "polyamide 12,12"],
-    monomer: "1,12-diaminododecane + dodecanedioic acid", cls: "Step-growth (polyamide)", cas: null,
+    monomer: "1,12-diaminododecane + dodecanedioic acid", cls: "Step-growth (polyamide)", cas: null, tg: "46 °C", tgSource: "Nonisothermal crystallization of PA PACM12 (2014), doi:10.1177/096739111402200406: PA 1212 Tg quoted as 46 °C. Second source: Ferroelectric performance of nylons, RSC Adv. (2020), PMC9052398: about 40 by DSC.",
     tags: ["engineering", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "N" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "C" }, { id: 7, el: "C" }, { id: 8, el: "C" }, { id: 9, el: "C" }, { id: 10, el: "C" }, { id: 11, el: "C" }, { id: 12, el: "C" }, { id: 13, el: "C" }, { id: 14, el: "C" }, { id: 15, el: "N" }, { id: 16, el: "C" }, { id: 17, el: "O" }, { id: 18, el: "C" }, { id: 19, el: "C" }, { id: 20, el: "C" }, { id: 21, el: "C" }, { id: 22, el: "C" }, { id: 23, el: "C" }, { id: 24, el: "C" }, { id: 25, el: "C" }, { id: 26, el: "C" }, { id: 27, el: "C" }, { id: 28, el: "C" }, { id: 29, el: "O" }, { id: "S1", el: "*" }],
@@ -3934,7 +3934,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(ethylene isophthalate)", aka: ["PEI (isophthalate)", "poly(ethylene isophthalate)"],
-    monomer: "ethylene glycol + isophthalic acid", cls: "Step-growth (polyester)", cas: "26810-06-0",
+    monomer: "ethylene glycol + isophthalic acid", cls: "Step-growth (polyester)", cas: "26810-06-0", tg: "51 °C", tgSource: "van Krevelen and te Nijenhuis, Properties of Polymers, 4th ed. (2009), experimental Tg column: 324 K. Second source: Sigma-Aldrich homopolymer table 51 °C; NC State thesis DSC 54 °C.",
     tags: ["packaging", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "O" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "O" }, { id: 6, el: "C" }, { id: 7, el: "O" }, { id: 8, el: "C" }, { id: 9, el: "C" }, { id: 10, el: "C" }, { id: 11, el: "C" }, { id: 12, el: "C" }, { id: 13, el: "C" }, { id: 14, el: "C" }, { id: 15, el: "O" }, { id: "S1", el: "*" }],
@@ -3952,7 +3952,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(hexamethylene sebacate)", aka: ["PHS (sebacate)", "poly(hexamethylene sebacate)"],
-    monomer: "1,6-hexanediol + sebacic acid", cls: "Step-growth (polyester)", cas: "26745-88-0",
+    monomer: "1,6-hexanediol + sebacic acid", cls: "Step-growth (polyester)", cas: "26745-88-0", tg: "-62 °C", tgSource: "O'Malley and Stauffer, J. Polym. Sci. Polym. Chem. Ed. 12, 865-874 (1974), doi:10.1002/pol.1974.170120416: -62 °C, high molecular weight. Second source: Neo and Goh, Polymer 33, 3203-3209 (1992), doi:10.1016/0032-3861(92)90235-O, Table 1: -70 °C (DSC onset).",
     tags: ["biodegradable", "bio-based", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "O" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "C" }, { id: 7, el: "C" }, { id: 8, el: "C" }, { id: 9, el: "O" }, { id: 10, el: "C" }, { id: 11, el: "O" }, { id: 12, el: "C" }, { id: 13, el: "C" }, { id: 14, el: "C" }, { id: 15, el: "C" }, { id: 16, el: "C" }, { id: 17, el: "C" }, { id: 18, el: "C" }, { id: 19, el: "C" }, { id: 20, el: "C" }, { id: 21, el: "O" }, { id: "S1", el: "*" }],
@@ -3961,7 +3961,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(decamethylene terephthalate)", aka: ["PDMT", "poly(decamethylene terephthalate)"],
-    monomer: "1,10-decanediol + terephthalic acid", cls: "Step-growth (polyester)", cas: null,
+    monomer: "1,10-decanediol + terephthalic acid", cls: "Step-growth (polyester)", cas: null, tg: "1 °C", tgSource: "Van de Voorde et al., Mater. Sci. Eng. C 129, 112378 (2021), doi:10.1016/j.msec.2021.112378, thermal data table: 1 °C, rapid heat-cool calorimetry. Second source: De Vos et al., Eur. Polym. J. 161, 110840 (2021), doi:10.1016/j.eurpolymj.2021.110840, Table 2: 5 °C; van Krevelen 268/298 K.",
     tags: ["specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "O" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "C" }, { id: 7, el: "C" }, { id: 8, el: "C" }, { id: 9, el: "C" }, { id: 10, el: "C" }, { id: 11, el: "C" }, { id: 12, el: "C" }, { id: 13, el: "O" }, { id: 14, el: "C" }, { id: 15, el: "O" }, { id: 16, el: "C" }, { id: 17, el: "C" }, { id: 18, el: "C" }, { id: 19, el: "C" }, { id: 20, el: "C" }, { id: 21, el: "C" }, { id: 22, el: "C" }, { id: 23, el: "O" }, { id: "S1", el: "*" }],
@@ -4070,7 +4070,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(3-butylthiophene)", aka: ["P3BT", "poly(3-butylthiophene)"],
-    monomer: "3-butylthiophene", cls: "Step-growth (coupling)", cas: null, tm: "~272 °C", tmSource: "Yazawa, Inoue, Yamamoto & Asakawa, Phys. Rev. B 74 (2006) 094204: regioregular head-to-tail sample from Rieke Metals, DSC first heating at 10 K/min, melting endotherm near 545 K. A second endotherm near 340 K is a solid-solid transition, not the melt. Melting points of poly(3-alkylthiophene)s move by tens of kelvin with molar mass and regioregularity.",
+    monomer: "3-butylthiophene", cls: "Step-growth (coupling)", cas: null, tg: "50 °C", tgSource: "'Glass transition temperature from the chemical structure of conjugated polymers', Nature Communications 11 (2020), doi:10.1038/s41467-020-14656-8, Supplementary Table 1: 50 °C, regioregular, rheology (G'' peak, 1 rad/s). Second source: Qian et al., Macromol. Chem. Phys. (2019), doi:10.1002/macp.201900062: 45 °C by DMA; regiorandom DSC 34 °C (Halle thesis, Table 5.1).", tm: "~272 °C", tmSource: "Yazawa, Inoue, Yamamoto & Asakawa, Phys. Rev. B 74 (2006) 094204: regioregular head-to-tail sample from Rieke Metals, DSC first heating at 10 K/min, melting endotherm near 545 K. A second endotherm near 340 K is a solid-solid transition, not the melt. Melting points of poly(3-alkylthiophene)s move by tens of kelvin with molar mass and regioregularity.",
     tags: ["conductive", "optical", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "S" }, { id: "S1", el: "*" }, { id: 8, el: "C" }, { id: 9, el: "C" }, { id: 10, el: "C" }, { id: 11, el: "C" }],
@@ -4079,7 +4079,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(3-dodecylthiophene)", aka: ["P3DDT", "poly(3-dodecylthiophene)"],
-    monomer: "3-dodecylthiophene", cls: "Step-growth (coupling)", cas: null, tm: "~162 °C", tmSource: "Yazawa, Inoue, Yamamoto & Asakawa, Phys. Rev. B 74 (2006) 094204: regioregular head-to-tail sample from Rieke Metals, DSC first heating at 10 K/min, melting endotherm near 435 K. A second endotherm near 330 K is the side chains melting. Melting points of poly(3-alkylthiophene)s move by tens of kelvin with molar mass and regioregularity.",
+    monomer: "3-dodecylthiophene", cls: "Step-growth (coupling)", cas: null, tg: "-18 °C", tgSource: "'Glass transition temperature from the chemical structure of conjugated polymers', Nature Communications 11 (2020), doi:10.1038/s41467-020-14656-8, Supplementary Table 1: -18 °C, regioregular, rheology (G'' peak, 1 rad/s). Second source: Qian et al., Macromol. Chem. Phys. (2019), doi:10.1002/macp.201900062: -18 °C by DMA.", tm: "~162 °C", tmSource: "Yazawa, Inoue, Yamamoto & Asakawa, Phys. Rev. B 74 (2006) 094204: regioregular head-to-tail sample from Rieke Metals, DSC first heating at 10 K/min, melting endotherm near 435 K. A second endotherm near 330 K is the side chains melting. Melting points of poly(3-alkylthiophene)s move by tens of kelvin with molar mass and regioregularity.",
     tags: ["conductive", "optical", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "S" }, { id: "S1", el: "*" }, { id: 8, el: "C" }, { id: 9, el: "C" }, { id: 10, el: "C" }, { id: 11, el: "C" }, { id: 12, el: "C" }, { id: 13, el: "C" }, { id: 14, el: "C" }, { id: 15, el: "C" }, { id: 16, el: "C" }, { id: 17, el: "C" }, { id: 18, el: "C" }, { id: 19, el: "C" }],
@@ -4106,7 +4106,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(9,9-dihexylfluorene)", aka: ["PDHF", "poly(9,9-dihexylfluorene)", "F6"],
-    monomer: "9,9-dihexylfluorene", cls: "Step-growth (coupling)", cas: null,
+    monomer: "9,9-dihexylfluorene", cls: "Step-growth (coupling)", cas: null, tg: "101 °C", tgSource: "'Glass transition temperature from the chemical structure of conjugated polymers', Nature Communications 11 (2020), doi:10.1038/s41467-020-14656-8, Supplementary Information: PF6 101 °C by rheology (G'' peak, 1 rad/s). Second source: Qian et al., Macromol. Chem. Phys. (2019), doi:10.1002/macp.201900062: 94 °C.",
     tags: ["conductive", "optical", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "C" }, { id: 7, el: "C" }, { id: 8, el: "C" }, { id: 9, el: "C" }, { id: 10, el: "C" }, { id: 11, el: "C" }, { id: 12, el: "C" }, { id: 13, el: "C" }, { id: 14, el: "C" }, { id: 15, el: "C" }, { id: 16, el: "C" }, { id: 17, el: "C" }, { id: 18, el: "C" }, { id: 19, el: "C" }, { id: 20, el: "C" }, { id: 21, el: "C" }, { id: 22, el: "C" }, { id: 23, el: "C" }, { id: 24, el: "C" }, { id: 25, el: "C" }, { id: 26, el: "C" }, { id: "S1", el: "*" }],
@@ -4162,7 +4162,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(vinyl butyl ether)", aka: ["PVBE", "poly(butyl vinyl ether)"],
-    monomer: "butyl vinyl ether", cls: "Addition (vinyl)", cas: null,
+    monomer: "butyl vinyl ether", cls: "Addition (vinyl)", cas: null, tg: "-55 °C", tgSource: "Andrews and Grulke, Glass Transition Temperatures of Polymers, in Polymer Handbook 4th ed., p. VI/214 (1999), Table 1: 218 K. Second source: Sigma-Aldrich, Thermal Transitions of Homopolymers: -55 °C.",
     tags: ["specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: "S1", el: "*" }, { id: 5, el: "O" }, { id: 6, el: "C" }, { id: 7, el: "C" }, { id: 8, el: "C" }, { id: 9, el: "C" }],
@@ -4171,7 +4171,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(isobutyl vinyl ether)", aka: ["PIBVE", "poly(isobutyl vinyl ether)"],
-    monomer: "isobutyl vinyl ether", cls: "Addition (vinyl)", cas: null,
+    monomer: "isobutyl vinyl ether", cls: "Addition (vinyl)", cas: null, tg: "-19 °C", tgSource: "Andrews and Grulke, Glass Transition Temperatures of Polymers, in Polymer Handbook 4th ed., p. VI/214 (1999), Table 1: 254 K. Second source: PMC13673908: -20 °C by DSC.",
     tags: ["specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: "S1", el: "*" }, { id: 5, el: "O" }, { id: 6, el: "C" }, { id: 7, el: "C" }, { id: 8, el: "C" }, { id: 9, el: "C" }],
@@ -4190,7 +4190,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(propyl acrylate)", aka: ["PPA (acrylate)", "poly(n-propyl acrylate)"],
-    monomer: "propyl acrylate", cls: "Addition (acrylate)", cas: null,
+    monomer: "propyl acrylate", cls: "Addition (acrylate)", cas: null, tg: "-37 °C", tgSource: "Andrews & Grulke, Glass Transition Temperatures of Polymers, in Polymer Handbook, 4th ed., Wiley (1999), Sect. VI, Table 1: 236 K. Second source: Li et al., Polymer (2021): -34 °C, DSC; Encyclopedia of Polymer Science and Technology, -45 °C.",
     tags: ["acrylate", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: "S1", el: "*" }, { id: 5, el: "C" }, { id: 6, el: "O" }, { id: 7, el: "O" }, { id: 8, el: "C" }, { id: 9, el: "C" }, { id: 10, el: "C" }],
@@ -4199,7 +4199,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(decyl methacrylate)", aka: ["PDMA (decyl)", "poly(n-decyl methacrylate)"],
-    monomer: "decyl methacrylate", cls: "Addition (methacrylate)", cas: null,
+    monomer: "decyl methacrylate", cls: "Addition (methacrylate)", cas: null, tg: "-58 °C", tgSource: "Li et al., Polymer (2021), doi:10.1016/j.polymer.2020.123207, Table 10: -58 °C, DSC second heating, 10 °C/min. Second source: Encyclopedia of Polymer Science and Technology, -60 °C.",
     tags: ["methacrylate", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: "S1", el: "*" }, { id: 6, el: "C" }, { id: 7, el: "O" }, { id: 8, el: "O" }, { id: 9, el: "C" }, { id: 10, el: "C" }, { id: 11, el: "C" }, { id: 12, el: "C" }, { id: 13, el: "C" }, { id: 14, el: "C" }, { id: 15, el: "C" }, { id: 16, el: "C" }, { id: 17, el: "C" }, { id: 18, el: "C" }],
@@ -4217,7 +4217,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(vinyl benzoate)", aka: ["PVBz", "poly(vinyl benzoate)"],
-    monomer: "vinyl benzoate", cls: "Addition (vinyl)", cas: null,
+    monomer: "vinyl benzoate", cls: "Addition (vinyl)", cas: null, tg: "71 °C", tgSource: "Andrews and Grulke, Glass Transition Temperatures of Polymers, in Polymer Handbook 4th ed., p. VI/213 (1999), Table 1: 344 K. Second source: Sigma-Aldrich, Thermal Transitions of Homopolymers: 71 °C.",
     tags: ["specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: "S1", el: "*" }, { id: 5, el: "O" }, { id: 6, el: "C" }, { id: 7, el: "O" }, { id: 8, el: "C" }, { id: 9, el: "C" }, { id: 10, el: "C" }, { id: 11, el: "C" }, { id: 12, el: "C" }, { id: 13, el: "C" }],
@@ -4226,7 +4226,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(vinyl cinnamate)", aka: ["PVCn", "poly(vinyl cinnamate)"],
-    monomer: "vinyl cinnamate", cls: "Addition (vinyl)", cas: null,
+    monomer: "vinyl cinnamate", cls: "Addition (vinyl)", cas: null, tg: "77 °C", tgSource: "Effect of plasticization of poly(vinyl cinnamate) on liquid crystal orientation stability (2005), koreascience CFKO200524282635746: about 77 °C by DSC. Second source: SN Appl. Sci. (2018), s42452-018-0033-8: 81 °C by DSC, powder.",
     tags: ["optical", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: "S1", el: "*" }, { id: 5, el: "O" }, { id: 6, el: "C" }, { id: 7, el: "O" }, { id: 8, el: "C" }, { id: 9, el: "C" }, { id: 10, el: "C" }, { id: 11, el: "C" }, { id: 12, el: "C" }, { id: 13, el: "C" }, { id: 14, el: "C" }, { id: 15, el: "C" }],
@@ -4280,7 +4280,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(phenyl glycidyl ether)", aka: ["PPGE", "poly(phenyl glycidyl ether)"],
-    monomer: "phenyl glycidyl ether", cls: "Ring-opening", cas: null,
+    monomer: "phenyl glycidyl ether", cls: "Ring-opening", cas: null, tg: "9 °C", tgSource: "Dielectric Relaxations in Poly(glycidyl phenyl ether), Macromolecules (2016), doi:10.1021/acs.macromol.5b02687: 282 K high-molecular-weight limit fitted to DSC data.",
     tags: ["specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "O" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "O" }, { id: 7, el: "C" }, { id: 8, el: "C" }, { id: 9, el: "C" }, { id: 10, el: "C" }, { id: 11, el: "C" }, { id: 12, el: "C" }, { id: "S1", el: "*" }],
@@ -4290,7 +4290,7 @@ window.POLYMER_DB = [
   {
     name: "Poly(cyanopropylmethylsiloxane)", aka: ["OV-275", "cyanopropyl silicone", "poly(3-cyanopropylmethylsiloxane)"],
     noScheme: "the monomer is a cyclic siloxane - D4, D3 or a substituted ring - and one repeat unit is only a quarter or a third of it, so closing this unit would draw a two-membered ring that does not exist rather than the cyclotetrasiloxane that was actually charged",
-    monomer: "cyanopropylmethyl cyclosiloxane", cls: "Ring-opening (silicone)", cas: null,
+    monomer: "cyanopropylmethyl cyclosiloxane", cls: "Ring-opening (silicone)", cas: null, tg: "-62 °C", tgSource: "Virginia Tech thesis 'Synthesis and Characterization of Nitrile Containing Polysiloxanes and Their Corresponding Networks as Aircraft Sealant Materials', Table 4.8: -62 °C, DSC midpoint, second heat. Second source: Second Virginia Tech dissertation (PDMS/PCPMS block copolymers), Fig. 4.30: -65 °C; PMC12511973 (2025): -65 to -55 °C by end group.",
     tags: ["silicone", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "O" }, { id: 3, el: "Si" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "C" }, { id: 7, el: "C" }, { id: 8, el: "C" }, { id: 9, el: "N" }, { id: "S1", el: "*" }],
@@ -4300,7 +4300,7 @@ window.POLYMER_DB = [
   {
     name: "Poly(methyloctylsiloxane)", aka: ["OV-7 type", "octyl silicone", "poly(methyloctylsiloxane)"],
     noScheme: "the monomer is a cyclic siloxane - D4, D3 or a substituted ring - and one repeat unit is only a quarter or a third of it, so closing this unit would draw a two-membered ring that does not exist rather than the cyclotetrasiloxane that was actually charged",
-    monomer: "methyloctyl cyclosiloxane", cls: "Ring-opening (silicone)", cas: null,
+    monomer: "methyloctyl cyclosiloxane", cls: "Ring-opening (silicone)", cas: null, tg: "-92 °C", tgSource: "Stern, Shah & Hardy, J. Polym. Sci. B 25, 1263-1298 (1987), doi:10.1002/polb.1987.090250607, Table I: -92 °C, measured at Dow Corning. Second source: High Selective Composite Polyalkylmethylsiloxane Membranes, Polymers 12, 1213 (2020), Table 1: -93 °C by DSC.",
     tags: ["silicone", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "O" }, { id: 3, el: "Si" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "C" }, { id: 7, el: "C" }, { id: 8, el: "C" }, { id: 9, el: "C" }, { id: 10, el: "C" }, { id: 11, el: "C" }, { id: 12, el: "C" }, { id: "S1", el: "*" }],
@@ -4363,7 +4363,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(1,3-dioxolane)", aka: ["PDXL", "poly(1,3-dioxolane)", "polydioxolane"],
-    monomer: "1,3-dioxolane", cls: "Ring-opening", cas: null,
+    monomer: "1,3-dioxolane", cls: "Ring-opening", cas: null, tg: "-63 °C", tgSource: "Chemically recyclable thermoplastics, Science (2021), doi:10.1126/science.abh0626: -63 °C by DSC. Second source: NIST WebBook, Clegg and Melia 1969: 209 K (-64).",
     tags: ["specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "O" }, { id: 3, el: "C" }, { id: 4, el: "O" }, { id: 5, el: "C" }, { id: 6, el: "C" }, { id: "S1", el: "*" }],
@@ -4444,7 +4444,7 @@ window.POLYMER_DB = [
       source: "Odian, Principles of Polymerization (4th ed.), §8-11a"
     },
     name: "Isotactic polypropylene", aka: ["iPP", "isotactic PP"],
-    monomer: "propylene (stereospecific catalysis)", cls: "Addition (vinyl)", cas: null,
+    monomer: "propylene (stereospecific catalysis)", cls: "Addition (vinyl)", cas: null, tg: "-8 °C", tgSource: "Andrews and Grulke, Glass Transition Temperatures of Polymers, in Polymer Handbook 4th ed., p. VI/205 (1999), Table 1: 265 K. Second source: Sigma-Aldrich, Thermal Transitions of Homopolymers: -8 °C.",
     tags: ["commodity", "packaging", "specialty"],
     verified: true,
     atoms: [{ id: 1, el: "C" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: "S0", el: "*" }, { id: "S1", el: "*" }],
@@ -4456,7 +4456,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Syndiotactic polypropylene", aka: ["sPP", "syndiotactic PP"],
-    monomer: "propylene (metallocene catalysis)", cls: "Addition (vinyl)", cas: null,
+    monomer: "propylene (metallocene catalysis)", cls: "Addition (vinyl)", cas: null, tg: "-4 °C", tgSource: "Binary blends of isotactic, syndiotactic and atactic polypropylenes, Polymer (2007), S0032386107007136, Experimental: -4.3 °C by DSC. Second source: Polymer Handbook 4th ed., p. VI/205: about 265 K (-8 °C).",
     tags: ["commodity", "specialty"],
     verified: true,
     atoms: [{ id: 1, el: "C" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: "S0", el: "*" }, { id: "S1", el: "*" }],
@@ -4468,7 +4468,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Atactic polypropylene", aka: ["aPP", "atactic PP"],
-    monomer: "propylene (non-stereospecific)", cls: "Addition (vinyl)", cas: null,
+    monomer: "propylene (non-stereospecific)", cls: "Addition (vinyl)", cas: null, tg: "-7 °C", tgSource: "Andrews and Grulke, Glass Transition Temperatures of Polymers, in Polymer Handbook 4th ed., p. VI/205 (1999), Table 1: 266 K. Second source: Van Krevelen, Properties of Polymers, Table 6.6: 267 K.",
     tags: ["commodity", "specialty"],
     verified: true,
     atoms: [{ id: 1, el: "C" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: "S0", el: "*" }, { id: "S1", el: "*" }],
@@ -4542,7 +4542,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Polydicyclopentadiene", aka: ["pDCPD", "poly(dicyclopentadiene)", "polyDCPD"],
-    monomer: "dicyclopentadiene", cls: "Ring-opening", cas: null,
+    monomer: "dicyclopentadiene", cls: "Ring-opening", cas: null, tg: "148 °C", tgSource: "Thermal properties of ruthenium alkylidene-polymerized dicyclopentadiene, PMC4578353 (2015): 148 °C by DSC. Second source: HAL hal-03638772: 158 by DMA; literature range 140-165.",
     tags: ["engineering", "specialty"],
     verified: false,
     atoms: [{"id":1,"el":"C"},{"id":2,"el":"C"},{"id":3,"el":"C"},{"id":4,"el":"C"},{"id":5,"el":"C"},{"id":6,"el":"C"},{"id":7,"el":"C"},{"id":"S0","el":"*"},{"id":"S1","el":"*"},{"id":8,"el":"C"},{"id":9,"el":"C"},{"id":10,"el":"C"}], bonds: [{"a":"S0","b":1,"order":1},{"a":1,"b":2,"order":2},{"a":2,"b":3,"order":1},{"a":3,"b":4,"order":1},{"a":4,"b":5,"order":1},{"a":5,"b":6,"order":1},{"a":6,"b":7,"order":1},{"a":7,"b":3,"order":1},{"a":5,"b":"S1","order":1},{"a":7,"b":8,"order":1},{"a":8,"b":9,"order":2},{"a":9,"b":10,"order":1},{"a":10,"b":6,"order":1}],
@@ -4550,7 +4550,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Polyoctenamer", aka: ["TOR", "Vestenamer", "poly(cyclooctene)", "trans-polyoctenamer"],
-    monomer: "cyclooctene (ROMP)", cls: "Ring-opening", cas: null,
+    monomer: "cyclooctene (ROMP)", cls: "Ring-opening", cas: null, tg: "-65 °C", tgSource: "Evonik VESTENAMER 8012 data sheet: -65 °C (ISO 6721). Second source: Evonik VESTENAMER rubber additive brochure: -67.1 (ISO 11357).",
     tags: ["elastomer", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "C" }, { id: 7, el: "C" }, { id: 8, el: "C" }, { id: 9, el: "C" }, { id: "S1", el: "*" }],
@@ -4605,7 +4605,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(1-hexene)", aka: ["PH", "poly(1-hexene)", "poly(hexene-1)"],
-    monomer: "1-hexene", cls: "Addition (vinyl)", cas: null,
+    monomer: "1-hexene", cls: "Addition (vinyl)", cas: null, tg: "-50 °C", tgSource: "Andrews and Grulke, Glass Transition Temperatures of Polymers, in Polymer Handbook 4th ed., p. VI/205 (1999), Table 1: 223 K. Second source: ATHAS Data Bank: 223 K.",
     tags: ["specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "C" }, { id: 7, el: "C" }, { id: "S1", el: "*" }],
@@ -4614,7 +4614,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(1-octene)", aka: ["poly(octene-1)", "PAO base oil"],
-    monomer: "1-octene", cls: "Addition (vinyl)", cas: null,
+    monomer: "1-octene", cls: "Addition (vinyl)", cas: null, tg: "-63 °C", tgSource: "Sigma-Aldrich, Thermal Transitions of Homopolymers: -63 °C. Second source: Wiley excerpt 9781119768890, Table 1.1: -65 °C (isotactic).",
     tags: ["specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "C" }, { id: 7, el: "C" }, { id: 8, el: "C" }, { id: 9, el: "C" }, { id: "S1", el: "*" }],
@@ -4633,7 +4633,7 @@ window.POLYMER_DB = [
   {
     name: "Poly(vinylcyclohexane)", aka: ["PVCH", "poly(vinyl cyclohexane)"],
     noScheme: "made by hydrogenating the ring of a finished polystyrene chain, because vinylcyclohexane itself polymerises poorly - so the monomer this repeat unit closes to is a compound the material was never made from",
-    monomer: "styrene, then ring hydrogenation", cls: "Addition (vinyl)", cas: null,
+    monomer: "styrene, then ring hydrogenation", cls: "Addition (vinyl)", cas: null, tg: "145 °C", tgSource: "Patent WO 99/32528 A1 (1998), table of homopolymers, Example 1: 145 °C by DSC. Second source: UMass Amherst dissertation (head-to-head polymers), Table 1: 138 °C, head-to-tail, DSC.",
     tags: ["specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: "S1", el: "*" }, { id: 5, el: "C" }, { id: 6, el: "C" }, { id: 7, el: "C" }, { id: 8, el: "C" }, { id: 9, el: "C" }, { id: 10, el: "C" }],
@@ -4688,7 +4688,7 @@ window.POLYMER_DB = [
   {
     name: "Poly(sarcosine)", aka: ["polysarcosine", "PSar", "poly(N-methylglycine)"],
     noScheme: "made by polymerising an N-carboxyanhydride, which expels carbon dioxide as it opens, so the repeat unit is a whole CO2 lighter than the monomer and closing it would draw an alpha-lactam that was never in the flask",
-    monomer: "sarcosine N-carboxyanhydride", cls: "Ring-opening (polyamide)", cas: null,
+    monomer: "sarcosine N-carboxyanhydride", cls: "Ring-opening (polyamide)", cas: null, tg: "143 °C", tgSource: "Precision Synthesis of Polysarcosine (Lu group, Peking University): 143 °C at DP 500, 149 °C at DP 5000, by DSC. Second source: Thermal Properties of Aliphatic Polypeptoids, Polymers 5, 112 (2013): 143 at DP 100.",
     tags: ["biopolymer", "water-soluble", "biomedical", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "N" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "O" }, { id: "S1", el: "*" }],
@@ -4768,7 +4768,7 @@ window.POLYMER_DB = [
   {
     name: "Poly(2-phenyl-2-oxazoline)", aka: ["PPhOx", "poly(2-phenyl-2-oxazoline)"],
     noScheme: "a 2-oxazoline rearranges as it polymerises: the five-membered ring becomes an amide-linked backbone, so closing this repeat unit gives a three-membered acetylaziridine with the right molecular formula and the wrong structure entirely",
-    monomer: "2-phenyl-2-oxazoline", cls: "Ring-opening (polyamide)", cas: null,
+    monomer: "2-phenyl-2-oxazoline", cls: "Ring-opening (polyamide)", cas: null, tg: "107 °C", tgSource: "Eindhoven University of Technology thesis 200513223, Table 3.5: 107 °C. Second source: Glassner, Vergaelen and Hoogenboom review: 103-107.",
     tags: ["specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "N" }, { id: 3, el: "C" }, { id: 4, el: "O" }, { id: 5, el: "C" }, { id: 6, el: "C" }, { id: 7, el: "C" }, { id: 8, el: "C" }, { id: 9, el: "C" }, { id: 10, el: "C" }, { id: 11, el: "C" }, { id: 12, el: "C" }, { id: "S1", el: "*" }],
@@ -4863,7 +4863,7 @@ window.POLYMER_DB = [
   {
     name: "Poly(aryloxyphosphazene)", aka: ["poly(diphenoxyphosphazene)", "aryloxy polyphosphazene"],
     noScheme: "made by substituting poly(dichlorophosphazene) after it is formed, so the side groups on this repeat unit were never part of a monomer - the chain existed before they were attached",
-    monomer: "poly(dichlorophosphazene) + sodium phenoxide", cls: "Ring-opening", cas: null,
+    monomer: "poly(dichlorophosphazene) + sodium phenoxide", cls: "Ring-opening", cas: null, tg: "-8 °C", tgSource: "Poly(organophosphazenes), DTIC ADA064674, Table I: poly(diphenoxyphosphazene) -8 °C. Second source: US Patent 5,457,160 (Visscher and Allcock): -6.",
     tags: ["elastomer", "high-temperature", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "N" }, { id: 3, el: "P" }, { id: 4, el: "O" }, { id: 5, el: "C" }, { id: 6, el: "C" }, { id: 7, el: "C" }, { id: 8, el: "C" }, { id: 9, el: "C" }, { id: 10, el: "C" }, { id: 11, el: "O" }, { id: 12, el: "C" }, { id: 13, el: "C" }, { id: 14, el: "C" }, { id: 15, el: "C" }, { id: 16, el: "C" }, { id: 17, el: "C" }, { id: "S1", el: "*" }],
@@ -4928,7 +4928,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(2-(diethylamino)ethyl methacrylate)", aka: ["PDEAEMA", "poly(diethylaminoethyl methacrylate)"],
-    monomer: "2-(diethylamino)ethyl methacrylate", cls: "Addition (methacrylate)", cas: null,
+    monomer: "2-(diethylamino)ethyl methacrylate", cls: "Addition (methacrylate)", cas: null, tg: "20 °C", tgSource: "Andrews & Grulke, Glass Transition Temperatures of Polymers, in Polymer Handbook, 4th ed., Wiley (1999), Sect. VI, Table 1: 289-297 K. Second source: Sigma-Aldrich Thermal Transitions of Homopolymers: 20 °C.",
     tags: ["methacrylate", "water-soluble", "polyelectrolyte", "drug delivery", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: "S1", el: "*" }, { id: 6, el: "C" }, { id: 7, el: "O" }, { id: 8, el: "O" }, { id: 9, el: "C" }, { id: 10, el: "C" }, { id: 11, el: "N" }, { id: 12, el: "C" }, { id: 13, el: "C" }, { id: 14, el: "C" }, { id: 15, el: "C" }],
@@ -4937,7 +4937,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(pentyl methacrylate)", aka: ["PPeMA", "poly(n-amyl methacrylate)"],
-    monomer: "pentyl methacrylate", cls: "Addition (methacrylate)", cas: null,
+    monomer: "pentyl methacrylate", cls: "Addition (methacrylate)", cas: null, tg: "10 °C", tgSource: "Hiller et al., New J. Phys. 6, 10 (2004), doi:10.1088/1367-2630/6/1/010, Table 1: 283 K, DSC, 10 K/min. Second source: van Damme et al. (1986), poly(n-alkyl methacrylates): 4 °C, DSC.",
     tags: ["methacrylate", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: "S1", el: "*" }, { id: 6, el: "C" }, { id: 7, el: "O" }, { id: 8, el: "O" }, { id: 9, el: "C" }, { id: 10, el: "C" }, { id: 11, el: "C" }, { id: 12, el: "C" }, { id: 13, el: "C" }],
@@ -4946,7 +4946,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(heptyl methacrylate)", aka: ["PHpMA", "poly(n-heptyl methacrylate)"],
-    monomer: "heptyl methacrylate", cls: "Addition (methacrylate)", cas: null,
+    monomer: "heptyl methacrylate", cls: "Addition (methacrylate)", cas: null, tg: "-17 °C", tgSource: "Hiller et al., New J. Phys. 6, 10 (2004), doi:10.1088/1367-2630/6/1/010, Table 1: 256 K, DSC, 10 K/min.",
     tags: ["methacrylate", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: "S1", el: "*" }, { id: 6, el: "C" }, { id: 7, el: "O" }, { id: 8, el: "O" }, { id: 9, el: "C" }, { id: 10, el: "C" }, { id: 11, el: "C" }, { id: 12, el: "C" }, { id: 13, el: "C" }, { id: 14, el: "C" }, { id: 15, el: "C" }],
@@ -4976,7 +4976,7 @@ window.POLYMER_DB = [
   {
     name: "Poly(ethylene carbonate)", aka: ["PEC", "poly(ethylene carbonate)"],
     noScheme: "made by alternating copolymerisation of an epoxide with carbon dioxide; the five-membered cyclic carbonate this repeat unit closes into is the by-product of that reaction, and it does not ring-open back to this polymer without losing CO2",
-    monomer: "ethylene oxide + carbon dioxide", cls: "Ring-opening", cas: null,
+    monomer: "ethylene oxide + carbon dioxide", cls: "Ring-opening", cas: null, tg: "10 °C", tgSource: "Physical properties of aliphatic polycarbonates made from CO2 and epoxides, J. Appl. Polym. Sci. (2003), doi:10.1002/app.12355: 10 °C by DSC. Second source: Kember et al. review, Table 6: 10.",
     tags: ["biodegradable", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "O" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "O" }, { id: 6, el: "C" }, { id: 7, el: "O" }, { id: "S1", el: "*" }],
@@ -4994,7 +4994,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(vinyl formate)", aka: ["PVFo", "poly(vinyl formate)"],
-    monomer: "vinyl formate", cls: "Addition (vinyl)", cas: null,
+    monomer: "vinyl formate", cls: "Addition (vinyl)", cas: null, tg: "33 °C", tgSource: "Andrews and Grulke, Glass Transition Temperatures of Polymers, in Polymer Handbook 4th ed., p. VI/213 (1999), Table 1: 306 K. Second source: Polymerdatabase.com list: 307 K.",
     tags: ["specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: "S1", el: "*" }, { id: 5, el: "O" }, { id: 6, el: "C" }, { id: 7, el: "O" }],
@@ -5012,7 +5012,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(butyl cyanoacrylate)", aka: ["PBCA", "poly(n-butyl cyanoacrylate)", "Histoacryl"],
-    monomer: "n-butyl 2-cyanoacrylate", cls: "Addition (vinyl)", cas: null,
+    monomer: "n-butyl 2-cyanoacrylate", cls: "Addition (vinyl)", cas: null, tg: "85 °C", tgSource: "Andrews and Grulke, Glass Transition Temperatures of Polymers, in Polymer Handbook 4th ed., p. VI/205 (1999), Table 1: 358 K. Second source: Rev. Adhesion Adhesives 5(4) (2017), Table 1: 90 °C.",
     tags: ["adhesive", "biomedical", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: "S1", el: "*" }, { id: 5, el: "C" }, { id: 6, el: "N" }, { id: 7, el: "C" }, { id: 8, el: "O" }, { id: 9, el: "O" }, { id: 10, el: "C" }, { id: 11, el: "C" }, { id: 12, el: "C" }, { id: 13, el: "C" }],
@@ -5050,7 +5050,7 @@ window.POLYMER_DB = [
   {
     name: "Poly(limonene carbonate)", aka: ["PLimC", "poly(limonene carbonate)"],
     noScheme: "made by alternating copolymerisation of an epoxide with carbon dioxide; the five-membered cyclic carbonate this repeat unit closes into is the by-product of that reaction, and it does not ring-open back to this polymer without losing CO2",
-    monomer: "limonene oxide + carbon dioxide", cls: "Ring-opening", cas: null,
+    monomer: "limonene oxide + carbon dioxide", cls: "Ring-opening", cas: null, tg: "130 °C", tgSource: "Green Chem. (2019), doi:10.1039/c8gc03086c, Table 8: 130 °C at Mn 53 kg/mol. Second source: ChemSusChem (2025), Della Monica, Table 1: 128.",
     tags: ["bio-based", "terpene", "transparent", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "O" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "C" }, { id: 7, el: "C" }, { id: 8, el: "C" }, { id: 9, el: "C" }, { id: 10, el: "C" }, { id: 11, el: "C" }, { id: 12, el: "C" }, { id: 13, el: "O" }, { id: 14, el: "C" }, { id: 15, el: "O" }, { id: "S1", el: "*" }],
@@ -5059,7 +5059,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(myrcene)", aka: ["polymyrcene", "poly(beta-myrcene)"],
-    monomer: "beta-myrcene", cls: "Addition (diene)", cas: null,
+    monomer: "beta-myrcene", cls: "Addition (diene)", cas: null, tg: "-67 °C", tgSource: "Synthesis and characterization of high cis-polymyrcene using neodymium, CIATEQ preprint, Table 2: -66.6 °C by DSC, 92% cis-1,4. Second source: PMC9058462, Table 1: -64 °C, 90% cis.",
     tags: ["bio-based", "terpene", "elastomer", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "C" }, { id: 7, el: "C" }, { id: 8, el: "C" }, { id: 9, el: "C" }, { id: 10, el: "C" }, { id: 11, el: "C" }, { id: "S1", el: "*" }],
@@ -5068,7 +5068,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(beta-farnesene)", aka: ["polyfarnesene", "poly(trans-beta-farnesene)"],
-    monomer: "trans-beta-farnesene", cls: "Addition (diene)", cas: null,
+    monomer: "trans-beta-farnesene", cls: "Addition (diene)", cas: null, tg: "-75 °C", tgSource: "Introducing random bio-terpene segments to high cis-polybutadiene (2020), PMC9058462, Table 1: -75 °C by DSC, 92% cis. Second source: Terpene polymerization with Nd versatate, RSC Adv. (2025), d4ra07481e: -75.4 °C.",
     tags: ["bio-based", "terpene", "elastomer", "tire", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "C" }, { id: 7, el: "C" }, { id: 8, el: "C" }, { id: 9, el: "C" }, { id: 10, el: "C" }, { id: 11, el: "C" }, { id: 12, el: "C" }, { id: 13, el: "C" }, { id: 14, el: "C" }, { id: 15, el: "C" }, { id: 16, el: "C" }, { id: "S1", el: "*" }],
@@ -5098,7 +5098,7 @@ window.POLYMER_DB = [
   {
     noScheme: "made by bacterial condensation of L-lysine, losing water - not a ring-opening, so closing the repeat unit invents a lactam monomer that is never used",
     name: "epsilon-Poly-L-lysine", aka: ["ePL", "epsilon-polylysine", "poly(epsilon-L-lysine)"],
-    monomer: "L-lysine (bacterial)", cls: "Ring-opening (polyamide)", cas: null,
+    monomer: "L-lysine (bacterial)", cls: "Ring-opening (polyamide)", cas: null, tg: "88 °C", tgSource: "JNC Corporation, epsilon-Polylysine physical property data: 88 °C. Second source: J. Mol. Struct. (2003), S0022286003002187: 88.",
     tags: ["biopolymer", "water-soluble", "polyelectrolyte", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "N" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "C" }, { id: 7, el: "C" }, { id: 8, el: "N" }, { id: 9, el: "C" }, { id: 10, el: "O" }, { id: "S1", el: "*" }],
@@ -5297,7 +5297,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(isobornyl acrylate)", aka: ["PIBOA", "poly(isobornyl acrylate)", "IBOA"],
-    monomer: "isobornyl acrylate", cls: "Addition (acrylate)", cas: null,
+    monomer: "isobornyl acrylate", cls: "Addition (acrylate)", cas: null, tg: "94 °C", tgSource: "Andrews & Grulke, Glass Transition Temperatures of Polymers, in Polymer Handbook, 4th ed., Wiley (1999), Sect. VI, Table 1: 367 K. Second source: Encyclopedia of Polymer Science and Technology, 94 °C; Sigma-Aldrich Thermal Transitions of Homopolymers: 94 °C.",
     tags: ["acrylate", "coating", "bio-based", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: "S1", el: "*" }, { id: 5, el: "C" }, { id: 6, el: "O" }, { id: 7, el: "O" }, { id: 8, el: "C" }, { id: 9, el: "C" }, { id: 10, el: "C" }, { id: 11, el: "C" }, { id: 12, el: "C" }, { id: 13, el: "C" }, { id: 14, el: "C" }, { id: 15, el: "C" }, { id: 16, el: "C" }, { id: 17, el: "C" }],
@@ -5306,7 +5306,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(hexafluoroisopropyl methacrylate)", aka: ["PHFIPMA", "poly(1,1,1,3,3,3-hexafluoroisopropyl methacrylate)"],
-    monomer: "hexafluoroisopropyl methacrylate", cls: "Addition (methacrylate)", cas: null,
+    monomer: "hexafluoroisopropyl methacrylate", cls: "Addition (methacrylate)", cas: null, tg: "69 °C", tgSource: "AIChE 2008 proceedings P130166, fluorinated methacrylic polymers for stone conservation: 69 °C, DSC. Second source: Sigma-Aldrich product 591327: 56 °C (literature).",
     tags: ["methacrylate", "fluoropolymer", "optical", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: "S1", el: "*" }, { id: 6, el: "C" }, { id: 7, el: "O" }, { id: 8, el: "O" }, { id: 9, el: "C" }, { id: 10, el: "C" }, { id: 11, el: "F" }, { id: 12, el: "F" }, { id: 13, el: "F" }, { id: 14, el: "C" }, { id: 15, el: "F" }, { id: 16, el: "F" }, { id: 17, el: "F" }],
@@ -5315,7 +5315,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(2-naphthyl methacrylate)", aka: ["P2NMA", "poly(2-naphthyl methacrylate)"],
-    monomer: "2-naphthyl methacrylate", cls: "Addition (methacrylate)", cas: null,
+    monomer: "2-naphthyl methacrylate", cls: "Addition (methacrylate)", cas: null, tg: "119 °C", tgSource: "Syromyatnikov et al., Russ. Chem. Rev. 68, 781 (1999), doi:10.1070/RC1999v068n09ABEH000477: 119 °C.",
     tags: ["methacrylate", "optical", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: "S1", el: "*" }, { id: 6, el: "C" }, { id: 7, el: "O" }, { id: 8, el: "O" }, { id: 9, el: "C" }, { id: 10, el: "C" }, { id: 11, el: "C" }, { id: 12, el: "C" }, { id: 13, el: "C" }, { id: 14, el: "C" }, { id: 15, el: "C" }, { id: 16, el: "C" }, { id: 17, el: "C" }, { id: 18, el: "C" }],
@@ -5324,7 +5324,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(isodecyl methacrylate)", aka: ["PIDMA", "poly(isodecyl methacrylate)", "IDMA"],
-    monomer: "isodecyl methacrylate", cls: "Addition (methacrylate)", cas: null,
+    monomer: "isodecyl methacrylate", cls: "Addition (methacrylate)", cas: null, tg: "-41 °C", tgSource: "Scientific Polymer Products, Technical Data Sheet, Poly(isodecyl methacrylate), catalog 220: -41 °C. Second source: BASF, Technical Data: Specialty Monomers (2016), column Polymer Tg: -28 °C.",
     tags: ["methacrylate", "coating", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: "S1", el: "*" }, { id: 6, el: "C" }, { id: 7, el: "O" }, { id: 8, el: "O" }, { id: 9, el: "C" }, { id: 10, el: "C" }, { id: 11, el: "C" }, { id: 12, el: "C" }, { id: 13, el: "C" }, { id: 14, el: "C" }, { id: 15, el: "C" }, { id: 16, el: "C" }, { id: 17, el: "C" }, { id: 18, el: "C" }],
@@ -5342,7 +5342,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(2-methoxyethyl acrylate)", aka: ["PMEA", "poly(2-methoxyethyl acrylate)"],
-    monomer: "2-methoxyethyl acrylate", cls: "Addition (acrylate)", cas: null,
+    monomer: "2-methoxyethyl acrylate", cls: "Addition (acrylate)", cas: null, tg: "-50 °C", tgSource: "Andrews & Grulke, Glass Transition Temperatures of Polymers, in Polymer Handbook, 4th ed., Wiley (1999), Sect. VI, Table 1: 223 K. Second source: CRC Handbook of Chemistry and Physics, Sect. 13, Tg table (R. B. Fox): 223 K; Sigma-Aldrich Thermal Transitions of Homopolymers: -50 °C.",
     tags: ["acrylate", "biomedical", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: "S1", el: "*" }, { id: 5, el: "C" }, { id: 6, el: "O" }, { id: 7, el: "O" }, { id: 8, el: "C" }, { id: 9, el: "C" }, { id: 10, el: "O" }, { id: 11, el: "C" }],
@@ -5351,7 +5351,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(hydroxypropyl acrylate)", aka: ["PHPA", "poly(2-hydroxypropyl acrylate)", "HPA"],
-    monomer: "2-hydroxypropyl acrylate", cls: "Addition (acrylate)", cas: null,
+    monomer: "2-hydroxypropyl acrylate", cls: "Addition (acrylate)", cas: null, tg: "-7 °C", tgSource: "Scientific Polymer Products, Poly(hydroxypropyl acrylate), catalog 851: -7 °C. Second source: Inaba et al., Polym. Chem. 15, 2354 (2024), doi:10.1039/d4py00250d: -11 °C, DSC (3-hydroxypropyl isomer).",
     tags: ["acrylate", "coating", "water-soluble", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: "S1", el: "*" }, { id: 5, el: "C" }, { id: 6, el: "O" }, { id: 7, el: "O" }, { id: 8, el: "C" }, { id: 9, el: "C" }, { id: 10, el: "O" }, { id: 11, el: "C" }],
@@ -5360,7 +5360,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(2-carboxyethyl acrylate)", aka: ["PCEA", "poly(2-carboxyethyl acrylate)", "beta-carboxyethyl acrylate"],
-    monomer: "2-carboxyethyl acrylate", cls: "Addition (acrylate)", cas: null,
+    monomer: "2-carboxyethyl acrylate", cls: "Addition (acrylate)", cas: null, tg: "24 °C", tgSource: "Self-healing and shape-memory multiphase thermoplastic elastomers (Ghent University repository copy), Fig. S17a: 24 °C, DSC. Second source: Ghent University thesis: 22-23 °C, DSC.",
     tags: ["acrylate", "adhesive", "polyelectrolyte", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: "S1", el: "*" }, { id: 5, el: "C" }, { id: 6, el: "O" }, { id: 7, el: "O" }, { id: 8, el: "C" }, { id: 9, el: "C" }, { id: 10, el: "C" }, { id: 11, el: "O" }, { id: 12, el: "O" }],
@@ -5369,7 +5369,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(N-hydroxyethyl acrylamide)", aka: ["PHEAA", "poly(N-(2-hydroxyethyl)acrylamide)", "HEAA"],
-    monomer: "N-(2-hydroxyethyl)acrylamide", cls: "Addition (acrylate)", cas: null,
+    monomer: "N-(2-hydroxyethyl)acrylamide", cls: "Addition (acrylate)", cas: null, tg: "118 °C", tgSource: "Poly(N-hydroxyethylacrylamide) by ATRP, Macromol. Chem. Phys. (2009), doi:10.1002/macp.200800509: 70.6-117.8 °C, DSC. Second source: JKU Linz thesis quotes 115.6 °C from other literature; ACS Macro Lett. SI mz7b00896: 91 °C, DSC.",
     tags: ["acrylate", "water-soluble", "biomedical", "hydrogel", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: "S1", el: "*" }, { id: 5, el: "C" }, { id: 6, el: "O" }, { id: 7, el: "N" }, { id: 8, el: "C" }, { id: 9, el: "C" }, { id: 10, el: "O" }],
@@ -5378,7 +5378,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(diacetone acrylamide)", aka: ["PDAAM", "poly(diacetone acrylamide)", "DAAM"],
-    monomer: "diacetone acrylamide", cls: "Addition (acrylate)", cas: null,
+    monomer: "diacetone acrylamide", cls: "Addition (acrylate)", cas: null, tg: "92 °C", tgSource: "ChemRxiv 64a578259ea64cc1677c7e7c, room-temperature phosphorescence paper: 92.4 °C, DSC. Second source: Chiantore et al., Makromol. Chem. Rapid Commun. 3, 303 (1982), doi:10.1002/marc.1982.030030509: 358-361 K (85-88 °C).",
     tags: ["acrylate", "coating", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: "S1", el: "*" }, { id: 5, el: "C" }, { id: 6, el: "O" }, { id: 7, el: "N" }, { id: 8, el: "C" }, { id: 9, el: "C" }, { id: 10, el: "C" }, { id: 11, el: "C" }, { id: 12, el: "C" }, { id: 13, el: "C" }, { id: 14, el: "O" }],
@@ -5387,7 +5387,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(N-tert-butylacrylamide)", aka: ["PNtBAM", "poly(N-tert-butylacrylamide)"],
-    monomer: "N-tert-butylacrylamide", cls: "Addition (acrylate)", cas: null,
+    monomer: "N-tert-butylacrylamide", cls: "Addition (acrylate)", cas: null, tg: "128 °C", tgSource: "Andrews & Grulke, Glass Transition Temperatures of Polymers, in Polymer Handbook, 4th ed., Wiley (1999), Sect. VI, Table 1: 401 K. Second source: Sigma-Aldrich Thermal Transitions of Homopolymers: 128 °C; EP 1867664: 135 °C.",
     tags: ["acrylate", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: "S1", el: "*" }, { id: 5, el: "C" }, { id: 6, el: "O" }, { id: 7, el: "N" }, { id: 8, el: "C" }, { id: 9, el: "C" }, { id: 10, el: "C" }, { id: 11, el: "C" }],
@@ -5423,7 +5423,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(allyl glycidyl ether)", aka: ["PAGE", "poly(allyl glycidyl ether)"],
-    monomer: "allyl glycidyl ether", cls: "Addition (vinyl)", cas: null,
+    monomer: "allyl glycidyl ether", cls: "Addition (vinyl)", cas: null, tg: "-79 °C", tgSource: "Effects of Poly(glycidyl ether) Structure and Ether Oxygen Placement on CO2 Solubility, NSF PAR 10283012, Table 2: 194.15 K by DSC. Second source: Sigma-Aldrich, Thermal Transitions of Homopolymers: -78 °C.",
     tags: ["specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: "S1", el: "*" }, { id: 5, el: "C" }, { id: 6, el: "O" }, { id: 7, el: "C" }, { id: 8, el: "C" }, { id: 9, el: "C" }, { id: 10, el: "O" }],
@@ -5441,7 +5441,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(4-vinylbiphenyl)", aka: ["PVBP", "poly(4-vinylbiphenyl)", "poly(vinyl biphenyl)"],
-    monomer: "4-vinylbiphenyl", cls: "Addition (vinyl)", cas: null,
+    monomer: "4-vinylbiphenyl", cls: "Addition (vinyl)", cas: null, tg: "151 °C", tgSource: "Polymer Source, Product Profile P19854-R-4VBP: 151 °C by DSC at Mn 530,000. Second source: Polymer Handbook 4th ed., p. VI/209: 434 K, extrapolated.",
     tags: ["styrenic", "optical", "high-temperature", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: "S1", el: "*" }, { id: 5, el: "C" }, { id: 6, el: "C" }, { id: 7, el: "C" }, { id: 8, el: "C" }, { id: 9, el: "C" }, { id: 10, el: "C" }, { id: 11, el: "C" }, { id: 12, el: "C" }, { id: 13, el: "C" }, { id: 14, el: "C" }, { id: 15, el: "C" }, { id: 16, el: "C" }],
@@ -5450,7 +5450,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(1-decene)", aka: ["PDec", "poly(1-decene)", "PAO base stock"],
-    monomer: "1-decene", cls: "Addition (vinyl)", cas: null,
+    monomer: "1-decene", cls: "Addition (vinyl)", cas: null, tg: "-68 °C", tgSource: "ACS Macromolecules, doi:10.1021/acs.macromol.3c02430, Table 1 (Lopez-Barron samples); Kotzabasakis et al., J. Polym. Sci. A, doi:10.1002/pola.23483, Table 3.",
     tags: ["specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: "S1", el: "*" }, { id: 5, el: "C" }, { id: 6, el: "C" }, { id: 7, el: "C" }, { id: 8, el: "C" }, { id: 9, el: "C" }, { id: 10, el: "C" }, { id: 11, el: "C" }, { id: 12, el: "C" }],
@@ -5459,7 +5459,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(3-methyl-1-butene)", aka: ["P3MB", "poly(3-methyl-1-butene)"],
-    monomer: "3-methyl-1-butene", cls: "Addition (vinyl)", cas: null,
+    monomer: "3-methyl-1-butene", cls: "Addition (vinyl)", cas: null, tg: "50 °C", tgSource: "Andrews and Grulke, Glass Transition Temperatures of Polymers, in Polymer Handbook 4th ed., p. VI/205 (1999), Table 1: 323 K. Second source: Mlynarczyk, Kansas State thesis, experimental column: 323 K.",
     tags: ["specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: "S1", el: "*" }, { id: 5, el: "C" }, { id: 6, el: "C" }, { id: 7, el: "C" }],
@@ -5469,7 +5469,7 @@ window.POLYMER_DB = [
   {
     name: "Poly(butylene carbonate)", aka: ["PBC", "poly(butylene carbonate)", "poly(tetramethylene carbonate)"],
     noScheme: "the diol half is recoverable but the carbonyl half is not - a polycarbonate is made from phosgene, diphenyl carbonate or dimethyl carbonate, and all three leave the same -O-CO-O- behind, so the repeat unit cannot say which was used",
-    monomer: "1,4-butanediol + dimethyl carbonate", cls: "Step-growth (polyester)", cas: null,
+    monomer: "1,4-butanediol + dimethyl carbonate", cls: "Step-growth (polyester)", cas: null, tg: "-33 °C", tgSource: "Sun and Kuckling, Polym. Chem. 7, 1642-1649 (2016), doi:10.1039/C5PY01843A, Table 4: -33.2 °C, DSC. Second source: PMC11168318 Table 1: -34.0 °C; Meabe thesis: -36 °C.",
     tags: ["biodegradable", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "O" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "C" }, { id: 7, el: "O" }, { id: 8, el: "C" }, { id: 9, el: "O" }, { id: "S1", el: "*" }],
@@ -5479,7 +5479,7 @@ window.POLYMER_DB = [
   {
     name: "Poly(hexamethylene carbonate)", aka: ["PHMC", "poly(hexamethylene carbonate)", "polycarbonate diol"],
     noScheme: "the diol half is recoverable but the carbonyl half is not - a polycarbonate is made from phosgene, diphenyl carbonate or dimethyl carbonate, and all three leave the same -O-CO-O- behind, so the repeat unit cannot say which was used",
-    monomer: "1,6-hexanediol + dimethyl carbonate", cls: "Step-growth (polyester)", cas: null,
+    monomer: "1,6-hexanediol + dimethyl carbonate", cls: "Step-growth (polyester)", cas: null, tg: "-50 °C", tgSource: "Perez-Camargo et al., Macromolecules 54, 259-271 (2021), doi:10.1021/acs.macromol.0c02374, Table 1: -50 °C. Second source: Sun and Kuckling 2016: -38.6 °C; Mn 2000 glycol (J-STAGE ejsm 3, 55): -55.6 °C.",
     tags: ["biodegradable", "coating", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "O" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "C" }, { id: 7, el: "C" }, { id: 8, el: "C" }, { id: 9, el: "O" }, { id: 10, el: "C" }, { id: 11, el: "O" }, { id: "S1", el: "*" }],
@@ -5507,7 +5507,7 @@ window.POLYMER_DB = [
   {
     name: "Poly(vinyl versatate)", aka: ["PVeoVa", "poly(vinyl neodecanoate)", "VeoVa"],
     queryTerms: ["vinyl versatate VeoVa emulsion copolymer"],
-    monomer: "vinyl versatate", cls: "Addition (vinyl)", cas: null,
+    monomer: "vinyl versatate", cls: "Addition (vinyl)", cas: null, tg: "-3 °C", tgSource: "Branched Vinyl Ester Monomers, PCI Magazine (2013): VeoVa 10 homopolymer -3 °C. Second source: VeoVa 10 datasheet: -3 °C, ASTM D3418 DSC onset.",
     tags: ["coating", "weather-resistant", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: "S1", el: "*" }, { id: 5, el: "O" }, { id: 6, el: "C" }, { id: 7, el: "O" }, { id: 8, el: "C" }, { id: 9, el: "C" }, { id: 10, el: "C" }, { id: 11, el: "C" }, { id: 12, el: "C" }, { id: 13, el: "C" }, { id: 14, el: "C" }, { id: 15, el: "C" }, { id: 16, el: "C" }],
@@ -5517,7 +5517,7 @@ window.POLYMER_DB = [
   {
     name: "Poly(ether ether ketone ketone)", aka: ["PEEKK", "poly(ether ether ketone ketone)"],
     noScheme: "built by nucleophilic aromatic substitution, where a difluoro or dichloro aromatic displaces a bisphenoxide or thiolate, so the two leaving groups are the whole reaction and the repeat unit keeps no trace of them",
-    monomer: "hydroquinone + terephthaloyl chloride derivatives", cls: "Step-growth (polyester)", cas: null,
+    monomer: "hydroquinone + terephthaloyl chloride derivatives", cls: "Step-growth (polyester)", cas: null, tg: "158 °C", tgSource: "Smith et al., RSC Adv. 6, 13809-13819 (2016), doi:10.1039/C5RA25253A, Table 1 (literature values): 158 °C. Second source: Virginia Tech thesis Table 1.1: 163 °C; mpm.spbstu.ru review Table 2: 150 °C.",
     tags: ["high-temperature", "engineering", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "O" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "C" }, { id: 7, el: "C" }, { id: 8, el: "C" }, { id: 9, el: "C" }, { id: 10, el: "O" }, { id: 11, el: "C" }, { id: 12, el: "C" }, { id: 13, el: "C" }, { id: 14, el: "C" }, { id: 15, el: "C" }, { id: 16, el: "C" }, { id: 17, el: "C" }, { id: 18, el: "O" }, { id: 19, el: "C" }, { id: 20, el: "C" }, { id: 21, el: "C" }, { id: 22, el: "C" }, { id: 23, el: "C" }, { id: 24, el: "C" }, { id: 25, el: "O" }, { id: 26, el: "C" }, { id: 27, el: "C" }, { id: 28, el: "C" }, { id: 29, el: "C" }, { id: 30, el: "C" }, { id: 31, el: "C" }, { id: "S1", el: "*" }],
@@ -5527,7 +5527,7 @@ window.POLYMER_DB = [
   {
     name: "Poly(phenylene sulfide ketone)", aka: ["PPSK", "poly(phenylene sulfide ketone)"],
     noScheme: "built by nucleophilic aromatic substitution, where a difluoro or dichloro aromatic displaces a bisphenoxide or thiolate, so the two leaving groups are the whole reaction and the repeat unit keeps no trace of them",
-    monomer: "sodium sulfide + dichlorobenzophenone", cls: "Step-growth (polyester)", cas: null,
+    monomer: "sodium sulfide + dichlorobenzophenone", cls: "Step-growth (polyester)", cas: null, tg: "144 °C", tgSource: "Phillips Petroleum patent EP0258866A2, Example (Run 5): 144 °C, DSC 20 °C/min. Second source: Kirk-Othmer, Sulfur-Containing Polymers: 152 °C; EP0552977A2 comparative examples: 135 °C.",
     tags: ["high-temperature", "engineering", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "S" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "C" }, { id: 7, el: "C" }, { id: 8, el: "C" }, { id: 9, el: "C" }, { id: 10, el: "O" }, { id: 11, el: "C" }, { id: 12, el: "C" }, { id: 13, el: "C" }, { id: 14, el: "C" }, { id: 15, el: "C" }, { id: 16, el: "C" }, { id: "S1", el: "*" }],
@@ -5705,7 +5705,7 @@ window.POLYMER_DB = [
   {
     name: "Poly(diethylsiloxane)", aka: ["PDES", "poly(diethylsiloxane)"],
     noScheme: "made by hydrolysing a chlorosilane and condensing the silanol it forms, so the species that polymerises is generated in situ and the repeat unit keeps no trace of the chloride that left",
-    monomer: "diethyldichlorosilane", cls: "Ring-opening (silicone)", cas: null,
+    monomer: "diethyldichlorosilane", cls: "Ring-opening (silicone)", cas: null, tg: "-139 °C", tgSource: "Dvornic, in Jones, Ando & Chojnowski (eds.), Silicon-Containing Polymers, Springer, pp. 185-212 (2000), doi:10.1007/978-94-011-3939-7_7, Table I, and quoted there as the lowest known: -139 °C. Second source: Polymer 35, 5118-5123 (1994), doi:10.1016/0032-3861(94)90674-2: -137 °C by DSC, Mn 14500; Out et al. 1994: -138 °C.",
     tags: ["silicone", "liquid crystalline", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "Si" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "C" }, { id: 7, el: "O" }, { id: "S1", el: "*" }],
@@ -5735,7 +5735,7 @@ window.POLYMER_DB = [
   {
     name: "Polypentenamer", aka: ["trans-polypentenamer", "poly(1-pentenylene)", "TPR"],
     noScheme: "made by ring-opening metathesis, where the catalyst cuts the alkene and re-forms it in the chain - so the bond that opened is still a double bond in the polymer, and there is no saturated linkage to reverse",
-    monomer: "cyclopentene", cls: "Addition (diene)", cas: null,
+    monomer: "cyclopentene", cls: "Addition (diene)", cas: null, tg: "-99 °C", tgSource: "Poly(cyclopentene) and copolymer rubbers via ring-closing metathesis depolymerization, RSC Adv. (2024), d4ra06914e, Table 1: -99 °C by DSC, 19/81 cis/trans. Second source: Wilkes, J. Polym. Sci. Polym. Symp. 43 (1973): -91 °C extrapolated to 100% trans.",
     tags: ["elastomer", "tire", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "C" }, { id: "S1", el: "*" }],
@@ -5802,7 +5802,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(glycerol adipate)", aka: ["PGA (glycerol)", "poly(glycerol adipate)", "PGadipate"],
-    monomer: "glycerol + divinyl adipate", cls: "Step-growth (polyester)", cas: null,
+    monomer: "glycerol + divinyl adipate", cls: "Step-growth (polyester)", cas: null, tg: "-33 °C", tgSource: "Taresco et al., J. Polym. Sci. A 54, 3267-3278 (2016), doi:10.1002/pola.28215, Table 1: -33 °C, DSC. Second source: Nottingham repository 5623830, Table 2: -28 °C.",
     tags: ["biodegradable", "biomedical", "bio-based", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "O" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "O" }, { id: 6, el: "C" }, { id: 7, el: "O" }, { id: 8, el: "C" }, { id: 9, el: "O" }, { id: 10, el: "C" }, { id: 11, el: "C" }, { id: 12, el: "C" }, { id: 13, el: "C" }, { id: 14, el: "C" }, { id: 15, el: "O" }, { id: "S1", el: "*" }],
@@ -5812,7 +5812,7 @@ window.POLYMER_DB = [
   {
     name: "Poly(depsipeptide)", aka: ["polydepsipeptide", "poly(ester amide) alpha", "PDP"],
     queryTerms: ["depsipeptide poly(ester amide) morpholine-2,5-dione"],
-    monomer: "6-methylmorpholine-2,5-dione", cls: "Ring-opening (polyamide)", cas: null,
+    monomer: "6-methylmorpholine-2,5-dione", cls: "Ring-opening (polyamide)", cas: null, tg: "109 °C", tgSource: "Helder and Feijen, Copolymers of D,L-lactic acid and glycine (1986), Table 2: poly(glycine-alt-D,L-lactic acid) 109 °C by DSC. Second source: in 't Veld et al., Makromol. Chem. 191, 1813 (1990), Table 3 footnote: literature value 110 °C.",
     tags: ["biodegradable", "biopolymer", "biomedical", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "O" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "O" }, { id: 7, el: "N" }, { id: 8, el: "C" }, { id: 9, el: "C" }, { id: 10, el: "O" }, { id: "S1", el: "*" }],
@@ -5821,7 +5821,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(3-hydroxydecanoate)", aka: ["PHD", "P3HD", "poly(3-hydroxydecanoate)"],
-    monomer: "3-hydroxydecanoic acid (bacterial)", cls: "Step-growth (polyester)", cas: null,
+    monomer: "3-hydroxydecanoic acid (bacterial)", cls: "Step-growth (polyester)", cas: null, tg: "-37 °C", tgSource: "Liu et al., Metab. Eng. 13, 11-17 (2011), doi:10.1016/j.ymben.2010.10.004, as tabulated in PMC7874203: -37 °C, DSC. Second source: Queen's University thesis table: -37.21 °C (same original).",
     tags: ["biopolymer", "biodegradable", "elastomer", "bio-based", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "O" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "C" }, { id: 7, el: "C" }, { id: 8, el: "C" }, { id: 9, el: "C" }, { id: 10, el: "C" }, { id: 11, el: "C" }, { id: 12, el: "C" }, { id: 13, el: "O" }, { id: "S1", el: "*" }],
@@ -5841,7 +5841,7 @@ window.POLYMER_DB = [
   {
     name: "Poly(tetrafluoroethylene-alt-propylene)", aka: ["FEPM", "TFE/P", "Aflas", "tetrafluoroethylene propylene"],
     noScheme: "an alternating copolymer: the repeat unit spans one of each monomer, so cutting it in half is the whole question and the drawing does not say where the join was",
-    monomer: "tetrafluoroethylene + propylene", cls: "Addition (vinyl)", cas: null,
+    monomer: "tetrafluoroethylene + propylene", cls: "Addition (vinyl)", cas: null, tg: "-3 °C", tgSource: "AGC, AFLAS 100H Product Information: -3 °C. Second source: DTIC report ADA213046, Table 9: 0 to 2 °C by DSC.",
     tags: ["fluoropolymer", "elastomer", "oil-resistant", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "C" }, { id: 3, el: "F" }, { id: 4, el: "F" }, { id: 5, el: "C" }, { id: 6, el: "F" }, { id: 7, el: "F" }, { id: 8, el: "C" }, { id: 9, el: "C" }, { id: 10, el: "C" }, { id: "S1", el: "*" }],
@@ -5870,7 +5870,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(butylene sebacate)", aka: ["PBSe", "poly(butylene sebacate)", "poly(tetramethylene sebacate)"],
-    monomer: "1,4-butanediol + sebacic acid", cls: "Step-growth (polyester)", cas: null,
+    monomer: "1,4-butanediol + sebacic acid", cls: "Step-growth (polyester)", cas: null, tg: "-62 °C", tgSource: "Japu et al., Biomacromolecules 16, 868-879 (2015), doi:10.1021/bm501771e: -62 °C, DSC of melt-quenched sample. Second source: Jiang et al., Polym. Chem. 6, 5451-5463 (2015), doi:10.1039/C5PY00660K, Table S2: -55 °C, DSC.",
     tags: ["biodegradable", "bio-based", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "O" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "C" }, { id: 7, el: "O" }, { id: 8, el: "C" }, { id: 9, el: "O" }, { id: 10, el: "C" }, { id: 11, el: "C" }, { id: 12, el: "C" }, { id: 13, el: "C" }, { id: 14, el: "C" }, { id: 15, el: "C" }, { id: 16, el: "C" }, { id: 17, el: "C" }, { id: 18, el: "C" }, { id: 19, el: "O" }, { id: "S1", el: "*" }],
@@ -5879,7 +5879,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(ethylene azelate)", aka: ["PEAz", "poly(ethylene azelate)"],
-    monomer: "ethylene glycol + azelaic acid", cls: "Step-growth (polyester)", cas: "26760-99-6",
+    monomer: "ethylene glycol + azelaic acid", cls: "Step-growth (polyester)", cas: "26760-99-6", tg: "-60 °C", tgSource: "Larranaga and Lizundia, Eur. Polym. J. 121, 109296 (2019), doi:10.1016/j.eurpolymj.2019.109296, Table 3 (literature compilation): -60 °C. Second source: PMC8659112 table, citing Papageorgiou 2010 (doi:10.1002/macp.201000491): -60 °C.",
     tags: ["biodegradable", "bio-based", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "O" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "O" }, { id: 6, el: "C" }, { id: 7, el: "O" }, { id: 8, el: "C" }, { id: 9, el: "C" }, { id: 10, el: "C" }, { id: 11, el: "C" }, { id: 12, el: "C" }, { id: 13, el: "C" }, { id: 14, el: "C" }, { id: 15, el: "C" }, { id: 16, el: "O" }, { id: "S1", el: "*" }],
@@ -5888,7 +5888,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(decamethylene adipate)", aka: ["PDA (polyester)", "poly(decamethylene adipate)"],
-    monomer: "1,10-decanediol + adipic acid", cls: "Step-growth (polyester)", cas: null,
+    monomer: "1,10-decanediol + adipic acid", cls: "Step-growth (polyester)", cas: null, tg: "-56 °C", tgSource: "van Krevelen and te Nijenhuis, Properties of Polymers, 4th ed. (2009), experimental Tg column: 217 K. Second source: Neural-network Tg compilation, experimental column (scribd 443612042): 217 K.",
     tags: ["biodegradable", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "O" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "C" }, { id: 7, el: "C" }, { id: 8, el: "C" }, { id: 9, el: "C" }, { id: 10, el: "C" }, { id: 11, el: "C" }, { id: 12, el: "C" }, { id: 13, el: "O" }, { id: 14, el: "C" }, { id: 15, el: "O" }, { id: 16, el: "C" }, { id: 17, el: "C" }, { id: 18, el: "C" }, { id: 19, el: "C" }, { id: 20, el: "C" }, { id: 21, el: "O" }, { id: "S1", el: "*" }],
@@ -6095,7 +6095,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(methyl cyanoacrylate)", aka: ["PMCA", "poly(methyl 2-cyanoacrylate)", "Eastman 910"],
-    monomer: "methyl 2-cyanoacrylate", cls: "Addition (vinyl)", cas: null,
+    monomer: "methyl 2-cyanoacrylate", cls: "Addition (vinyl)", cas: null, tg: "160 °C", tgSource: "Radical Polymerization of Alkyl 2-Cyanoacrylates, Molecules 23, 465 (2018), Table 2: 160 °C. Second source: Rev. Adhesion Adhesives 5(4) (2017), Table 1: 165 °C.",
     tags: ["adhesive", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: "S1", el: "*" }, { id: 5, el: "C" }, { id: 6, el: "N" }, { id: 7, el: "C" }, { id: 8, el: "O" }, { id: 9, el: "O" }, { id: 10, el: "C" }],
@@ -6104,7 +6104,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(ethyl cyanoacrylate)", aka: ["PECA", "poly(ethyl 2-cyanoacrylate)", "Super Glue"],
-    monomer: "ethyl 2-cyanoacrylate", cls: "Addition (vinyl)", cas: null,
+    monomer: "ethyl 2-cyanoacrylate", cls: "Addition (vinyl)", cas: null, tg: "150 °C", tgSource: "Radical Polymerization of Alkyl 2-Cyanoacrylates, Molecules 23, 465 (2018), Table 2: 150 °C. Second source: Rev. Adhesion Adhesives 5(4) (2017), Table 1: 140 to 150 °C.",
     tags: ["adhesive", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: "S1", el: "*" }, { id: 5, el: "C" }, { id: 6, el: "N" }, { id: 7, el: "C" }, { id: 8, el: "O" }, { id: 9, el: "O" }, { id: 10, el: "C" }, { id: 11, el: "C" }],
@@ -6113,7 +6113,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(methyl alpha-chloroacrylate)", aka: ["PMCA (chloro)", "poly(methyl 2-chloroacrylate)"],
-    monomer: "methyl alpha-chloroacrylate", cls: "Addition (acrylate)", cas: null,
+    monomer: "methyl alpha-chloroacrylate", cls: "Addition (acrylate)", cas: null, tg: "143 °C", tgSource: "Van Krevelen, Properties of Polymers, Table 6.6: 416 K, atactic. Second source: Polymer Handbook: 413 K (140 °C), Vicat.",
     tags: ["acrylate", "optical", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: 4, el: "Cl" }, { id: "S1", el: "*" }, { id: 6, el: "C" }, { id: 7, el: "O" }, { id: 8, el: "O" }, { id: 9, el: "C" }],
@@ -6122,7 +6122,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(dimethylaminopropyl methacrylamide)", aka: ["PDMAPMA", "poly(N-(3-dimethylaminopropyl)methacrylamide)", "DMAPMA"],
-    monomer: "N-(3-dimethylaminopropyl)methacrylamide", cls: "Addition (methacrylate)", cas: null,
+    monomer: "N-(3-dimethylaminopropyl)methacrylamide", cls: "Addition (methacrylate)", cas: null, tg: "144 °C", tgSource: "RSC Nanoscale 11, 4287 (2019), doi:10.1039/C8NR08057G: 144 °C, DSC. Second source: Earlier literature quoted in the same paper: 137 °C.",
     tags: ["water-soluble", "polyelectrolyte", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: "S1", el: "*" }, { id: 6, el: "C" }, { id: 7, el: "O" }, { id: 8, el: "N" }, { id: 9, el: "C" }, { id: 10, el: "C" }, { id: 11, el: "C" }, { id: 12, el: "N" }, { id: 13, el: "C" }, { id: 14, el: "C" }],
@@ -6131,7 +6131,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(dimethyl itaconate)", aka: ["PDMI", "poly(dimethyl itaconate)"],
-    monomer: "dimethyl itaconate", cls: "Addition (methacrylate)", cas: null,
+    monomer: "dimethyl itaconate", cls: "Addition (methacrylate)", cas: null, tg: "95 °C", tgSource: "Chiloeches et al., Polymer Testing 109, 107541 (2022), doi:10.1016/j.polymertesting.2022.107541: 95 °C, DSC second heating. Second source: Haq thesis, University of Stirling, Table 4.3: 371 K (98 °C), DSC.",
     tags: ["bio-based", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: "S1", el: "*" }, { id: 5, el: "C" }, { id: 6, el: "C" }, { id: 7, el: "O" }, { id: 8, el: "O" }, { id: 9, el: "C" }, { id: 10, el: "C" }, { id: 11, el: "O" }, { id: 12, el: "O" }, { id: 13, el: "C" }],
@@ -6149,7 +6149,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(diethyl fumarate)", aka: ["PDEF", "poly(diethyl fumarate)"],
-    monomer: "diethyl fumarate", cls: "Addition (vinyl)", cas: null,
+    monomer: "diethyl fumarate", cls: "Addition (vinyl)", cas: null, tg: "107 °C", tgSource: "Relaxation and Amorphous Structure of Polymers Containing Rigid Fumarate Segments (2022), PMC9692691, Table 2: alpha relaxation 107 °C by DSC. Second source: Polymer J. (2026), s41428-026-01235-9: 380 K, quenched.",
     tags: ["specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: 4, el: "O" }, { id: 5, el: "O" }, { id: 6, el: "C" }, { id: 7, el: "C" }, { id: 8, el: "C" }, { id: "S1", el: "*" }, { id: 10, el: "C" }, { id: 11, el: "O" }, { id: 12, el: "O" }, { id: 13, el: "C" }, { id: 14, el: "C" }],
@@ -6159,7 +6159,7 @@ window.POLYMER_DB = [
   {
     name: "Poly(2,6-diphenyl-1,4-phenylene oxide)", aka: ["Tenax TA", "PPPO", "poly(2,6-diphenylphenylene oxide)"],
     noScheme: "made by oxidative coupling of 2,6-diphenylphenol with a copper-amine catalyst and oxygen: each ether joins a phenol oxygen to the para C-H of the next ring, so the repeat unit is the monomer less two hydrogens and no cut of an ether gives it back",
-    monomer: "2,6-diphenylphenol", cls: "Step-growth (polyester)", cas: null,
+    monomer: "2,6-diphenylphenol", cls: "Step-growth (polyester)", cas: null, tg: "228 °C", tgSource: "O'Connell et al., Polymer 180, 121652 (2019), doi:10.1016/j.polymer.2019.121652: 228 °C (Mn 176 kg/mol). Second source: UMass dissertation (dissertations_1/1661): 230 °C; NIST polyoxides review: 493 K (220 °C).",
     tags: ["high-temperature", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "O" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "C" }, { id: 7, el: "C" }, { id: 8, el: "C" }, { id: 9, el: "C" }, { id: 10, el: "C" }, { id: 11, el: "C" }, { id: 12, el: "C" }, { id: 13, el: "C" }, { id: 14, el: "C" }, { id: 15, el: "C" }, { id: 16, el: "C" }, { id: 17, el: "C" }, { id: 18, el: "C" }, { id: 19, el: "C" }, { id: 20, el: "C" }, { id: "S1", el: "*" }],
@@ -6168,7 +6168,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(cyclohexyl vinyl ether)", aka: ["PCHVE", "poly(cyclohexyl vinyl ether)"],
-    monomer: "cyclohexyl vinyl ether", cls: "Addition (vinyl)", cas: null,
+    monomer: "cyclohexyl vinyl ether", cls: "Addition (vinyl)", cas: null, tg: "50 °C", tgSource: "Cramail, Macromol. Chem. Phys. 195 (1994), doi:10.1002/macp.1994.021950120: close to 50 °C; NDSU thesis (core.ac.uk 211297855): 46 °C DSC; OSTI 1148349: 58 °C DSC.",
     tags: ["coating", "weather-resistant", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: "S1", el: "*" }, { id: 5, el: "O" }, { id: 6, el: "C" }, { id: 7, el: "C" }, { id: 8, el: "C" }, { id: 9, el: "C" }, { id: 10, el: "C" }, { id: 11, el: "C" }],
@@ -6195,7 +6195,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(trifluoroethyl acrylate)", aka: ["PTFEA", "poly(2,2,2-trifluoroethyl acrylate)"],
-    monomer: "2,2,2-trifluoroethyl acrylate", cls: "Addition (acrylate)", cas: null,
+    monomer: "2,2,2-trifluoroethyl acrylate", cls: "Addition (acrylate)", cas: null, tg: "-10 °C", tgSource: "Andrews & Grulke, Glass Transition Temperatures of Polymers, in Polymer Handbook, 4th ed., Wiley (1999), Sect. VI, Table 1: 263 K. Second source: CRC Handbook of Chemistry and Physics, Sect. 13, Tg table (R. B. Fox): 263 K; Miccio et al., Polymers 14, 1573 (2022), Table S2: 269 K.",
     tags: ["acrylate", "fluoropolymer", "optical", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: "S1", el: "*" }, { id: 5, el: "C" }, { id: 6, el: "O" }, { id: 7, el: "O" }, { id: 8, el: "C" }, { id: 9, el: "C" }, { id: 10, el: "F" }, { id: 11, el: "F" }, { id: 12, el: "F" }],
@@ -6204,7 +6204,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(trifluoromethyl ethylene oxide)", aka: ["PTFPO", "poly(3,3,3-trifluoropropylene oxide)", "fluorinated polyether"],
-    monomer: "3,3,3-trifluoropropylene oxide", cls: "Ring-opening", cas: null,
+    monomer: "3,3,3-trifluoropropylene oxide", cls: "Ring-opening", cas: null, tg: "-47 °C", tgSource: "Sakakibara, Nakano and Nozaki, Chem. Commun. (2006), doi:10.1039/B606693C, supplementary Tg table, Table 2 run 5: -47 °C by DSC.",
     tags: ["fluoropolymer", "elastomer", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "O" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "F" }, { id: 7, el: "F" }, { id: 8, el: "F" }, { id: "S1", el: "*" }],
@@ -6213,7 +6213,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(tert-butyl vinyl ether)", aka: ["PTBVE", "poly(tert-butyl vinyl ether)"],
-    monomer: "tert-butyl vinyl ether", cls: "Addition (vinyl)", cas: null,
+    monomer: "tert-butyl vinyl ether", cls: "Addition (vinyl)", cas: null, tg: "88 °C", tgSource: "Andrews and Grulke, Glass Transition Temperatures of Polymers, in Polymer Handbook 4th ed., p. VI/214 (1999), Table 1: 361 K. Second source: Sigma-Aldrich, Thermal Transitions of Homopolymers: 88 °C.",
     tags: ["specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: "S1", el: "*" }, { id: 5, el: "O" }, { id: 6, el: "C" }, { id: 7, el: "C" }, { id: 8, el: "C" }, { id: 9, el: "C" }],
@@ -6318,7 +6318,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Hydroxyl-terminated polybutadiene", aka: ["HTPB","Poly bd R-45HTLO","R-45HTLO","hydroxy-terminated polybutadiene","liquid hydroxyl-terminated polybutadiene"],
-    monomer: "1,3-butadiene (radical, hydroxyl-terminating initiator)", cls: "Addition (diene)", cas: null,
+    monomer: "1,3-butadiene (radical, hydroxyl-terminating initiator)", cls: "Addition (diene)", cas: null, tg: "-78 °C", tgSource: "US DTIC report AD-A202821, DSC of R-45M prepolymer: -78.2 °C. Second source: Cray Valley Poly bd R45 HTLO datasheet (MatWeb): -75 °C.",
     tags: ["telechelic","prepolymer","elastomer","diene","coating","adhesive"],
     atoms: [{"id":1,"el":"C"},{"id":2,"el":"C"},{"id":3,"el":"C"},{"id":4,"el":"C"},{"id":"S0","el":"*"},{"id":"S1","el":"*"}],
     bonds: [{"a":"S0","b":1,"order":1},{"a":1,"b":2,"order":1},{"a":2,"b":3,"order":2},{"a":3,"b":4,"order":1},{"a":4,"b":"S1","order":1}],
@@ -6340,7 +6340,7 @@ window.POLYMER_DB = [
   {
     name: "PTMEG 2000 polyether diol", aka: ["PTMEG 2000","PTMEG-2000","polytetramethylene ether glycol 2000","PTMO 2000","Terathane 2000","PolyTHF 2000"],
     queryTerms: ["polytetramethylene ether glycol polyurethane"],
-    monomer: "tetrahydrofuran (cationic ring-opening)", cls: "Ring-opening", cas: null,
+    monomer: "tetrahydrofuran (cationic ring-opening)", cls: "Ring-opening", cas: null, tg: "-76 °C", tgSource: "Polymers (2019), PMC6960985, Table 1: PTMG 2000 g/mol -76.2 °C.",
     tags: ["telechelic","prepolymer","polyether","polyurethane","elastomer"],
     atoms: [{"id":1,"el":"O"},{"id":2,"el":"C"},{"id":3,"el":"C"},{"id":4,"el":"C"},{"id":5,"el":"C"},{"id":"S0","el":"*"},{"id":"S1","el":"*"}],
     bonds: [{"a":"S0","b":1,"order":1},{"a":1,"b":2,"order":1},{"a":2,"b":3,"order":1},{"a":3,"b":4,"order":1},{"a":4,"b":5,"order":1},{"a":5,"b":"S1","order":1}],
@@ -6382,7 +6382,7 @@ window.POLYMER_DB = [
   {
     name: "Poly(propylene glycol) 2000 diol", aka: ["PPG 2000","PPG-2000","polypropylene glycol 2000","poly(propylene glycol) diol 2000"],
     queryTerms: ["poly(propylene glycol) diol polyurethane","polypropylene glycol polyol"],
-    monomer: "propylene oxide (from a diol initiator)", cls: "Ring-opening", cas: null,
+    monomer: "propylene oxide (from a diol initiator)", cls: "Ring-opening", cas: null, tg: "-72 °C", tgSource: "Relaxation dynamics of a polymer in a 2D confinement, J. Chem. Phys. (2004), Table I: PPG2000 201.5 K by DSC onset, 20 K/min. Second source: University of Greenwich thesis (2015), Table 4.3: PPG 2000 -71; Virginia Tech dissertation: PPG 2000 -69.",
     tags: ["telechelic","prepolymer","polyether","polyurethane","sealant"],
     atoms: [{"id":1,"el":"C"},{"id":2,"el":"C"},{"id":3,"el":"C"},{"id":4,"el":"O"},{"id":"S0","el":"*"},{"id":"S1","el":"*"}],
     bonds: [{"a":"S0","b":1,"order":1},{"a":1,"b":2,"order":1},{"a":2,"b":3,"order":1},{"a":2,"b":4,"order":1},{"a":4,"b":"S1","order":1}],
@@ -6669,7 +6669,7 @@ window.POLYMER_DB = [
   {
     // Structure built from the shared acrylic backbone template; formula C7H12O2, repeat mass 128.2.
     name: "Poly(propyl methacrylate)", aka: ["PPMA"], monomer: "propyl methacrylate",
-    cls: "Addition (methacrylate)", cas: null,
+    cls: "Addition (methacrylate)", cas: null, tg: "51 °C", tgSource: "Hiller et al., New J. Phys. 6, 10 (2004), doi:10.1088/1367-2630/6/1/010, Table 1: 324 K, DSC, 10 K/min. Second source: Polymer Handbook: 319 K (46 °C) among 308-345 K reported; Encyclopedia of Polymer Science and Technology, 35 °C.",
     tags: ["acrylic","methacrylate","specialty"],
     note: "The C3 member of the n-alkyl methacrylate series, between poly(ethyl methacrylate) and poly(butyl methacrylate). Each added methylene in the ester group pushes the side chains apart and drops Tg - the standard demonstration of internal plasticisation.",
     verified: false,
@@ -6689,7 +6689,7 @@ window.POLYMER_DB = [
   {
     // Structure built from the shared acrylic backbone template; formula C8H14O2, repeat mass 142.2.
     name: "Poly(sec-butyl methacrylate)", aka: [], monomer: "sec-butyl methacrylate",
-    cls: "Addition (methacrylate)", cas: null,
+    cls: "Addition (methacrylate)", cas: null, tg: "60 °C", tgSource: "Andrews & Grulke, Glass Transition Temperatures of Polymers, in Polymer Handbook, 4th ed., Wiley (1999), Sect. VI, Table 1: 333 K. Second source: Kalogeras, Encyclopedia of Polymer Blends Vol. 3, Table 1.1: 60 °C; CRC Handbook of Chemistry and Physics, Sect. 13, Tg table (R. B. Fox): 333 K.",
     tags: ["acrylic","methacrylate","specialty"],
     note: "The branch sits on the carbon next to the ester oxygen, which is the position that most restricts ester rotation - so this sits above the n-butyl and isobutyl isomers in Tg.",
     verified: false,
@@ -6749,7 +6749,7 @@ window.POLYMER_DB = [
   {
     // Structure built from the shared acrylic backbone template; formula C17H32O2, repeat mass 268.4.
     name: "Poly(tridecyl methacrylate)", aka: [], monomer: "tridecyl methacrylate",
-    cls: "Addition (methacrylate)", cas: null,
+    cls: "Addition (methacrylate)", cas: null, tg: "-44 °C", tgSource: "McGill University thesis, Atom Transfer Radical Polymerization of Bio-based monomers: -44 °C, DSC. Second source: Sartomer SR493D: -40 °C, DSC.",
     tags: ["acrylic","methacrylate","specialty"],
     note: "Side-chain crystallisation is established by this length, so the useful transition is the side-chain Tm rather than the backbone Tg - the basis of the comb-like polymers used as pour-point depressants.",
     verified: false,
@@ -6779,7 +6779,7 @@ window.POLYMER_DB = [
   {
     // Structure built from the shared acrylic backbone template; formula C9H14O2, repeat mass 154.2.
     name: "Poly(cyclopentyl methacrylate)", aka: [], monomer: "cyclopentyl methacrylate",
-    cls: "Addition (methacrylate)", cas: null,
+    cls: "Addition (methacrylate)", cas: null, tg: "75 °C", tgSource: "Andrews & Grulke, Glass Transition Temperatures of Polymers, in Polymer Handbook, 4th ed., Wiley (1999), Sect. VI, Table 1: 348 K.",
     tags: ["acrylic","methacrylate","optical","specialty"],
     note: "A cycloaliphatic ester that raises Tg over the open-chain C5 isomers without the aromatic absorbance of the phenyl esters - useful in optical formulations.",
     verified: false,
@@ -6789,7 +6789,7 @@ window.POLYMER_DB = [
   {
     // Structure built from the shared acrylic backbone template; formula C12H20O2, repeat mass 196.3.
     name: "Poly(cyclooctyl methacrylate)", aka: [], monomer: "cyclooctyl methacrylate",
-    cls: "Addition (methacrylate)", cas: null,
+    cls: "Addition (methacrylate)", cas: null, tg: "73 °C", tgSource: "Andrews & Grulke, Glass Transition Temperatures of Polymers, in Polymer Handbook, 4th ed., Wiley (1999), Sect. VI, Table 1: 346 K.",
     tags: ["acrylic","methacrylate","specialty"],
     note: "The larger cycloaliphatic ester; the eight-membered ring is conformationally loose enough that it stiffens the polymer less than the compact cyclohexyl ester does.",
     verified: false,
@@ -6839,7 +6839,7 @@ window.POLYMER_DB = [
   {
     // Structure built from the shared acrylic backbone template; formula C7H12O2, repeat mass 128.2.
     name: "Poly(sec-butyl acrylate)", aka: [], monomer: "sec-butyl acrylate",
-    cls: "Addition (acrylate)", cas: null,
+    cls: "Addition (acrylate)", cas: null, tg: "-22 °C", tgSource: "Andrews & Grulke, Glass Transition Temperatures of Polymers, in Polymer Handbook, 4th ed., Wiley (1999), Sect. VI, Table 1: 251 K. Second source: Kalogeras, Encyclopedia of Polymer Blends Vol. 3, Table 1.1: atactic -22 °C; Encyclopedia of Polymer Science and Technology, -20 °C.",
     tags: ["acrylic","acrylate","specialty"],
     note: "Branched at the carbon bearing the ester oxygen, which restricts ester rotation directly and gives the highest Tg of the three butyl acrylate isomers.",
     verified: false,
@@ -6849,7 +6849,7 @@ window.POLYMER_DB = [
   {
     // Structure built from the shared acrylic backbone template; formula C8H14O2, repeat mass 142.2.
     name: "Poly(pentyl acrylate)", aka: ["poly(amyl acrylate)"], monomer: "pentyl acrylate",
-    cls: "Addition (acrylate)", cas: null,
+    cls: "Addition (acrylate)", cas: null, tg: "-60 °C", tgSource: "Li et al., Polymer (2021), doi:10.1016/j.polymer.2020.123207, Table 11: -60 °C, DSC second heating, 10 °C/min. Second source: Polymer Handbook: 216 K (-57 °C).",
     tags: ["acrylic","acrylate","adhesive","specialty"],
     note: "One methylene past poly(butyl acrylate), the workhorse of pressure-sensitive adhesives; the extra carbon softens the polymer and lowers its Tg further.",
     verified: false,
@@ -6859,7 +6859,7 @@ window.POLYMER_DB = [
   {
     // Structure built from the shared acrylic backbone template; formula C9H16O2, repeat mass 156.2.
     name: "Poly(hexyl acrylate)", aka: [], monomer: "hexyl acrylate",
-    cls: "Addition (acrylate)", cas: null,
+    cls: "Addition (acrylate)", cas: null, tg: "-64 °C", tgSource: "Li et al., Polymer (2021), doi:10.1016/j.polymer.2020.123207, Table 11: -64 °C, DSC second heating, 10 °C/min. Second source: Polymer Handbook: 216 K (-57 °C); Encyclopedia of Polymer Science and Technology, -57 °C.",
     tags: ["acrylic","acrylate","adhesive","specialty"],
     note: "A soft, tacky acrylate used to lower the Tg of adhesive copolymers without the branched structure of 2-ethylhexyl acrylate.",
     verified: false,
@@ -6879,7 +6879,7 @@ window.POLYMER_DB = [
   {
     // Structure built from the shared acrylic backbone template; formula C11H20O2, repeat mass 184.3.
     name: "Poly(octyl acrylate)", aka: [], monomer: "octyl acrylate",
-    cls: "Addition (acrylate)", cas: null,
+    cls: "Addition (acrylate)", cas: null, tg: "-70 °C", tgSource: "Li et al., Polymer (2021), doi:10.1016/j.polymer.2020.123207, Table 11: -70 °C, DSC second heating, 10 °C/min. Second source: Polymer Handbook: 208 K (-65 °C).",
     tags: ["acrylic","acrylate","adhesive","specialty"],
     note: "The linear isomer of the far more common 2-ethylhexyl acrylate. The straight chain packs better, so the linear polymer has the higher Tg of the two despite identical composition.",
     verified: false,
@@ -6899,7 +6899,7 @@ window.POLYMER_DB = [
   {
     // Structure built from the shared acrylic backbone template; formula C13H24O2, repeat mass 212.3.
     name: "Poly(decyl acrylate)", aka: [], monomer: "decyl acrylate",
-    cls: "Addition (acrylate)", cas: null,
+    cls: "Addition (acrylate)", cas: null, tg: "-57 °C", tgSource: "Li et al., Polymer (2021), doi:10.1016/j.polymer.2020.123207, Table 11: -57 °C, DSC second heating, 10 °C/min.",
     tags: ["acrylic","acrylate","specialty"],
     note: "Long-chain acrylate used as a comonomer where oil compatibility matters more than adhesion.",
     verified: false,
@@ -6909,7 +6909,7 @@ window.POLYMER_DB = [
   {
     // Structure built from the shared acrylic backbone template; formula C16H30O2, repeat mass 254.4.
     name: "Poly(tridecyl acrylate)", aka: [], monomer: "tridecyl acrylate",
-    cls: "Addition (acrylate)", cas: null,
+    cls: "Addition (acrylate)", cas: null, tg: "-55 °C", tgSource: "Sartomer Specialty (Meth)Acrylate Monomers brochure, SR489D, homopolymer Tg by DSC: -55 °C. Second source: US patent application 20240018286: -55 °C.",
     tags: ["acrylic","acrylate","specialty"],
     note: "A comb acrylate whose side chains are long enough to order; branched isotridecyl grades are used where that ordering is unwanted.",
     verified: false,
@@ -6979,7 +6979,7 @@ window.POLYMER_DB = [
   {
     // Structure built from the shared acrylic backbone template; formula C8H14O2, repeat mass 142.2.
     name: "Poly(neopentyl acrylate)", aka: [], monomer: "neopentyl acrylate",
-    cls: "Addition (acrylate)", cas: null,
+    cls: "Addition (acrylate)", cas: null, tg: "22 °C", tgSource: "Andrews & Grulke, Glass Transition Temperatures of Polymers, in Polymer Handbook, 4th ed., Wiley (1999), Sect. VI, Table 1: 295 K. Second source: Miccio et al., Polymers 14, 1573 (2022), Table S1: 295 K.",
     tags: ["acrylic","acrylate","specialty"],
     note: "The quaternary carbon in the ester blocks side-chain motion, so this is the stiffest of the C5 acrylate isomers.",
     verified: false,
@@ -7009,7 +7009,7 @@ window.POLYMER_DB = [
   {
     // Structure built from the shared acrylic backbone template; formula C13H24O2, repeat mass 212.3.
     name: "Poly(2-propylheptyl acrylate)", aka: [], monomer: "2-propylheptyl acrylate",
-    cls: "Addition (acrylate)", cas: null,
+    cls: "Addition (acrylate)", cas: null, tg: "-68 °C", tgSource: "BASF, Technical Data: Specialty Monomers (2016), column Polymer Tg: -68 °C.",
     tags: ["acrylic","acrylate","adhesive","specialty"],
     note: "A branched C10 acrylate developed as a lower-volatility replacement for 2-ethylhexyl acrylate in adhesive formulations.",
     verified: false,
@@ -7089,7 +7089,7 @@ window.POLYMER_DB = [
   {
     // Structure built from the shared acrylic backbone template; formula C10H5F5O2, repeat mass 252.1.
     name: "Poly(pentafluorophenyl methacrylate)", aka: ["PPFPMA"], monomer: "pentafluorophenyl methacrylate",
-    cls: "Addition (methacrylate)", cas: null,
+    cls: "Addition (methacrylate)", cas: null, tg: "118 °C", tgSource: "Nguyen et al., Molecules 27, 6827 (2022), doi:10.3390/molecules27206827: 117.6 °C, DSC. Second source: US 8435610: 125 °C reported; Polymer (2010), S0032386110000728: 130 °C.",
     tags: ["acrylic","methacrylate","fluoropolymer","biomedical","specialty"],
     note: "An activated ester polymer. The pentafluorophenoxide is a good leaving group, so the whole chain can be converted to amides by simply stirring it with an amine - the standard route to a library of methacrylamides from one parent polymer.",
     verified: false,
@@ -7109,7 +7109,7 @@ window.POLYMER_DB = [
   {
     // Structure built from the shared acrylic backbone template; formula C14H12O2, repeat mass 212.2.
     name: "Poly(1-naphthyl methacrylate)", aka: [], monomer: "1-naphthyl methacrylate",
-    cls: "Addition (methacrylate)", cas: null,
+    cls: "Addition (methacrylate)", cas: null, tg: "142 °C", tgSource: "Pilcher et al., J. Polym. Sci. A 39, 519 (2001), doi:10.1002/1099-0518(20010215)39:4<519::AID-POLA1021>3.0.CO;2-N: 142 °C, solution polymer. Second source: Syromyatnikov et al., Russ. Chem. Rev. 68, 781 (1999): 135 °C.",
     tags: ["acrylic","methacrylate","optical","specialty"],
     note: "The 1-substituted naphthyl ester is more crowded than the 2-isomer already in this library, which raises Tg and changes the excimer emission the naphthyl polymers are studied for.",
     verified: false,
@@ -7119,7 +7119,7 @@ window.POLYMER_DB = [
   {
     // Structure built from the shared acrylic backbone template; formula C13H10O2, repeat mass 198.2.
     name: "Poly(2-naphthyl acrylate)", aka: [], monomer: "2-naphthyl acrylate",
-    cls: "Addition (acrylate)", cas: null,
+    cls: "Addition (acrylate)", cas: null, tg: "85 °C", tgSource: "Andrews & Grulke, Glass Transition Temperatures of Polymers, in Polymer Handbook, 4th ed., Wiley (1999), Sect. VI, Table 1: 358 K. Second source: CRC Handbook of Chemistry and Physics, Sect. 13, Tg table (R. B. Fox): 358 K.",
     tags: ["acrylic","acrylate","optical","specialty"],
     note: "A fluorescent aryl acrylate; naphthyl side groups on a flexible backbone form intramolecular excimers, making these polymers standard probes for chain conformation.",
     verified: false,
@@ -7129,7 +7129,7 @@ window.POLYMER_DB = [
   {
     // Structure built from the shared acrylic backbone template; formula C9H8O2, repeat mass 148.2.
     name: "Poly(phenyl acrylate)", aka: [], monomer: "phenyl acrylate",
-    cls: "Addition (acrylate)", cas: null,
+    cls: "Addition (acrylate)", cas: null, tg: "57 °C", tgSource: "Andrews & Grulke, Glass Transition Temperatures of Polymers, in Polymer Handbook, 4th ed., Wiley (1999), Sect. VI, Table 1: 330 K. Second source: Syromyatnikov et al., Russ. Chem. Rev. 68, 781 (1999): 56.5 °C; CRC Handbook of Chemistry and Physics, Sect. 13, Tg table (R. B. Fox): 330 K.",
     tags: ["acrylic","acrylate","specialty"],
     note: "The acrylate analogue of poly(phenyl methacrylate). Without the alpha-methyl the backbone is far more mobile, so Tg falls by roughly a hundred degrees.",
     verified: false,
@@ -7139,7 +7139,7 @@ window.POLYMER_DB = [
   {
     // Structure built from the shared acrylic backbone template; formula C10H10O2, repeat mass 162.2.
     name: "Poly(benzyl acrylate)", aka: [], monomer: "benzyl acrylate",
-    cls: "Addition (acrylate)", cas: null,
+    cls: "Addition (acrylate)", cas: null, tg: "6 °C", tgSource: "Andrews & Grulke, Glass Transition Temperatures of Polymers, in Polymer Handbook, 4th ed., Wiley (1999), Sect. VI, Table 1: 279 K. Second source: CRC Handbook of Chemistry and Physics, Sect. 13, Tg table (R. B. Fox): 279 K; Scientific Polymer Products catalog 883: 6 °C.",
     tags: ["acrylic","acrylate","specialty"],
     note: "The methylene spacer lets the ring rotate freely, so this is much softer than poly(phenyl acrylate) despite carrying the same aromatic group.",
     verified: false,
@@ -7149,7 +7149,7 @@ window.POLYMER_DB = [
   {
     // Structure built from the shared acrylic backbone template; formula C12H14O2, repeat mass 190.2.
     name: "Poly(2-phenylethyl methacrylate)", aka: [], monomer: "2-phenylethyl methacrylate",
-    cls: "Addition (methacrylate)", cas: null,
+    cls: "Addition (methacrylate)", cas: null, tg: "26 °C", tgSource: "Andrews & Grulke, Glass Transition Temperatures of Polymers, in Polymer Handbook, 4th ed., Wiley (1999), Sect. VI, Table 1: 299 K. Second source: CRC Handbook of Chemistry and Physics, Sect. 13, Tg table (R. B. Fox): 299 K; Miccio et al., Polymers 14, 1573 (2022), Table S1: 299 K.",
     tags: ["acrylic","methacrylate","optical","specialty"],
     note: "A two-carbon spacer between backbone and ring gives a high refractive index with more chain mobility than benzyl or phenyl methacrylate.",
     verified: false,
@@ -7159,7 +7159,7 @@ window.POLYMER_DB = [
   {
     // Structure built from the shared acrylic backbone template; formula C7H12O3, repeat mass 144.2.
     name: "Poly(4-hydroxybutyl acrylate)", aka: ["P4HBA"], monomer: "4-hydroxybutyl acrylate",
-    cls: "Addition (acrylate)", cas: null,
+    cls: "Addition (acrylate)", cas: null, tg: "-23 °C", tgSource: "Deane et al., Chem. Sci. 12, 13719 (2021), doi:10.1039/d1sc05022b: -23 °C, DSC, dried PHBA200 homopolymer. Second source: Inaba et al., Polym. Chem. 15, 2354 (2024), doi:10.1039/d4py00250d: -23 °C, DSC.",
     tags: ["acrylic","acrylate","coating","specialty"],
     note: "A hydroxy-functional acrylate with a four-carbon spacer, which keeps the hydroxyl far enough from the ester to resist the transesterification that shortens the shelf life of 2-hydroxyethyl acrylate.",
     verified: false,
@@ -7169,7 +7169,7 @@ window.POLYMER_DB = [
   {
     // Structure built from the shared acrylic backbone template; formula C8H14O3, repeat mass 158.2.
     name: "Poly(4-hydroxybutyl methacrylate)", aka: [], monomer: "4-hydroxybutyl methacrylate",
-    cls: "Addition (methacrylate)", cas: null,
+    cls: "Addition (methacrylate)", cas: null, tg: "49 °C", tgSource: "Inaba et al., Polym. Chem. 15, 2354 (2024), doi:10.1039/d4py00250d, Fig. S23: 49 °C, DSC, 10 °C/min.",
     tags: ["acrylic","methacrylate","coating","specialty"],
     note: "The methacrylate version of the long-spacer hydroxy monomer, used to introduce crosslinkable hydroxyls into acrylic resins for isocyanate cure.",
     verified: false,
@@ -7179,7 +7179,7 @@ window.POLYMER_DB = [
   {
     // Structure built from the shared acrylic backbone template; formula C8H14O3, repeat mass 158.2.
     name: "Poly(2-ethoxyethyl methacrylate)", aka: [], monomer: "2-ethoxyethyl methacrylate",
-    cls: "Addition (methacrylate)", cas: null,
+    cls: "Addition (methacrylate)", cas: null, tg: "-5 °C", tgSource: "Carsi et al., Macromolecules 45, 3571 (2012), doi:10.1021/ma202811p: 268 K, DSC midpoint, uncrosslinked. Second source: Carsi thesis, UPV: 268 K (same data).",
     tags: ["acrylic","methacrylate","specialty"],
     note: "An ether-containing methacrylate whose flexible side chain gives low Tg and good adhesion to polar substrates.",
     verified: false,
@@ -7189,7 +7189,7 @@ window.POLYMER_DB = [
   {
     // Structure built from the shared acrylic backbone template; formula C7H12O3, repeat mass 144.2.
     name: "Poly(2-ethoxyethyl acrylate)", aka: [], monomer: "2-ethoxyethyl acrylate",
-    cls: "Addition (acrylate)", cas: null,
+    cls: "Addition (acrylate)", cas: null, tg: "-50 °C", tgSource: "Andrews & Grulke, Glass Transition Temperatures of Polymers, in Polymer Handbook, 4th ed., Wiley (1999), Sect. VI, Table 1: 223 K. Second source: Encyclopedia of Polymer Science and Technology, -50 °C; CRC Handbook of Chemistry and Physics, Sect. 13, Tg table (R. B. Fox): 223 K.",
     tags: ["acrylic","acrylate","specialty"],
     note: "A soft, polar acrylate used where a low Tg has to come with solvent resistance that a plain alkyl ester cannot give.",
     verified: false,
@@ -7209,7 +7209,7 @@ window.POLYMER_DB = [
   {
     // Structure built from the shared acrylic backbone template; formula C9H16O4, repeat mass 188.2.
     name: "Poly(2-(2-ethoxyethoxy)ethyl acrylate)", aka: ["PEOEOEA"], monomer: "2-(2-ethoxyethoxy)ethyl acrylate",
-    cls: "Addition (acrylate)", cas: null,
+    cls: "Addition (acrylate)", cas: null, tg: "-53 °C", tgSource: "BASF, Technical Data: Specialty Monomers (2016), column Polymer Tg: -53 °C. Second source: US patent 12781100 homopolymer table: -56 °C.",
     tags: ["acrylic","acrylate","coating","specialty"],
     note: "A diethylene glycol monoether acrylate. Two ether oxygens make it a reactive diluent that lowers viscosity in UV-curable formulations without the skin irritation of the short-chain esters.",
     verified: false,
@@ -7219,7 +7219,7 @@ window.POLYMER_DB = [
   {
     // Structure built from the shared acrylic backbone template; formula C9H16O4, repeat mass 188.2.
     name: "Poly(2-(2-methoxyethoxy)ethyl methacrylate)", aka: ["PMEO2MA"], monomer: "2-(2-methoxyethoxy)ethyl methacrylate",
-    cls: "Addition (methacrylate)", cas: null,
+    cls: "Addition (methacrylate)", cas: null, tg: "-37 °C", tgSource: "Kozanecki et al., Colloid Polym. Sci. 293, 1357 (2015), doi:10.1007/s00396-015-3517-8: 236 K, DSC midpoint, linear polymer. Second source: University of Massachusetts thesis: -33 °C, DSC.",
     tags: ["acrylic","methacrylate","thermoresponsive","specialty"],
     note: "The two-unit oligoethylene glycol methacrylate. Its aqueous LCST sits near 26 °C, and copolymerising it with longer OEG methacrylates tunes the cloud point continuously - the non-acrylamide alternative to poly(N-isopropylacrylamide).",
     verified: false,
@@ -7229,7 +7229,7 @@ window.POLYMER_DB = [
   {
     // Structure built from the shared acrylic backbone template; formula C9H14O3, repeat mass 170.2.
     name: "Poly(tetrahydrofurfuryl methacrylate)", aka: ["PTHFMA"], monomer: "tetrahydrofurfuryl methacrylate",
-    cls: "Addition (methacrylate)", cas: null,
+    cls: "Addition (methacrylate)", cas: null, tg: "57 °C", tgSource: "Lu et al., J. Polym. Sci. B 55, 1526 (2017), doi:10.1002/polb.24408, Table 2: 57 °C. Second source: US 5817727: 49 °C, DSC, 20 °C/min.",
     tags: ["acrylic","methacrylate","biomedical","specialty"],
     note: "A cyclic ether ester used in dental and bone-cement formulations, where its polarity improves wetting of the mineral phase over plain alkyl methacrylates.",
     verified: false,
@@ -7239,7 +7239,7 @@ window.POLYMER_DB = [
   {
     // Structure built from the shared acrylic backbone template; formula C8H12O3, repeat mass 156.2.
     name: "Poly(tetrahydrofurfuryl acrylate)", aka: ["PTHFA"], monomer: "tetrahydrofurfuryl acrylate",
-    cls: "Addition (acrylate)", cas: null,
+    cls: "Addition (acrylate)", cas: null, tg: "-11 °C", tgSource: "Lu et al., J. Polym. Sci. B 55, 1526 (2017), doi:10.1002/polb.24408, Table 2: -11 °C. Second source: US patent 12781100 homopolymer table: -13 °C; OSTI 1407777 (RAFT polymer): about -13 °C.",
     tags: ["acrylic","acrylate","coating","specialty"],
     note: "A low-viscosity reactive diluent for UV-curable coatings; the tetrahydrofuran ring gives polarity and adhesion without an aromatic group.",
     verified: false,
@@ -7309,7 +7309,7 @@ window.POLYMER_DB = [
   {
     // Structure built from the shared acrylic backbone template; formula C6H9BrO2, repeat mass 193.0.
     name: "Poly(2-bromoethyl methacrylate)", aka: [], monomer: "2-bromoethyl methacrylate",
-    cls: "Addition (methacrylate)", cas: null,
+    cls: "Addition (methacrylate)", cas: null, tg: "52 °C", tgSource: "Andrews & Grulke, Glass Transition Temperatures of Polymers, in Polymer Handbook, 4th ed., Wiley (1999), Sect. VI, Table 1: 325 K. Second source: CRC Handbook of Chemistry and Physics, Sect. 13, Tg table (R. B. Fox): 325 K.",
     tags: ["acrylic","methacrylate","specialty"],
     note: "A precursor polymer: the pendant primary bromide is displaced by azide, amine or thiolate to give side groups that could not survive the polymerisation directly.",
     verified: false,
@@ -7339,7 +7339,7 @@ window.POLYMER_DB = [
   {
     // Structure built from the shared acrylic backbone template; formula C6H7NO2, repeat mass 125.1.
     name: "Poly(2-cyanoethyl acrylate)", aka: [], monomer: "2-cyanoethyl acrylate",
-    cls: "Addition (acrylate)", cas: null,
+    cls: "Addition (acrylate)", cas: null, tg: "4 °C", tgSource: "Andrews & Grulke, Glass Transition Temperatures of Polymers, in Polymer Handbook, 4th ed., Wiley (1999), Sect. VI, Table 1: 277 K. Second source: CRC Handbook of Chemistry and Physics, Sect. 13, Tg table (R. B. Fox): 277 K; Sigma-Aldrich Thermal Transitions of Homopolymers: 4 °C.",
     tags: ["acrylic","acrylate","specialty"],
     note: "The nitrile gives a high dielectric constant, which is what cyanoethyl-substituted polymers are made for - dielectric layers and electrolyte binders.",
     verified: false,
@@ -7349,7 +7349,7 @@ window.POLYMER_DB = [
   {
     // Structure built from the shared acrylic backbone template; formula C8H9NO4, repeat mass 183.2.
     name: "Poly(N-succinimidyl methacrylate)", aka: ["poly(NHS methacrylate)"], monomer: "N-hydroxysuccinimidyl methacrylate",
-    cls: "Addition (methacrylate)", cas: null,
+    cls: "Addition (methacrylate)", cas: null, tg: "140 °C", tgSource: "Feng, thesis, University of Twente, Ch. 3: 140 °C, DSC, Mn 3650.",
     tags: ["acrylic","methacrylate","biomedical","specialty"],
     note: "An activated-ester polymer whose side groups react cleanly with primary amines. Together with the pentafluorophenyl esters it is the standard way to make a set of methacrylamides from a single well-characterised parent chain.",
     verified: false,
@@ -7399,7 +7399,7 @@ window.POLYMER_DB = [
   {
     // Structure built from the shared acrylic backbone template; formula C10H19NO2, repeat mass 185.3.
     name: "Poly(2-(tert-butylamino)ethyl methacrylate)", aka: ["PTBAEMA"], monomer: "2-(tert-butylamino)ethyl methacrylate",
-    cls: "Addition (methacrylate)", cas: null,
+    cls: "Addition (methacrylate)", cas: null, tg: "33 °C", tgSource: "Andrews & Grulke, Glass Transition Temperatures of Polymers, in Polymer Handbook, 4th ed., Wiley (1999), Sect. VI, Table 1: 306 K. Second source: Sigma-Aldrich Thermal Transitions of Homopolymers: 33 °C; Miccio et al., Polymers 14, 1573 (2022), Table S1: 306 K.",
     tags: ["acrylic","methacrylate","polyelectrolyte","specialty"],
     note: "A hindered secondary amine methacrylate. The bulk around the nitrogen lowers its basicity relative to the dialkylamino esters and makes the polymer antimicrobial rather than simply cationic.",
     verified: false,
@@ -7409,7 +7409,7 @@ window.POLYMER_DB = [
   {
     // Structure built from the shared acrylic backbone template; formula C12H23NO2, repeat mass 213.3.
     name: "Poly(2-(diisopropylamino)ethyl methacrylate)", aka: ["PDPAEMA"], monomer: "2-(diisopropylamino)ethyl methacrylate",
-    cls: "Addition (methacrylate)", cas: null,
+    cls: "Addition (methacrylate)", cas: null, tg: "24 °C", tgSource: "Pardini et al., Int. J. Polym. Anal. Charact. 23, 207 (2018), doi:10.1080/1023666X.2017.1416998: 23.5 °C, modulated DSC. Second source: HEMA/DPA hydrogel paper, CONICET repository: 22.5 °C, modulated DSC.",
     tags: ["acrylic","methacrylate","polyelectrolyte","biomedical","specialty"],
     note: "Its side-chain pKa near 6.2 sits just below physiological pH, so the polymer switches from soluble to insoluble across the endosomal pH range - the basis of a large family of pH-responsive drug carriers.",
     verified: false,
@@ -7449,7 +7449,7 @@ window.POLYMER_DB = [
   {
     // Structure built from the shared acrylic backbone template; formula C7H8F4O2, repeat mass 200.1.
     name: "Poly(2,2,3,3-tetrafluoropropyl methacrylate)", aka: [], monomer: "2,2,3,3-tetrafluoropropyl methacrylate",
-    cls: "Addition (methacrylate)", cas: null,
+    cls: "Addition (methacrylate)", cas: null, tg: "75 °C", tgSource: "EP 0094057 B1, Copolymers for optical fibers, homopolymer Tg by DSC at 10 °C/min: 75 °C. Second source: Aldrich fluoromonomer bulletin (literature homopolymer Tg): 68 °C.",
     tags: ["acrylic","methacrylate","fluoropolymer","specialty"],
     note: "A partially fluorinated methacrylate. The low refractive index and surface energy come with a C-H bond at the end of the chain, so it is less inert than the fully fluorinated esters.",
     verified: false,
@@ -7459,7 +7459,7 @@ window.POLYMER_DB = [
   {
     // Structure built from the shared acrylic backbone template; formula C7H7F5O2, repeat mass 218.1.
     name: "Poly(2,2,3,3,3-pentafluoropropyl methacrylate)", aka: [], monomer: "2,2,3,3,3-pentafluoropropyl methacrylate",
-    cls: "Addition (methacrylate)", cas: null,
+    cls: "Addition (methacrylate)", cas: null, tg: "72 °C", tgSource: "EP 0094057 B1, Copolymers for optical fibers, homopolymer Tg by DSC at 10 °C/min: 72 °C. Second source: Aldrich fluoromonomer bulletin (literature homopolymer Tg): 70 and 77 °C.",
     tags: ["acrylic","methacrylate","fluoropolymer","optical","specialty"],
     note: "A low-surface-energy methacrylate used in optical cladding and release coatings; the fluorine content drops the refractive index well below that of PMMA.",
     verified: false,
@@ -7469,7 +7469,7 @@ window.POLYMER_DB = [
   {
     // Structure built from the shared acrylic backbone template; formula C6H4F6O2, repeat mass 222.1.
     name: "Poly(hexafluoroisopropyl acrylate)", aka: [], monomer: "hexafluoroisopropyl acrylate",
-    cls: "Addition (acrylate)", cas: null,
+    cls: "Addition (acrylate)", cas: null, tg: "-23 °C", tgSource: "Sigma-Aldrich product 630152, Poly(1,1,1,3,3,3-hexafluoroisopropyl acrylate): -23 °C.",
     tags: ["acrylic","acrylate","fluoropolymer","optical","specialty"],
     note: "Two trifluoromethyl groups on the ester carbon give a very low refractive index and a strongly acidic alpha C-H, the feature exploited in fluorinated photoresists.",
     verified: false,
@@ -7509,7 +7509,7 @@ window.POLYMER_DB = [
   {
     // Structure built from the shared acrylic backbone template; formula C4H5FO2, repeat mass 104.1.
     name: "Poly(methyl 2-fluoroacrylate)", aka: [], monomer: "methyl 2-fluoroacrylate",
-    cls: "Addition (acrylate)", cas: null,
+    cls: "Addition (acrylate)", cas: null, tg: "131 °C", tgSource: "Andrews & Grulke, Glass Transition Temperatures of Polymers, in Polymer Handbook, 4th ed., Wiley (1999), Sect. VI, Table 1: 404 K. Second source: Synthesis and Polymerization of Methyl alpha-Fluoroacrylate (Macromolecules reprint): 128 °C, thermomechanical analysis.",
     tags: ["acrylic","acrylate","fluoropolymer","optical","specialty"],
     note: "Replacing the alpha-methyl of PMMA with fluorine raises Tg and lowers the refractive index; the polymer is used as optical fibre cladding.",
     verified: false,
@@ -7519,7 +7519,7 @@ window.POLYMER_DB = [
   {
     // Structure built from the shared acrylic backbone template; formula C5H7ClO2, repeat mass 134.6.
     name: "Poly(ethyl alpha-chloroacrylate)", aka: [], monomer: "ethyl alpha-chloroacrylate",
-    cls: "Addition (acrylate)", cas: null,
+    cls: "Addition (acrylate)", cas: null, tg: "93 °C", tgSource: "Van Krevelen, Properties of Polymers, Table 6.6: 366 K, atactic. Second source: Polymer Handbook: 366 K, Vicat.",
     tags: ["acrylic","acrylate","specialty"],
     note: "The alpha-chloro acrylates are far more sensitive to the electron beam than their methacrylate analogues, which is what put poly(alpha-chloroacrylate) esters into electron-beam resists.",
     verified: false,
@@ -7529,7 +7529,7 @@ window.POLYMER_DB = [
   {
     // Structure built from the shared acrylic backbone template; formula C4H7NO, repeat mass 85.1.
     name: "Poly(N-methylacrylamide)", aka: ["PNMA"], monomer: "N-methylacrylamide",
-    cls: "Addition (vinyl)", cas: null,
+    cls: "Addition (vinyl)", cas: null, tg: "171 °C", tgSource: "Guaita, Chiantore and Costa, Makromol. Chem. Rapid Commun. (1982), doi:10.1002/marc.1982.030030509, Table 1: 444 K by quantitative DTA.",
     tags: ["acrylic","water-soluble","specialty"],
     note: "The smallest N-alkyl acrylamide. It is water-soluble at all temperatures - the LCST behaviour of the acrylamide family only appears once the N-alkyl group is large enough to be genuinely hydrophobic.",
     verified: false,
@@ -7539,7 +7539,7 @@ window.POLYMER_DB = [
   {
     // Structure built from the shared acrylic backbone template; formula C5H9NO, repeat mass 99.1.
     name: "Poly(N-ethylacrylamide)", aka: [], monomer: "N-ethylacrylamide",
-    cls: "Addition (vinyl)", cas: null,
+    cls: "Addition (vinyl)", cas: null, tg: "139 °C", tgSource: "Adv. Polym. Sci. 242, 29 (2011), Table 2: 138.6 °C, Mw 204,000.",
     tags: ["acrylic","water-soluble","specialty"],
     note: "One methylene short of the thermoresponsive window; it stays soluble in water where poly(N-isopropylacrylamide) phase-separates at 32 °C.",
     verified: false,
@@ -7559,7 +7559,7 @@ window.POLYMER_DB = [
   {
     // Structure built from the shared acrylic backbone template; formula C7H13NO, repeat mass 127.2.
     name: "Poly(N-butylacrylamide)", aka: [], monomer: "N-butylacrylamide",
-    cls: "Addition (vinyl)", cas: null,
+    cls: "Addition (vinyl)", cas: null, tg: "83 °C", tgSource: "Synthesis and characterization of block copolymers, JKU Linz thesis 11372230: 83.1 °C by DSC, Mn about 5000. Second source: Same thesis citing literature: 91.9 °C.",
     tags: ["acrylic","specialty"],
     note: "Hydrophobic enough that the homopolymer is no longer water-soluble; it is used as the hydrophobic comonomer that pulls the LCST of acrylamide copolymers downwards.",
     verified: false,
@@ -7609,7 +7609,7 @@ window.POLYMER_DB = [
   {
     // Structure built from the shared acrylic backbone template; formula C9H9NO, repeat mass 147.2.
     name: "Poly(N-phenylacrylamide)", aka: [], monomer: "N-phenylacrylamide",
-    cls: "Addition (vinyl)", cas: null,
+    cls: "Addition (vinyl)", cas: null, tg: "160 °C", tgSource: "Guaita, Chiantore and Costa, Makromol. Chem. Rapid Commun. (1982), doi:10.1002/marc.1982.030030509, Table 2: 433 K by quantitative DTA.",
     tags: ["acrylic","specialty"],
     note: "An aromatic acrylamide. Conjugation between the ring and the amide reduces the nitrogen's hydrogen-bond donation, so it behaves less like an amide than its structure suggests.",
     verified: false,
@@ -7709,7 +7709,7 @@ window.POLYMER_DB = [
   {
     // Structure built from the shared acrylic backbone template; formula C7H13NO, repeat mass 127.2.
     name: "Poly(N-isopropylmethacrylamide)", aka: ["PNIPMAM"], monomer: "N-isopropylmethacrylamide",
-    cls: "Addition (vinyl)", cas: null,
+    cls: "Addition (vinyl)", cas: null, tg: "172 °C", tgSource: "Thermoresponsive and co-nonsolvency behavior of poly(N-vinyl isobutyramide) and poly(N-isopropyl methacrylamide), Colloid Polym. Sci. 301, 703 (2023), doi:10.1007/s00396-023-05083-4: about 172 °C by DSC.",
     tags: ["acrylic","thermoresponsive","specialty"],
     note: "The alpha-methyl raises the LCST to about 44 °C, roughly twelve degrees above poly(N-isopropylacrylamide) - the cleanest illustration that backbone hydrophilicity, not just the side group, sets the transition.",
     verified: false,
@@ -7739,7 +7739,7 @@ window.POLYMER_DB = [
   {
     // Structure built from the shared acrylic backbone template; formula C8H15NO, repeat mass 141.2.
     name: "Poly(N-tert-butylmethacrylamide)", aka: [], monomer: "N-tert-butylmethacrylamide",
-    cls: "Addition (vinyl)", cas: null,
+    cls: "Addition (vinyl)", cas: null, tg: "160 °C", tgSource: "Andrews and Grulke, Glass Transition Temperatures of Polymers, in Polymer Handbook 4th ed., p. VI/205 (1999), Table 1: 433 K.",
     tags: ["acrylic","specialty"],
     note: "A hindered, hydrophobic methacrylamide with a high Tg, used as the rigid comonomer in hair fixatives and in thermoresponsive copolymers.",
     verified: false,
@@ -7813,7 +7813,7 @@ window.POLYMER_DB = [
     // *-O-Si(R)(R')-*, the library's siloxane repeat unit; formula C3H8OSi, repeat mass 88.2.
     name: "Poly(methylethylsiloxane)", aka: [], monomer: "methylethylcyclosiloxane",
     noScheme: "the monomer is a cyclic siloxane - D4, D3 or a substituted ring - and one repeat unit is only a quarter or a third of it, so closing this unit would draw a two-membered ring that does not exist rather than the cyclotetrasiloxane that was actually charged",
-    cls: "Ring-opening (silicone)", cas: null,
+    cls: "Ring-opening (silicone)", cas: null, tg: "-139 °C", tgSource: "Shen & Interrante, Macromolecules 30, 5485-5489 (1997), doi:10.1021/ma970026j, abstract: -139 °C by DSC. Second source: Stern et al. 1987, Table I: -135 °C.",
     tags: ["silicone","elastomer","specialty"],
     note: "One methylene beyond PDMS. The asymmetric substitution frustrates the crystallisation that gives PDMS its -40 °C melting transition, so this stays amorphous to lower temperatures.",
     verified: false,
@@ -7824,7 +7824,7 @@ window.POLYMER_DB = [
     // *-O-Si(R)(R')-*, the library's siloxane repeat unit; formula C4H10OSi, repeat mass 102.2.
     name: "Poly(methylpropylsiloxane)", aka: [], monomer: "methylpropylcyclosiloxane",
     noScheme: "the monomer is a cyclic siloxane - D4, D3 or a substituted ring - and one repeat unit is only a quarter or a third of it, so closing this unit would draw a two-membered ring that does not exist rather than the cyclotetrasiloxane that was actually charged",
-    cls: "Ring-opening (silicone)", cas: null,
+    cls: "Ring-opening (silicone)", cas: null, tg: "-120 °C", tgSource: "Shen & Interrante, Macromolecules 30, 5485-5489 (1997), doi:10.1021/ma970026j, abstract: -120 °C by DSC. Second source: Stern et al. 1987, Table I: -120 °C.",
     tags: ["silicone","elastomer","specialty"],
     note: "A siloxane fluid whose propyl group raises compatibility with hydrocarbon oils while keeping the low-temperature flexibility of the Si-O backbone.",
     verified: false,
@@ -7835,7 +7835,7 @@ window.POLYMER_DB = [
     // *-O-Si(R)(R')-*, the library's siloxane repeat unit; formula C5H12OSi, repeat mass 116.2.
     name: "Poly(methylbutylsiloxane)", aka: [], monomer: "methylbutylcyclosiloxane",
     noScheme: "the monomer is a cyclic siloxane - D4, D3 or a substituted ring - and one repeat unit is only a quarter or a third of it, so closing this unit would draw a two-membered ring that does not exist rather than the cyclotetrasiloxane that was actually charged",
-    cls: "Ring-opening (silicone)", cas: null,
+    cls: "Ring-opening (silicone)", cas: null, tg: "-115 °C", tgSource: "Shen & Interrante, Macromolecules 30, 5485-5489 (1997), doi:10.1021/ma970026j, abstract: -115 °C by DSC.",
     tags: ["silicone","specialty"],
     note: "Alkyl-modified silicone fluid. Each added carbon raises the solubility parameter towards that of a hydrocarbon and lowers the surface activity that pure PDMS is used for.",
     verified: false,
@@ -7846,7 +7846,7 @@ window.POLYMER_DB = [
     // *-O-Si(R)(R')-*, the library's siloxane repeat unit; formula C7H16OSi, repeat mass 144.3.
     name: "Poly(methylhexylsiloxane)", aka: [], monomer: "methylhexylcyclosiloxane",
     noScheme: "the monomer is a cyclic siloxane - D4, D3 or a substituted ring - and one repeat unit is only a quarter or a third of it, so closing this unit would draw a two-membered ring that does not exist rather than the cyclotetrasiloxane that was actually charged",
-    cls: "Ring-opening (silicone)", cas: null,
+    cls: "Ring-opening (silicone)", cas: null, tg: "-108 °C", tgSource: "Shen & Interrante, Macromolecules 30, 5485-5489 (1997), doi:10.1021/ma970026j, abstract: -108 °C by DSC. Second source: 'Formation of polymethylsiloxanes with alkyl side groups', Table I: -112 °C by DSC, 93% substituted oligomer.",
     tags: ["silicone","specialty"],
     note: "The hexyl substituent makes this miscible with mineral oil, which is why alkylmethyl siloxanes of this length are used as antifoams in systems where PDMS itself would be rejected.",
     verified: false,
@@ -7879,7 +7879,7 @@ window.POLYMER_DB = [
     // *-O-Si(R)(R')-*, the library's siloxane repeat unit; formula C6H14OSi, repeat mass 130.3.
     name: "Poly(dipropylsiloxane)", aka: [], monomer: "hexapropylcyclotrisiloxane",
     noScheme: "the monomer is a cyclic siloxane - D4, D3 or a substituted ring - and one repeat unit is only a quarter or a third of it, so closing this unit would draw a two-membered ring that does not exist rather than the cyclotetrasiloxane that was actually charged",
-    cls: "Ring-opening (silicone)", cas: null,
+    cls: "Ring-opening (silicone)", cas: null, tg: "-109 °C", tgSource: "Godovsky & Papkov, in Mark (ed.), Polymer Data Handbook, Oxford University Press (1999), Poly(di-n-propylsiloxane): 164 K by DSC. Second source: Out et al. 1994: -110 °C.",
     tags: ["silicone","specialty"],
     note: "Symmetrically substituted like PDMS but with three-carbon groups, which is enough to shift the mesophase behaviour that the dialkylsiloxanes are studied for.",
     verified: false,
@@ -7890,7 +7890,7 @@ window.POLYMER_DB = [
     // *-O-Si(R)(R')-*, the library's siloxane repeat unit; formula C8H18OSi, repeat mass 158.3.
     name: "Poly(dibutylsiloxane)", aka: [], monomer: "octabutylcyclotetrasiloxane",
     noScheme: "the monomer is a cyclic siloxane - D4, D3 or a substituted ring - and one repeat unit is only a quarter or a third of it, so closing this unit would draw a two-membered ring that does not exist rather than the cyclotetrasiloxane that was actually charged",
-    cls: "Ring-opening (silicone)", cas: null,
+    cls: "Ring-opening (silicone)", cas: null, tg: "-116 °C", tgSource: "Out, Siffrin, Frey, Oelfin, Kogler & Moller, 'Mesomorphic Flexible Chain Polymers Based on Silicon', vol. 5, 796-804 (1994), table of transition temperatures of poly(di-n-alkylsiloxane)s: -116 °C. Second source: Godovsky & Papkov, in Mark (ed.), Polymer Data Handbook, Oxford University Press (1999): 157 K (-116 °C) by DSC.",
     tags: ["silicone","specialty"],
     note: "A symmetric dialkylsiloxane. Members of this series from dipropyl upwards form columnar mesophases between their glass transition and melting point - liquid crystallinity from side chains alone.",
     verified: false,
@@ -7901,7 +7901,7 @@ window.POLYMER_DB = [
     // *-O-Si(R)(R')-*, the library's siloxane repeat unit; formula C12H26OSi, repeat mass 214.4.
     name: "Poly(dihexylsiloxane)", aka: [], monomer: "hexahexylcyclotrisiloxane",
     noScheme: "the monomer is a cyclic siloxane - D4, D3 or a substituted ring - and one repeat unit is only a quarter or a third of it, so closing this unit would draw a two-membered ring that does not exist rather than the cyclotetrasiloxane that was actually charged",
-    cls: "Ring-opening (silicone)", cas: null,
+    cls: "Ring-opening (silicone)", cas: null, tg: "-105 °C", tgSource: "Godovsky & Papkov, in Mark (ed.), Polymer Data Handbook, Oxford University Press (1999), Poly(di-n-hexylsiloxane): 168 K by DSC. Second source: Out et al. 1994: -96 °C.",
     tags: ["silicone","liquid crystalline","specialty"],
     note: "One of the dialkylsiloxane mesophase formers; the hexyl chains pack into a two-dimensional lattice while the backbone stays disordered.",
     verified: false,
@@ -7923,7 +7923,7 @@ window.POLYMER_DB = [
     // *-O-Si(R)(R')-*, the library's siloxane repeat unit; formula C4H11NOSi, repeat mass 117.2.
     name: "Poly(aminopropylmethylsiloxane)", aka: ["poly(3-aminopropylmethylsiloxane)"], monomer: "aminopropylmethylcyclosiloxane",
     noScheme: "the monomer is a cyclic siloxane - D4, D3 or a substituted ring - and one repeat unit is only a quarter or a third of it, so closing this unit would draw a two-membered ring that does not exist rather than the cyclotetrasiloxane that was actually charged",
-    cls: "Ring-opening (silicone)", cas: null,
+    cls: "Ring-opening (silicone)", cas: null, tg: "-65 °C", tgSource: "Pozuelo & Baselga, Polymer 43, 6049 (2002), e-archivo.uc3m.es; PMC9788219 Table 1 (-68).",
     tags: ["silicone","coating","specialty"],
     note: "The amine-functional silicone fluid. Pendant primary amines give it substantivity to hair, textiles and cellulose - the chemistry behind almost every silicone fabric and hair conditioner - and a site for cure with epoxies and isocyanates.",
     verified: false,
@@ -7945,7 +7945,7 @@ window.POLYMER_DB = [
     // *-O-Si(R)(R')-*, the library's siloxane repeat unit; formula C4H10OSSi, repeat mass 134.3.
     name: "Poly(mercaptopropylmethylsiloxane)", aka: [], monomer: "mercaptopropylmethylcyclosiloxane",
     noScheme: "the monomer is a cyclic siloxane - D4, D3 or a substituted ring - and one repeat unit is only a quarter or a third of it, so closing this unit would draw a two-membered ring that does not exist rather than the cyclotetrasiloxane that was actually charged",
-    cls: "Ring-opening (silicone)", cas: null,
+    cls: "Ring-opening (silicone)", cas: null, tg: "-95 °C", tgSource: "'Correlation between Locally Ordered (Hydrogen-Bonded) Nanodomains and Puzzling Dynamics of Polymethysiloxane Derivative', Macromolecules (2020), doi:10.1021/acs.macromol.0c01289: 178 K by DSC. Second source: J. Phys. Chem. C (2023), doi:10.1021/acs.jpcc.3c04882: 178 K by DSC, 177 K dielectric.",
     tags: ["silicone","specialty"],
     note: "A thiol-functional silicone. The pendant SH adds across vinyl groups under UV in a thiol-ene cure and binds gold and other soft metals, which puts it in both adhesives and particle surface chemistry.",
     verified: false,
@@ -8033,7 +8033,7 @@ window.POLYMER_DB = [
     // *-O-Si(R)(R')-*, the library's siloxane repeat unit; formula C7H7F9OSi, repeat mass 306.2.
     name: "Poly(nonafluorohexylmethylsiloxane)", aka: [], monomer: "nonafluorohexylmethylcyclosiloxane",
     noScheme: "the monomer is a cyclic siloxane - D4, D3 or a substituted ring - and one repeat unit is only a quarter or a third of it, so closing this unit would draw a two-membered ring that does not exist rather than the cyclotetrasiloxane that was actually charged",
-    cls: "Ring-opening (silicone)", cas: null,
+    cls: "Ring-opening (silicone)", cas: null, tg: "-75 °C", tgSource: "Pasquet, Longuet, Hamdani-Devarennes, Ameduri & Ganachaud, in Owen & Dvornic (eds.), Silicone Surface Science, Springer (2012), chapter 5, Table 5.3: -75 °C.",
     tags: ["silicone","fluoropolymer","specialty"],
     note: "A longer-tail fluorosilicone than the trifluoropropyl standard. More fluorine means better fuel and solvent resistance, but the tails crystallise and the fluid stiffens.",
     verified: false,
@@ -8231,7 +8231,7 @@ window.POLYMER_DB = [
     // *-O-Si(R)(R')-*, the library's siloxane repeat unit; formula C8H10OSi, repeat mass 150.3.
     name: "Poly(methyl(4-methylphenyl)siloxane)", aka: ["poly(methyl-p-tolylsiloxane)"], monomer: "methyltolylcyclosiloxane",
     noScheme: "the monomer is a cyclic siloxane - D4, D3 or a substituted ring - and one repeat unit is only a quarter or a third of it, so closing this unit would draw a two-membered ring that does not exist rather than the cyclotetrasiloxane that was actually charged",
-    cls: "Ring-opening (silicone)", cas: null,
+    cls: "Ring-opening (silicone)", cas: null, tg: "-14 °C", tgSource: "Paluch, Pawlus & Roland, Macromolecules 35, 7338-7342 (2002), doi:10.1021/ma020587x, text: calorimetric Tg 259.5 K (-13.7 °C), poly(methyl-p-tolylsiloxane). Second source: Kanaya et al., Acta Polymerica (1994), doi:10.1002/actp.1994.010450302, abstract: -17 °C.",
     tags: ["silicone","optical","specialty"],
     note: "A methylated aryl siloxane; the extra methyl lowers the melting point of the fluid relative to poly(methylphenylsiloxane) while keeping most of the refractive index gain.",
     verified: false,
@@ -8848,7 +8848,7 @@ window.POLYMER_DB = [
   {
     // Structure built from the shared acrylic backbone template; formula C12H14O3, repeat mass 206.2.
     name: "Poly(2-phenoxyethyl methacrylate)", aka: ["poly(PhOEMA)"], monomer: "2-phenoxyethyl methacrylate",
-    cls: "Addition (methacrylate)", cas: null,
+    cls: "Addition (methacrylate)", cas: null, tg: "26 °C", tgSource: "Fokaidis-Psyllas et al., Polym. Bull. 82, 9161 (2025), doi:10.1007/s00289-025-05885-2: 25.5 °C, DSC.",
     tags: ["acrylic","methacrylate","optical","coating","specialty"],
     note: "An aromatic ether ester with a high refractive index and good adhesion to polar substrates. The ether oxygen between the ring and the backbone gives it far more chain mobility than poly(phenyl methacrylate) at a similar aromatic content.",
     verified: false,
@@ -8888,7 +8888,7 @@ window.POLYMER_DB = [
   {
     // Structure built from the shared acrylic backbone template; formula C12H14O2, repeat mass 190.2.
     name: "Poly(2,6-dimethylphenyl methacrylate)", aka: [], monomer: "2,6-dimethylphenyl methacrylate",
-    cls: "Addition (methacrylate)", cas: null,
+    cls: "Addition (methacrylate)", cas: null, tg: "167 °C", tgSource: "Andrews & Grulke, Glass Transition Temperatures of Polymers, in Polymer Handbook, 4th ed., Wiley (1999), Sect. VI, Table 1: 440 K. Second source: Syromyatnikov et al., Russ. Chem. Rev. 68, 781 (1999): 177 °C, infinite molecular weight.",
     tags: ["acrylic","methacrylate","optical","specialty"],
     note: "Both ortho positions are blocked, so the ring is held nearly perpendicular to the ester. That fixed twist gives one of the highest glass transitions among the alkyl-substituted aryl methacrylates.",
     verified: false,
@@ -8908,7 +8908,7 @@ window.POLYMER_DB = [
   {
     // Structure built from the shared acrylic backbone template; formula C11H7F5O2, repeat mass 266.2.
     name: "Poly(pentafluorobenzyl methacrylate)", aka: [], monomer: "pentafluorobenzyl methacrylate",
-    cls: "Addition (methacrylate)", cas: null,
+    cls: "Addition (methacrylate)", cas: null, tg: "65 °C", tgSource: "Li et al., Macromol. Chem. Phys. 223 (2022), doi:10.1002/macp.202200225: 65 °C, RAFT polymer, Mn 27 200. Second source: Friedt et al., ACS Omega 10, 10903 (2025), doi:10.1021/acsomega.4c08826: 77.5 °C, DSC.",
     tags: ["acrylic","methacrylate","fluoropolymer","optical","specialty"],
     note: "The methylene spacer makes this a stable ester rather than the activated one that pentafluorophenyl methacrylate is, so the fluorinated ring stays on the chain instead of being displaced by amines.",
     verified: false,
@@ -8948,7 +8948,7 @@ window.POLYMER_DB = [
   {
     // Structure built from the shared acrylic backbone template; formula C10H14O5, repeat mass 214.2.
     name: "Poly(2-(acetoacetoxy)ethyl methacrylate)", aka: ["PAAEM"], monomer: "2-(acetoacetoxy)ethyl methacrylate",
-    cls: "Addition (methacrylate)", cas: null,
+    cls: "Addition (methacrylate)", cas: null, tg: "6 °C", tgSource: "RSC Polym. Chem. (2022), doi:10.1039/D2PY00167E, Table S4: 6 °C, DSC midpoint, DP 61.",
     tags: ["acrylic","methacrylate","coating","crosslinker","specialty"],
     note: "The beta-ketoester side group chelates metal ions and condenses with amines to enamines at room temperature, which is how ambient-cure latex coatings crosslink without an oven or an isocyanate.",
     verified: false,
@@ -8968,7 +8968,7 @@ window.POLYMER_DB = [
   {
     // Structure built from the shared acrylic backbone template; formula C7H9NO3, repeat mass 155.2.
     name: "Poly(2-isocyanatoethyl methacrylate)", aka: ["PIEM"], monomer: "2-isocyanatoethyl methacrylate",
-    cls: "Addition (methacrylate)", cas: null,
+    cls: "Addition (methacrylate)", cas: null, tg: "47 °C", tgSource: "Homopolymerization and copolymerization of isocyanatoethyl methacrylate, J. Polym. Sci. A (2006), doi:10.1002/pola.21568, abstract: 47 °C. Second source: Karenz MOI supplier page: 60 °C (homopolymer), method not given.",
     tags: ["acrylic","methacrylate","coating","crosslinker","specialty"],
     note: "Carries an isocyanate through a radical polymerisation, giving a polymer that couples to alcohols, amines and thiols without a coupling agent. It has to be kept rigorously dry - water converts the pendant NCO to an amine, which then crosslinks the chain it came from.",
     verified: false,
@@ -8988,7 +8988,7 @@ window.POLYMER_DB = [
   {
     // Structure built from the shared acrylic backbone template; formula C7H9NO2, repeat mass 139.2.
     name: "Poly(2-cyanoethyl methacrylate)", aka: [], monomer: "2-cyanoethyl methacrylate",
-    cls: "Addition (methacrylate)", cas: null,
+    cls: "Addition (methacrylate)", cas: null, tg: "91 °C", tgSource: "Andrews & Grulke, Glass Transition Temperatures of Polymers, in Polymer Handbook, 4th ed., Wiley (1999), Sect. VI, Table 1: 364 K. Second source: CRC Handbook of Chemistry and Physics, Sect. 13, Tg table (R. B. Fox): 364 K.",
     tags: ["acrylic","methacrylate","specialty"],
     note: "A high-dielectric methacrylate. The nitrile dipole raises permittivity sharply, which puts these polymers in capacitor films and in electrolyte binders.",
     verified: false,
@@ -9028,7 +9028,7 @@ window.POLYMER_DB = [
   {
     // Structure built from the shared acrylic backbone template; formula C9H18NO2, repeat mass 172.2 (the cation; the counter-ion is not drawn).
     name: "Poly(2-(methacryloyloxy)ethyl trimethylammonium chloride)", aka: ["PMETAC","poly(METAC)"], monomer: "2-(methacryloyloxy)ethyl trimethylammonium chloride",
-    cls: "Addition (methacrylate)", cas: null,
+    cls: "Addition (methacrylate)", cas: null, tg: "185 °C", tgSource: "Nanocomposites Assembled via Electrostatic Interactions between Cellulose Nanocrystals and a Cationic Polymer, Biomacromolecules (2021), doi:10.1021/acs.biomac.1c01056: 185 °C, DSC second heating. Second source: Adv. Mater. Interfaces (2024), doi:10.1002/admi.202400025: about 180 °C reported for dry bulk polymer.",
     tags: ["acrylic","polyelectrolyte","water-soluble","specialty"],
     note: "A permanently charged polycation - the quaternary ammonium does not titrate, so the charge density is the same at any pH. Used in antimicrobial coatings, in flocculants and as the grafted brush that gives surfaces a strong, pH-independent surface charge. The chloride counter-ion is not drawn.",
     verified: false,
@@ -9198,7 +9198,7 @@ window.POLYMER_DB = [
   {
     // Structure built from the shared acrylic backbone template; formula C8H8F6O2, repeat mass 250.1.
     name: "Poly(2,2,3,4,4,4-hexafluorobutyl methacrylate)", aka: [], monomer: "2,2,3,4,4,4-hexafluorobutyl methacrylate",
-    cls: "Addition (methacrylate)", cas: null,
+    cls: "Addition (methacrylate)", cas: null, tg: "50 °C", tgSource: "EP 0094057 B1, Copolymers for optical fibers, homopolymer Tg by DSC at 10 °C/min: 50 °C. Second source: ACS Appl. Polym. Mater. supporting information (ap4c03792): 46 °C reported.",
     tags: ["acrylic","methacrylate","fluoropolymer","optical","specialty"],
     note: "A partially fluorinated methacrylate with a low refractive index and low surface energy, used in optical fibre cladding and in fluorinated block copolymers where a fully perfluorinated side chain would crystallise.",
     verified: false,
@@ -9208,7 +9208,7 @@ window.POLYMER_DB = [
   {
     // Structure built from the shared acrylic backbone template; formula C9H8F8O2, repeat mass 300.1.
     name: "Poly(1H,1H,5H-octafluoropentyl methacrylate)", aka: [], monomer: "1H,1H,5H-octafluoropentyl methacrylate",
-    cls: "Addition (methacrylate)", cas: null,
+    cls: "Addition (methacrylate)", cas: null, tg: "36 °C", tgSource: "Andrews & Grulke, Glass Transition Temperatures of Polymers, in Polymer Handbook, 4th ed., Wiley (1999), Sect. VI, Table 1: 309 K. Second source: Miccio et al., Polymers 14, 1573 (2022), Table S1: 309 K.",
     tags: ["acrylic","methacrylate","fluoropolymer","specialty"],
     note: "The terminal C-H distinguishes this from a fully perfluorinated ester: it keeps the side chains from packing into the crystalline bilayers that make the long perfluoroalkyl acrylates waxy.",
     verified: false,
@@ -9233,7 +9233,7 @@ window.POLYMER_DB = [
     // *-O-Si(R)(R')-*, the library's siloxane repeat unit; formula C6H14OSi, repeat mass 130.3.
     name: "Poly(methylpentylsiloxane)", aka: [], monomer: "methylpentylcyclosiloxane",
     noScheme: "the monomer is a cyclic siloxane - D4, D3 or a substituted ring - and one repeat unit is only a quarter or a third of it, so closing this unit would draw a two-membered ring that does not exist rather than the cyclotetrasiloxane that was actually charged",
-    cls: "Ring-opening (silicone)", cas: null,
+    cls: "Ring-opening (silicone)", cas: null, tg: "-112 °C", tgSource: "Shen & Interrante, Macromolecules 30, 5485-5489 (1997), doi:10.1021/ma970026j, abstract: -111.9 °C by DSC.",
     tags: ["silicone","specialty"],
     note: "The C5 alkylmethyl siloxane, between the butyl and hexyl fluids in the smooth progression from silicone-like to hydrocarbon-like behaviour.",
     verified: false,
@@ -9244,7 +9244,7 @@ window.POLYMER_DB = [
     // *-O-Si(R)(R')-*, the library's siloxane repeat unit; formula C8H18OSi, repeat mass 158.3.
     name: "Poly(methylheptylsiloxane)", aka: [], monomer: "methylheptylcyclosiloxane",
     noScheme: "the monomer is a cyclic siloxane - D4, D3 or a substituted ring - and one repeat unit is only a quarter or a third of it, so closing this unit would draw a two-membered ring that does not exist rather than the cyclotetrasiloxane that was actually charged",
-    cls: "Ring-opening (silicone)", cas: null,
+    cls: "Ring-opening (silicone)", cas: null, tg: "-99 °C", tgSource: "'High Selective Composite Polyalkylmethylsiloxane Membranes for Pervaporative Removal of MTBE from Water', Polymers 12, 1213 (2020), Table 1: -99 °C, DSC midpoint at 10 K/min.",
     tags: ["silicone","specialty"],
     note: "A C7 alkyl silicone. By this length the fluid is fully miscible with mineral oil and has lost most of the surface activity that shorter silicones show.",
     verified: false,
@@ -9288,7 +9288,7 @@ window.POLYMER_DB = [
     // *-O-Si(R)(R')-*, the library's siloxane repeat unit; formula C10H22OSi, repeat mass 186.4.
     name: "Poly(dipentylsiloxane)", aka: [], monomer: "dipentylcyclosiloxane",
     noScheme: "the monomer is a cyclic siloxane - D4, D3 or a substituted ring - and one repeat unit is only a quarter or a third of it, so closing this unit would draw a two-membered ring that does not exist rather than the cyclotetrasiloxane that was actually charged",
-    cls: "Ring-opening (silicone)", cas: null,
+    cls: "Ring-opening (silicone)", cas: null, tg: "-106 °C", tgSource: "Out, Siffrin, Frey, Oelfin, Kogler & Moller, 'Mesomorphic Flexible Chain Polymers Based on Silicon', vol. 5, 796-804 (1994), table of transition temperatures of poly(di-n-alkylsiloxane)s: -106 °C. Second source: Godovsky & Papkov, in Mark (ed.), Polymer Data Handbook, Oxford University Press (1999): 167 K (-106 °C) by DSC.",
     tags: ["silicone","liquid crystalline","specialty"],
     note: "A symmetric dialkylsiloxane in the range that forms a columnar mesophase; the transition temperatures rise steadily with alkyl length across the series.",
     verified: false,
@@ -9332,7 +9332,7 @@ window.POLYMER_DB = [
     // *-O-Si(R)(R')-*, the library's siloxane repeat unit; formula C8H10OSi, repeat mass 150.3.
     name: "Poly(ethylphenylsiloxane)", aka: [], monomer: "ethylphenylcyclosiloxane",
     noScheme: "the monomer is a cyclic siloxane - D4, D3 or a substituted ring - and one repeat unit is only a quarter or a third of it, so closing this unit would draw a two-membered ring that does not exist rather than the cyclotetrasiloxane that was actually charged",
-    cls: "Ring-opening (silicone)", cas: null,
+    cls: "Ring-opening (silicone)", cas: null, tg: "-47 °C", tgSource: "'Poly(diethylsiloxane-co-ethylphenylsiloxane) and poly(diethylsiloxane-co-methylphenylsiloxane)', Polymer 35, 5118-5123 (1994), doi:10.1016/0032-3861(94)90674-2: -47 °C by DSC, homopolymer.",
     tags: ["silicone","optical","specialty"],
     note: "An aryl silicone with an ethyl rather than a methyl co-substituent, which lowers the melting point of the fluid while keeping the refractive index of the phenyl group.",
     verified: false,
@@ -9530,7 +9530,7 @@ window.POLYMER_DB = [
     // *-O-Si(R)(R')-*, the library's siloxane repeat unit; formula C9H7F13OSi, repeat mass 406.2.
     name: "Poly(methyl(tridecafluorooctyl)siloxane)", aka: [], monomer: "tridecafluorooctylmethylcyclosiloxane",
     noScheme: "the monomer is a cyclic siloxane - D4, D3 or a substituted ring - and one repeat unit is only a quarter or a third of it, so closing this unit would draw a two-membered ring that does not exist rather than the cyclotetrasiloxane that was actually charged",
-    cls: "Ring-opening (silicone)", cas: null,
+    cls: "Ring-opening (silicone)", cas: null, tg: "-58 °C", tgSource: "Pasquet, Longuet, Hamdani-Devarennes, Ameduri & Ganachaud, in Owen & Dvornic (eds.), Silicone Surface Science, Springer (2012), chapter 5, Table 5.3: -58 °C.",
     tags: ["silicone","fluoropolymer","specialty"],
     note: "A long perfluoroalkyl silicone. The tails crystallise into a bilayer that presents only CF3 groups at the surface, giving the lowest surface energies of any silicone - and losing them above the side-chain melting point.",
     verified: false,
@@ -9556,7 +9556,7 @@ window.POLYMER_DB = [
   {
     // Built on the shared step-growth template; formula C8H15NO, repeat mass 141.2. Derives C8H17NO2, which is the pair named below.
     name: "Nylon 8", aka: ["PA8","polyamide 8"], monomer: "8-aminooctanoic acid",
-    cls: "Step-growth (polyamide)", cas: null,
+    cls: "Step-growth (polyamide)", cas: null, tg: "50 °C", tgSource: "CRC Handbook of Chemistry and Physics, section 13, Glass Transition Temperature for Selected Polymers: 323 K by DSC. Second source: Illers, Polymer 18, 551 (1977): 30 quenched, 42-48 after crystallising.",
     tags: ["polyamide","engineering","specialty"],
     note: "An even nylon between 6 and 10 in amide density, and therefore in water uptake and melting point. Every methylene added dilutes the hydrogen bonding that makes nylon 6 stiff and wet.",
     verified: false,
@@ -9576,7 +9576,7 @@ window.POLYMER_DB = [
   {
     // Built on the shared step-growth template; formula C14H26N2O2, repeat mass 254.4. Derives C10H18O4 + C4H12N2, which is the pair named below.
     name: "Nylon 4,10", aka: ["PA410","polyamide 4,10"], monomer: "1,4-diaminobutane + sebacic acid",
-    cls: "Step-growth (polyamide)", cas: null,
+    cls: "Step-growth (polyamide)", cas: null, tg: "70 °C", tgSource: "Hirschberg, J. Polym. Sci. (2023), doi:10.1002/pol.20230154, Table 1: 70 °C, dry. Second source: PA410/PA6 blend paper, PMC6403815: 72.7 for neat PA410 (loss-tangent peak).",
     tags: ["polyamide","engineering","specialty"],
     note: "A bio-based engineering nylon: the diamine comes from castor oil and so does the sebacic acid, making it one of the few high-performance polyamides that is almost entirely from plants.",
     verified: false,
@@ -9586,7 +9586,7 @@ window.POLYMER_DB = [
   {
     // Built on the shared step-growth template; formula C11H20N2O2, repeat mass 212.3. Derives C5H14N2 + C6H10O4, which is the pair named below.
     name: "Nylon 5,6", aka: ["PA56","polyamide 5,6"], monomer: "1,5-diaminopentane + adipic acid",
-    cls: "Step-growth (polyamide)", cas: null,
+    cls: "Step-growth (polyamide)", cas: null, tg: "54 °C", tgSource: "Progress in semicrystalline heat-resistant polyamides, e-Polymers (2018), doi:10.1515/epoly-2018-0094, Table 8: 54 °C.",
     tags: ["polyamide","engineering","specialty"],
     note: "The pentamethylenediamine is made by decarboxylating lysine, which is why this nylon became the practical bio-based answer to nylon 6,6 rather than a curiosity.",
     verified: false,
@@ -9616,7 +9616,7 @@ window.POLYMER_DB = [
   {
     // Built on the shared step-growth template; formula C22H42N2O2, repeat mass 366.6. Derives C10H24N2 + C12H22O4, which is the pair named below.
     name: "Nylon 10,12", aka: ["PA1012","polyamide 10,12"], monomer: "1,10-diaminodecane + dodecanedioic acid",
-    cls: "Step-growth (polyamide)", cas: null,
+    cls: "Step-growth (polyamide)", cas: null, tg: "47 °C", tgSource: "Long Chain Polyamides, Macromol. Chem. Phys. (2023), doi:10.1002/macp.202200433, Table 1: T-alpha 47 °C, assigned to the amorphous-phase glass transition. Second source: Ferroelectric performance of nylons, RSC Adv. (2020), PMC9052398: about 40 by DSC.",
     tags: ["polyamide","engineering","specialty"],
     note: "A long-chain bio-based nylon used where dimensional stability in humid service matters more than stiffness.",
     verified: false,
@@ -9636,7 +9636,7 @@ window.POLYMER_DB = [
   {
     // Built on the shared step-growth template; formula C17H24N2O2, repeat mass 288.4. Derives C8H6O4 + C9H22N2, which is the pair named below.
     name: "Nylon 9T", aka: ["PA9T"], monomer: "1,9-diaminononane + terephthalic acid",
-    cls: "Step-growth (polyamide)", cas: null,
+    cls: "Step-growth (polyamide)", cas: null, tg: "126 °C", tgSource: "Environment-friendly synthesis of long chain semiaromatic polyamides, eXPRESS Polym. Lett., Table 1: 126 °C. Second source: RSC Advances C5RA04116C: PA9T Tg = 126; Genestar N1000A datasheet value in doi:10.1002/mame.202400304: 125.",
     tags: ["polyamide","engineering","high-temperature","specialty"],
     note: "The nine-carbon diamine drops the melting point into a processable window while keeping the low moisture uptake and high heat resistance the aromatic ring gives - the combination that puts these in engine bays and connectors.",
     verified: false,
@@ -9646,7 +9646,7 @@ window.POLYMER_DB = [
   {
     // Built on the shared step-growth template; formula C18H26N2O2, repeat mass 302.4. Derives C10H24N2 + C8H6O4, which is the pair named below.
     name: "Nylon 10T", aka: ["PA10T"], monomer: "1,10-diaminodecane + terephthalic acid",
-    cls: "Step-growth (polyamide)", cas: null,
+    cls: "Step-growth (polyamide)", cas: null, tg: "127 °C", tgSource: "Synthesis and characterization of semi-crystalline poly(decamethylene terephthalamide) thermosets, Polymer (2017), S0032386116310916: 127 °C. Second source: PMC8928493: 10T Tg = 132; TU Delft thesis: 127 by DMTA loss modulus.",
     tags: ["polyamide","engineering","high-temperature","specialty"],
     note: "A bio-based semi-aromatic nylon, its diamine from castor oil, with the lowest moisture uptake of the aliphatic-aromatic family.",
     verified: false,
@@ -9656,7 +9656,7 @@ window.POLYMER_DB = [
   {
     // Built on the shared step-growth template; formula C14H18N2O2, repeat mass 246.3. Derives C6H16N2 + C8H6O4, which is the pair named below.
     name: "Nylon 6I", aka: ["PA6I"], monomer: "hexamethylenediamine + isophthalic acid",
-    cls: "Step-growth (polyamide)", cas: null,
+    cls: "Step-growth (polyamide)", cas: null, tg: "118 °C", tgSource: "University of Tennessee dissertation on PA66 copolymers: 6I homopolymer Tg = 118 °C. Second source: PA6I/6T 70/30 copolymer, PMC7184259: 129 by DSC.",
     tags: ["polyamide","engineering","high-temperature","specialty"],
     note: "The meta ring cannot pack into a crystal the way the para one does, so this is an amorphous, transparent polyamide - used as the barrier and clarity component in nylon blends.",
     verified: false,
@@ -9666,7 +9666,7 @@ window.POLYMER_DB = [
   {
     // Built on the shared step-growth template; formula C9H14O4, repeat mass 186.2. Derives C3H8O2 + C6H10O4, which is the pair named below.
     name: "Poly(propylene adipate)", aka: [], monomer: "1,3-propanediol + adipic acid",
-    cls: "Step-growth (polyester)", cas: "36568-42-0",
+    cls: "Step-growth (polyester)", cas: "36568-42-0", tg: "-59 °C", tgSource: "Bikiaris et al., Int. J. Nanomedicine 6, 3021 (2011), doi:10.2147/IJN.S26016, Table 1: -58.8 °C, DSC. Second source: doi:10.1002/app.36842: -56.5 °C; Zhang 2021 review: -57 °C.",
     tags: ["polyester","biodegradable","specialty"],
     note: "The odd-carbon diol suppresses crystallinity, giving a polyester diol that stays liquid at room temperature - convenient for handling, at the cost of the strength a crystalline soft segment would add.",
     verified: false,
@@ -9686,7 +9686,7 @@ window.POLYMER_DB = [
   {
     // Built on the shared step-growth template; formula C9H14O4, repeat mass 186.2. Derives C4H10O2 + C5H8O4, which is the pair named below.
     name: "Poly(butylene glutarate)", aka: [], monomer: "1,4-butanediol + glutaric acid",
-    cls: "Step-growth (polyester)", cas: "52256-54-9",
+    cls: "Step-growth (polyester)", cas: "52256-54-9", tg: "-58 °C", tgSource: "Jiang et al., Polym. Chem. 6, 5451-5463 (2015), doi:10.1039/C5PY00660K, Table S2: -58 °C, TMDSC (-59 °C second heating). Second source: Wojtczak-Michalska PhD thesis (CBMM Lodz): around -55 °C.",
     tags: ["polyester","biodegradable","specialty"],
     note: "An amorphous aliphatic polyester used as a plasticising soft segment.",
     verified: false,
@@ -9696,7 +9696,7 @@ window.POLYMER_DB = [
   {
     // Built on the shared step-growth template; formula C7H10O4, repeat mass 158.2. Derives C3H8O2 + C4H6O4, which is the pair named below.
     name: "Poly(propylene succinate)", aka: [], monomer: "1,3-propanediol + succinic acid",
-    cls: "Step-growth (polyester)", cas: null,
+    cls: "Step-growth (polyester)", cas: null, tg: "-35 °C", tgSource: "Bikiaris group chapter in Polyester: Properties, Preparation and Applications: about -35 °C, DSC. Second source: Larranaga 2019 review: -35 to -29 °C; DeRosa 2020 Table 3 (PPS): -27 °C.",
     tags: ["polyester","biodegradable","specialty"],
     note: "A biodegradable polyester whose odd diol leaves it largely amorphous, degrading faster than poly(butylene succinate) for that reason.",
     verified: false,
@@ -9706,7 +9706,7 @@ window.POLYMER_DB = [
   {
     // Built on the shared step-growth template; formula C12H12O4, repeat mass 220.2. Derives C4H10O2 + C8H6O4, which is the pair named below.
     name: "Poly(butylene isophthalate)", aka: [], monomer: "1,4-butanediol + isophthalic acid",
-    cls: "Step-growth (polyester)", cas: "26615-64-5",
+    cls: "Step-growth (polyester)", cas: "26615-64-5", tg: "22 °C", tgSource: "Bondi et al., Int. J. Mol. Sci. 26, 6470 (2025), doi:10.3390/ijms26136470: 22 °C, DSC second scan. Second source: Morales-Huerta et al., Polymers 10, 483 (2018), doi:10.3390/polym10050483: 21 °C.",
     tags: ["polyester","engineering","specialty"],
     note: "An amorphous aromatic polyester, used to suppress crystallinity when blended into PBT.",
     verified: false,
@@ -9716,7 +9716,7 @@ window.POLYMER_DB = [
   {
     // Built on the shared step-growth template; formula C14H16O4, repeat mass 248.3. Derives C6H14O2 + C8H6O4, which is the pair named below.
     name: "Poly(hexamethylene terephthalate)", aka: [], monomer: "1,6-hexanediol + terephthalic acid",
-    cls: "Step-growth (polyester)", cas: null,
+    cls: "Step-growth (polyester)", cas: null, tg: "12 °C", tgSource: "Van de Voorde et al., Mater. Sci. Eng. C 129, 112378 (2021), doi:10.1016/j.msec.2021.112378, thermal data table: 12 °C, rapid heat-cool calorimetry. Second source: De Vos et al., Eur. Polym. J. 161, 110840 (2021), doi:10.1016/j.eurpolymj.2021.110840, Table 2: 9-13 °C.",
     tags: ["polyester","engineering","specialty"],
     note: "One step further along the terephthalate series than PBT, with a lower melting point and more flexible chain.",
     verified: false,
@@ -9756,7 +9756,7 @@ window.POLYMER_DB = [
   {
     // Built on the shared step-growth template; formula C17H16N2O4, repeat mass 312.3. Derives C15H10N2O2 + C2H6O2, which is the pair named below.
     name: "Poly(methylenediphenylene ethylene urethane)", aka: ["MDI-EG hard segment"], monomer: "ethylene glycol + 4,4'-methylenediphenyl diisocyanate",
-    cls: "Step-growth (polyester)", cas: null,
+    cls: "Step-growth (polyester)", cas: null, tg: "139 °C", tgSource: "MacKnight, Yang and Kajiyama, in Analytical Calorimetry, Plenum, 99-105 (1968), doi:10.1007/978-1-4757-0001-5_14, Table I: D.P. series, x = 2, 139 °C, DSC. Second source: Polymer Handbook 4th ed. as quoted in EP0893459: 139 °C; CRC Handbook table (Fox) 412 K.",
     tags: ["polyurethane","elastomer","specialty"],
     note: "A short, densely hydrogen-bonded aromatic hard segment; the ethylene glycol chain extender packs the urethane groups closer than butanediol does, raising the hard-segment melting point.",
     verified: false,
@@ -9826,7 +9826,7 @@ window.POLYMER_DB = [
   {
     // Built on the shared step-growth template; formula C14H26N2O2, repeat mass 254.4. Derives C6H10O4 + C8H20N2, which is the pair named below.
     name: "Nylon 8,6", aka: ["PA86","polyamide 8,6"], monomer: "1,8-diaminooctane + adipic acid",
-    cls: "Step-growth (polyamide)", cas: null,
+    cls: "Step-growth (polyamide)", cas: null, tg: "45 °C", tgSource: "CRC Handbook of Chemistry and Physics, section 13, Glass Transition Temperature for Selected Polymers: 318 K by DSC.",
     tags: ["polyamide","engineering","specialty"],
     note: "The mirror of nylon 6,8 - same atoms, diamine and diacid swapped - and a reminder that the two numbers are not interchangeable: which half carries the amide hydrogens changes how the sheets stack.",
     verified: false,
@@ -9836,7 +9836,7 @@ window.POLYMER_DB = [
   {
     // Built on the shared step-growth template; formula C15H28N2O2, repeat mass 268.4. Derives C6H10O4 + C9H22N2, which is the pair named below.
     name: "Nylon 9,6", aka: ["PA96","polyamide 9,6"], monomer: "1,9-diaminononane + adipic acid",
-    cls: "Step-growth (polyamide)", cas: null,
+    cls: "Step-growth (polyamide)", cas: null, tg: "68 °C", tgSource: "Semicrystalline polyamide engineering thermoplastics based on 1,9-nonane diamine, OSTI 1053189: 68.0 °C by DSC for poly(1,9-nonamethylene adipamide).",
     tags: ["polyamide","engineering","specialty"],
     note: "An odd-diamine nylon whose chains cannot register antiparallel, so it melts lower than either even neighbour.",
     verified: false,
@@ -9846,7 +9846,7 @@ window.POLYMER_DB = [
   {
     // Built on the shared step-growth template; formula C16H30N2O2, repeat mass 282.4. Derives C10H24N2 + C6H10O4, which is the pair named below.
     name: "Nylon 10,6", aka: ["PA106","polyamide 10,6"], monomer: "1,10-diaminodecane + adipic acid",
-    cls: "Step-growth (polyamide)", cas: null,
+    cls: "Step-growth (polyamide)", cas: null, tg: "40 °C", tgSource: "CRC Handbook of Chemistry and Physics, section 13, Glass Transition Temperature for Selected Polymers: 313 K by DSC.",
     tags: ["polyamide","engineering","specialty"],
     note: "Castor-derived diamine with petrochemical adipic acid, a common half-bio-based engineering grade.",
     verified: false,
@@ -9866,7 +9866,7 @@ window.POLYMER_DB = [
   {
     // Built on the shared step-growth template; formula C21H40N2O2, repeat mass 352.6. Derives C10H18O4 + C11H26N2, which is the pair named below.
     name: "Nylon 11,10", aka: ["PA1110","polyamide 11,10"], monomer: "1,11-diaminoundecane + sebacic acid",
-    cls: "Step-growth (polyamide)", cas: null,
+    cls: "Step-growth (polyamide)", cas: null, tg: "40 °C", tgSource: "Cui and Yan, Eur. Polym. J. 41 (2005), doi:10.1016/j.eurpolymj.2004.10.045, Table 2: 40 °C by DMA. Second source: Same group, related nylons 6,11 to 12,11: 40.1 to 45.7 °C by DMA (doi:10.1016/j.eurpolymj.2003.12.021).",
     tags: ["polyamide","engineering","specialty"],
     note: "Both halves from castor oil, making this one of the few fully bio-based engineering polyamides.",
     verified: false,
@@ -9876,7 +9876,7 @@ window.POLYMER_DB = [
   {
     // Built on the shared step-growth template; formula C24H46N2O2, repeat mass 394.6. Derives C10H24N2 + C14H26O4, which is the pair named below.
     name: "Nylon 10,14", aka: ["PA1014","polyamide 10,14"], monomer: "1,10-diaminodecane + tetradecanedioic acid",
-    cls: "Step-growth (polyamide)", cas: null,
+    cls: "Step-growth (polyamide)", cas: null, tg: "37 °C", tgSource: "Long Chain Polyamides, Macromol. Chem. Phys. (2023), doi:10.1002/macp.202200433, Table 1: T-alpha 37 °C, assigned to the amorphous-phase glass transition.",
     tags: ["polyamide","engineering","specialty"],
     note: "A long-chain bio-based nylon at the flexible end of the family, used where a polyamide has to survive repeated flexing.",
     verified: false,
@@ -9886,7 +9886,7 @@ window.POLYMER_DB = [
   {
     // Built on the shared step-growth template; formula C9H8O5, repeat mass 196.2. Derives C3H8O2 + C6H4O5, which is the pair named below.
     name: "Poly(propylene furanoate)", aka: [], monomer: "1,3-propanediol + 2,5-furandicarboxylic acid",
-    cls: "Step-growth (polyester)", cas: "935872-29-0",
+    cls: "Step-growth (polyester)", cas: "935872-29-0", tg: "52 °C", tgSource: "Guidotti et al., ACS Sustain. Chem. Eng. 8, 9558-9568 (2020), doi:10.1021/acssuschemeng.0c02840, Table 2: 52 °C, DSC second scan. Second source: PMC11280799 tables: 55.5 and 56.5 °C.",
     tags: ["polyester","bio-based","packaging","specialty"],
     note: "A furanoate polyester: the furan ring replaces terephthalic acid, and it comes from sugar rather than from xylene. The ring is kinked where a benzene ring is straight, which is why these pack differently and give the barrier properties that make poly(ethylene furanoate) interesting for bottles.",
     verified: false,
@@ -9896,7 +9896,7 @@ window.POLYMER_DB = [
   {
     // Built on the shared step-growth template; formula C10H10O5, repeat mass 210.2. Derives C4H10O2 + C6H4O5, which is the pair named below.
     name: "Poly(butylene furanoate)", aka: [], monomer: "1,4-butanediol + 2,5-furandicarboxylic acid",
-    cls: "Step-growth (polyester)", cas: "935872-21-2",
+    cls: "Step-growth (polyester)", cas: "935872-21-2", tg: "39 °C", tgSource: "Guidotti et al., ACS Sustain. Chem. Eng. 8, 9558-9568 (2020), doi:10.1021/acssuschemeng.0c02840, Table 2: 39 °C, DSC second scan. Second source: PMC11280799 tables: 38.0 and 39.0 °C.",
     tags: ["polyester","bio-based","packaging","specialty"],
     note: "A furanoate polyester: the furan ring replaces terephthalic acid, and it comes from sugar rather than from xylene. The ring is kinked where a benzene ring is straight, which is why these pack differently and give the barrier properties that make poly(ethylene furanoate) interesting for bottles.",
     verified: false,
@@ -9906,7 +9906,7 @@ window.POLYMER_DB = [
   {
     // Built on the shared step-growth template; formula C12H14O5, repeat mass 238.2. Derives C6H14O2 + C6H4O5, which is the pair named below.
     name: "Poly(hexamethylene furanoate)", aka: [], monomer: "1,6-hexanediol + 2,5-furandicarboxylic acid",
-    cls: "Step-growth (polyester)", cas: null,
+    cls: "Step-growth (polyester)", cas: null, tg: "13 °C", tgSource: "Guidotti et al., ACS Sustain. Chem. Eng. 8, 9558-9568 (2020), doi:10.1021/acssuschemeng.0c02840, Table 2: 13 °C, DSC second scan. Second source: Papamokos et al. 2019 (doi:10.1021/acs.macromol.9b01320, Table S4): 277.8 K (4.6 °C); UvA thesis: 7 °C.",
     tags: ["polyester","bio-based","packaging","specialty"],
     note: "A furanoate polyester: the furan ring replaces terephthalic acid, and it comes from sugar rather than from xylene. The ring is kinked where a benzene ring is straight, which is why these pack differently and give the barrier properties that make poly(ethylene furanoate) interesting for bottles.",
     verified: false,
@@ -9926,7 +9926,7 @@ window.POLYMER_DB = [
   {
     // Built on the shared step-growth template; formula C10H16O4, repeat mass 200.2. Derives C4H6O4 + C6H14O2, which is the pair named below.
     name: "Poly(hexamethylene succinate)", aka: [], monomer: "1,6-hexanediol + succinic acid",
-    cls: "Step-growth (polyester)", cas: "27516-89-8",
+    cls: "Step-growth (polyester)", cas: "27516-89-8", tg: "-53 °C", tgSource: "Bikiaris et al., Macromol 2, 58-77 (2022), doi:10.3390/macromol2010004, Table 2: -52.7 °C, DSC. Second source: Brand et al. 2026 (doi:10.1002/app.71653), Mn 2000: -53.9 °C.",
     tags: ["polyester","biodegradable","specialty"],
     note: "A biodegradable polyester with a long diol and the shortest practical diacid.",
     verified: false,
@@ -9936,7 +9936,7 @@ window.POLYMER_DB = [
   {
     // Built on the shared step-growth template; formula C13H22O4, repeat mass 242.3. Derives C10H18O4 + C3H8O2, which is the pair named below.
     name: "Poly(propylene sebacate)", aka: [], monomer: "1,3-propanediol + sebacic acid",
-    cls: "Step-growth (polyester)", cas: "28471-97-8",
+    cls: "Step-growth (polyester)", cas: "28471-97-8", tg: "-50 °C", tgSource: "Zubkiewicz et al., Polym. Degrad. Stab. 195, 109800 (2022), doi:10.1016/j.polymdegradstab.2021.109800: -50 °C, DSC. Second source: doi:10.1002/mame.202500445 quotes 53.1 °C for this polymer, evidently a lost minus sign.",
     tags: ["polyester","biodegradable","specialty"],
     note: "The odd diol keeps this amorphous while the long diacid keeps it soft - a liquid polyester diol at room temperature.",
     verified: false,
@@ -9946,7 +9946,7 @@ window.POLYMER_DB = [
   {
     // Built on the shared step-growth template; formula C13H22O4, repeat mass 242.3. Derives C4H10O2 + C9H16O4, which is the pair named below.
     name: "Poly(butylene azelate)", aka: [], monomer: "1,4-butanediol + azelaic acid",
-    cls: "Step-growth (polyester)", cas: "30795-57-4",
+    cls: "Step-growth (polyester)", cas: "30795-57-4", tg: "-63 °C", tgSource: "Larranaga and Lizundia, Eur. Polym. J. 121, 109296 (2019), doi:10.1016/j.eurpolymj.2019.109296, Table 3 (literature compilation): -63 °C. Second source: Zhang 2021 review Table 2: -62 °C.",
     tags: ["polyester","biodegradable","specialty"],
     note: "Azelaic acid from oleic acid ozonolysis, giving an odd-carbon bio-based polyester that resists crystallising.",
     verified: false,
@@ -9996,7 +9996,7 @@ window.POLYMER_DB = [
   {
     // Built on the shared step-growth template; formula C21H24N2O4, repeat mass 368.4. Derives C15H10N2O2 + C6H14O2, which is the pair named below.
     name: "Poly(methylenediphenylene hexamethylene urethane)", aka: ["MDI-HDO hard segment"], monomer: "1,6-hexanediol + 4,4'-methylenediphenyl diisocyanate",
-    cls: "Step-growth (polyester)", cas: null,
+    cls: "Step-growth (polyester)", cas: null, tg: "91 °C", tgSource: "MacKnight, Yang and Kajiyama, in Analytical Calorimetry, Plenum, 99-105 (1968), doi:10.1007/978-1-4757-0001-5_14, Table I: D.P. series, x = 6, 91 °C, DSC.",
     tags: ["polyurethane","elastomer","specialty"],
     note: "A longer chain extender softens the MDI hard segment and drops its melting point, which is how a formulator tunes processing temperature without changing isocyanate.",
     verified: false,
@@ -10005,7 +10005,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(1,3-butylene adipate)", monomer: "1,3-butanediol + adipic acid",
-    cls: "Step-growth (polyester)", cas: "24937-93-7",
+    cls: "Step-growth (polyester)", cas: "24937-93-7", tg: "-48 °C", tgSource: "DeRosa et al., Ind. Eng. Chem. Res. 59, 15598-15613 (2020), doi:10.1021/acs.iecr.0c03009, Table 3: -48 °C, DSC. Second source: Petroleum-diol preparation in the same table: -48 °C.",
     tags: ["polyester", "specialty"],
     note: "1,3-Butanediol is unsymmetrical - one primary and one secondary hydroxyl - so the repeat unit has a direction and the methyl branches off the backbone. Chains cannot register, and the polyester stays amorphous.",
     atoms: [{ id: 1, el: "O" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "O" },
@@ -10018,7 +10018,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(1,3-butylene sebacate)", monomer: "1,3-butanediol + sebacic acid",
-    cls: "Step-growth (polyester)", cas: "28606-47-5",
+    cls: "Step-growth (polyester)", cas: "28606-47-5", tg: "-58 °C", tgSource: "DeRosa et al., Ind. Eng. Chem. Res. 59, 15598-15613 (2020), doi:10.1021/acs.iecr.0c03009, Table 3: -58 °C, DSC. Second source: Petroleum-diol preparation in the same table: -58 °C.",
     tags: ["polyester", "specialty"],
     note: "1,3-Butanediol is unsymmetrical - one primary and one secondary hydroxyl - so the repeat unit has a direction and the methyl branches off the backbone. Chains cannot register, and the polyester stays amorphous. Sebacic acid comes from alkali cleavage of castor-oil ricinoleic acid.",
     atoms: [{ id: 1, el: "O" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "O" },
@@ -10047,7 +10047,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(butylene suberate)", aka: ["Poly(tetramethylene suberate)"], monomer: "1,4-butanediol + suberic acid",
-    cls: "Step-growth (polyester)", cas: "52256-58-3",
+    cls: "Step-growth (polyester)", cas: "52256-58-3", tg: "-61 °C", tgSource: "Cui and Qiu, Polymer 67, 12-19 (2015), doi:10.1016/j.polymer.2015.04.069: about -61 °C, DSC. Second source: Jiang et al., Polym. Chem. 6, 5451-5463 (2015), doi:10.1039/C5PY00660K, Table S2: -59 °C second heating, -62 °C TMDSC.",
     tags: ["polyester", "biodegradable", "specialty"],
     note: "Two esters per 12-atom repeat unit, so the methylene runs dominate, which favours crystallinity and keeps water uptake low. Both residues are even-numbered, the case in which successive chains register properly and the series melts highest.",
     atoms: [{ id: 1, el: "O" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "O" },
@@ -10076,7 +10076,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(1,4-cyclohexylenedimethylene succinate)", aka: ["Poly(cyclohexanedimethylene succinate)"], monomer: "1,4-cyclohexanedimethanol + succinic acid",
-    cls: "Step-growth (polyester)", cas: "60836-39-7",
+    cls: "Step-growth (polyester)", cas: "60836-39-7", tg: "-1 °C", tgSource: "Schneider and Di Marzio, Polymer 33, 3453-3461 (1992), doi:10.1016/0032-3861(92)91103-9, Table 2 (literature values): 272 K.",
     tags: ["polyester", "specialty"],
     note: "1,4-Cyclohexanedimethanol contributes a saturated six-membered ring in the backbone. The ring is rigid but not planar, and the cis and trans isomers behave differently, which is the basis of the CHDM copolyesters used where a clear, tough, thick-walled part is wanted. Succinic acid is now produced by fermentation as well as from maleic anhydride.",
     atoms: [{ id: 1, el: "O" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "C" },
@@ -10090,7 +10090,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(ethylene brassylate)", monomer: "Ethylene glycol + brassylic acid",
-    cls: "Step-growth (polyester)", cas: "28964-24-1",
+    cls: "Step-growth (polyester)", cas: "28964-24-1", tg: "-30 °C", tgSource: "Fernandez et al., J. Mech. Behav. Biomed. Mater. 64, 209-219 (2016), doi:10.1016/j.jmbbm.2016.07.031: -30 °C. Second source: Pascual et al. 2014 (doi:10.1021/mz500401u): -33 °C, modulated DSC.",
     tags: ["polyester", "biodegradable", "specialty"],
     note: "Two esters per 15-atom repeat unit, so the methylene runs dominate, which favours crystallinity and keeps water uptake low. With the diacid odd-numbered, the esters alternate out of register, and odd members of these series melt below their even neighbours. Brassylic acid is derived from erucic acid, a rapeseed fatty acid.",
     atoms: [{ id: 1, el: "O" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: 4, el: "O" }, { id: 5, el: "C" }, { id: 6, el: "O" },
@@ -10132,7 +10132,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(heptamethylene terephthalate)", aka: ["Poly(heptylene terephthalate)"], monomer: "1,7-heptanediol + terephthalic acid",
-    cls: "Step-growth (polyester)", cas: "27576-65-4",
+    cls: "Step-growth (polyester)", cas: "27576-65-4", tg: "-2 °C", tgSource: "Van de Voorde et al., Mater. Sci. Eng. C 129, 112378 (2021), doi:10.1016/j.msec.2021.112378, thermal data table: -2 °C, modulated DSC. Second source: De Vos et al., Eur. Polym. J. 161, 110840 (2021), doi:10.1016/j.eurpolymj.2021.110840, Table 2: -2 to 3 °C.",
     tags: ["polyester", "specialty"],
     note: "Para-linked terephthalate is the rigid, linear aromatic unit that makes this family of polyesters crystallise and melt high. The diol contributes 7 methylenes between the aromatic units. Lengthening that spacer gives the chain more room to move, which lowers the glass transition and the melting point relative to the shorter-diol members of the same series, and speeds up crystallisation from the melt.",
     atoms: [{ id: 1, el: "O" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "C" },
@@ -10208,7 +10208,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(hexamethylene 2,6-naphthalate)", aka: ["Poly(hexylene 2,6-naphthalate)"], monomer: "1,6-hexanediol + 2,6-naphthalenedicarboxylic acid",
-    cls: "Step-growth (polyester)", cas: "28605-08-5",
+    cls: "Step-growth (polyester)", cas: "28605-08-5", tg: "54 °C", tgSource: "Walkowiak et al., Materials 14, 4614 (2021), doi:10.3390/ma14164614, Table 4: 54.0 °C, DSC at 10 °C/min. Second source: Jeong et al., quoted in the same paper: 45 °C.",
     tags: ["polyester", "specialty"],
     note: "The 2,6-naphthalate unit is longer and stiffer than terephthalate, and polyesters built on it are chosen when a stiffer, less permeable chain is wanted. The diol contributes 6 methylenes between the aromatic units. Lengthening that spacer gives the chain more room to move, which lowers the glass transition and the melting point relative to the shorter-diol members of the same series, and speeds up crystallisation from the melt.",
     atoms: [{ id: 1, el: "O" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "C" },
@@ -10254,7 +10254,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(3-methylpentylene adipate)", monomer: "3-methyl-1,5-pentanediol + adipic acid",
-    cls: "Step-growth (polyester)", cas: "39751-34-3",
+    cls: "Step-growth (polyester)", cas: "39751-34-3", tg: "-64 °C", tgSource: "Kuraray Polyol product overview, rev 03/2023, grade P-6010 (Mn 6000): -64.3 °C.",
     tags: ["polyester", "specialty"],
     note: "3-Methyl-1,5-pentanediol gives a long, flexible, branched spacer. The methyl keeps the polyester amorphous and liquid at low molar mass, which is why diols like this are used to make polyester polyols rather than fibres.",
     atoms: [{ id: 1, el: "O" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "C" },
@@ -10298,7 +10298,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(neopentylene adipate)", monomer: "Neopentyl glycol + adipic acid",
-    cls: "Step-growth (polyester)", cas: "27925-07-1",
+    cls: "Step-growth (polyester)", cas: "27925-07-1", tg: "-53 °C", tgSource: "Schneider and Di Marzio, Polymer 33, 3453-3461 (1992), doi:10.1016/0032-3861(92)91103-9, Table 2 (literature values): 220 K. Second source: Neo and Goh, Polymer 33, 3203-3209 (1992), doi:10.1016/0032-3861(92)90235-O, Table 1: -60 °C; doi:10.1039/D2PY00394E: -45 °C.",
     tags: ["polyester", "specialty"],
     note: "Neopentyl glycol puts a quaternary carbon between the two ester oxygens. There is no hydrogen on that carbon for a hydroxyl to be abstracted from and no way for the chain to pack regularly, so polyesters of it are amorphous and are valued in coating resins for resisting hydrolysis and thermal yellowing rather than for crystallinity.",
     atoms: [{ id: 1, el: "O" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "C" },
@@ -10343,7 +10343,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(neopentylene isophthalate)", monomer: "Neopentyl glycol + isophthalic acid",
-    cls: "Step-growth (polyester)", cas: "26811-89-2",
+    cls: "Step-growth (polyester)", cas: "26811-89-2", tg: "58 °C", tgSource: "Weathering of aromatic polyester coatings (TU Eindhoven thesis), sample table: 58 °C, DSC, Mn 6600.",
     tags: ["polyester", "specialty"],
     note: "Neopentyl glycol puts a quaternary carbon between the two ester oxygens. There is no hydrogen on that carbon for a hydroxyl to be abstracted from and no way for the chain to pack regularly, so polyesters of it are amorphous and are valued in coating resins for resisting hydrolysis and thermal yellowing rather than for crystallinity. Meta-linked isophthalate puts a 120-degree kink in the chain, which frustrates crystallisation; it is normally used as a comonomer precisely to keep a polyester clear.",
     atoms: [{ id: 1, el: "O" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "C" },
@@ -10357,7 +10357,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(neopentylene sebacate)", monomer: "Neopentyl glycol + sebacic acid",
-    cls: "Step-growth (polyester)", cas: "28158-15-8",
+    cls: "Step-growth (polyester)", cas: "28158-15-8", tg: "-60 °C", tgSource: "Neo and Goh, Polymer 33, 3203-3209 (1992), doi:10.1016/0032-3861(92)90235-O, Table 1: -60 °C, DSC onset.",
     tags: ["polyester", "specialty"],
     note: "Neopentyl glycol puts a quaternary carbon between the two ester oxygens. There is no hydrogen on that carbon for a hydroxyl to be abstracted from and no way for the chain to pack regularly, so polyesters of it are amorphous and are valued in coating resins for resisting hydrolysis and thermal yellowing rather than for crystallinity. Sebacic acid comes from alkali cleavage of castor-oil ricinoleic acid.",
     atoms: [{ id: 1, el: "O" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "C" },
@@ -10372,7 +10372,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(neopentylene succinate)", monomer: "Neopentyl glycol + succinic acid",
-    cls: "Step-growth (polyester)", cas: "28257-92-3",
+    cls: "Step-growth (polyester)", cas: "28257-92-3", tg: "-18 °C", tgSource: "Neo and Goh, Polymer 33, 3203-3209 (1992), doi:10.1016/0032-3861(92)90235-O, Table 1: -18 °C, DSC onset, Mw 16000. Second source: Schneider and Di Marzio, Polymer 33, 3453-3461 (1992), doi:10.1016/0032-3861(92)91103-9, Table 2 (literature values): 256.2 K (-17 °C).",
     tags: ["polyester", "specialty"],
     note: "Neopentyl glycol puts a quaternary carbon between the two ester oxygens. There is no hydrogen on that carbon for a hydroxyl to be abstracted from and no way for the chain to pack regularly, so polyesters of it are amorphous and are valued in coating resins for resisting hydrolysis and thermal yellowing rather than for crystallinity. Succinic acid is now produced by fermentation as well as from maleic anhydride.",
     atoms: [{ id: 1, el: "O" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "C" },
@@ -10385,7 +10385,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(neopentylene terephthalate)", monomer: "Neopentyl glycol + terephthalic acid",
-    cls: "Step-growth (polyester)", cas: "26590-78-3",
+    cls: "Step-growth (polyester)", cas: "26590-78-3", tg: "73 °C", tgSource: "Mankar et al., ACS Sustain. Chem. Eng. 11, 5135-5146 (2023), doi:10.1021/acssuschemeng.2c07176: 73 °C, DSC. Second source: doi:10.1016/S0300-9440(99)00016-8 (coating resins): around 65 °C; DMA in the main source: 65 °C.",
     tags: ["polyester", "specialty"],
     note: "Neopentyl glycol puts a quaternary carbon between the two ester oxygens. There is no hydrogen on that carbon for a hydroxyl to be abstracted from and no way for the chain to pack regularly, so polyesters of it are amorphous and are valued in coating resins for resisting hydrolysis and thermal yellowing rather than for crystallinity. Para-linked terephthalate is the rigid, linear aromatic unit that makes this family of polyesters crystallise and melt high.",
     atoms: [{ id: 1, el: "O" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "C" },
@@ -10413,7 +10413,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(octamethylene succinate)", aka: ["Poly(octylene succinate)"], monomer: "1,8-octanediol + succinic acid",
-    cls: "Step-growth (polyester)", cas: "52256-51-6",
+    cls: "Step-growth (polyester)", cas: "52256-51-6", tg: "-59 °C", tgSource: "Bikiaris et al., Macromol 2, 58-77 (2022), doi:10.3390/macromol2010004, Table 2: -58.6 °C, DSC. Second source: Zhang 2021 review Table 2: -53 °C.",
     tags: ["polyester", "biodegradable", "specialty"],
     note: "Two esters per 12-atom repeat unit, so the methylene runs dominate, which favours crystallinity and keeps water uptake low. Both residues are even-numbered, the case in which successive chains register properly and the series melts highest. Succinic acid is now produced by fermentation as well as from maleic anhydride.",
     atoms: [{ id: 1, el: "O" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "C" },
@@ -10427,7 +10427,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(pentamethylene adipate)", aka: ["Poly(pentylene adipate)"], monomer: "1,5-pentanediol + adipic acid",
-    cls: "Step-growth (polyester)", cas: "26678-02-4",
+    cls: "Step-growth (polyester)", cas: "26678-02-4", tg: "-63 °C", tgSource: "Zhang et al., Prog. Polym. Sci. 120, 101430 (2021), doi:10.1016/j.progpolymsci.2021.101430, Table 2 (literature compilation): -63 °C. Second source: Brand et al. 2026 (doi:10.1002/app.71653), Mn 2000: -69.7 °C.",
     tags: ["polyester", "biodegradable", "specialty"],
     note: "Two esters per 11-atom repeat unit, so the methylene runs dominate, which favours crystallinity and keeps water uptake low. With the diol odd-numbered, the esters alternate out of register, and odd members of these series melt below their even neighbours.",
     atoms: [{ id: 1, el: "O" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "C" },
@@ -10441,7 +10441,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(pentamethylene pimelate)", aka: ["Poly(pentylene pimelate)"], monomer: "1,5-pentanediol + pimelic acid",
-    cls: "Step-growth (polyester)", cas: "52256-56-1",
+    cls: "Step-growth (polyester)", cas: "52256-56-1", tg: "-63 °C", tgSource: "e-Polymers 2010, doi:10.1515/epoly.2010.10.1.934, Table 1; Zhang 2021, doi:10.1016/j.progpolymsci.2021.101430, Table 2.",
     tags: ["polyester", "biodegradable", "specialty"],
     note: "Two esters per 12-atom repeat unit, so the methylene runs dominate, which favours crystallinity and keeps water uptake low. With the diol odd-numbered, the esters alternate out of register, and odd members of these series melt below their even neighbours.",
     atoms: [{ id: 1, el: "O" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "C" },
@@ -10470,7 +10470,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(pentamethylene succinate)", aka: ["Poly(pentylene succinate)"], monomer: "1,5-pentanediol + succinic acid",
-    cls: "Step-growth (polyester)", cas: "52256-49-2",
+    cls: "Step-growth (polyester)", cas: "52256-49-2", tg: "-44 °C", tgSource: "Zhang et al., Prog. Polym. Sci. 120, 101430 (2021), doi:10.1016/j.progpolymsci.2021.101430, Table 2 (literature compilation): -44 °C. Second source: Brand et al. 2026 (doi:10.1002/app.71653), Mn 2000: -59.7 °C.",
     tags: ["polyester", "biodegradable", "specialty"],
     note: "Two esters per 9-atom repeat unit, so the esters sit close together, leaving the chain polar and comparatively quick to hydrolyse. With the diol odd-numbered, the esters alternate out of register, and odd members of these series melt below their even neighbours. Succinic acid is now produced by fermentation as well as from maleic anhydride.",
     atoms: [{ id: 1, el: "O" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "C" },
@@ -10483,7 +10483,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(pentamethylene terephthalate)", aka: ["Poly(pentylene terephthalate)"], monomer: "1,5-pentanediol + terephthalic acid",
-    cls: "Step-growth (polyester)", cas: "25930-93-2",
+    cls: "Step-growth (polyester)", cas: "25930-93-2", tg: "11 °C", tgSource: "Giol et al., Polym. Int. 67, 292-300 (2018), doi:10.1002/pi.5508, Table 4: 11 °C, DSC. Second source: De Vos et al., Eur. Polym. J. 161, 110840 (2021), doi:10.1016/j.eurpolymj.2021.110840, Table 2: 11-15 °C; Van de Voorde et al., Mater. Sci. Eng. C 129, 112378 (2021), doi:10.1016/j.msec.2021.112378: 6 °C.",
     tags: ["polyester", "specialty"],
     note: "Para-linked terephthalate is the rigid, linear aromatic unit that makes this family of polyesters crystallise and melt high. The diol contributes 5 methylenes between the aromatic units. Lengthening that spacer gives the chain more room to move, which lowers the glass transition and the melting point relative to the shorter-diol members of the same series, and speeds up crystallisation from the melt.",
     atoms: [{ id: 1, el: "O" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "C" },
@@ -10497,7 +10497,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(1,2-propylene adipate)", monomer: "1,2-propanediol + adipic acid",
-    cls: "Step-growth (polyester)", cas: "25101-03-5",
+    cls: "Step-growth (polyester)", cas: "25101-03-5", tg: "-40 °C", tgSource: "Odelius et al., J. Appl. Polym. Sci. 127, 27-33 (2013), doi:10.1002/app.36842: -40.5 °C, DSC midpoint, Mn 3000.",
     tags: ["polyester", "specialty"],
     note: "1,2-Propanediol esterifies through a secondary as well as a primary hydroxyl, and the pendant methyl sits directly on the backbone. Both spoil chain registration, so this is an amorphous, low-melting polyester of the kind used as a soft segment and in alkyd resins.",
     atoms: [{ id: 1, el: "O" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "O" }, { id: 6, el: "C" },
@@ -10552,7 +10552,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(trimethylene glutarate)", aka: ["Poly(propylene glutarate)"], monomer: "1,3-propanediol + glutaric acid",
-    cls: "Step-growth (polyester)", cas: "52256-48-1",
+    cls: "Step-growth (polyester)", cas: "52256-48-1", tg: "-45 °C", tgSource: "Bikiaris et al., Int. J. Nanomedicine 6, 3021 (2011), doi:10.2147/IJN.S26016, Table 1: -45.0 °C, DSC. Second source: Oxetane/glutaric anhydride copolymer (alternating, same repeat), Macromolecules 57, 3741 (2024): -45.4 °C.",
     tags: ["polyester", "biodegradable", "specialty"],
     note: "Two esters per 8-atom repeat unit, so the esters sit close together, leaving the chain polar and comparatively quick to hydrolyse. With the diol odd-numbered, the esters alternate out of register, and odd members of these series melt below their even neighbours. 1,3-Propanediol is produced by fermentation of glucose.",
     atoms: [{ id: 1, el: "O" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "O" }, { id: 6, el: "C" },
@@ -10565,7 +10565,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(1-pentene)", aka: ["poly(pentene-1)"], monomer: "1-pentene",
-    cls: "Addition (vinyl)", cas: "25587-79-5",
+    cls: "Addition (vinyl)", cas: "25587-79-5", tg: "-40 °C", tgSource: "Andrews and Grulke, Glass Transition Temperatures of Polymers, in Polymer Handbook 4th ed., p. VI/205 (1999), Table 1: 233 K. Second source: Wiley excerpt 9781119768890, Table 1.1: -40 °C (isotactic).",
     tags: ["specialty"],
     note: "A three-carbon branch on every second backbone atom. Short enough that the backbone still sets the behaviour: isotactic poly(1-pentene) crystallises, atactic material does not, and the pendant propyl keeps the chains further apart than polypropylene manages. Made by coordination catalysis from the linear alpha-olefin.",
     atoms: [{ id: 1, el: "C" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: "S0", el: "*" },
@@ -10598,7 +10598,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(1-dodecene)", aka: ["poly(dodecene-1)"], monomer: "1-dodecene",
-    cls: "Addition (vinyl)", cas: "25067-08-7",
+    cls: "Addition (vinyl)", cas: "25067-08-7", tg: "-66.5 °C", tgSource: "ACS Macromolecules, doi:10.1021/acs.macromol.3c02430, Table 1 (Lopez-Barron samples).",
     tags: ["specialty"],
     note: "A decyl branch is long enough to crystallise on its own account. The backbone stays disordered while the side chains pack into their own lattice - side-chain crystallisation - which is why the comb polymers from this end of the series behave so differently from polypropylene. Made by coordination catalysis from the linear alpha-olefin.",
     atoms: [{ id: 1, el: "C" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "C" },
@@ -10694,7 +10694,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(vinyl decanoate)", aka: ["poly(vinyl caprate)"], monomer: "Vinyl decanoate",
-    cls: "Addition (vinyl)", cas: "40979-60-0",
+    cls: "Addition (vinyl)", cas: "40979-60-0", tg: "-45 °C", tgSource: "Block copolymers of poly(N-vinyl pyrrolidone) and poly(vinyl esters) (2024), PMC11398064: -45.0 °C by DSC. Second source: Univ. North Dakota thesis 2387: below -25 °C.",
     tags: ["specialty"],
     note: "An octyl tail, near the point in the series where the side chains stop merely separating the backbones and start associating with one another. Below that length the polymer is simply soft; above it, it begins to develop its own side-chain order.",
     atoms: [{ id: 1, el: "C" }, { id: 2, el: "C" }, { id: 3, el: "O" }, { id: 4, el: "C" }, { id: 5, el: "O" }, { id: 6, el: "C" },
@@ -10737,7 +10737,7 @@ window.POLYMER_DB = [
   {
     name: "Poly(N-butylmaleimide)", aka: ["PNBMI"], monomer: "N-Butylmaleimide",
     noScheme: "both backbone carbons are also part of the imide ring, so the bond that was the alkene cannot be told apart from the ring bond beside it",
-    cls: "Addition (vinyl)", cas: "26714-90-9",
+    cls: "Addition (vinyl)", cas: "26714-90-9", tg: "185 °C", tgSource: "Matsumoto, Oki and Otsu, Polym. J. 23, 201 (1991), Table II: 185 °C by DSC, 20 °C/min.",
     tags: ["high-temperature", "specialty"],
     note: "The butyl group on nitrogen softens the polymer relative to the shorter homologues without touching the rigid imide in the backbone, which is the usual way this family is tuned: the ring sets the stiffness, the N-substituent sets how closely the chains can approach.",
     atoms: [{ id: 1, el: "C" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: 4, el: "O" }, { id: 5, el: "N" }, { id: 6, el: "C" },
@@ -10751,7 +10751,7 @@ window.POLYMER_DB = [
   {
     name: "Poly(N-hexylmaleimide)", aka: ["PNHMI"], monomer: "N-Hexylmaleimide",
     noScheme: "both backbone carbons are also part of the imide ring, so the bond that was the alkene cannot be told apart from the ring bond beside it",
-    cls: "Addition (vinyl)", cas: "65503-45-9",
+    cls: "Addition (vinyl)", cas: "65503-45-9", tg: "150 °C", tgSource: "Patent EP 3902023, Table 2: 150 °C, Mw 220,000.",
     tags: ["specialty"],
     note: "A hexyl group on the imide nitrogen, far enough along the series that the side chain begins to plasticise a backbone which is otherwise exceptionally rigid.",
     atoms: [{ id: 1, el: "C" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: 4, el: "O" }, { id: 5, el: "N" }, { id: 6, el: "C" },
@@ -10765,7 +10765,7 @@ window.POLYMER_DB = [
   {
     name: "Poly(N-octylmaleimide)", aka: ["PNOMI"], monomer: "N-Octylmaleimide",
     noScheme: "both backbone carbons are also part of the imide ring, so the bond that was the alkene cannot be told apart from the ring bond beside it",
-    cls: "Addition (vinyl)", cas: "26714-91-0",
+    cls: "Addition (vinyl)", cas: "26714-91-0", tg: "138 °C", tgSource: "Matsumoto, Oki and Otsu, Polym. J. 23, 201 (1991), Table II: 138 °C by DSC, 20 °C/min.",
     tags: ["specialty"],
     note: "An octyl substituent on nitrogen. The imide ring still locks two backbone atoms together, but the long tail keeps neighbouring chains far enough apart that the polymer behaves far more softly than the short-chain members.",
     atoms: [{ id: 1, el: "C" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: 4, el: "O" }, { id: 5, el: "N" }, { id: 6, el: "C" },
@@ -10780,7 +10780,7 @@ window.POLYMER_DB = [
   {
     name: "Poly(N-cyclohexylmaleimide)", aka: ["PCHMI", "poly(N-cyclohexyl maleimide)"], monomer: "N-Cyclohexylmaleimide",
     noScheme: "both backbone carbons are also part of the imide ring, so the bond that was the alkene cannot be told apart from the ring bond beside it",
-    cls: "Addition (vinyl)", cas: "40311-60-2",
+    cls: "Addition (vinyl)", cas: "40311-60-2", tg: "277 °C", tgSource: "Patent EP 3902023, Table 2: 277 °C by calorimetry, Mw 130,000. Second source: Patent IE904263A1, Table I: 280 and 284 °C (anionic).",
     tags: ["high-temperature", "specialty"],
     note: "A saturated ring on the imide nitrogen, bulky but not flat. Cyclohexylmaleimide is the unit copolymerised into acrylics and styrenics when heat distortion temperature has to rise without the yellowing that the aromatic version brings.",
     atoms: [{ id: 1, el: "C" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: 4, el: "O" }, { id: 5, el: "N" }, { id: 6, el: "C" },
@@ -10809,7 +10809,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(2-methoxyethyl methacrylate)", aka: ["PMEMA"], monomer: "2-Methoxyethyl methacrylate",
-    cls: "Addition (methacrylate)", cas: "27987-32-2",
+    cls: "Addition (methacrylate)", cas: "27987-32-2", tg: "16 °C", tgSource: "Andrews & Grulke, Glass Transition Temperatures of Polymers, in Polymer Handbook, 4th ed., Wiley (1999), Sect. VI, Table 1: 289 K. Second source: US patent application 20130296513: 16 °C; Mlynarczyk thesis, Kansas State: 293 K.",
     tags: ["methacrylate", "biomedical", "specialty"],
     note: "An ether oxygen two carbons out along the side chain. That single oxygen makes the polymer take up water without dissolving, and the closely related poly(2-methoxyethyl acrylate) is used as a blood-contacting coating for exactly that reason - it holds an intermediate, loosely bound water layer rather than binding water tightly or repelling it.",
     atoms: [{ id: 1, el: "C" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "O" }, { id: 6, el: "O" },
@@ -10822,7 +10822,7 @@ window.POLYMER_DB = [
   {
     name: "Poly(2-propyl-2-oxazoline)", aka: ["PnPrOx", "poly(N-butyrylethylenimine)"], monomer: "2-Propyl-2-oxazoline",
     noScheme: "a 2-oxazoline rearranges as it polymerises: the five-membered ring becomes an amide-linked backbone, so closing this repeat unit gives a three-membered acetylaziridine with the right molecular formula and the wrong structure entirely",
-    cls: "Ring-opening", cas: "25822-74-6",
+    cls: "Ring-opening", cas: "25822-74-6", tg: "39 °C", tgSource: "University of Reading (poly(2-oxazoline) solid dispersions), DSC second heating: 39.4 °C. Second source: Abstract quoted in doi:10.1021/acs.macromol.9b01234: about 40.",
     tags: ["water-soluble", "biomedical", "specialty"],
     note: "Cationic ring-opening turns the oxazoline inside out: the ring nitrogen ends up in the backbone and the 2-substituent becomes an N-acyl group, so the polymer is a tertiary polyamide, a close structural relative of a polypeptide. One methylene longer than poly(2-ethyl-2-oxazoline), which is enough to bring its cloud point down into the useful range for thermoresponsive behaviour in water.",
     atoms: [{ id: 1, el: "C" }, { id: 2, el: "C" }, { id: 3, el: "N" }, { id: 4, el: "C" }, { id: 5, el: "O" }, { id: 6, el: "C" },
@@ -10833,7 +10833,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(2,4-dimethylstyrene)", aka: ["P24DMS"], monomer: "2,4-Dimethylstyrene",
-    cls: "Addition (vinyl)", cas: "25990-16-3",
+    cls: "Addition (vinyl)", cas: "25990-16-3", tg: "112 °C", tgSource: "Andrews and Grulke, Glass Transition Temperatures of Polymers, in Polymer Handbook 4th ed., p. VI/209 (1999), Table 1: 385 K. Second source: Sigma-Aldrich, Thermal Transitions of Homopolymers: 112 °C.",
     tags: ["specialty"],
     note: "Two methyls on the ring, one of them ortho to the vinyl group. The ortho methyl crowds the backbone and hinders rotation, which raises the glass transition above polystyrene's; the para methyl mostly just adds bulk.",
     atoms: [{ id: 1, el: "C" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "C" },
@@ -10845,7 +10845,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(4-fluorostyrene)", aka: ["P4FS"], monomer: "4-Fluorostyrene",
-    cls: "Addition (vinyl)", cas: "24936-47-8",
+    cls: "Addition (vinyl)", cas: "24936-47-8", tg: "95 °C", tgSource: "Andrews and Grulke, Glass Transition Temperatures of Polymers, in Polymer Handbook 4th ed., p. VI/209 (1999), Table 1: 368 K. Second source: Sigma-Aldrich, Thermal Transitions of Homopolymers: 95 °C.",
     tags: ["specialty"],
     note: "Fluorine is barely larger than hydrogen, so this is nearly polystyrene's shape with a strongly polar C-F bond added at the para position. The result is a polymer whose packing resembles polystyrene's while its surface energy and dielectric behaviour do not.",
     atoms: [{ id: 1, el: "C" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "C" },
