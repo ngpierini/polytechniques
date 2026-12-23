@@ -3,5 +3,15 @@
     "page": "block-copolymers.html",
     "after": "arranged periodically without anyone having to pattern it.</p>",
     "file": "living-anionic.html"
+  },
+  {
+    "page": "vinyl-polymers.html",
+    "after": "Nothing separates them but the arrangement of successive units.</p>",
+    "file": "tacticity.html"
+  },
+  {
+    "page": "vinyl-polymers.html",
+    "after": "has the lowest surface energy of any bulk polymer.</p>",
+    "file": "polymer-helices.html"
   }
 ]
