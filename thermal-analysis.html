@@ -44,7 +44,7 @@
   /* Page-scoped styles for the interactive thermal-analysis charts. Colours are
      pulled from the site's CSS variables so light/dark both work; the extra
      series colours are mid-tones chosen to read on either background. */
-  .ta-controls { display: flex; flex-wrap: wrap; gap: 14px 20px; align-items: flex-end; margin: 4px 0 14px; }
+  .ta-controls { display: flex; flex-wrap: wrap; gap: 14px 20px; align-items: flex-end; margin: 18px 0 14px; }
   .ta-control { display: flex; flex-direction: column; gap: 5px; min-width: 150px; flex: 1 1 150px; }
   .ta-control-label { font-size:var(--fs-xs); font-weight: 600; color: var(--text-dim); display: flex; justify-content: space-between; gap: 8px; }
   .ta-control-label .ta-val { color: var(--primary); font-variant-numeric: tabular-nums; }
@@ -66,16 +66,20 @@
   @media print { .fig-deck.on .fig-deck-stage { display: block; } .fig-deck.on .diagram-panel { opacity: 1; visibility: visible; } }
   input[type="range"].ta-range { width: 100%; accent-color: var(--primary); margin: 2px 0; cursor: pointer; }
   .ta-chart-wrap { width: 100%; overflow-x: auto; margin: 6px 0 4px; }
-  .ta-chart { display: block; width: 100%; height: auto; min-width: 460px; }
+  .ta-chart { display: block; width: 100%; height: auto; }
   .ta-chart .ta-axis { stroke: var(--text-dim); stroke-width: 1; }
   .ta-chart .ta-grid { stroke: var(--border); stroke-width: 1; }
   .ta-chart .ta-tick { fill: var(--text-dim); font-size:var(--fs-4xs); }
   .ta-chart .ta-axis-label { fill: var(--text-dim); font-size:var(--fs-3xs); font-weight: 600; }
   .ta-chart .ta-curve { fill: none; stroke-width: 2.4; stroke-linejoin: round; stroke-linecap: round; }
   .ta-chart .ta-curve-e1 { stroke: var(--primary); }
-  .ta-chart .ta-curve-e2 { stroke: #f2b84b; stroke-width: 1.8; }
+  .ta-chart .ta-curve-e2 { stroke: var(--amber-ink); stroke-width: 1.8; }
   .ta-chart .ta-curve-tand { stroke: var(--accent); stroke-width: 2; }
-  .ta-chart .ta-curve-dtg { stroke: #a78bfa; stroke-width: 1.8; }
+  /* --violet reads better than #a78bfa on the light card but worse on the dark one (5.19 against 6.08). */
+  #sec-tga { --dtg: var(--violet); }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) #sec-tga { --dtg: #a78bfa; } }
+  :root[data-theme="dark"] #sec-tga { --dtg: #a78bfa; }
+  .ta-chart .ta-curve-dtg { stroke: var(--dtg); stroke-width: 1.8; }
   .ta-chart .ta-curve-ref { stroke: var(--text-dim); stroke-width: 1.7; stroke-dasharray: 6 4; opacity: 0.85; }
   select.ta-select {
     font: inherit; font-size:var(--fs-sm); padding: 7px 10px; width: 100%;
@@ -90,7 +94,8 @@
     border: 1px solid var(--border); border-radius: 6px; background: var(--card); color: var(--text); }
   .ta-export-btn:hover { border-color: var(--primary); }
   .ta-nodma { font-size:var(--fs-sm); color: var(--text-dim); margin: 0 0 10px; }
-  .ta-nodma > summary { cursor: pointer; }
+  .ta-nodma > summary, details.guide-note > summary { cursor: pointer; }
+  details.guide-note > summary { font-weight: 600; padding: 10px 0; }
   .ta-nodma dl { margin: 8px 0 0; }
   .ta-nodma dt { font-weight: 600; margin-top: 6px; }
   .ta-nodma dd { margin: 0 0 0 14px; line-height: 1.45; }
@@ -129,7 +134,9 @@
   .ta-chart .ta-fill-endo { fill: var(--primary); }
   .ta-chart .ta-fill-exo { fill: #ef6a6a; }
   .ta-chart .ta-marker { stroke: var(--text-dim); stroke-width: 1; stroke-dasharray: 3 3; }
-  .ta-chart .ta-marker-label { fill: var(--text); font-size:var(--fs-4xs); font-weight: 600; }
+  /* The card-colored outline keeps a label readable where another marker's line runs behind it. */
+  .ta-chart .ta-marker-label { fill: var(--text); font-size:var(--fs-4xs); font-weight: 600;
+    paint-order: stroke; stroke: var(--card-bg); stroke-width: 4px; stroke-linejoin: round; }
   .ta-chart .ta-feat { fill: var(--text-dim); font-size:var(--fs-4xs); }
   .ta-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size:var(--fs-xs); color: var(--text-dim); margin: 2px 0 10px; }
   .ta-legend span { display: inline-flex; align-items: center; gap: 6px; }
@@ -169,11 +176,17 @@
     <p class="guide-note">
       Three techniques answer three different questions about a polymer, and together they cover most of what you need to characterize a material. <strong>DSC</strong> measures heat flow, so it sees every transition that absorbs or releases energy: the glass transition, crystallization, and melting, plus the enthalpies behind them. <strong>TGA</strong> measures mass, so it sees thermal stability and, by watching what is lost and when, the composition: moisture, plasticizer, polymer, carbon, and inorganic filler. <strong>DMA</strong> measures mechanical stiffness under an oscillating load, so it sees the same transitions DSC does but through their effect on modulus and damping, and it is far and away the most sensitive way to find a weak glass transition.
     </p>
+    <details class="guide-note">
+      <summary>The materials library and where its values come from</summary>
     <p class="guide-note">
       Every chart below is live and driven by a shared <strong>materials library</strong> of 82 entries: commodity and engineering thermoplastics, <strong>15 copolymers</strong> including the styrenic and segmented thermoplastic elastomers and the self-assembling diblocks, elastomers, biopolymers, polymeric binders, plasticizers, and common inorganic fillers. Pick a material from the dropdown on any test and the predicted curve and read-outs are generated from that entry's own properties. Each test only lists what it can actually measure, so powders and liquid plasticizers do not appear under DMA. Switch a test to its mixture mode and you can build a blend or filled compound from any of them and see the superposed trace.
     </p>
     <p class="guide-note">
-      The values come from handbooks, instrument-maker application notes, and the primary literature, but they vary with grade, thermal history, and method, so anything not well established carries a <span class="ta-conf">varies by grade</span> or <span class="ta-conf">rough estimate</span> flag next to the material description. These are teaching approximations for estimation and comparison, never a substitute for running your own standard. For how to run that standard, with the ASTM and ISO settings and step-by-step instructions for TA Instruments TRIOS and Mettler Toledo STARe, see <a href="thermal-instrument-guide.html">running DSC, TGA and DMA</a>.
+      The values come from handbooks, instrument-maker application notes, and the primary literature, but they vary with grade, thermal history, and method, so anything not well established carries a <span class="ta-conf">varies by grade</span> or <span class="ta-conf">rough estimate</span> flag next to the material description.
+    </p>
+    </details>
+    <p class="guide-note">
+      These are teaching approximations for estimation and comparison, never a substitute for running your own standard. For how to run that standard, with the ASTM and ISO settings and step-by-step instructions for TA Instruments TRIOS and Mettler Toledo STARe, see <a href="thermal-instrument-guide.html">running DSC, TGA and DMA</a>.
     </p>
   </div>
 
@@ -201,31 +214,6 @@
     <h3>DSC: Differential Scanning Calorimetry</h3>
     <p class="guide-note">
       DSC records the difference in heat flow between your sample and an empty reference pan as both follow the same temperature program. A step in the baseline is the <strong>glass transition (T<sub>g</sub>)</strong>, where the amorphous fraction gains segmental mobility and its heat capacity jumps. A peak is a first-order event: an <strong>endotherm</strong> (melting) absorbs heat, an <strong>exotherm</strong> (crystallization) releases it. A quenched semicrystalline polymer like PET shows a <strong>cold-crystallization</strong> exotherm on heating, between T<sub>g</sub> and melting, as frozen chains finally crystallize. Because a crystallization exotherm and a melting endotherm point in opposite directions, the plot is meaningless without an endo-up or endo-down arrow.
-    </p>
-
-    <div class="diagram-panel">
-      <svg class="diagram-svg" width="680" height="382" viewBox="0 0 680 382" role="img" aria-label="A heat-flux DSC cell sliced in half. A silver block with a lid holds a thin metal disk with two raised platforms. A pan with a blue polymer sample sits on the left platform and an empty reference pan on the right one. Two thermocouple wires leave the underside of each platform. Purge gas rises through the block, enters between the pans and leaves through the vent in the lid.">
-    <image href="figures/dsc-cell.webp" width="680" height="382.5"/>
-    <g class="on-render">
-          <g class="tag"><text x="262" y="155" text-anchor="middle">Sample</text></g>
-          <g class="tag"><rect class="pill" x="381.7" y="147" width="82.7" height="21" rx="10.5"/><text x="423" y="161.5" text-anchor="middle">Reference</text></g>
-          <g class="tag"><rect class="pill" x="295.7" y="198.5" width="90.5" height="21" rx="10.5"/><text x="341" y="213" text-anchor="middle">Sensor disk</text></g>
-          <g class="tag"><text x="356" y="34">Gas out</text></g>
-          <g class="tag"><rect class="pill" x="195.5" y="69" width="71.1" height="21" rx="10.5"/><text x="231" y="83.5" text-anchor="middle">Silver lid</text></g>
-          <g class="tag"><rect class="pill" x="170.7" y="263" width="90.5" height="21" rx="10.5"/><text x="216" y="277.5" text-anchor="middle">Silver block</text></g>
-          <g class="tag gold"><path class="lead" d="M98,180 L112,180"/><circle class="dot" cx="112" cy="180" r="2.8"/><text x="94" y="184" text-anchor="end">Heater</text></g>
-          <g class="tag green"><text x="314" y="325" text-anchor="end">Thermocouple wires</text></g>
-          <g class="tag"><text x="510" y="345" text-anchor="end">Purge gas in</text></g>
-        </g>
-      </svg>
-      <p class="diagram-caption">A heat-flux DSC cell, sliced through both pans. The heated silver block feeds heat through one thin disk to two raised platforms, so the sample and the empty reference pan see the same temperature program; thermocouples under the platforms read the small temperature difference between them, which gives the difference in heat flow. The purge gas is warmed by the block before it reaches the pans. Generic design, not to scale; sensor layouts differ between instruments.</p>
-    </div>
-
-    <p class="guide-note">
-      The first heat carries the sample's processing history, including a small enthalpy-relaxation overshoot on the T<sub>g</sub> step if the glass has aged. A controlled cool followed by a second heat erases that history, which is why intrinsic values are quoted from the second heat. Percent crystallinity comes from the melting enthalpy: X<sub>c</sub> = (&Delta;H<sub>m</sub> &minus; &Delta;H<sub>cc</sub>) / &Delta;H<sub>m</sub>&deg; &times; 100, subtracting the cold-crystallization enthalpy so you count only crystals that were there before the scan.
-    </p>
-    <p class="guide-note" style="font-size:var(--fs-sm);">
-      <strong>On the numbers:</strong> tabulated T<sub>g</sub> and T<sub>m</sub> vary with sample and method, and because the glass transition is at least partly kinetic, the T<sub>g</sub> also depends on measurement rate (a faster scan reads a higher T<sub>g</sub>). The transition is not a sharp point but the cessation of long-range segmental motion, spread over a modest temperature range for chain segments of different lengths (about 5&ndash;20 chain atoms), so which temperature you read depends on how fast you probe it. The cooling rate that formed the glass matters as well: a faster quench freezes in a higher T<sub>g</sub>, so a reheat scan also carries the history of how the sample was cooled. Standard reference tables (Brandrup's <em>Polymer Handbook</em>, as tabulated in Odian's <em>Principles of Polymerization</em>) list PET at T<sub>g</sub> 61&nbsp;&deg;C with a crystalline T<sub>m</sub> of 270&nbsp;&deg;C, while a 10&nbsp;K/min DSC scan of quenched PET shows an apparent T<sub>g</sub> around 75&ndash;80&nbsp;&deg;C and a melting peak near 250&nbsp;&deg;C. The heating-rate slider below shows why the T<sub>g</sub> figure is method-dependent.
     </p>
 
     <div class="ta-controls">
@@ -292,6 +280,31 @@
       <button type="button" class="ta-export-btn" id="dsc-copy">Copy read-out</button>
     </div>
     <p class="guide-note" id="dsc-read" style="margin-top:10px;"></p>
+
+    <div class="diagram-panel">
+      <svg class="diagram-svg" width="680" height="382" viewBox="0 0 680 382" role="img" aria-label="A heat-flux DSC cell sliced in half. A silver block with a lid holds a thin metal disk with two raised platforms. A pan with a blue polymer sample sits on the left platform and an empty reference pan on the right one. Two thermocouple wires leave the underside of each platform. Purge gas rises through the block, enters between the pans and leaves through the vent in the lid.">
+    <image href="figures/dsc-cell.webp" width="680" height="382.5"/>
+    <g class="on-render">
+          <g class="tag"><text x="262" y="155" text-anchor="middle">Sample</text></g>
+          <g class="tag"><rect class="pill" x="381.7" y="147" width="82.7" height="21" rx="10.5"/><text x="423" y="161.5" text-anchor="middle">Reference</text></g>
+          <g class="tag"><rect class="pill" x="295.7" y="198.5" width="90.5" height="21" rx="10.5"/><text x="341" y="213" text-anchor="middle">Sensor disk</text></g>
+          <g class="tag"><text x="356" y="34">Gas out</text></g>
+          <g class="tag"><rect class="pill" x="195.5" y="69" width="71.1" height="21" rx="10.5"/><text x="231" y="83.5" text-anchor="middle">Silver lid</text></g>
+          <g class="tag"><rect class="pill" x="170.7" y="263" width="90.5" height="21" rx="10.5"/><text x="216" y="277.5" text-anchor="middle">Silver block</text></g>
+          <g class="tag gold"><path class="lead" d="M98,180 L112,180"/><circle class="dot" cx="112" cy="180" r="2.8"/><text x="94" y="184" text-anchor="end">Heater</text></g>
+          <g class="tag green"><text x="314" y="325" text-anchor="end">Thermocouple wires</text></g>
+          <g class="tag"><text x="510" y="345" text-anchor="end">Purge gas in</text></g>
+        </g>
+      </svg>
+      <p class="diagram-caption">A heat-flux DSC cell, sliced through both pans. The heated silver block feeds heat through one thin disk to two raised platforms, so the sample and the empty reference pan see the same temperature program; thermocouples under the platforms read the small temperature difference between them, which gives the difference in heat flow. The purge gas is warmed by the block before it reaches the pans. Generic design, not to scale; sensor layouts differ between instruments.</p>
+    </div>
+
+    <p class="guide-note">
+      The first heat carries the sample's processing history, including a small enthalpy-relaxation overshoot on the T<sub>g</sub> step if the glass has aged. A controlled cool followed by a second heat erases that history, which is why intrinsic values are quoted from the second heat. Percent crystallinity comes from the melting enthalpy: X<sub>c</sub> = (&Delta;H<sub>m</sub> &minus; &Delta;H<sub>cc</sub>) / &Delta;H<sub>m</sub>&deg; &times; 100, subtracting the cold-crystallization enthalpy so you count only crystals that were there before the scan.
+    </p>
+    <p class="guide-note" style="font-size:var(--fs-sm);">
+      <strong>On the numbers:</strong> tabulated T<sub>g</sub> and T<sub>m</sub> vary with sample and method, and because the glass transition is at least partly kinetic, the T<sub>g</sub> also depends on measurement rate (a faster scan reads a higher T<sub>g</sub>). The transition is not a sharp point but the cessation of long-range segmental motion, spread over a modest temperature range for chain segments of different lengths (about 5&ndash;20 chain atoms), so which temperature you read depends on how fast you probe it. The cooling rate that formed the glass matters as well: a faster quench freezes in a higher T<sub>g</sub>, so a reheat scan also carries the history of how the sample was cooled. Standard reference tables (Brandrup's <em>Polymer Handbook</em>, as tabulated in Odian's <em>Principles of Polymerization</em>) list PET at T<sub>g</sub> 61&nbsp;&deg;C with a crystalline T<sub>m</sub> of 270&nbsp;&deg;C, while a 10&nbsp;K/min DSC scan of quenched PET shows an apparent T<sub>g</sub> around 75&ndash;80&nbsp;&deg;C and a melting peak near 250&nbsp;&deg;C. The heating-rate slider above shows why the T<sub>g</sub> figure is method-dependent.
+    </p>
   </div>
 
   <div class="card" id="sec-crystals">
@@ -420,7 +433,7 @@
     <p class="ta-matnote" id="tga-matnote"></p>
     <div class="ta-legend">
       <span><span class="ta-swatch" style="background:var(--primary)"></span> Mass %</span>
-      <span><span class="ta-swatch" style="background:#a78bfa"></span> DTG (rate of mass loss)</span>
+      <span><span class="ta-swatch" style="background:var(--dtg)"></span> DTG (rate of mass loss)</span>
     </div>
     <div class="ta-chart-wrap">
       <svg id="tga-chart" class="ta-chart" viewBox="0 0 640 360" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Interactive TGA and DTG curve"></svg>
@@ -476,7 +489,7 @@
     </details>
     <div class="ta-legend">
       <span><span class="ta-swatch" style="background:var(--primary)"></span> E&prime; storage</span>
-      <span><span class="ta-swatch" style="background:#f2b84b"></span> E&Prime; loss</span>
+      <span><span class="ta-swatch" style="background:var(--amber-ink)"></span> E&Prime; loss</span>
       <span><span class="ta-swatch" style="background:var(--accent)"></span> tan &delta;</span>
     </div>
     <div class="ta-chart-wrap">
@@ -607,13 +620,29 @@ Predict a copolymer or blend T<sub>g</sub> before you measure it with the <a hre
   }
 
   // Build a linear-scale chart frame. Returns scales + a parts array + helpers.
-  function frame(W, H, m, xd, yd) {
+  // Below 640px the drawing is as wide as its box, so 10px text stays 10px on
+  // screen and the whole temperature range fits a phone.
+  function chartW(id) { return Math.min(640, $(id).parentNode.clientWidth || 640); }
+  function frame(id, m, xd, yd) {
+    var W = chartW(id), H = Math.max(280, Math.round(W * 360 / 640));
+    $(id).setAttribute("viewBox", "0 0 " + W + " " + H);
     var pw = W - m.l - m.r, ph = H - m.t - m.b;
     function sx(x) { return m.l + ((x - xd[0]) / (xd[1] - xd[0])) * pw; }
     function sy(y) { return H - m.b - ((y - yd[0]) / (yd[1] - yd[0])) * ph; }
     return { W: W, H: H, m: m, xd: xd, yd: yd, pw: pw, ph: ph, sx: sx, sy: sy, parts: [] };
   }
+  function redrawOnResize(id, render) {
+    var w = chartW(id);
+    window.addEventListener("resize", function () { if (chartW(id) !== w) { w = chartW(id); render(); } });
+  }
   function ticks(a, b, n) { var out = [], i; for (i = 0; i <= n; i++) out.push(a + (b - a) * i / n); return out; }
+  // Round temperatures (multiples of 20, 50 or 100), as many as the width can label.
+  function roundTicks(f) {
+    var a = f.xd[0], b = f.xd[1], room = Math.min(9, f.pw / 36), out = [], v;
+    var step = [20, 50, 100].filter(function (s) { return (b - a) / s <= room; })[0] || 200;
+    for (v = Math.ceil(a / step) * step; v <= b; v += step) out.push(v);
+    return out;
+  }
   function axes(f, xlab, ylab, xt, yt, xfmt, yfmt) {
     var i, x, y;
     for (i = 0; i < yt.length; i++) {
@@ -623,9 +652,10 @@ Predict a copolymer or blend T<sub>g</sub> before you measure it with the <a hre
     }
     for (i = 0; i < xt.length; i++) {
       x = f.sx(xt[i]);
-      // Pull the two end labels inward. Centred, the first one runs under the
+      // Pull a label at either edge inward. Centred, the first one runs under the
       // y-axis tick numbers and the last one under the right-hand axis.
-      var anch = (i === 0) ? "start" : (i === xt.length - 1) ? "end" : "middle";
+      var anch = (x < f.m.l + 8) ? "start" : (x > f.W - f.m.r - 8) ? "end" : "middle";
+      f.parts.push('<line class="ta-axis" x1="' + x + '" y1="' + (f.H - f.m.b) + '" x2="' + x + '" y2="' + (f.H - f.m.b + 4) + '"/>');
       f.parts.push('<text class="ta-tick" x="' + x + '" y="' + (f.H - f.m.b + 15) + '" text-anchor="' + anch + '">' + xfmt(xt[i]) + '</text>');
     }
     f.parts.push('<line class="ta-axis" x1="' + f.m.l + '" y1="' + (f.H - f.m.b) + '" x2="' + (f.W - f.m.r) + '" y2="' + (f.H - f.m.b) + '"/>');
@@ -785,43 +815,39 @@ Predict a copolymer or blend T<sub>g</sub> before you measure it with the <a hre
     return { yd: [a, b], ticks: tk };
   }
 
-  // Places marker labels without collisions or overflow.
+  // Draws the dashed temperature markers, marks = [[temperature, label], ...].
   //
-  // Two hazards: a marker at the right edge passes the in-bounds test but its
-  // text spills past the viewBox, and two features can sit almost on top of
-  // each other (a melt and a decomposition a degree apart), which a fixed stagger
-  // cannot separate. This walks down the stagger rows and takes the first that
-  // is horizontally clear; if every row is blocked the label is dropped and the
-  // marker line alone is drawn, since an unreadable pile of text is worse than
-  // one missing name.
-  function makeLabeller(f, rows) {
-    var used = [], i;
-    var nRows = rows || 4;
-    // A 10px label measures ~13.5px tall, so rows must be spaced wider than
-    // that or two labels on adjacent rows still touch.
-    var ROW_STEP = 15;
-    for (i = 0; i < nRows; i++) used.push([]);
-    return function (x, label) {
-      var estW = String(label).length * 5.6 + 8;      // ~10px font, deliberately generous
+  // Labels sit ABOVE the plot, so no curve can run through one, and the drawing
+  // grows upward by as many rows as they need. A label takes the first row that
+  // is horizontally clear, and flips to the left of its line at the right edge.
+  // If all four rows are blocked only the line is drawn, since an unreadable
+  // pile of text is worse than one missing name.
+  function drawMarkers(id, f, marks) {
+    var ROW_STEP = 15;                                // a 10px label is ~13.5px tall
+    var used = [[], [], [], []], put = [], n = 0;
+    marks.forEach(function (mk) {
+      var x = f.sx(mk[0]);
+      if (x < f.m.l || x > f.W - f.m.r) return;
+      var estW = String(mk[1]).length * 5.6 + 8;      // ~10px font, deliberately generous
       var flip = (x + estW) > (f.W - f.m.r);
-      var x1 = flip ? (x - 4 - estW) : (x + 3);
-      var x2 = x1 + estW;
-      var r, k, clash, y;
-      for (r = 0; r < nRows; r++) {
-        clash = false;
-        for (k = 0; k < used[r].length; k++) {
-          if (x1 < used[r][k][1] + 4 && used[r][k][0] - 4 < x2) { clash = true; break; }
-        }
-        if (!clash) {
-          used[r].push([x1, x2]);
-          y = f.m.t + 10 + r * ROW_STEP;
-          return { y: y, row: r,
-            svg: '<text class="ta-marker-label" x="' + (flip ? x - 4 : x + 3) + '" y="' + y +
-                 '" text-anchor="' + (flip ? "end" : "start") + '">' + esc(label) + "</text>" };
-        }
+      var x1 = flip ? (x - 4 - estW) : (x + 3), x2 = x1 + estW, r;
+      for (r = 0; r < used.length; r++) {
+        if (!used[r].some(function (u) { return x1 < u[1] + 4 && u[0] - 4 < x2; })) break;
       }
-      return null;                                     // no room: line only
-    };
+      if (r < used.length) { used[r].push([x1, x2]); n = Math.max(n, r + 1); }
+      put.push({ x: x, r: r, flip: flip, label: mk[1] });
+    });
+    function rowY(r) { return f.m.t - 6 - (n - 1 - r) * ROW_STEP; }
+    var lines = "", texts = "";
+    put.forEach(function (p) {
+      var named = p.r < used.length;
+      lines += '<line class="ta-marker" x1="' + p.x + '" y1="' + (named ? rowY(p.r) - 9 : f.m.t) + '" x2="' + p.x + '" y2="' + (f.H - f.m.b) + '"/>';
+      if (named) texts += '<text class="ta-marker-label" x="' + (p.flip ? p.x - 4 : p.x + 3) + '" y="' + rowY(p.r) +
+        '" text-anchor="' + (p.flip ? "end" : "start") + '">' + esc(p.label) + "</text>";
+    });
+    f.parts.push(lines + texts);
+    var top = Math.min(0, rowY(0) - 13);
+    $(id).setAttribute("viewBox", "0 " + top + " " + f.W + " " + (f.H - top));
   }
 
   /* ======================= SHARED MATERIALS LIBRARY ======================= */
@@ -1257,7 +1283,7 @@ Predict a copolymer or blend T<sub>g</sub> before you measure it with the <a hre
       var comps = mixWeights(), i;
       var second = state.heat === 2, cooling = state.heat === 3;
       if (!comps.length) {
-        $("dsc-chart").innerHTML = '<text x="320" y="180" text-anchor="middle" class="ta-feat">Add a component to build a formulation</text>';
+        $("dsc-chart").innerHTML = '<text x="50%" y="50%" text-anchor="middle" class="ta-feat">Add a component to build a formulation</text>';
         $("dsc-stats").innerHTML = "";
         $("dsc-read").innerHTML = "";
         $("dsc-matnote").innerHTML = "";
@@ -1331,7 +1357,7 @@ Predict a copolymer or blend T<sub>g</sub> before you measure it with the <a hre
       var ydDown = [rawMin - pad, rawMax + pad];
       var yd = state.endo === "down" ? ydDown : [-ydDown[1], -ydDown[0]];
 
-      var f = frame(640, 360, { l: 46, r: 16, t: 22, b: 40 }, [lo, hi], yd);
+      var f = frame("dsc-chart", { l: 46, r: 16, t: 22, b: 40 }, [lo, hi], yd);
       // Clamp in the display convention so an off-scale tail stops at the frame
       // edge instead of drawing outside it.
       function orient(pts) {
@@ -1340,7 +1366,7 @@ Predict a copolymer or blend T<sub>g</sub> before you measure it with the <a hre
           return [p[0], clamp(v, yd[0], yd[1])];
         });
       }
-      axes(f, "Temperature (°C)", "Heat flow (" + (state.endo === "down" ? "endo down" : "endo up") + ")", ticks(lo, hi, 6), ticks(yd[0], yd[1], 4),
+      axes(f, "Temperature (°C)", "Heat flow (" + (state.endo === "down" ? "endo down" : "endo up") + ")", roundTicks(f), ticks(yd[0], yd[1], 4),
         function (v) { return Math.round(v); }, function () { return ""; });
 
       // Dashed: this is a derived baseline, not a measured or predicted mixture.
@@ -1349,8 +1375,8 @@ Predict a copolymer or blend T<sub>g</sub> before you measure it with the <a hre
       // Label every feature with the component it came from, INCLUDING the
       // glass-transition steps. A binder contributes only a Tg step, so leaving
       // steps out of this loop made the binder invisible in the formulation.
-      var place = makeLabeller(f), live = base;
-      var marks = [];
+      var live = base;
+      var marks = [], named = [];
       for (i = 0; i < live.steps.length; i++) {
         marks.push({ T: live.steps[i].T, from: live.steps[i].from, kind: "Tg" });
       }
@@ -1360,18 +1386,15 @@ Predict a copolymer or blend T<sub>g</sub> before you measure it with the <a hre
       }
       marks.sort(function (a, b) { return a.T - b.T; });
       for (i = 0; i < marks.length; i++) {
-        var x = f.sx(marks[i].T);
-        if (x < f.m.l || x > f.W - f.m.r) continue;
         var who = marks[i].from ? (marks[i].from.abbr || marks[i].from.name) : "";
         var lab = marks[i].kind === "Tg" ? (who + " Tg")
                 : marks[i].kind === "decomp" ? (who + " decomp.")
                 : marks[i].kind === "new" ? "new peak"
                 : marks[i].kind === "Tm" ? (who + " Tm")
                 : who;
-        var put = place(x, lab);
-        f.parts.push('<line class="ta-marker" x1="' + x + '" y1="' + (put ? put.y - 9 : f.m.t) + '" x2="' + x + '" y2="' + (f.H - f.m.b) + '"/>');
-        if (put) f.parts.push(put.svg);
+        named.push([marks[i].T, lab]);
       }
+      drawMarkers("dsc-chart", f, named);
       $("dsc-chart").innerHTML = f.parts.join("");
 
       // ---- read-out ----
@@ -1407,7 +1430,7 @@ Predict a copolymer or blend T<sub>g</sub> before you measure it with the <a hre
       for (i = 0; i < xtal.length; i++) {
         tiles += statTile("Crystallinity Xc, " + esc(xtal[i].m.abbr || xtal[i].m.name),
           Math.round(xtal[i].xc * 100) + " %",
-          xtal[i].perSample.toFixed(1) + " J/g of sample ÷ " + Math.round(xtal[i].w * 100) + " wt% ÷ " + xtal[i].m.dHm0);
+          xtal[i].perSample.toFixed(1) + " J/g of sample ÷ " + Math.round(xtal[i].w * 100) + " wt% ÷ " + xtal[i].m.dHm0 + (xtal[i].m.tcc !== null ? ", ΔHcc not subtracted" : ""));
       }
       // If the user has run the mixture and typed in the peak they measured,
       // compare it against the weighted pure-component baseline.
@@ -1515,28 +1538,23 @@ Predict a copolymer or blend T<sub>g</sub> before you measure it with the <a hre
       var ydDown = [yLo - yPad, yHi + yPad];
       var yd = state.endo === "down" ? ydDown : [-ydDown[1], -ydDown[0]];
 
-      var f = frame(640, 360, { l: 46, r: 16, t: 22, b: 40 }, [lo, hi], yd);
+      var f = frame("dsc-chart", { l: 46, r: 16, t: 22, b: 40 }, [lo, hi], yd);
       function orient(pts) { return state.endo === "down" ? pts : pts.map(function (p) { return [p[0], -p[1]]; }); }
-      axes(f, "Temperature (°C)", "Heat flow (" + (state.endo === "down" ? "endo down" : "endo up") + ")", ticks(lo, hi, 6), ticks(yd[0], yd[1], 4),
+      axes(f, "Temperature (°C)", "Heat flow (" + (state.endo === "down" ? "endo down" : "endo up") + ")", roundTicks(f), ticks(yd[0], yd[1], 4),
         function (v) { return Math.round(v); }, function () { return ""; });
 
 
       path(f, orient(samplePts(cLive, lo, hi, 1)), "ta-curve-e1");
 
-      var place = makeLabeller(f);
-      function mark(t, label) {
-        var x = f.sx(t);
-        if (x < f.m.l || x > f.W - f.m.r) return;
-        var put = place(x, label);
-        f.parts.push('<line class="ta-marker" x1="' + x + '" y1="' + (put ? put.y - 9 : f.m.t) + '" x2="' + x + '" y2="' + (f.H - f.m.b) + '"/>');
-        if (put) f.parts.push(put.svg);
-      }
+      var marks = [];
+      function mark(t, label) { marks.push([t, label]); }
       var live = pureModel;
       for (i = 0; i < live.steps.length; i++) mark(live.steps[i].T, live.steps[i].second ? "Tg (2nd phase)" : "Tg");
       for (i = 0; i < live.peaks.length; i++) {
         var pk = live.peaks[i];
         mark(pk.T, pk.label === "decomp" ? "decomp." : pk.label === "new" ? "new peak" : pk.label);
       }
+      drawMarkers("dsc-chart", f, marks);
       $("dsc-chart").innerHTML = f.parts.join("");
 
       // ---- read-out ----
@@ -1602,7 +1620,7 @@ Predict a copolymer or blend T<sub>g</sub> before you measure it with the <a hre
         if (m.tcc !== null) tiles += statTile("Cold cryst. Tcc", Math.round(m.tcc) + " °C", "quenched sample");
         if (m.transT != null) tiles += statTile("Solid-solid transition", Math.round(m.transT) + " °C", m.transH != null ? "≈ " + m.transH + " J/g, endothermic" : "endothermic");
         if (m.tm !== null) tiles += statTile("Melt Tm", Math.round(m.tm) + " °C", m.dHm != null ? "ΔHm ≈ " + m.dHm + " J/g" : "");
-        if (m.tm !== null && m.dHm != null && m.dHm0) tiles += statTile("Crystallinity Xc", Math.round((m.dHm / m.dHm0) * 100) + " %", "ΔHm / " + m.dHm0);
+        if (m.tm !== null && m.dHm != null && m.dHm0) tiles += statTile("Crystallinity Xc", Math.round((m.dHm / m.dHm0) * 100) + " %", "ΔHm / " + m.dHm0 + (m.tcc !== null ? ", ΔHcc not subtracted" : ""));
         if (m.decompT !== null) tiles += statTile("Decomposition", Math.round(m.decompT) + " °C", m.decompH != null ? "ΔH ≈ " + m.decompH + " J/g" : "exotherm");
       }
       $("dsc-stats").innerHTML = tiles;
@@ -1714,6 +1732,7 @@ Predict a copolymer or blend T<sub>g</sub> before you measure it with the <a hre
     });
     syncControls();
     render();
+    redrawOnResize("dsc-chart", render);
     wireExport("dsc");
   })();
 
@@ -1796,8 +1815,8 @@ Predict a copolymer or blend T<sub>g</sub> before you measure it with the <a hre
         yTk = [];
         for (tv = 0; tv <= mMax; tv += 20) yTk.push(tv);
       }
-      var f = frame(640, 360, { l: 46, r: 44, t: 22, b: 40 }, [25, 900], [0, yTop]);
-      axes(f, "Temperature (°C)", "Mass (%)", ticks(25, 900, 5), yTk,
+      var f = frame("tga-chart", { l: 46, r: 44, t: 22, b: 40 }, [25, 900], [0, yTop]);
+      axes(f, "Temperature (°C)", "Mass (%)", roundTicks(f), yTk,
         function (v) { return Math.round(v); }, function (v) { return v; });
 
       var pts = samplePts(disp.mass, 25, 900, 3);
@@ -1832,7 +1851,7 @@ Predict a copolymer or blend T<sub>g</sub> before you measure it with the <a hre
       var resEnd = disp.mass(895);
       if (resEnd > 1) {
         var yy = f.sy(resEnd);
-        f.parts.push('<text class="ta-feat" x="' + f.sx(760) + '" y="' + (yy - 3) + '" text-anchor="start">residue ' + resEnd.toFixed(1) + '%</text>');
+        f.parts.push('<text class="ta-feat" x="' + f.sx(780) + '" y="' + (yy - 3) + '" text-anchor="start">residue ' + resEnd.toFixed(1) + '%</text>');
       }
       $("tga-chart").innerHTML = f.parts.join("");
 
@@ -1878,7 +1897,9 @@ Predict a copolymer or blend T<sub>g</sub> before you measure it with the <a hre
         tiles += statTile("Residue in N₂", resN2.toFixed(1) + " %", mm && mm.tga.special === "metal-oxidation" ? "metal, unreacted" : "char + inorganic");
         if (state.atm !== "n2") tiles += statTile("Residue in air", ash.toFixed(1) + " %", ash > resN2 + 0.3 ? "gained mass (oxidised)" : "inorganic only");
         if (mm && mm.tga.steps.length) {
-          tiles += statTile("Main step T", Math.round(mm.tga.steps[mm.tga.steps.length - 1].t) + " °C", "peak rate, N₂");
+          // The largest loss, not the last one; an exact tie keeps the later step.
+          var mainStep = mm.tga.steps.reduce(function (a, b) { return b.f >= a.f ? b : a; });
+          tiles += statTile("Main step T", Math.round(mainStep.t) + " °C", "peak rate, N₂");
           tiles += statTile("Steps", String(mm.tga.steps.length), mm.tga.steps.length > 1 ? "resolved by DTG" : "single stage");
         }
         msg = "<strong>" + esc(libLabel(mm)) + ".</strong> ";
@@ -1951,6 +1972,7 @@ Predict a copolymer or blend T<sub>g</sub> before you measure it with the <a hre
     $("tga-moist-val").textContent = "1%";
     syncTgaControls();
     render();
+    redrawOnResize("tga-chart", render);
     wireExport("tga");
   })();
 
@@ -1987,27 +2009,37 @@ Predict a copolymer or blend T<sub>g</sub> before you measure it with the <a hre
       var tandH = kind === "semicry" ? clamp(0.12 * drop, 0.15, 0.8)
                 : kind === "network" ? clamp(0.42 * drop, 0.25, 1.6)
                 : clamp(0.40 * drop, 0.4, 1.8);
-      var tandW = kind === "semicry" ? 34 : 26;
-      return { kind: kind, m: m, GLASSY: GLASSY, fshift: fshift, nu: nu, tgOnset: tgOnset, tgEpp: tgEpp, tgTand: tgTand, Er: Er, tandH: tandH, tandW: tandW, Trub: Trub };
+      return { kind: kind, m: m, GLASSY: GLASSY, fshift: fshift, nu: nu, tgOnset: tgOnset, tgEpp: tgEpp, tgTand: tgTand, Er: Er, tandH: tandH, Trub: Trub };
     }
 
-    // The E'(T) and tan-delta functions for one material, in linear Pa.
+    // E'(T), E''(T) and tan-delta for one material. E'' IS E' times tan delta, so
+    // the three curves always agree. tan delta follows the slope of log E' (the
+    // usual linear-viscoelastic approximation), so both are centred on the tan
+    // delta marker. That leaves one unknown, the breadth, solved so that E''
+    // peaks exactly at its own marker: a deeper drop comes out sharper.
     function curvesFor(d) {
       var s = d.kind, m = d.m, GLASSY = d.GLASSY;
       var logG = Math.log10(GLASSY), logEr = Math.log10(d.Er);
+      // A stiff semicrystalline plastic barely softens at Tg, and E'' can then
+      // only peak 9 C before tan delta if the damping peak is broad. Its E' drop
+      // stops widening at 35 C; past that only the tan delta peak broadens.
+      var width = 35, MAX_DROP_W = 35;
       function logE(t) {
-        var g = sig(t, d.tgEpp, 20);
+        var g = sig(t, d.tgTand, Math.min(width, MAX_DROP_W));   // 0 glassy -> 1 rubbery
         var y = logG + (logEr - logG) * g;
-        if (s === "linear") y -= 3.2 * sig(t, d.tgEpp + 75, 30);
-        if (s === "semicry" && m.tm != null) y -= 3.6 * sig(t, m.tm, 12);
-        if (s === "network") y += Math.log10((t + 273.15) / d.Trub) * g;
+        if (s === "linear") y -= 3.2 * sig(t, d.tgEpp + 75, 30);           // terminal flow
+        if (s === "semicry" && m.tm != null) y -= 3.6 * sig(t, m.tm, 12);   // melt collapse at Tm
+        if (s === "network") y += Math.log10((t + 273.15) / d.Trub) * g;    // slight rise with T (E' proportional to T)
         return y;
       }
-      return {
-        E: function (t) { return Math.pow(10, logE(t)); },
-        logE: logE,
-        tand: function (t) { return 0.03 + d.tandH * gau(t, d.tgTand, d.tandW); }
-      };
+      function tand(t) { var g = sig(t, d.tgTand, width); return 0.03 + d.tandH * 4 * g * (1 - g); }
+      function logE2(t) { return logE(t) + Math.log10(tand(t)); }
+      var a = 4, b = 350, i;
+      for (i = 0; i < 40; i++) {
+        width = (a + b) / 2;
+        if (logE2(d.tgEpp + 0.01) > logE2(d.tgEpp - 0.01)) a = width; else b = width;
+      }
+      return { E: function (t) { return Math.pow(10, logE(t)); }, logE: logE, logE2: logE2, tand: tand };
     }
 
     /* ---- Mixture: mechanical properties are NOT mass-additive ----------------
@@ -2020,7 +2052,7 @@ Predict a copolymer or blend T<sub>g</sub> before you measure it with the <a hre
     function renderDmaMix() {
       var comps = mixWeightsOf(state.mix).filter(function (c) { return dmaOk(c.m); }), i;
       if (!comps.length) {
-        $("dma-chart").innerHTML = '<text x="320" y="180" text-anchor="middle" class="ta-feat">Add a component with DMA data</text>';
+        $("dma-chart").innerHTML = '<text x="50%" y="50%" text-anchor="middle" class="ta-feat">Add a component with DMA data</text>';
         $("dma-stats").innerHTML = ""; $("dma-read").innerHTML = ""; $("dma-matnote").innerHTML = "";
         return;
       }
@@ -2041,14 +2073,16 @@ Predict a copolymer or blend T<sub>g</sub> before you measure it with the <a hre
 
       function voigt(t) { var s = 0, k; for (k = 0; k < parts.length; k++) s += parts[k].w * parts[k].cv.E(t); return s; }
       function reuss(t) { var s = 0, k; for (k = 0; k < parts.length; k++) s += parts[k].w / Math.max(parts[k].cv.E(t), 1); return 1 / Math.max(s, 1e-30); }
-      function tandMix(t) { var s = 0, k; for (k = 0; k < parts.length; k++) s += parts[k].w * parts[k].cv.tand(t); return s; }
+      // Averaging the phase angles is exact for the logarithmic mixing rule, whose
+      // E' stays inside the band to within 10%, so this is E''/E' of one such blend.
+      function tandMix(t) { var s = 0, k; for (k = 0; k < parts.length; k++) s += parts[k].w * Math.atan(parts[k].cv.tand(t)); return Math.tan(s); }
       function lgV(t) { return Math.log10(voigt(t)); }
       function lgR(t) { return Math.log10(reuss(t)); }
 
       var fit = decadeFit([lgV, lgR], lo, hi);
-      var f = frame(640, 360, { l: 50, r: 46, t: 22, b: 40 }, xd, fit.yd);
+      var f = frame("dma-chart", { l: 50, r: 46, t: 22, b: 40 }, xd, fit.yd);
 
-      axes(f, "Temperature (°C)", "log₁₀ E (Pa)", ticks(lo, hi, 6), fit.ticks,
+      axes(f, "Temperature (°C)", "log₁₀ E (Pa)", roundTicks(f), fit.ticks,
         function (v) { return Math.round(v); }, function (v) { return v; });
       var tdMax = 2;
       function syT(v) { return f.H - f.m.b - (v / tdMax) * f.ph; }
@@ -2069,20 +2103,14 @@ Predict a copolymer or blend T<sub>g</sub> before you measure it with the <a hre
       path(f, up, "ta-curve-e1");
       path(f, dn, "ta-curve-ref");
 
-      var tdPts = samplePts(tandMix, lo, hi, 2);
+      var tdPts = samplePts(tandMix, lo, hi, 1);
       var dtd = "", j;
       for (j = 0; j < tdPts.length; j++) dtd += (j ? " L " : "M ") + f.sx(tdPts[j][0]).toFixed(1) + " " + syT(clamp(tdPts[j][1], 0, tdMax)).toFixed(1);
       f.parts.push('<path class="ta-curve ta-curve-tand" d="' + dtd + '"/>');
 
       // One marker per component's tan-delta peak: the miscibility read.
-      var placeD = makeLabeller(f);
-      parts.slice().sort(function (a, b) { return a.d.tgTand - b.d.tgTand; }).forEach(function (p) {
-        var x = f.sx(p.d.tgTand);
-        if (x < f.m.l || x > f.W - f.m.r) return;
-        var put = placeD(x, p.m.abbr || p.m.name);
-        f.parts.push('<line class="ta-marker" x1="' + x + '" y1="' + (put ? put.y - 9 : f.m.t) + '" x2="' + x + '" y2="' + (f.H - f.m.b) + '"/>');
-        if (put) f.parts.push(put.svg);
-      });
+      drawMarkers("dma-chart", f, parts.slice().sort(function (a, b) { return a.d.tgTand - b.d.tgTand; })
+        .map(function (p) { return [p.d.tgTand, p.m.abbr || p.m.name]; }));
       $("dma-chart").innerHTML = f.parts.join("");
 
       function modStr(v) { return v >= 1e9 ? (v / 1e9).toFixed(1) + " GPa" : v >= 1e6 ? (v / 1e6).toFixed(1) + " MPa" : (v / 1e3).toFixed(0) + " kPa"; }
@@ -2133,24 +2161,13 @@ Predict a copolymer or blend T<sub>g</sub> before you measure it with the <a hre
       lo = Math.max(-180, lo); hi = Math.min(700, hi);
       if (hi - lo < 200) hi = lo + 200;
       var xd = [lo, hi];
-      var logG = Math.log10(GLASSY), logEr = Math.log10(d.Er);
-      function logE1(t) {
-        var g = sig(t, d.tgEpp, 20);                    // 0 glassy -> 1 rubbery (drop centred at the E'' peak)
-        var y = logG + (logEr - logG) * g;
-        if (s === "linear") y -= 3.2 * sig(t, d.tgEpp + 75, 30);           // terminal flow
-        if (s === "semicry" && m.tm != null) y -= 3.6 * sig(t, m.tm, 12);   // melt collapse at Tm
-        if (s === "network") y += Math.log10((t + 273.15) / d.Trub) * g;    // slight rise with T (E' proportional to T)
-        return y;
-      }
-      function tand(t) { return 0.03 + d.tandH * gau(t, d.tgTand, d.tandW); }
-      // Loss modulus as an independent peak riding ~1.4 decades below E', apex at the E'' marker.
-      function logE2(t) { return logE1(t) - 1.4 + 0.85 * gau(t, d.tgEpp, 20); }
+      var cv = curvesFor(d), logE1 = cv.logE, logE2 = cv.logE2, tand = cv.tand;
 
       // y = log10(E in Pa), snapped to whole decades that contain both curves.
       var fit = decadeFit([logE1, logE2], lo, hi);
-      var f = frame(640, 360, { l: 50, r: 46, t: 22, b: 40 }, xd, fit.yd);
+      var f = frame("dma-chart", { l: 50, r: 46, t: 22, b: 40 }, xd, fit.yd);
 
-      axes(f, "Temperature (°C)", "log₁₀ E (Pa)", ticks(lo, hi, 6), fit.ticks,
+      axes(f, "Temperature (°C)", "log₁₀ E (Pa)", roundTicks(f), fit.ticks,
         function (v) { return Math.round(v); }, function (v) { return v; });
       // tan delta right axis (linear 0..2)
       var tdMax = 2;
@@ -2162,27 +2179,18 @@ Predict a copolymer or blend T<sub>g</sub> before you measure it with the <a hre
       }
       f.parts.push('<text class="ta-axis-label" x="' + (f.W - 11) + '" y="' + (f.m.t + f.ph / 2) + '" text-anchor="middle" transform="rotate(90 ' + (f.W - 11) + ' ' + (f.m.t + f.ph / 2) + ')">tan δ</text>');
 
-      path(f, samplePts(logE1, xd[0], xd[1], 2), "ta-curve-e1");
-      path(f, samplePts(logE2, xd[0], xd[1], 2), "ta-curve-e2");
-      var tdPts = samplePts(tand, xd[0], xd[1], 2);
+      path(f, samplePts(logE1, xd[0], xd[1], 1), "ta-curve-e1");
+      path(f, samplePts(logE2, xd[0], xd[1], 1), "ta-curve-e2");
+      var tdPts = samplePts(tand, xd[0], xd[1], 1);
       var dtd = "", j;
       for (j = 0; j < tdPts.length; j++) dtd += (j ? " L " : "M ") + f.sx(tdPts[j][0]).toFixed(1) + " " + syT(clamp(tdPts[j][1], 0, tdMax)).toFixed(1);
       f.parts.push('<path class="ta-curve ta-curve-tand" d="' + dtd + '"/>');
 
       // Three Tg markers, ordered by construction: E' onset < E'' peak < tan δ peak.
       var tEpp = d.tgEpp, tTand = d.tgTand;
-      var placeS = makeLabeller(f);
-      function mark(t, label) {
-        var x = f.sx(t);
-        if (x < f.m.l || x > f.W - f.m.r) return;
-        var put = placeS(x, label);
-        f.parts.push('<line class="ta-marker" x1="' + x + '" y1="' + (put ? put.y - 9 : f.m.t) + '" x2="' + x + '" y2="' + (f.H - f.m.b) + '"/>');
-        if (put) f.parts.push(put.svg);
-      }
-      mark(d.tgOnset, "E′ onset");
-      mark(tEpp, "E″ peak");
-      mark(tTand, "tan δ peak");
-      if (s === "semicry" && m.tm != null) mark(m.tm, "Tm");
+      var marks = [[d.tgOnset, "E′ onset"], [tEpp, "E″ peak"], [tTand, "tan δ peak"]];
+      if (s === "semicry" && m.tm != null) marks.push([m.tm, "Tm"]);
+      drawMarkers("dma-chart", f, marks);
 
       $("dma-chart").innerHTML = f.parts.join("");
 
@@ -2213,7 +2221,7 @@ Predict a copolymer or blend T<sub>g</sub> before you measure it with the <a hre
       // E' and E'' go out in Pa rather than the log values the chart plots, so
       // the numbers are usable without undoing the axis first.
       var exRows = [], et;
-      for (et = xd[0]; et <= xd[1] + 0.0001; et += 2) {
+      for (et = xd[0]; et <= xd[1] + 0.0001; et += 1) {
         exRows.push([et.toFixed(1), Math.pow(10, logE1(et)).toExponential(4),
                      Math.pow(10, logE2(et)).toExponential(4), tand(et).toFixed(4)]);
       }
@@ -2301,6 +2309,7 @@ Predict a copolymer or blend T<sub>g</sub> before you measure it with the <a hre
     });
     syncDma();
     render();
+    redrawOnResize("dma-chart", render);
     wireExport("dma");
   })();
 
