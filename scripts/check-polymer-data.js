@@ -121,8 +121,12 @@ const VALID_CLASSES = new Set([
   // polymerisation, not by adding across a vinyl double bond; alkynes add across
   // a triple bond and are a genuine chain-growth addition. Both were previously
   // filed as "Addition (vinyl)", which told a reader the wrong chemistry.
-  "Step-growth (coupling)", "Addition (alkyne)"
+  "Step-growth (coupling)", "Addition (alkyne)",
+  // Sugar rings joined by glycosidic (acetal) bonds. 46 of these were once filed
+  // as "Step-growth (polyester)", so a search for polyesters returned cellulose.
+  "Polysaccharide"
 ]);
+const SUGAR = /glycosidic|glucan|fructan|sacchari|cellulos|chitin|chitosan|gluco|fructos|galacto|mannos|xylos|fucos|agarobios|maltotrios|uronic|neuraminic|alginate|curdlan/i;
 
 // --- CAS sanity -----------------------------------------------------------
 // The "cas" field must be the CAS RN of the POLYMER, never of the monomer it
@@ -618,6 +622,11 @@ function checkEntry(entry, idx, errors) {
   checkThermalProvenance(entry, where, errors);
   if (entry.cls !== undefined && !VALID_CLASSES.has(entry.cls)) {
     errors.push(where + ": unrecognized \"cls\" value \"" + entry.cls + "\"");
+  }
+  const sugar = entry.cls === "Step-growth (polyester)" &&
+    [entry.name, entry.monomer, entry.noScheme].concat(entry.aka || []).join(" ").match(SUGAR);
+  if (sugar) {
+    errors.push(where + ": filed as a polyester but \"" + sugar[0] + "\" marks a glycosidic backbone - use cls \"Polysaccharide\"");
   }
   if (!Array.isArray(entry.atoms) || !Array.isArray(entry.bonds)) {
     errors.push(where + ": \"atoms\" and \"bonds\" must both be arrays");
