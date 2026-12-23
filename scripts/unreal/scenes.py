@@ -309,9 +309,9 @@ def fib(n): i = np.arange(n) + .5; q = np.arccos(1 - 2 * i / n); a = np.pi * (1 
 STUDIO = lambda k=1: (light((-18, -30, 22), (0, 0, 0), 760 * k, (1, .96, .9), 80), light((24, -14, 2), (0, 0, 0), 260 * k, (.55, .75, 1), 90), light((4, 24, 20), (0, 0, 0), 850 * k, (.45, .8, 1), 100))
 
 if N == "mesh":
-    c = 6.0; nx, nz = 9, 5; sol = [("small", V3(-1.5 * c, 0, .5 * c), .15 * c), ("mid", V3(-.5 * c, 0, -.5 * c), .6 * c), ("big", V3(1.5 * c, 0, .5 * c), 1.0 * c)]
-    sol[2][1][1] = -math.sqrt(max(0, (1.0 * c + .3) ** 2 - (.5 * c) ** 2))          # as deep as a sphere this size gets into a square opening of side c
-    J = lambda i, j, k: V3((i - 4) * c, k * c, (j - 2) * c) + np.random.default_rng(i * 97 + j * 13 + k * 7 + 5).uniform(-.35, .35, 3) * (1, 1, 1)
+    c = 6.0; nx, nz = 13, 7; sol = [("small", V3(-2.5 * c, 0, .5 * c), .15 * c), ("mid", V3(-.5 * c, 0, -.5 * c), .4 * c), ("big", V3(2.0 * c, 0, .5 * c), 1.0 * c)]
+    sol[2][1][0] = 2.5 * c; sol[2][1][1] = -math.sqrt(max(0, (1.0 * c + .3) ** 2 - (.5 * c) ** 2))          # as deep as a sphere this size gets into a square opening of side c
+    J = lambda i, j, k: V3((i - 6) * c, k * c, (j - 3) * c) + np.random.default_rng(i * 97 + j * 13 + k * 7 + 5).uniform(-.35, .35, 3) * (1, 1, 1)
     def clear(P, m):                       # strands bow round a solute held inside the net
         for n_, s_, r_ in sol[1:2]:
             d = P - s_; q = np.linalg.norm(d, axis=1); w_ = np.maximum(0, r_ + .22 - q); P = P + d / (q[:, None] + 1e-9) * w_[:, None]
@@ -327,10 +327,10 @@ if N == "mesh":
                 if j < nz - 1: strand(m, a, J(i, j + 1, k), .17)
                 if k < 2 and (i + j) % 2 == 0: strand("net_back", a, J(i, j, k + 1), .15)
     for n_, s_, r_ in sol: sphere(n_, s_, r_, 64)
-    mat("net", (.06, .30, 1.0), .3, 1, .12); mat("node", (.30, .55, 1.0), .3, 1, .1); mat("net_back", (.05, .16, .48), .5, .4); mat("small", (.05, .80, .45), .25, 1, .2); mat("mid", (.90, .40, .07), .36, .6); mat("big", (.62, .05, .05), .42, .45)
-    frame(52, .7); cam["fstop"] = .9; STUDIO(.62)
+    mat("net", (.06, .30, 1.0), .3, 1, .12); mat("node", (.30, .55, 1.0), .3, 1, .1); mat("net_back", (.05, .16, .48), .5, .4); mat("small", (.05, .80, .45), .25, 1, .2); mat("mid", (.80, .42, .12), .5, .25); mat("big", (.55, .11, .09), .58, .2)
+    frame(80, .7); cam["fstop"] = 1.2; STUDIO(.62)
     for n_, s_, r_ in sol: mark(n_, s_); mark(n_ + "_low", s_ - V3(0, 0, r_))
-    [mark("node%d%d" % (i, j), J(i, j, 0)) for i in (2, 3) for j in (1, 2)]
+    [mark("node%d%d" % (i, j), J(i, j, 0)) for i in (4, 5) for j in (2, 3)]
 
 if N == "coupling":
     r = .17; zt, zb = 4.0, -3.2

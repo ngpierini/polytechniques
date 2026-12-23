@@ -219,18 +219,18 @@ function tts() {
 function hydrogel() {
   let b = "";
   // top: the network rendered in 3D (scene "mesh" in scripts/unreal/scenes.py).
-  // The solute radii there are 0.15, 0.6 and 1.0 of the mesh size, the same
+  // The solute radii there are 0.15, 0.4 and 1.0 of the mesh size, the same
   // ratios marked on the plot below, so the picture and the graph say the same
   // thing. Label positions are the points that script prints.
   const tag = (x, y, w, t, cls) => '<rect x="' + (x - w / 2) + '" y="' + (y - 14) + '" width="' + w + '" height="20" rx="4" fill="#04101c" opacity="0.8"/>' + text(x, y, t, cls || "small", ' text-anchor="middle"');
   const rs = 'r<tspan baseline-shift="sub" font-size="9">s</tspan> = ';
-  b += '<image href="figures/hydrogel-mesh.webp" width="680" height="382.5"/><g class="on-render">';
+  b += '<image href="figures/hydrogel-mesh-wide.webp" width="680" height="382.5"/><g class="on-render">';
   // the mesh size, marked across one cell, junction to junction
-  b += '<path d="M123,256 L228,256 M123,250 L123,262 M228,250 L228,262" fill="none" stroke="#f2f8ff" stroke-width="1.6"/>';
-  b += tag(175.5, 280, 92, "&#958;, mesh size");
-  b += tag(177, 184, 92, rs + "0.15 &#958;");
-  b += tag(286, 348, 84, rs + "0.6 &#958;");
-  b += tag(526, 288, 84, rs + "1.0 &#958;");
+  b += '<path d="M126,236 L198,236 M126,230 L126,242 M198,230 L198,242" fill="none" stroke="#f2f8ff" stroke-width="1.6"/>';
+  b += tag(162, 260, 92, "&#958;, mesh size");
+  b += tag(163, 190, 84, rs + "0.15 &#958;");
+  b += tag(305, 284, 84, rs + "0.4 &#958;");
+  b += tag(532, 258, 84, rs + "1.0 &#958;");
   b += "</g>";
   // below: the sieving factor, computed
   const X0 = 60, Y0 = 432, X1 = 330, Y1 = 570;
@@ -239,7 +239,7 @@ function hydrogel() {
   const pts = [];
   for (let i = 0; i <= 40; i++) { const q = i / 40; pts.push([sx(q), sy(1 - q)]); }
   b += '<path d="' + pathOf(pts) + '" fill="none" stroke="' + BLUE + '" stroke-width="2.4"/>';
-  const marks = [[0.15, GREEN, "passes"], [0.6, "#d08a3a", "hindered"], [1, "#c45c5c", "blocked"]];
+  const marks = [[0.15, GREEN, "passes"], [0.4, "#d08a3a", "hindered"], [1, "#c45c5c", "blocked"]];
   marks.forEach(([q, col, lab]) => {
     b += '<circle cx="' + f1(sx(q)) + '" cy="' + f1(sy(1 - q)) + '" r="4" fill="' + col + '"/>';
     b += text(sx(q) + 7, sy(1 - q) - 6, lab, "small");
@@ -254,7 +254,7 @@ function hydrogel() {
   b += text(430, 526, "between crosslinks as M<tspan baseline-shift=\"sub\" font-size=\"8\">c</tspan><tspan font-size=\"7\" baseline-shift=\"super\">1/2</tspan>.", "small dim");
   const caption = "A swollen network is a sieve with an opening &xi; set by how far it swells and how long its strands are. A solute much smaller than &xi; diffuses almost as it would in water; one approaching &xi; is hindered; one larger than &xi; is held. The simplest model of that is the sieving factor 1&nbsp;&minus;&nbsp;r<sub>s</sub>/&xi;, which reaches zero exactly at the mesh size; real transport also loses some mobility to the obstruction of the strands themselves, so it falls faster.";
   const source = 'Mesh size: Canal and Peppas, <i>J. Biomed. Mater. Res.</i> 23 (1989) 1183. Sieving factor: Lustig and Peppas, as reviewed in <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6631542/">Gels 5 (2019) 28</a>.';
-  return panel("mesh", "A hydrogel network, its strands meeting at crosslinks, holding three solutes of increasing size: one far smaller than a mesh opening, one squeezed in it and one too big to enter. Below it, a plot of the sieving factor falling linearly to zero as the solute radius reaches the mesh size.", 680, 600, b, caption, source);
+  return panel("mesh", "A hydrogel network, its strands meeting at crosslinks, holding three solutes of increasing size: one far smaller than a mesh opening, one filling most of it and one too big to enter. Below it, a plot of the sieving factor falling linearly to zero as the solute radius reaches the mesh size.", 680, 600, b, caption, source);
 }
 
 // ---- 5. radical kinetics ---------------------------------------------------
