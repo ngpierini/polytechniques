@@ -55,7 +55,7 @@
 <main id="guide">
 
   <div class="card">
-    <h3>Basic principles</h3>
+    <h2>Basic principles</h2>
     <p class="guide-note">
       GPC (gel permeation chromatography, a type of SEC or size exclusion chromatography) separates chains by hydrodynamic size, not directly by molecular weight or chemical identity. A column packed with porous beads lets small chains diffuse into the pores and take a longer path through the column, while large chains are excluded from the pores and elute first. More precisely, the small chains are not traveling a longer physical route; they spend extra time diffusing into and back out of the stagnant solvent held inside the pores, while the excluded large chains ride the faster flow in the interstitial volume between the beads. The size that decides this is the chain's hydrodynamic volume, which is why the same mass can elute at a different time for a different chemistry. A detector, usually refractive index, sometimes UV or light scattering, records signal against elution time, producing a chromatogram.
     </p>
@@ -81,7 +81,7 @@
   </div>
 
   <div class="card">
-    <h3>Column selection</h3>
+    <h2>Column selection</h2>
     <p class="guide-note">
       Pore size distribution sets the usable molecular weight range. A column optimized for small oligomers will let every large chain coelute at the exclusion limit with no separation between them, while a column built for very high molecular weight polymer will crowd small molecules together near the total permeation limit. Mixed bed columns blend several pore sizes to give a wide, reasonably linear calibration across several orders of magnitude, at some cost to resolution compared with a column matched tightly to your expected range.
     </p>
@@ -114,7 +114,7 @@
   </div>
 
   <div class="card">
-    <h3>Column banks in practice</h3>
+    <h2>Column banks in practice</h2>
     <p class="guide-note">
       Almost nobody runs analytical GPC on a single column. Two or three columns in series (a column bank) is the standard way to tighten resolution: each column adds its own pore volume, so the same difference in molecular weight is spread across more elution volume. The gain follows a square-root law. Band spreading adds in quadrature while separation volume adds linearly, so n matched columns give roughly &radic;n better resolution for n&times; the run time and n&times; the back pressure. Two matched columns is the workhorse compromise; a third buys about 22% more resolution over two, and going past three is rarely worth the hour-long runs.
     </p>
@@ -130,7 +130,7 @@
   </div>
 
   <div class="card">
-    <h3>Plan a method from the polymer</h3>
+    <h2>Plan a method from the polymer</h2>
     <p class="guide-note">
       Column choice is downstream of three things: whether the polymer dissolves, whether it
       carries charge, and how wide its molecular-weight distribution is. Set those and this
@@ -181,7 +181,7 @@
     <div class="actions" style="justify-content:flex-start; margin-top:10px;">
       <button type="button" class="copy-btn" id="gm-load">Load this bank into the simulator below</button>
     </div>
-    <h3>Try it: build a column bank</h3>
+    <h2>Try it: build a column bank</h2>
     <p class="guide-note">
       Pick up to four columns and watch the combined calibration curve, the separation of a chosen peak pair, and the costs. The model uses typical 300 &times; 7.5 mm analytical columns (polystyrene-equivalent molecular weights, 1 mL/min): each column adds its pore volume where its pores are the right size, band spreading adds in quadrature, and resolution R<sub>s</sub> = &Delta;V<sub>e</sub> / 4&sigma;. Values are representative, not a substitute for a vendor's data sheet; the scaling behavior is the point.
     </p>
@@ -245,7 +245,7 @@
   </div>
 
   <div class="card">
-    <h3>Real column banks people actually run</h3>
+    <h2>Real column banks people actually run</h2>
     <p class="guide-note">
       Here are real, currently sold series banks and the window each one targets. Two design philosophies show up. A stack of <em>individual</em> pore sizes concentrates resolution across a defined window and resolves it sharply, which is what you want once you know roughly where your sample sits. A stack of <em>mixed bed</em> columns (each already a blend of pore sizes) trades some of that sharpness for a wide, near-linear calibration and is the safe default for unknowns or broad distributions. A guard column always goes first. The molecular weight ranges below are the manufacturers&rsquo; published <strong>linear operating ranges</strong> in the standard eluent, polystyrene-equivalent for the organic banks and PEG/PEO- or pullulan-equivalent for the aqueous ones. They are the region of shallowest calibration slope, not hard exclusion limits, and the analytical columns are the usual 300 mm length (7.5 mm i.d. for Agilent and Tosoh, 7.8 mm for Waters). Confirm against the current data sheet before you buy.
     </p>
@@ -285,7 +285,7 @@
   </div>
 
   <div class="card">
-    <h3>Targeting a molecular weight window: standards, cutoffs, and lab-to-lab spread</h3>
+    <h2>Targeting a molecular weight window: standards, cutoffs, and lab-to-lab spread</h2>
     <p class="guide-note">
       Modern instruments are sold as banks aimed at a target window. A GPC configured for polyolefins, for controlled radical products, or for oligomer analysis is really the same hardware with a different set of series columns whose pore sizes bracket the molecular weights the lab expects to run. That is the practical way to think about method setup: decide the window your samples live in, then stack columns whose selectivity overlaps across that window, so the pore volume, and therefore the resolution, is concentrated where your peaks actually elute. Two matched mixed beds give a wide general-purpose window; a bank of individual pore sizes tuned to the target (500 &Aring; + 10&sup3; &Aring; for a 5k&ndash;50k RAFT polymer, 10&#8308; + 10&#8309; &Aring; for a 100k&ndash;1M free radical product) resolves that window more sharply at the cost of everything outside it. The bank builder above shows both behaviors.
     </p>
@@ -312,7 +312,7 @@
   </div>
 
   <div class="card">
-    <h3>Solvent system</h3>
+    <h2>Solvent system</h2>
     <p class="guide-note">
       The mobile phase has to fully dissolve your polymer with no aggregation, and it has to be compatible with the column chemistry and detector. THF is the default for many organic soluble polymers because it is a good general solvent, low viscosity, and works cleanly with refractive index detection.
     </p>
@@ -364,7 +364,7 @@
   </div>
 
   <div class="card">
-    <h3>Try it: flow rate drift and calibration</h3>
+    <h2>Try it: flow rate drift and calibration</h2>
     <p class="guide-note">
       A calibration curve is built once, from a set of standards run at a known flow rate. If your sample runs at a slightly different flow rate, even by a percent or two, its peak lands at a different retention time than it "should," and reading that shifted time off the original calibration line gives the wrong molecular weight, even though the polymer itself never changed.
     </p>
@@ -385,7 +385,7 @@
   </div>
 
   <div class="card">
-    <h3>Peak shouldering</h3>
+    <h2>Peak shouldering</h2>
     <p class="guide-note">
       A shoulder or a poorly resolved second peak usually means there is a second population of hydrodynamic sizes in the sample, but the cause could be chemical or it could be an artifact of the measurement.
     </p>
@@ -416,7 +416,7 @@
   </div>
 
   <div class="card">
-    <h3>Correct way to integrate peaks</h3>
+    <h2>Correct way to integrate peaks</h2>
     <p class="guide-note">
       Where you set the baseline and the start and end cutoffs has a large, and often underappreciated, effect on the reported M<sub>n</sub>, M<sub>w</sub>, and Đ, because the two averages are not equally sensitive to the same parts of the distribution.
     </p>
@@ -439,7 +439,7 @@
   </div>
 
   <div class="card">
-    <h3>Try it: peak shape and integration limits</h3>
+    <h2>Try it: peak shape and integration limits</h2>
     <p class="guide-note">
       These are idealized, simulated distributions built from Gaussian components in log(M) space for illustration, not raw instrument data. Pick a scenario, then drag the integration limits and watch M<sub>n</sub>, M<sub>w</sub>, and Đ recalculate against the full curve versus your selected range. For a sense of scale, theory pins a few Đ values: a living or well controlled polymerization approaches Đ = 1 + 1/X<sub>n</sub>, about 1.0 to 1.1; a conventional free radical polymer runs about 1.5 when chains join by combination and 2.0 for disproportionation or chain transfer; and a step growth polymer taken to high conversion tends toward 2.0. So a measured Đ near 1.05 reads as well controlled, 1.5 to 2.0 as conventional, and much above 2 says something extra broadened the distribution.
     </p>
@@ -483,7 +483,7 @@
   </div>
 
   <div class="card">
-    <h3>Try it: upload your own trace</h3>
+    <h2>Try it: upload your own trace</h2>
     <p class="guide-note">
       Upload a screenshot or photo of a chromatogram and get a rough, automatic read on its shape: how many peaks it has, whether there's a shoulder, and which direction any tailing points. This runs entirely in your browser using pixel analysis, not a trained model. It reads shape only, not real M<sub>n</sub>/M<sub>w</sub>/Đ values, and your image is never uploaded anywhere.
     </p>
@@ -528,7 +528,7 @@
   </div>
 
   <div class="card">
-    <h3>Inconsistencies between users and GPC setups</h3>
+    <h2>Inconsistencies between users and GPC setups</h2>
     <p class="guide-note">
       Absolute molecular weight numbers from GPC are much less portable between labs than people assume, even for the same physical sample. The single biggest source of disagreement is calibration standard identity: unless everyone is running true light scattering detection (MALS), the reported M<sub>n</sub>/M<sub>w</sub> is a polystyrene equivalent (or whatever standard was used) value, not necessarily the polymer's true molecular weight. Two labs calibrated against different standards, or standards from different suppliers or lots, will report different numbers for the same sample even on identical instruments. Use the <a href="gpc-calibration.html">GPC Calibration Converter</a> on this site to translate between them when you know both polymers' Mark Houwink parameters.
     </p>
@@ -560,7 +560,7 @@
   </div>
 
   <div class="card">
-    <h3>Multiple detector methods</h3>
+    <h2>Multiple detector methods</h2>
     <p class="guide-note">
       Everything above assumes a single concentration detector (refractive index or UV) and a calibration curve built from standards. Adding more detectors changes what the instrument can measure directly instead of by comparison.
     </p>
@@ -603,7 +603,7 @@
   </div>
 
   <div class="card">
-    <h3>Troubleshooting quick reference</h3>
+    <h2>Troubleshooting quick reference</h2>
     <p class="guide-note">A fast lookup for the discussion above. Start here, then read the relevant section for the full reasoning.</p>
     <div class="table-scroll">
       <table class="recipe">
@@ -1370,7 +1370,7 @@
       '<p class="guide-note"><strong>Why these columns.</strong> ' + bankWhy +
       " The guard column is not optional on a real sample: it is cheaper to replace than the analytical pair behind it.</p>" +
       (warn.length
-        ? '<h4 class="guide-subhead">What to watch on this method</h4><ul class="guide-list">' +
+        ? '<h3 class="guide-subhead">What to watch on this method</h3><ul class="guide-list">' +
           warn.map(function (w) { return "<li><strong>" + w[0] + ".</strong> " + w[1] + "</li>"; }).join("") +
           "</ul>"
         : '<p class="guide-note">Nothing charge-related to watch for here. The usual cautions about flow stability and calibration range still apply.</p>');

@@ -56,7 +56,7 @@
 <main id="guide">
 
   <div class="card">
-    <h3>What superposition buys you</h3>
+    <h2>What superposition buys you</h2>
     <p class="guide-note">
       A rheometer covers three or four decades of frequency. The viscoelastic response of a polymer covers ten or twelve. The gap is bridged by an empirical observation that turns out to hold remarkably well above T<sub>g</sub>: <strong>raising the temperature and lowering the frequency do the same thing.</strong> Every relaxation process in the material speeds up by the same factor, so a curve measured hot and slow lies on top of one measured cold and fast, once you slide it along the frequency axis.
     </p>
@@ -81,7 +81,7 @@
   </div>
 
   <div class="card">
-    <h3>Build a master curve</h3>
+    <h2>Build a master curve</h2>
 
     <div class="subsection">
       <div class="subsection-title">Isothermal sweeps</div>
@@ -134,7 +134,7 @@
     <div class="stat-grid" id="tt-stats" style="margin-top:16px;"></div>
     <div id="tt-notes"></div>
 
-    <h4 style="margin-top:22px;">Shift factors</h4>
+    <h3 style="margin-top:22px;">Shift factors</h3>
     <div class="table-scroll">
       <table class="recipe recipe-data" id="tt-shifts">
         <thead><tr><th>T</th><th class="num">T &minus; T<sub>ref</sub></th><th class="num">log a<sub>T</sub></th><th class="num">WLF fit</th><th class="num">residual</th><th class="num">points</th></tr></thead>
@@ -144,7 +144,7 @@
   </div>
 
   <div class="card">
-    <h3>A worked example with a known answer</h3>
+    <h2>A worked example with a known answer</h2>
     <p class="guide-note">
       The data this page loads with is not a measurement. It was generated from a WLF law with <strong>C&#8321;&nbsp;=&nbsp;12.5 and C&#8322;&nbsp;=&nbsp;65.0&nbsp;K referenced to 373.15&nbsp;K</strong>, sixteen temperatures five kelvin apart, each a four-decade sweep. So the right answer exists before the page computes anything, and what comes out is a measurement of the algorithm rather than a claim about it.
     </p>
@@ -160,7 +160,7 @@
   </div>
 
   <div class="card">
-    <h3>C&#8321; and C&#8322; mean nothing without their reference</h3>
+    <h2>C&#8321; and C&#8322; mean nothing without their reference</h2>
     <p class="guide-note">
       A WLF constant pair is not a property of the material on its own. Move the reference temperature by &delta; and the same physical law is described by different constants, exactly:
     </p>
@@ -189,7 +189,7 @@
   </div>
 
   <div class="card">
-    <h3>The activation energy that is not one</h3>
+    <h2>The activation energy that is not one</h2>
     <p class="guide-note">
       It is tempting to fit log&nbsp;a<sub>T</sub> against 1/T and quote an Arrhenius activation energy. Near T<sub>g</sub> that is a mistake, and the WLF fit says exactly why. Differentiating gives an apparent activation energy that is not constant at all:
     </p>
@@ -205,7 +205,7 @@
   </div>
 
   <div class="card">
-    <h3>When superposition fails, and what that tells you</h3>
+    <h2>When superposition fails, and what that tells you</h2>
     <ul class="guide-list">
       <li><strong>A material is only thermorheologically simple if every relaxation shifts by the same factor.</strong> That is an assumption, not a law. When it holds, the shifted curves lie on one line; when it does not, they cross or fan out and no shift will fix it. The failure is the measurement: it says you have two processes with different temperature dependences.</li>
       <li><strong>Semicrystalline polymers usually fail it</strong>, because the amorphous fraction and the crystal population respond to temperature differently, and because the crystallinity itself changes as you heat. A master curve through a melting range is not a master curve.</li>
@@ -215,7 +215,7 @@
   </div>
 
   <div class="card">
-    <h3>Related tools</h3>
+    <h2>Related tools</h2>
     <ul class="guide-list">
       <li><a href="thermal-analysis.html">Thermal analysis</a>. What DSC, TGA and DMA each answer, and how to read them together.</li>
       <li><a href="tg-predictor.html">Tg predictor</a>. The transition this whole construction is referenced to.</li>

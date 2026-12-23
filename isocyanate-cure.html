@@ -56,7 +56,7 @@
 <main id="guide">
 
   <div class="card">
-    <h3>One number, measured four ways</h3>
+    <h2>One number, measured four ways</h2>
     <p class="guide-note">
       A polyurethane cure has one quantity worth tracking: how much of the isocyanate has reacted. Call it &alpha;. Everything a formulator cares about &ndash; whether the part can be demoulded, whether the modulus has stopped climbing, whether free isocyanate remains &ndash; is a question about &alpha; or about the network it has built so far. The awkwardness is that no instrument measures it directly. Each technique measures something else and infers &alpha; from a calibration:
     </p>
@@ -136,7 +136,7 @@
   </div>
 
   <div class="card">
-    <h3>Stoichiometry sets the ceiling</h3>
+    <h2>Stoichiometry sets the ceiling</h2>
     <p class="guide-note">
       Before any measurement means anything, the formulation decides how far &alpha; can go. Isocyanate conversion is capped by whatever it has to react <em>with</em>. Run the isocyanate in excess and the hydroxyl runs out first, which caps &alpha; at 1/r where r is the ratio of isocyanate to hydroxyl equivalents. At index 105 that ceiling is <strong>0.952</strong>, so a specification demanding 95&nbsp;% NCO conversion is asking the formulation to go essentially to its limit, and a specification demanding 98&nbsp;% is asking for something arithmetically impossible. That is worth checking before anyone blames the oven.
     </p>
@@ -156,7 +156,7 @@
   </div>
 
   <div class="card">
-    <h3>The formulation</h3>
+    <h2>The formulation</h2>
     <div class="subsection">
       <div class="subsection-title">Components</div>
       <div class="field">
@@ -182,7 +182,7 @@
   </div>
 
   <div class="card">
-    <h3>Calibration and measurements</h3>
+    <h2>Calibration and measurements</h2>
     <p class="guide-note">
       Each route needs its own two-point calibration: the value at zero conversion and, for the T<sub>g</sub> route, the value at full cure. Run an uncured specimen and a fully cured one and these come straight off those two traces.
     </p>
@@ -225,7 +225,7 @@
   </div>
 
   <div class="card">
-    <h3>Kinetics and time to target</h3>
+    <h2>Kinetics and time to target</h2>
     <p class="guide-note">
       Urethane formation is second order, one isocyanate and one hydroxyl per bond. Integrating that for an arbitrary ratio gives a straight line through the origin:
     </p>
@@ -244,7 +244,7 @@
   </div>
 
   <div class="card">
-    <h3>The network at that conversion</h3>
+    <h2>The network at that conversion</h2>
     <p class="guide-note">
       Conversion on its own does not tell you whether a part is usable; the network does. Past the gel point, the same equivalents and functionalities that gave &alpha;<sub>gel</sub> also give the concentration of elastically effective strands by the Miller&ndash;Macosko recursive method, counting a junction only when at least three of its arms reach the infinite network. Two attached arms makes a chain extender and fewer makes a dangling end, and neither carries stress. The rubbery modulus follows as E&prime; = 3&nu;<sub>e</sub>RT.
     </p>
@@ -253,7 +253,7 @@
   </div>
 
   <div class="card">
-    <h3>Where each method goes wrong</h3>
+    <h2>Where each method goes wrong</h2>
     <ul class="guide-list">
       <li><strong>DSC drifts low when the reaction is nearly over.</strong> At 95&nbsp;% conversion the residual exotherm is 5&nbsp;% of a figure that was never large, and the baseline under a broad shallow peak is a judgement call worth several percent of &alpha;. Worse, the residual scan itself cures the sample as it heats, so a slow scan on a nearly cured specimen reports less heat than a fast one. If DSC reads systematically below the other routes above about &alpha;&nbsp;=&nbsp;0.9, suspect the baseline before you suspect the chemistry.</li>
       <li><strong>FTIR is undone by what else absorbs near 2270&nbsp;cm<sup>&minus;1</sup>.</strong> The window is usually clean, but a carbodiimide from an overheated cure absorbs at 2130, a nitrile filler absorbs at 2240, and a CO<sub>2</sub> bubble from the water side absorbs at 2340 with a band shape that leaks into a wide integration. Narrow the integration limits and state them. The internal reference has its own trap: aliphatic C&ndash;H near 2900 is the right choice only if nothing in the formulation changes there, which rules it out when an aliphatic plasticiser is migrating.</li>
@@ -264,7 +264,7 @@
   </div>
 
   <div class="card">
-    <h3>A worked example</h3>
+    <h2>A worked example</h2>
     <p class="guide-note">
       The values loaded above are a polyether triol of 1000&nbsp;g/eq at 200&nbsp;ppm water, cured with a difunctional isocyanate of 125&nbsp;g/eq. Those 200&nbsp;ppm are 1.11&nbsp;&times;&nbsp;10<sup>&minus;4</sup>&nbsp;mol of water against 0.01000&nbsp;eq of hydroxyl, and because each mole takes two isocyanates they add 2.22&nbsp;&times;&nbsp;10<sup>&minus;4</sup> to the effective hydroxyl equivalents &ndash; enough to move the index from 100.0 down to <strong>97.8</strong>. The gel point lands at &alpha;&nbsp;=&nbsp;0.719 and, because the isocyanate is now the deficient group, &alpha;<sub>max</sub> is 1.
     </p>
@@ -280,7 +280,7 @@
   </div>
 
   <div class="card">
-    <h3>Related tools</h3>
+    <h2>Related tools</h2>
     <ul class="guide-list">
       <li><a href="calculator.html#pu">Polyurethane calculator</a>. The other half of the problem: equivalent weights, prepolymer %NCO and chain extension, for designing the formulation this page then watches cure.</li>
       <li><a href="network-formation.html">Network formation</a>. The same Miller&ndash;Macosko recursion with sol fraction and a gel-point sweep, for any mixture of functionalities rather than one cure.</li>

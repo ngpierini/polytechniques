@@ -1599,7 +1599,7 @@
     var listed = TOC_PAGES.map(pageKey).indexOf(current) !== -1;
     var main = document.getElementById("guide");
     if (!main) return;
-    var headings = main.querySelectorAll(":scope > .card > h3");
+    var headings = main.querySelectorAll(":scope > .card > h2");
     if (headings.length < 3) return;
 
     var bar = document.createElement("nav");

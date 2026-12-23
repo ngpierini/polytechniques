@@ -65,7 +65,7 @@ for (const file of fs.readdirSync(ROOT)) {
 // its own card.
 const CSS = fs.readFileSync(path.join(ROOT, "style.css"), "utf8");
 const NEED_WRAP = [
-  [".fam-entry h4", "the family entry heading, which IS the polymer name"],
+  [".fam-entry h3", "the family entry heading, which IS the polymer name"],
   [".fam-entry p", "the curated note under it"],
   [".fam-meta", "the entry's metadata line"]
 ];

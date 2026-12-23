@@ -92,7 +92,7 @@
 <main id="guide">
 
   <div class="card" id="disp-tool">
-    <h3>Predict Đ for your reaction</h3>
+    <h2>Predict Đ for your reaction</h2>
     <p class="guide-note">
       In a reversible-deactivation (living) radical polymerization, dispersity is set by two things: how long the chains are, and how often each growing chain swaps between its active and dormant states. Pick a mechanism, set the target degree of polymerization and conversion, and choose the exchange chemistry (the RAFT agent for your monomer, or the level of catalyst/deactivator for ATRP and NMP). The predicted Đ, its molecular-weight distribution, and how Đ evolves with conversion update as you go.
     </p>
@@ -161,7 +161,7 @@
   </div>
 
   <div class="card">
-    <h3>How the prediction works</h3>
+    <h2>How the prediction works</h2>
     <p class="guide-note">
       RAFT, ATRP, and NMP all narrow the distribution by the same trick: every chain is repeatedly parked in a dormant state and released, so all chains grow in small, near-equal increments instead of a few chains running away. Moment analysis of that exchange (Litvinenko and M&uuml;ller; Matyjaszewski and Fukuda) gives one equation for all of them:
     </p>
@@ -205,7 +205,7 @@
   </div>
 
   <div class="card">
-    <h3>RAFT: the transfer constant sets the floor</h3>
+    <h2>RAFT: the transfer constant sets the floor</h2>
     <p class="guide-note">
       For RAFT the knob is C<sub>ex</sub>, the exchange (chain-transfer) constant of the polymeric RAFT agent for your monomer &ndash; the same quantity written C<sub>tr</sub>&nbsp;=&nbsp;k<sub>tr</sub>/k<sub>p</sub> in the kinetics literature (Wilding <em>et al.</em>, <em>Macromolecules</em> <strong>56</strong> (2023) 1581). At full conversion the equation collapses to Đ &rarr; 1 + 1/C<sub>ex</sub> for long chains, so C<sub>ex</sub> above roughly 10 gives Đ near 1.1, above ~20 gives Đ near 1.05, and above ~100 gives Đ near 1.01. The match between the RAFT agent's Z group and the monomer class decides C<sub>ex</sub>: more-activated monomers (styrene, (meth)acrylates, acrylamides) need dithiobenzoates or trithiocarbonates; less-activated monomers (vinyl acetate, N-vinylpyrrolidone) need xanthates. Cross a monomer with the wrong agent and C<sub>ex</sub> drops below 1, which the equation turns into a broad distribution.
     </p>
@@ -233,7 +233,7 @@
   </div>
 
   <div class="card">
-    <h3>ATRP and NMP: the deactivator sets the floor</h3>
+    <h2>ATRP and NMP: the deactivator sets the floor</h2>
     <p class="guide-note">
       For ATRP and NMP the exchange coefficient is C = k<sub>p</sub>[R-X]<sub>0</sub> / (k<sub>deact</sub>[deactivator]). More deactivator, or a ligand/nitroxide that deactivates faster, shortens each active burst and narrows the distribution. That is the tension behind low-catalyst methods: ARGET and ICAR ATRP run on parts-per-million copper, which means very little Cu<sup>II</sup> deactivator, a larger C, and a broader product unless something else compensates. The scenarios below give order-of-magnitude values of C for common cases (at ~90% conversion, the exchange term is C &times; 1.22).
     </p>
@@ -256,7 +256,7 @@
   </div>
 
   <div class="card">
-    <h3>Why dispersity falls with conversion</h3>
+    <h2>Why dispersity falls with conversion</h2>
     <p class="guide-note">
       The conversion curve above runs the opposite way to a conventional free-radical polymerization, where Đ is set from the first chains and only broadens. Early in a controlled polymerization the chains are short and have been through few exchange cycles, so both terms in the equation are large and Đ is high. As monomer converts, chains lengthen (1/DP<sub>n</sub> shrinks) and each has cycled many more times ((2/p &minus; 1) shrinks toward 1), so Đ drops and levels off. Watching Đ decrease as conversion climbs is one of the cleaner experimental tests that a system is genuinely living rather than a fast conventional radical process wearing a control agent. The <a href="conversion-monitoring.html">conversion monitoring</a> guide covers how to get the conversion axis from aliquots.
     </p>
@@ -272,7 +272,7 @@
   </div>
 
   <div class="card">
-    <h3>What this model leaves out</h3>
+    <h2>What this model leaves out</h2>
     <p class="guide-note">
       <strong>This is an ideal lower bound. Measured Đ is almost always higher.</strong> The equation is termination-free and assumes uniform, instant initiation and a fixed number of chains, so it cannot see the effects that broaden real samples:
     </p>
@@ -289,7 +289,7 @@
   </div>
 
   <div class="card">
-    <h3>Where this fits</h3>
+    <h2>Where this fits</h2>
     <p class="guide-note">
       To see the whole distribution this number summarizes &ndash; and to tell a slow-exchange problem from a termination problem, which give the same &#272; and different shapes &ndash; use the <a href="mwd-simulator.html">distribution simulator</a>. Set your feed ratios and predicted M<sub>n</sub> on the <a href="calculator.html">calculator</a>, track the reaction with the <a href="conversion-monitoring.html">conversion monitoring</a> guide, then read the real distribution against the <a href="gpc-peak-interpretation.html">GPC peak interpretation</a> guide and convert a polystyrene-equivalent result with the <a href="gpc-calibration.html">GPC calibration converter</a>. The <a href="mechanisms.html">mechanisms</a> guide covers the activation/deactivation and addition/fragmentation steps behind the exchange coefficient, and the <a href="glossary.html">glossary</a> defines Đ, DP, C<sub>ex</sub>, and the rest.
     </p>

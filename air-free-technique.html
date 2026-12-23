@@ -60,7 +60,7 @@
 <main id="guide">
 
   <div class="card">
-    <h3>Materials</h3>
+    <h2>Materials</h2>
     <ul class="guide-list">
       <li>Schlenk line (vacuum + inert gas manifold) or a N₂/Ar tank with bubbler + balloon</li>
       <li>Oven dried Schlenk flask/tube (or septum capped round bottom), stir bar</li>
@@ -87,7 +87,7 @@
   </div>
 
   <div class="card">
-    <h3>Step by step</h3>
+    <h2>Step by step</h2>
     <ol class="guide-steps">
       <li>
         <strong>Dry the glassware.</strong> Oven dry the flask overnight at 120 to 150&nbsp;°C, or flame/heat gun dry under vacuum on the Schlenk line, then cool under inert gas. Any residual water will hydrolyze catalysts or terminate chains.
@@ -176,10 +176,10 @@
   </div>
 
   <div class="card" id="fpt">
-    <h3>Freeze Pump Thaw Method</h3>
+    <h2>Freeze Pump Thaw Method</h2>
     <p class="guide-note">Freeze pump thaw (FPT) removes dissolved gas (mostly O₂ and N₂) from a liquid by alternately freezing it solid, pulling vacuum on the headspace, and letting it thaw. Each cycle releases gas that was trapped in the liquid. It's the most thorough degassing method and the standard for ATRP. The oxygen induction period is roughly proportional to how much O₂ is dissolved, which is exactly why a more thorough degas (FPT rather than a quick sparge) buys a shorter, more reproducible startup.</p>
 
-    <h4 style="margin: 14px 0 8px; font-size:var(--fs-sm);">What you need</h4>
+    <h3 style="margin: 14px 0 8px; font-size:var(--fs-sm);">What you need</h3>
     <ul class="guide-list">
       <li>Schlenk flask/tube with a sidearm stopcock (or a septum plus a needle to a Schlenk line), rated for vacuum</li>
       <li>Vacuum source with a cold trap in line (liquid N₂ or dry ice/acetone) to protect the pump from condensing solvent/monomer vapor</li>
@@ -187,7 +187,7 @@
       <li>Insulated gloves, cryogenic rated face/eye protection</li>
     </ul>
 
-    <h4 style="margin: 14px 0 8px; font-size:var(--fs-sm);">Procedure (one cycle)</h4>
+    <h3 style="margin: 14px 0 8px; font-size:var(--fs-sm);">Procedure (one cycle)</h3>
     <ol class="guide-steps">
       <li><strong>Freeze.</strong> Lower the flask into the liquid N₂ bath (stopcock still open to the inert gas line, not to vacuum yet) and swirl briefly until the contents are fully frozen solid. A partially frozen liquid can still splash or bump when vacuum is applied.</li>
       <li><strong>Evacuate.</strong> With the contents frozen (so nothing can boil over into the vacuum line), open the flask to vacuum. Evacuate until the vacuum gauge reads close to the line's static base pressure and holds steady. This pulls the headspace gas out through the solid.</li>
@@ -256,7 +256,7 @@
   </div>
 
   <div class="card">
-    <h3>Technique specific notes</h3>
+    <h2>Technique specific notes</h2>
     <p class="guide-note">Why oxygen matters at all: it adds to a carbon radical almost as fast as diffusion allows, turning a reactive propagating radical into a sluggish peroxy radical (chain&ndash;OO&bull;) that mostly just couples off to dead peroxides and hydroperoxides. Until the dissolved O₂ is used up almost nothing propagates, and that stall is the induction period. Those same peroxides and hydroperoxides can also decompose thermally and start new chains, more so at higher temperature, so incomplete degassing adds a second, uncontrolled radical source that broadens the molecular weight distribution and hurts batch to batch reproducibility.</p>
     <ul class="guide-list">
       <li><strong>ATRP:</strong> most O₂ sensitive. Do the full 3 to 4x FPT. ARGET/ICAR/SARA variants continuously regenerate Cu(I) and tolerate trace O₂ better, so sparging alone is sometimes acceptable there. See <a href="#oxygen-tolerant">oxygen tolerant methods</a> below for how far that can be pushed.</li>
@@ -294,12 +294,12 @@
   </div>
 
   <div class="card" id="oxygen-tolerant">
-    <h3>When you can skip degassing: oxygen tolerant methods</h3>
+    <h2>When you can skip degassing: oxygen tolerant methods</h2>
     <p class="guide-note">
       Everything above assumes you are removing oxygen before you start. A newer body of work instead makes the chemistry consume oxygen while it runs, to the point that some systems polymerize in an open vial on the bench. That matters, because degassing is usually the slowest, most error prone part of a controlled polymerization, and because the reason each method works tells you how far you can push it.
     </p>
 
-    <h4 style="margin:18px 0 6px;">Why ATRP is more oxygen tolerant than it looks</h4>
+    <h3 style="margin:18px 0 6px;">Why ATRP is more oxygen tolerant than it looks</h3>
     <p class="guide-note">
       Oxygen attacks an ATRP two ways: it quenches propagating radicals, and it oxidizes the Cu(I) activator to Cu(II). Both reactions are essentially diffusion controlled, so which one dominates comes down to concentration, and at the ATRP equilibrium there is far more Cu(I) around than there are radicals. Oxygen therefore hits the catalyst first. That is genuinely useful: the catalyst acts as a sacrificial oxygen scavenger and your chains survive. In classical ATRP the damage is permanent, because nothing puts the Cu(II) back. In the regeneration variants (ARGET, ICAR, SARA, eATRP, photoATRP, mechanoATRP) a reducing agent or an external stimulus continuously converts Cu(II) back to Cu(I), so the catalyst keeps scavenging and the polymerization survives a real oxygen load.
     </p>
@@ -307,7 +307,7 @@
       The limit is where people get burned: this buys you tolerance in a <em>sealed</em> vessel with a finite amount of oxygen, usually at the cost of an inhibition period while the catalyst clears it. It does not generally buy you an open flask. Regeneration has to outrun oxygen diffusing in through the surface, and typically it cannot. Cu(0) powder systems show no conversion at all in an open vessel, and copper wire systems have been run open for 48 hours with no polymer. Minimizing headspace is the cheap practical win here.
     </p>
 
-    <h4 style="margin:18px 0 6px;">Enzymatic deoxygenation: genuinely open flask</h4>
+    <h3 style="margin:18px 0 6px;">Enzymatic deoxygenation: genuinely open flask</h3>
     <p class="guide-note">
       To actually work in an open vessel you need something that destroys oxygen faster than it arrives. Glucose oxidase (GOx) with glucose does exactly that, and it turns ATRP into an open vessel reaction. There is a catch: GOx makes hydrogen peroxide, and H₂O₂ reacts with Cu(I) in a Fenton type reaction to give hydroxyl radicals, which start <em>new</em> chains. The symptom is a molecular weight far below target (roughly five times low when reaching for DP &gt; 200) rather than an obvious failure. Adding sodium pyruvate fixes it by scavenging the peroxide to carbon dioxide, acetate, and water, restoring the expected M<sub>n</sub> and dispersity.
     </p>
@@ -315,7 +315,7 @@
       Combined with photoATRP, the enzymatic system also runs faster: 93% conversion of OEOMA in two hours versus more than five hours for the same reaction without the enzyme, while keeping full light on/off temporal control. It is mild enough that the enzyme's own secondary structure survives, which is why this route is used for grafting from proteins and DNA. A related discovery is that sodium pyruvate under UV, with no enzyme at all, gives an oxygen proof photoATRP that works in both water and organic solvent, avoiding the problem of separating enzyme from product.
     </p>
 
-    <h4 style="margin:18px 0 6px;">Oxygen tolerant RAFT</h4>
+    <h3 style="margin:18px 0 6px;">Oxygen tolerant RAFT</h3>
     <p class="guide-note">
       PET-RAFT has its own route: run the photocatalyst through a <em>reductive</em> quenching cycle by adding a tertiary amine. Eosin Y with triethylamine polymerizes fully open to air under ordinary visible LEDs, blue (~483 nm) or green (~532 nm), at intensities of a few mW/cm². This is what makes RAFT based 3D printing possible on a standard digital light processing printer with no inert atmosphere, and because the trithiocarbonate survives inside the printed network, the object stays "living": a printed part can be reactivated later to insert more monomer into its outer layers.
     </p>
@@ -323,7 +323,7 @@
       Solvent choice can also do the work. A deep eutectic solvent made from tetrabutylammonium chloride and ethylene glycol supports open to air photoiniferter and PET-RAFT polymerization with no additives and no degassing at all, while <em>increasing</em> rate: even dithiobenzoate, a poor photoiniferter, ran about 4.5 times faster than in DMSO, and the medium improved chain end survival. Eosin Y works in it too, to the point that the polymerization runs in natural sunlight. It is a nonvolatile, inexpensive, green medium, which makes it an appealing option when your monomer tolerates it.
     </p>
 
-    <h4 style="margin:18px 0 6px;">Choosing an approach</h4>
+    <h3 style="margin:18px 0 6px;">Choosing an approach</h3>
     <ul class="guide-list">
       <li><strong>Still degas properly</strong> for classical ATRP, for anything where you need reproducible kinetics from the first minute, or when you are chasing high molecular weight, where an inhibition period and a few dead chains matter most.</li>
       <li><strong>Sealed vessel, minimal headspace, regeneration variant</strong> (ARGET/ICAR/SARA/photoATRP) is the low effort middle ground: accept a short inhibition period instead of a Schlenk line.</li>

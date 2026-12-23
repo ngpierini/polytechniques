@@ -3857,7 +3857,7 @@
       hits.forEach(function (h) { lo = Math.min(lo, h.tg); hi = Math.max(hi, h.tg); });
       var spread = hi - lo;
       return '<div class="mol-tg-analogues">' +
-        '<h4>Measured T<sub>g</sub> of the nearest relatives</h4>' +
+        '<h3>Measured T<sub>g</sub> of the nearest relatives</h3>' +
         '<ul>' + hits.map(function (h) {
           return '<li><span class="mol-tg-val">' + trueMinus(h.tg) + ' &deg;C</span> ' +
             escapeHtml(h.p.name) + ' <span class="mol-tg-sim">' + Math.round(h.sim * 100) + '% similar</span></li>';
@@ -6344,7 +6344,7 @@
       if (!m) return conditionsOnlyHtml(p, 'the backbone of this one cannot be resolved into a monomer pair - either the linkage is symmetric, so the repeat unit does not say which side came from which reagent, or one of the two reagents leaves nothing of itself behind');
       pendingScheme = { polymer: p, monomer: m };
       return '<div class="mol-scheme" id="mol-scheme">' +
-        '<h4>How it is made</h4>' +
+        '<h3>How it is made</h3>' +
         '<canvas id="mol-scheme-canvas" width="900" height="200"></canvas>' +
         '<div class="mol-scheme-actions">' +
         '<button type="button" id="mol-scheme-edit" class="copy-btn" title="Put this scheme on the drawing canvas, where you can add reagents and conditions and export it">&#9998; Edit as a drawing</button>' +
@@ -6364,7 +6364,7 @@
       var c = p && p.conditions;
       if (!c) return '';
       return '<div class="mol-scheme" id="mol-scheme">' +
-        '<h4>How it is made</h4>' +
+        '<h3>How it is made</h3>' +
         '<p id="mol-scheme-note"><span class="mol-cond" style="border-top:0;margin-top:0;padding-top:0;">' +
         '<strong>How it is run (' + escapeHtml(c.process) + ').</strong> ' + escapeHtml(c.detail) +
         ' <em>' + escapeHtml(c.source) + '</em></span>' +

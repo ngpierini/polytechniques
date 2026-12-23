@@ -56,14 +56,14 @@
 <main id="guide">
 
   <div class="card">
-    <h3>How this works</h3>
+    <h2>How this works</h2>
     <p class="guide-note">
       Scaling a recipe just multiplies every component's amount by the same factor, which keeps every ratio (monomer to initiator, catalyst to ligand, concentration) exactly the same as the original. Enter each component from your recipe below, set a scale factor directly or derive one from a current and target batch size, and copy the scaled amounts back into your notebook.
     </p>
   </div>
 
   <div class="card">
-    <h3>Scale factor</h3>
+    <h2>Scale factor</h2>
     <div class="radio-row" id="scale-mode-row">
       <label class="radio-opt checked">
         <input type="radio" name="scale-mode" value="factor" checked> Direct multiplier
@@ -95,7 +95,7 @@
   </div>
 
   <div class="card">
-    <h3>Components</h3>
+    <h2>Components</h2>
     <div class="dyn-row-labels">
       <span>Component</span>
       <span>Amount</span>
@@ -110,7 +110,7 @@
   </div>
 
   <div class="card">
-    <h3>Scaled recipe</h3>
+    <h2>Scaled recipe</h2>
     <div class="stat-grid" id="scale-stats" style="margin-bottom:12px;"></div>
     <div class="table-scroll">
       <table class="recipe recipe-data" id="scale-out-table">
@@ -124,7 +124,7 @@
   </div>
 
   <div class="card">
-    <h3>A worked example</h3>
+    <h2>A worked example</h2>
     <p class="guide-note">
       A copper-mediated ATRP of methyl methacrylate targeting a degree of polymerisation of 200: 5.00&nbsp;g of MMA (49.9&nbsp;mmol) against 0.25&nbsp;mmol each of initiator, copper and ligand, in 5&nbsp;mL of anisole. Multiplying every line by 20 to reach a 100&nbsp;g batch gives:
     </p>
@@ -149,7 +149,7 @@
   </div>
 
   <div class="card">
-    <h3>What does not scale with the factor</h3>
+    <h2>What does not scale with the factor</h2>
     <p class="guide-note">
       This tool multiplies quantities. Several things that determine whether the reaction works are not quantities, and they stay where they are or move the wrong way:
     </p>
@@ -166,7 +166,7 @@
   </div>
 
   <div class="card">
-    <h3>Before you scale up</h3>
+    <h2>Before you scale up</h2>
     <ul class="guide-list">
       <li>Heat transfer gets worse as you scale up. A larger batch has a smaller surface area to volume ratio, so exotherms (radical initiation, fast catalyst turnover) shed heat more slowly. A recipe that runs isothermally at 1&nbsp;mL scale can run away at 100&nbsp;mL scale.</li>
       <li>Mixing and degassing take longer at volume. Stir efficiency, freeze pump thaw cycle time, and sparge time scale with volume rather than staying fixed.</li>
@@ -176,7 +176,7 @@
   </div>
 
   <div class="card">
-    <h3>Related tools</h3>
+    <h2>Related tools</h2>
     <ul class="guide-list">
       <li><a href="calculator.html">Calculator</a>. Where the ratio comes from. Design the recipe there, scale it here, and the stoichiometry the target depends on survives the trip.</li>
       <li><a href="air-free-technique.html">Air-free technique</a>. Scale changes how much inhibitor and dissolved oxygen you are fighting, and a degassing procedure that worked on 5&nbsp;mL does not automatically work on 500.</li>

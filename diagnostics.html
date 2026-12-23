@@ -49,7 +49,7 @@
 <main id="guide">
 
   <div class="card">
-    <h3>Why this page exists</h3>
+    <h2>Why this page exists</h2>
     <p class="guide-note">
       PolyTechniques runs entirely in your browser: the calculators, the structure editor, and the search all execute as JavaScript on your own machine, with no login and no server-side computation. On a locked-down network (many government, military, and corporate builds fall in this bucket), the browser or a security proxy can silently block pieces of that, which makes the site look like it will only <em>display</em> pages, not respond to input. This page measures exactly what is and isn't allowed here, so the cause is a specific finding rather than a guess. Nothing here is sent anywhere; every result is computed and shown locally.
     </p>
@@ -61,7 +61,7 @@
   </div>
 
   <div class="card" style="border:1px solid var(--danger);">
-    <h3>Tools not responding? Try this first</h3>
+    <h2>Tools not responding? Try this first</h2>
     <p class="guide-note">
       If the pages load but the calculators won't let you select or enter anything, the most common cause is a stuck or corrupted offline cache from an earlier visit. This button clears the site's saved cache and background worker and reloads with a completely fresh copy from the server. It's safe: it only affects this site's cached files on this computer.
     </p>
@@ -70,7 +70,7 @@
   </div>
 
   <div class="card">
-    <h3>Results</h3>
+    <h2>Results</h2>
     <div class="diag-summary" id="diag-browser" style="border-left-color:var(--text-dim);">Detecting browser&hellip;</div>
     <div class="diag-summary" id="diag-summary">Running tests&hellip;</div>
     <div class="table-scroll">
@@ -87,7 +87,7 @@
   </div>
 
   <div class="card">
-    <h3>Ad serving</h3>
+    <h2>Ad serving</h2>
     <p class="guide-note">
       Ads are only ever shown on this site as a single unit below the content, and the page removes that unit
       unless Google reports it filled &mdash; so &ldquo;no ads anywhere&rdquo; looks identical whether the cause is a site still
@@ -104,7 +104,7 @@
   </div>
 
   <div class="card">
-    <h3>What the findings mean</h3>
+    <h2>What the findings mean</h2>
     <ul class="guide-steps">
       <li><strong>JavaScript, Canvas, and same-origin data all pass:</strong> the core tools should work. The calculators (ATRP/RAFT/NMP, dispersity, T<sub>g</sub>, GPC, copolymer composition) and drawing/searching a structure need nothing beyond this.</li>
       <li><strong>Same-origin data passes but the outside services fail:</strong> the calculators and structure drawing work, but the features that reach the public internet do not, because this network blocks them. That covers the live <em>publications</em> search (Crossref), <em>naming an unknown drawn structure</em> (PubChem), <em>reading text off a photo</em> (a public code CDN), and <em>AI photo-to-structure</em> (the site's API). These degrade on their own and should not stop the rest of the page.</li>

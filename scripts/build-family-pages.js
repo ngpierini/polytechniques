@@ -425,7 +425,7 @@ function entryHtml(e) {
   if (e.tm) meta.push("T<sub>m</sub> " + minus(esc(e.tm)));
 
   let h = '    <div class="fam-entry" id="' + anchorFor(e.name) + '">\n';
-  h += "      <h4>" + esc(e.name) + "</h4>\n";
+  h += "      <h3>" + esc(e.name) + "</h3>\n";
   if (meta.length) h += '      <p class="fam-meta"><span>' + meta.join("</span> <span>") + "</span></p>\n";
   // The drawing opens this polymer in the structure search, where it can be
   // edited, searched by similarity and taken to its publications.
@@ -499,11 +499,11 @@ function pageHtml(fam, entries) {
   h += '<main id="guide">\n\n';
 
   // Introduction - the hand-written part.
-  h += '  <div class="card">\n    <h3>About this family</h3>\n';
+  h += '  <div class="card">\n    <h2>About this family</h2>\n';
   fam.intro.forEach(p => { h += "    <p>" + p + "</p>\n"; });
   h += "  </div>\n\n";
 
-  h += '  <div class="card">\n    <h3>What sets the properties</h3>\n';
+  h += '  <div class="card">\n    <h2>What sets the properties</h2>\n';
   fam.design.forEach(p => { h += "    <p>" + p + "</p>\n"; });
   // A computed figure, from the same generator as the tool pages' diagrams.
   if (fam.diagram) h += "    " + require("./build-diagrams.js").FAMILY_DIAGRAMS[fam.diagram]() + "\n";
@@ -511,7 +511,7 @@ function pageHtml(fam, entries) {
 
   // The library itself.
   h += '  <div class="card">\n';
-  h += "    <h3>All " + entries.length + " in the library</h3>\n";
+  h += "    <h2>All " + entries.length + " in the library</h2>\n";
   // The sort-order example comes from this page: one with a locant if there is
   // one, since that is the case the rule exists for, else any "Poly(...)".
   const ex = entries.find(e => /^poly\s*\(\s*\d/i.test(e.name)) || entries.find(e => /^poly\s*\(/i.test(e.name));
@@ -532,7 +532,7 @@ function pageHtml(fam, entries) {
     if (L !== lastLetter) {
       if (lastLetter !== null) h += "    </div>\n  </div>\n\n";
       h += '  <div class="card" id="letter-' + L + '">\n';
-      h += "    <h3>" + L + '</h3>\n    <div class="fam-list">\n';
+      h += "    <h2>" + L + '</h2>\n    <div class="fam-list">\n';
       lastLetter = L;
     }
     h += entryHtml(e);
@@ -542,7 +542,7 @@ function pageHtml(fam, entries) {
   // Cross-links: the ones this family declares, then every other family and
   // the hub. Without those a family page was a dead end, and the hub had one
   // inbound link in the whole site.
-  h += '  <div class="card">\n    <h3>Related</h3>\n    <ul class="fam-related">\n';
+  h += '  <div class="card">\n    <h2>Related</h2>\n    <ul class="fam-related">\n';
   fam.related.forEach(([href, label]) => { h += relItem(href, label); });
   const declaredHrefs = new Set(fam.related.map(([href]) => href));
   const siblings = FAMILIES
@@ -624,7 +624,7 @@ function hubHtml(groups) {
     .map((name, i) => [name, known.filter((p) => p.f === i).length])
     .filter(([, n]) => n).map(([name, n]) => name + " " + n).join(", ");
 
-  h += '  <div class="card">\n    <h3>The glass transition landscape</h3>\n';
+  h += '  <div class="card">\n    <h2>The glass transition landscape</h2>\n';
   h += "    <p>Polymers that stand close together have similar structures, and height is the glass transition temperature. "
     + num(known.length) + " of the " + num(MAP.points.length) + " polymers shown have a sourced value and stand on a stem; the rest are dots on the floor. "
     + '<a href="#families">Skip to the family list</a>.</p>\n';
@@ -646,7 +646,7 @@ function hubHtml(groups) {
     + "With the chart in focus, the arrow keys spin it and + and &minus; zoom.</p>\n";
   h += "    </div>\n  </div>\n\n";
 
-  h += '  <div class="card">\n    <h3 id="families">Families</h3>\n    <p>The library behind the <a href="polymer-search.html">structure search</a>, grouped by the chemistry that makes each polymer. Each one appears on exactly one page.</p>\n    <div class="fam-grid">\n';
+  h += '  <div class="card">\n    <h2 id="families">Families</h2>\n    <p>The library behind the <a href="polymer-search.html">structure search</a>, grouped by the chemistry that makes each polymer. Each one appears on exactly one page.</p>\n    <div class="fam-grid">\n';
   // Each family headed by its archetype's repeat unit. Block copolymers and
   // bottlebrushes have no single unit to stand for them, so they go without.
   const ARCHETYPE = {
@@ -664,14 +664,14 @@ function hubHtml(groups) {
     h += '    <div class="fam-entry">\n';
     // An empty slot where there is no archetype, so names still line up across the row.
     h += '      <div class="fam-arch"' + (fig ? ">" + fig : ' aria-hidden="true">') + "</div>\n";
-    h += '      <h4><a href="' + g.fam.slug + '.html">' + esc(g.fam.title) + "</a></h4>\n";
+    h += '      <h3><a href="' + g.fam.slug + '.html">' + esc(g.fam.title) + "</a></h3>\n";
     h += '      <p class="fam-meta">' + g.entries.length + " polymers</p>\n";
     h += "      <p>" + g.fam.lede + ".</p>\n";
     h += "    </div>\n";
   });
   h += "    </div>\n  </div>\n\n";
 
-  h += '  <div class="card">\n    <h3>How the landscape is made</h3>\n';
+  h += '  <div class="card">\n    <h2>How the landscape is made</h2>\n';
   h += "    <p>Each repeat unit becomes thirty descriptors read straight off its atoms and bonds: what elements it contains, how branched it is, whether it is aromatic, what links its backbone. "
     + "Those are projected onto the floor, so polymers that sit together are built alike. No property is used to place them, and no glass transition is predicted: a value is plotted only where the library records its source, and the space between two stems says nothing.</p>\n";
   h += '    <p class="guide-note">It shows the ' + num(MAP.points.length) + " of " + num(total) + " polymers that have a drawn repeat unit. The rest, including every block copolymer, are described in words, so the counts here run below those on the family cards.</p>\n";
@@ -679,7 +679,7 @@ function hubHtml(groups) {
     + MAP.neighbors.chance + "&nbsp;%</strong> by chance and " + MAP.neighbors.full + "&nbsp;% using all thirty descriptors. Flattening loses some of the pattern, so use the floor for browsing and do not read much into long distances.</p>\n";
   h += "  </div>\n\n";
 
-  h += '  <div class="card">\n    <h3>Related</h3>\n    <ul class="fam-related">\n';
+  h += '  <div class="card">\n    <h2>Related</h2>\n    <ul class="fam-related">\n';
   h += relItem("polymer-search.html", "Structure search &ndash; draw a repeat unit and identify it against this library");
   h += relItem("glossary.html", "Glossary &ndash; the terms used throughout these pages");
   h += relItem("mechanisms.html", "Mechanisms &ndash; how each polymerization in this list actually runs");
