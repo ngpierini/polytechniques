@@ -182,7 +182,6 @@
      get one from a web font without shipping a font file. */
   #game-title-px, #game-btn-px { display: block; image-rendering: pixelated; }
   #game-title-px { margin: 0 auto 2px; max-width: 100%; }
-  .game-overlay h2.px-hidden { display: none; }
   /* The board is a fixed 390px tall and the heading is now a good deal bigger
      than the line of text it replaced, so the overlay has to be able to give
      way rather than push its own button off the bottom edge. */
@@ -208,7 +207,7 @@
      the real words sit beside them for anything that is not a pair of eyes.
      Keeping the button's label in the DOM also means button.textContent still
      reads back exactly what is on it. */
-  .px-sr {
+  .px-sr, .game-overlay h2.px-hidden {
     position: absolute; width: 1px; height: 1px; margin: -1px;
     padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
   }

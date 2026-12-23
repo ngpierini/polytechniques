@@ -609,12 +609,17 @@ Predict a copolymer or blend T<sub>g</sub> before you measure it with the <a hre
   // Wire a segmented button group: calls cb(value) on click and manages .active.
   function seg(groupId, cb) {
     var g = $(groupId);
+    var btns = g.querySelectorAll("button");
+    function pressed() { btns.forEach(function (x) { x.setAttribute("aria-pressed", String(x.classList.contains("active"))); }); }
+    g.setAttribute("role", "group");
+    g.setAttribute("aria-label", g.parentNode.querySelector(".ta-control-label").firstChild.textContent.trim());
+    pressed();
     g.addEventListener("click", function (e) {
       var b = e.target.closest("button");
       if (!b) return;
-      var btns = g.querySelectorAll("button");
       for (var i = 0; i < btns.length; i++) btns[i].classList.remove("active");
       b.classList.add("active");
+      pressed();
       cb(b.getAttribute("data-v"));
     });
   }
@@ -1074,10 +1079,12 @@ Predict a copolymer or blend T<sub>g</sub> before you measure it with the <a hre
       var b = document.createElement("button");
       b.type = "button";
       b.textContent = p.k;
+      b.setAttribute("aria-pressed", "false");
       b.addEventListener("click", function () {
         var btns = wrap.querySelectorAll("button"), on = !b.classList.contains("active");
         for (var j = 0; j < btns.length; j++) btns[j].classList.remove("active");
         if (on) { b.classList.add("active"); light(p.t); } else { light(null); }
+        btns.forEach(function (x) { x.setAttribute("aria-pressed", String(x.classList.contains("active"))); });
       });
       wrap.appendChild(b);
     });

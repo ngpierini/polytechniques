@@ -97,11 +97,11 @@
       In a reversible-deactivation (living) radical polymerization, dispersity is set by two things: how long the chains are, and how often each growing chain swaps between its active and dormant states. Pick a mechanism, set the target degree of polymerization and conversion, and choose the exchange chemistry (the RAFT agent for your monomer, or the level of catalyst/deactivator for ATRP and NMP). The predicted Đ, its molecular-weight distribution, and how Đ evolves with conversion update as you go.
     </p>
 
-    <div class="disp-seg" id="disp-mech" role="tablist" aria-label="Polymerization mechanism">
-      <button type="button" class="disp-seg-btn is-active" data-mech="raft" role="tab" aria-selected="true">RAFT</button>
-      <button type="button" class="disp-seg-btn" data-mech="atrp" role="tab" aria-selected="false">ATRP</button>
-      <button type="button" class="disp-seg-btn" data-mech="nmp" role="tab" aria-selected="false">NMP</button>
-      <button type="button" class="disp-seg-btn" data-mech="ideal" role="tab" aria-selected="false">Ideal living</button>
+    <div class="disp-seg" id="disp-mech" role="group" aria-label="Polymerization mechanism">
+      <button type="button" class="disp-seg-btn is-active" data-mech="raft" aria-pressed="true">RAFT</button>
+      <button type="button" class="disp-seg-btn" data-mech="atrp" aria-pressed="false">ATRP</button>
+      <button type="button" class="disp-seg-btn" data-mech="nmp" aria-pressed="false">NMP</button>
+      <button type="button" class="disp-seg-btn" data-mech="ideal" aria-pressed="false">Ideal living</button>
     </div>
 
     <div class="grid">
@@ -629,7 +629,7 @@
     btns.forEach(function (b) {
       var on = b.getAttribute("data-mech") === mech;
       b.classList.toggle("is-active", on);
-      b.setAttribute("aria-selected", on ? "true" : "false");
+      b.setAttribute("aria-pressed", on ? "true" : "false");
     });
     $("disp-cex-field").hidden = mech !== "raft";
     $("disp-c-field").hidden = (mech !== "atrp" && mech !== "nmp");

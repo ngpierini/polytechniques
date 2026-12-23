@@ -507,6 +507,7 @@
   var paletteInput = null;
   var paletteList = null;
   var paletteIndex = 0;
+  var paletteOpener = null;
 
   function buildPalette() {
     if (palette) return;
@@ -514,9 +515,9 @@
     palette.className = "cmdk-overlay";
     palette.hidden = true;
     palette.innerHTML =
-      '<div class="cmdk-box" role="dialog" aria-label="Quick navigation">' +
-      '<input type="text" class="cmdk-input" placeholder="Jump to a tool, or type a polymer or term&hellip;" aria-label="Search pages">' +
-      '<div class="cmdk-list" role="listbox"></div>' +
+      '<div class="cmdk-box" role="dialog" aria-modal="true" aria-label="Quick navigation">' +
+      '<input type="text" class="cmdk-input" placeholder="Jump to a tool, or type a polymer or term&hellip;" aria-label="Search pages" role="combobox" aria-expanded="true" aria-autocomplete="list" aria-controls="cmdk-list">' +
+      '<div class="cmdk-list" id="cmdk-list" role="listbox" aria-label="Pages"></div>' +
       '<div class="cmdk-foot">&uarr;&darr; navigate &middot; Enter open &middot; Esc close</div>' +
       "</div>";
     document.body.appendChild(palette);
@@ -535,16 +536,20 @@
         e.preventDefault();
         var sel = items[paletteIndex];
         if (sel) location.href = sel.getAttribute("data-href");
-      } else if (e.key === "Escape") {
-        closePalette();
       }
+    });
+    // Escape works from the list too, and tabbing past either end closes it
+    palette.addEventListener("keydown", function (e) { if (e.key === "Escape") closePalette(); });
+    palette.addEventListener("focusout", function (e) {
+      if (!palette.hidden && e.relatedTarget && !palette.contains(e.relatedTarget)) closePalette();
     });
   }
 
   function setPaletteIndex(i, items) {
     if (!items.length) return;
     paletteIndex = (i + items.length) % items.length;
-    items.forEach(function (el, j) { el.classList.toggle("cmdk-active", j === paletteIndex); });
+    items.forEach(function (el, j) { el.classList.toggle("cmdk-active", j === paletteIndex); el.setAttribute("aria-selected", String(j === paletteIndex)); });
+    paletteInput.setAttribute("aria-activedescendant", items[paletteIndex].id);
     items[paletteIndex].scrollIntoView({ block: "nearest" });
   }
 
@@ -562,9 +567,11 @@
       rows.push({ href: "glossary.html?q=" + encodeURIComponent(q), label: 'Search glossary for “' + paletteInput.value.trim() + '”', hint: "glossary" });
     }
     paletteList.innerHTML = "";
-    rows.forEach(function (r) {
+    rows.forEach(function (r, i) {
       var item = document.createElement("a");
       item.className = "cmdk-item";
+      item.id = "cmdk-" + i;
+      item.setAttribute("role", "option");
       item.setAttribute("data-href", r.href);
       item.href = r.href;
       // textContent: the label can carry the typed query.
@@ -578,19 +585,21 @@
       paletteList.appendChild(item);
     });
     paletteIndex = 0;
-    var items = paletteList.querySelectorAll(".cmdk-item");
-    if (items.length) items[0].classList.add("cmdk-active");
+    setPaletteIndex(0, paletteList.querySelectorAll(".cmdk-item"));
   }
 
   function openPalette() {
     buildPalette();
+    paletteOpener = document.activeElement;
     palette.hidden = false;
     paletteInput.value = "";
     renderPaletteResults();
     paletteInput.focus();
   }
   function closePalette() {
-    if (palette) palette.hidden = true;
+    if (!palette || palette.hidden) return;
+    palette.hidden = true;
+    if (paletteOpener) paletteOpener.focus({ preventScroll: true });
   }
 
   document.addEventListener("keydown", function (e) {
@@ -1462,6 +1471,35 @@
     if (typeof window.updateThemeToggleIcons === "function") window.updateThemeToggleIcons();
   }
 
+  // Screen readers hear the result tiles that changed, once the inputs have been
+  // still for a second, as on the calculator (app.js). Nothing is said on load.
+  function announceResults() {
+    var grids = document.querySelectorAll("#guide .stat-grid");
+    if (!grids.length) return;
+    var live = document.createElement("div"), armed = false, timer = 0;
+    live.className = "sr-only";
+    live.setAttribute("role", "status");
+    document.body.appendChild(live);
+    ["input", "click"].forEach(function (ev) { document.addEventListener(ev, function () { armed = true; }, true); });
+    function read() {
+      return [].map.call(document.querySelectorAll("#guide .stat-grid .stat"), function (s) {
+        var l = s.querySelector(".label"), v = s.querySelector(".value");
+        return l && v ? l.textContent.trim() + ": " + v.textContent.trim() : "";
+      });
+    }
+    var before = read();
+    var seen = new MutationObserver(function () {
+      clearTimeout(timer);
+      if (!armed) { before = read(); return; }
+      timer = setTimeout(function () {
+        var now = read(), fresh = now.filter(function (t) { return t && before.indexOf(t) === -1; });
+        before = now;
+        if (fresh.length) live.textContent = fresh.slice(0, 4).join(". ");
+      }, 1000);
+    });
+    grids.forEach(function (g) { seen.observe(g, { childList: true, characterData: true, subtree: true }); });
+  }
+
   // First stop for the Tab key on every page. A script moves the focus because the
   // calculator keeps its open tab in the address, which a real #link would replace.
   function addSkipLink() {
@@ -1488,6 +1526,7 @@
     watchTables();
     buildSidebar(pageKey(location.pathname));
     addSkipLink();
+    announceResults();
 
     // the home page has no top bar: its theme button floats, so the other two join it there
     var floating = document.querySelector(".theme-toggle-fixed");

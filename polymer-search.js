@@ -634,6 +634,7 @@
         for (var k = 0; k < btns.length; k++) {
           btns[k].classList.toggle('active', btns[k].getAttribute('data-kind') === shownKind);
         }
+        syncPressed('.mol-kind-btn');
       }
       if (selectedArrow) {
         if (ab) ab.value = selectedArrow.above || '';
@@ -3053,10 +3054,12 @@
       buildPeriodicTable();
       var overlay = document.getElementById('mol-periodic-overlay');
       if (overlay) overlay.hidden = false;
+      document.getElementById('mol-periodic-close').focus();
     }
     function closePeriodicTable() {
       var overlay = document.getElementById('mol-periodic-overlay');
       if (overlay) overlay.hidden = true;
+      document.getElementById('mol-periodic-open').focus({ preventScroll: true });
     }
     var periodicOpenBtn = document.getElementById('mol-periodic-open');
     if (periodicOpenBtn) periodicOpenBtn.addEventListener('click', openPeriodicTable);

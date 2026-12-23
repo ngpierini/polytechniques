@@ -429,9 +429,9 @@ label.mol-upload-btn:hover { border-color: var(--primary); color: var(--primary)
       </div>
     </details>
     <div id="mol-periodic-overlay" class="mol-modal-overlay" hidden>
-      <div class="mol-modal-card">
+      <div class="mol-modal-card" role="dialog" aria-labelledby="mol-periodic-title">
         <div class="mol-modal-head">
-          <h3>Pick an element</h3>
+          <h3 id="mol-periodic-title">Pick an element</h3>
           <button type="button" id="mol-periodic-close" class="mol-modal-close" aria-label="Close">&times;</button>
         </div>
         <div id="mol-periodic-grid" class="mol-periodic-grid"></div>
