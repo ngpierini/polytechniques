@@ -40,6 +40,11 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="style.css?v=218">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9553775926809206" crossorigin="anonymous"></script>
+  <style>
+    .fpt-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 0 16px; }
+    .fpt-steps .diagram-svg { width: 100%; max-width: 330px; }
+    .fpt-steps .diagram-panel::before { content: none; } /* these fit a phone, so no swipe hint */
+  </style>
 </head>
 <body>
 
@@ -174,24 +179,37 @@
       <li><strong>Backfill.</strong> On the last cycle, instead of opening to vacuum, backfill the flask with inert gas (N₂/Ar) while still cold, then let it warm under a positive inert atmosphere.</li>
     </ol>
 
-    <div class="diagram-panel">
-      <svg class="diagram-svg" width="680" height="876" viewBox="0 0 680 876" role="img" aria-label="Freeze pump thaw in four pictures of one Schlenk flask. 1, freeze: the flask sits in a Dewar of liquid nitrogen, its stopcock open to the nitrogen line, and the solution freezes from the bottom up. 2, evacuate: the solution is solid and the stopcock is open to vacuum, which pumps away the gas above it. 3, isolate: the stopcock is shut and the frosted flask is lifted out, still frozen. 4, thaw: the sealed flask stands in a water bath and gas bubbles out as the last solid melts. Repeat three to four times, then backfill with inert gas.">
-        <image href="figures/fpt-1.webp" x="0" y="0" width="330" height="363"/>
-        <g class="on-render"><rect x="66" y="52" width="83" height="20" rx="4" fill="#04101c" opacity="0.78"/><text x="107.5" y="66" text-anchor="middle">to nitrogen</text><rect x="49" y="172" width="39" height="20" rx="4" fill="#04101c" opacity="0.78"/><text x="68.5" y="186" text-anchor="middle">open</text></g>
-        <text x="0" y="384" font-size="15" font-weight="700">1. Freeze</text><text x="0" y="402" font-size="12.5" class="dim">the solution freezes from the bottom up in liquid N&#8322;</text>
-        <image href="figures/fpt-2.webp" x="350" y="0" width="330" height="363"/>
-        <g class="on-render"><rect x="416" y="52" width="71" height="20" rx="4" fill="#04101c" opacity="0.78"/><text x="451.5" y="66" text-anchor="middle">to vacuum</text><rect x="399" y="172" width="39" height="20" rx="4" fill="#04101c" opacity="0.78"/><text x="418.5" y="186" text-anchor="middle">open</text><g fill="none" stroke="#d9c8ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M508,196 L472,172 M472,172 l1,10 M472,172 l10,1"/><path d="M422,134 Q394,104 388,80 M388,80 l-7,8 M388,80 l7,8"/></g><rect x="560" y="176" width="102" height="20" rx="4" fill="#04101c" opacity="0.78"/><text x="611" y="190" text-anchor="middle">gas pumped out</text></g>
-        <text x="350" y="384" font-size="15" font-weight="700">2. Evacuate</text><text x="350" y="402" font-size="12.5" class="dim">frozen solid, while the gas above it is pumped away</text>
-        <image href="figures/fpt-3.webp" x="0" y="430" width="330" height="363"/>
-        <g class="on-render"><rect x="43" y="548" width="39" height="20" rx="4" fill="#04101c" opacity="0.78"/><text x="62.5" y="562" text-anchor="middle">shut</text></g>
-        <text x="0" y="814" font-size="15" font-weight="700">3. Isolate</text><text x="0" y="832" font-size="12.5" class="dim">stopcock shut, flask lifted out, still frozen</text>
-        <image href="figures/fpt-4.webp" x="350" y="430" width="330" height="363"/>
-        <g class="on-render"><rect x="374.5" y="580" width="39" height="20" rx="4" fill="#04101c" opacity="0.78"/><text x="394" y="594" text-anchor="middle">shut</text></g>
-        <text x="350" y="814" font-size="15" font-weight="700">4. Thaw</text><text x="350" y="832" font-size="12.5" class="dim">sealed in a water bath, dissolved gas bubbles out</text>
-        <text x="340" y="862" text-anchor="middle" font-size="13.5" font-weight="700">Repeat 3 to 4 times, then backfill with inert gas</text>
-      </svg>
-      <p class="diagram-caption">Each pass through freeze, evacuate, isolate, thaw pulls out a little more dissolved gas, and you can watch it working: the bubbling on thaw gets weaker each time. The stopcock handle points along the side arm when open and across it when shut. A window is cut in the Dewar so you can see in. Frost grows on glass below 0&nbsp;&deg;C that room air can reach, and the fog is moisture condensing where that air meets the cold nitrogen. Close the stopcock before freezing if your inert gas is argon.</p>
+    <div class="fpt-steps">
+      <div class="diagram-panel">
+        <svg class="diagram-svg" width="330" height="363" viewBox="0 0 330 363" role="img" aria-label="Freeze: the flask sits in a Dewar of liquid nitrogen, its stopcock open to the nitrogen line, and the solution freezes from the bottom up.">
+          <image href="figures/fpt-1.webp" width="330" height="363"/>
+          <g class="on-render"><rect x="66" y="52" width="83" height="20" rx="4" fill="#04101c" opacity="0.78"/><text x="107.5" y="66" text-anchor="middle">to nitrogen</text><rect x="49" y="172" width="39" height="20" rx="4" fill="#04101c" opacity="0.78"/><text x="68.5" y="186" text-anchor="middle">open</text></g>
+        </svg>
+        <p class="diagram-caption"><strong>1. Freeze.</strong> The solution freezes from the bottom up in liquid N&#8322;.</p>
+      </div>
+      <div class="diagram-panel">
+        <svg class="diagram-svg" width="330" height="363" viewBox="0 0 330 363" role="img" aria-label="Evacuate: the solution is frozen solid and the stopcock is open to vacuum, which pumps away the gas above it.">
+          <image href="figures/fpt-2.webp" width="330" height="363"/>
+          <g class="on-render"><rect x="66" y="52" width="71" height="20" rx="4" fill="#04101c" opacity="0.78"/><text x="101.5" y="66" text-anchor="middle">to vacuum</text><rect x="49" y="172" width="39" height="20" rx="4" fill="#04101c" opacity="0.78"/><text x="68.5" y="186" text-anchor="middle">open</text><g fill="none" stroke="#d9c8ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M158,196 L122,172 M122,172 l1,10 M122,172 l10,1"/><path d="M72,134 Q44,104 38,80 M38,80 l-7,8 M38,80 l7,8"/></g><rect x="210" y="176" width="102" height="20" rx="4" fill="#04101c" opacity="0.78"/><text x="261" y="190" text-anchor="middle">gas pumped out</text></g>
+        </svg>
+        <p class="diagram-caption"><strong>2. Evacuate.</strong> Frozen solid, while the gas above it is pumped away.</p>
+      </div>
+      <div class="diagram-panel">
+        <svg class="diagram-svg" width="330" height="363" viewBox="0 0 330 363" role="img" aria-label="Isolate: the stopcock is shut and the frosted flask is lifted out of the liquid nitrogen, still frozen.">
+          <image href="figures/fpt-3.webp" width="330" height="363"/>
+          <g class="on-render"><rect x="43" y="118" width="39" height="20" rx="4" fill="#04101c" opacity="0.78"/><text x="62.5" y="132" text-anchor="middle">shut</text></g>
+        </svg>
+        <p class="diagram-caption"><strong>3. Isolate.</strong> Stopcock shut, flask lifted out, still frozen.</p>
+      </div>
+      <div class="diagram-panel">
+        <svg class="diagram-svg" width="330" height="363" viewBox="0 0 330 363" role="img" aria-label="Thaw: the sealed flask stands in a water bath and gas bubbles out as the last solid melts.">
+          <image href="figures/fpt-4.webp" width="330" height="363"/>
+          <g class="on-render"><rect x="24.5" y="150" width="39" height="20" rx="4" fill="#04101c" opacity="0.78"/><text x="44" y="164" text-anchor="middle">shut</text></g>
+        </svg>
+        <p class="diagram-caption"><strong>4. Thaw.</strong> Sealed in a water bath, dissolved gas bubbles out.</p>
+      </div>
     </div>
+    <p class="guide-note"><strong>Repeat 3 to 4 times, then backfill with inert gas.</strong> Each pass through freeze, evacuate, isolate, thaw pulls out a little more dissolved gas, and you can watch it working: the bubbling on thaw gets weaker each time. The stopcock handle points along the side arm when open and across it when shut. A window is cut in the Dewar so you can see in. Frost grows on glass below 0&nbsp;&deg;C that room air can reach, and the fog is moisture condensing where that air meets the cold nitrogen. Close the stopcock before freezing if your inert gas is argon.</p>
 
     <div class="error-msg" style="margin-top: 12px;">
       <strong>Safety notes</strong>
