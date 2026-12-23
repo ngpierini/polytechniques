@@ -13,5 +13,15 @@
     "page": "vinyl-polymers.html",
     "after": "has the lowest surface energy of any bulk polymer.</p>",
     "file": "polymer-helices.html"
+  },
+  {
+    "page": "block-copolymers.html",
+    "after": "<!-- diagram:block-phases:end -->",
+    "file": "gyroid.html"
+  },
+  {
+    "page": "block-copolymers.html",
+    "after": "<!-- diagram:block-phases:end -->",
+    "file": "block-phases.html"
   }
 ]
