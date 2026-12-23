@@ -121,6 +121,28 @@
     <p class="guide-note">
       This is "controlled" because the equilibrium sits heavily toward the dormant <span class="pn">P<sub>n</sub>–X</span> side (<em>k</em><sub>act</sub> ≪ <em>k</em><sub>deact</sub>), so the instantaneous concentration of radicals in solution is kept very low at all times. Since termination is second order in radical concentration but propagation is only first order, suppressing [<span class="radical">P<sub>n</sub>•</span>] suppresses termination much more than it slows chain growth. Nearly every chain survives, grows a little bit at a time, and ends up close to the same length.
     </p>
+
+    <div class="diagram-panel">
+      <svg class="diagram-svg" width="680" height="382" viewBox="0 0 680 382" role="img" aria-label="Eight polymer chains of nearly equal length in a solution of monomer. Seven are dormant, each capped by a red-brown bromine; one ends in a magenta radical, and a copper(II) complex beside it holds the bromine it took. A copper(I) complex waits with its open site facing a dormant chain.">
+    <image href="figures/atrp-equilibrium.webp" width="680" height="382.5"/>
+    <g class="on-render">
+      <rect x="261" y="186" width="114" height="19" rx="4" fill="#04101c" opacity="0.78"/>
+      <text x="318" y="200" text-anchor="middle">Radical (active)</text>
+      <rect x="395" y="211" width="82" height="19" rx="4" fill="#04101c" opacity="0.78"/>
+      <text x="436" y="225" text-anchor="middle">Br&#8211;Cu(II)/L</text>
+      <rect x="360" y="355" width="57" height="19" rx="4" fill="#04101c" opacity="0.78"/>
+      <text x="388" y="369" text-anchor="middle">Cu(I)/L</text>
+      <rect x="123" y="343" width="146" height="19" rx="4" fill="#04101c" opacity="0.78"/>
+      <text x="196" y="357" text-anchor="middle">Dormant chain, Br cap</text>
+      <rect x="493" y="347" width="146" height="19" rx="4" fill="#04101c" opacity="0.78"/>
+      <text x="566" y="361" text-anchor="middle">Dormant chain, Br cap</text>
+      <rect x="324" y="82" width="57" height="19" rx="4" fill="#04101c" opacity="0.78"/>
+      <text x="352" y="96" text-anchor="middle">Monomer</text>
+    </g>
+      </svg>
+      <p class="diagram-caption">One chain is awake: copper(I) has pulled off its bromine and become Br&ndash;Cu(II)/L, leaving a <span class="radical">radical</span> that adds monomer until the bromine is handed back. All the other chains sleep under a bromine cap, and because every chain gets the same short turns, all grow from their initiators (white beads) to nearly the same length. Not to scale: in a real flask dormant chains outnumber radicals by about a million to one.</p>
+    </div>
+
     <p class="guide-note">
       What holds the equilibrium in that useful place is the <strong>persistent radical effect</strong>, which explains both the control and the main failure mode. The two radicals in the system are not equivalent: the propagating radical is transient and can terminate, while the X&ndash;Cu(II)/L deactivator is <em>persistent</em> and cannot terminate with itself. Every termination event therefore consumes two propagating radicals and leaves behind an equivalent of deactivator, so Cu(II) irreversibly accumulates. Since the rate depends on the <em>ratio</em> of activator to deactivator, <em>R</em><sub>p</sub> = <em>k</em><sub>p</sub><em>K</em><sub>ATRP</sub>[M][P<sub>n</sub>&ndash;X]&nbsp;&times;&nbsp;[Cu<sup>I</sup>/L]&nbsp;/&nbsp;[X&ndash;Cu<sup>II</sup>/L], that buildup pushes the equilibrium further toward dormant and self-limits further termination. The system is self-correcting.
     </p>
