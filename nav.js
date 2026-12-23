@@ -1600,7 +1600,7 @@
       }
       var a = document.createElement("a");
       a.href = "#" + card.id;
-      a.textContent = h.textContent.trim();
+      a.textContent = h.dataset.nav || h.textContent.trim();
       bar.appendChild(a);
       links.push({ a: a, card: card });
     });

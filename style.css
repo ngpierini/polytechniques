@@ -1290,6 +1290,16 @@ h4.guide-subhead { margin: 14px 0 8px; font-size: var(--fs-sm); }
   color: var(--text);
   margin: 1px 0;
 }
+/* One poster per film, each a link to its section. */
+.mech-films { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 12px; }
+.mech-films a { color: var(--text); text-decoration: none; font-size: var(--fs-2xs); line-height: 1.35; }
+.mech-films img { display: block; width: 100%; height: auto; margin-bottom: 6px; border-radius: 10px; }
+.mech-films strong, .mech-films span { display: block; }
+.mech-films span { color: var(--text-dim); }
+.mech-films a:hover strong { color: var(--primary); }
+.mech-films a:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+@media (max-width: 640px) { .mech-films { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px 8px; } }
+@media print { .mech-films { display: none; } }
 /* On a phone the step name goes above its equation, which wraps between
    species; one species wider than the card still scrolls sideways. */
 @media (max-width: 640px) {
@@ -3024,7 +3034,14 @@ input.mol-prop-input {
   max-width: 1080px;
   margin: 0 auto;
   padding: 8px 24px;
-  background: var(--bg);
+  /* the edge shades show while links are hidden on that side: the two covers
+     scroll with the links, the shades stay with the strip */
+  background:
+    linear-gradient(to right, var(--bg) 50%, transparent) left / 48px 100% no-repeat local,
+    linear-gradient(to left, var(--bg) 50%, transparent) right / 48px 100% no-repeat local,
+    linear-gradient(to right, color-mix(in srgb, var(--text-dim) 45%, transparent), transparent) left / 16px 100% no-repeat,
+    linear-gradient(to left, color-mix(in srgb, var(--text-dim) 45%, transparent), transparent) right / 16px 100% no-repeat,
+    var(--bg);
   border-bottom: 1px solid var(--border);
 }
 .section-nav::-webkit-scrollbar { display: none; }
