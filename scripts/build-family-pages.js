@@ -318,6 +318,17 @@ function indexKey(name) {
   return k || name.toLowerCase();
 }
 
+// Library order: by index key, then full name, with runs of digits compared as
+// numbers and kDa as Da: nylon 6 < 6,6 < 6,10 < 11, and 600 Da < 3.4 kDa < 20 kDa.
+// Not localeCompare, whose punctuation order files a homopolymer after its copolymers.
+const sortKey = s => s.replace(/([\d.]+) kDa/gi, (m, n) => n * 1000 + " da").replace(/\d+/g, d => d.padStart(6, "0"));
+const byName = (a, b) => {
+  const [ka, kb] = [a, b].map(n => sortKey(indexKey(n)) + "\n" + sortKey(n));
+  return ka < kb ? -1 : ka > kb ? 1 : 0;
+};
+const ORDERED = ["Nylon 4", "Nylon 4,6", "Nylon 6", "Nylon 6,6", "Nylon 6,10", "Nylon 10,10", "Nylon 11", "PEG, 600 Da", "PEG, 3.4 kDa", "PEG, 20 kDa", "Poly(vinyl alcohol)", "Poly(vinyl alcohol-co-styrene)"];
+if (ORDERED.slice().sort().sort(byName).join() !== ORDERED.join()) throw new Error("byName() no longer sorts by number");
+
 const letterFor = name => (indexKey(name).charAt(0).toUpperCase() || "#");
 
 // A monomer name as it reads mid-sentence ("from styrene", not "from Styrene"):
@@ -351,12 +362,14 @@ function entryHtml(e) {
 
   let h = '    <div class="fam-entry" id="' + anchorFor(e.name) + '">\n';
   h += "      <h4>" + esc(e.name) + "</h4>\n";
+  if (meta.length) h += '      <p class="fam-meta"><span>' + meta.join("</span> <span>") + "</span></p>\n";
   // The drawing opens this polymer in the structure search, where it can be
   // edited, searched by similarity and taken to its publications.
   const fig = drawUnit(e, esc(e.name));
-  if (fig) h += '      <a class="fam-fig" href="polymer-search.html?q=' + encodeURIComponent(e.name) + '&amp;draw=1' +
+  // Text can run beside a narrow drawing even on a phone, beside a medium one in a half-width column.
+  const w = +(/ width="(\d+)"/.exec(fig) || [])[1];
+  if (fig) h += '      <a class="fam-fig' + (w <= 132 ? " fam-fig-small" : w <= 200 ? " fam-fig-medium" : "") + '" href="polymer-search.html?q=' + encodeURIComponent(e.name) + '&amp;draw=1' +
     '" aria-label="Open ' + esc(e.name) + ' in the structure search">' + fig + "</a>\n";
-  if (meta.length) h += '      <p class="fam-meta"><span>' + meta.join("</span> <span>") + "</span></p>\n";
   if (e.note) h += "      <p>" + escNote(e.note) + "</p>\n";
   h += "    </div>\n";
   return h;
@@ -404,13 +417,13 @@ function pageHtml(fam, entries) {
     publisher: { "@type": "Organization", name: "PolyTechniques" },
   }, null, 2) + "\n<\/script>\n";
   h += '<script src="theme.js?v=2"><\/script>\n';
-  h += '<script src="nav.js?v=66" defer><\/script>\n';
+  h += '<script src="nav.js?v=67" defer><\/script>\n';
   h += '<link rel="icon" type="image/svg+xml" href="favicon.svg">\n<link rel="icon" type="image/png" sizes="32x32" href="brand/favicon-32.png">\n';
   h += '<link rel="manifest" href="manifest.json">\n';
   h += '<meta name="theme-color" content="#f5f6f8" media="(prefers-color-scheme: light)">\n';
   h += '<meta name="theme-color" content="#16151a" media="(prefers-color-scheme: dark)">\n';
   h += '<link rel="apple-touch-icon" href="apple-touch-icon.png">\n';
-  h += '<link rel="stylesheet" href="style.css?v=224">\n';
+  h += '<link rel="stylesheet" href="style.css?v=225">\n';
   h += '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9553775926809206" crossorigin="anonymous"><\/script>\n';
   h += "</head>\n<body>\n\n";
 
@@ -453,14 +466,14 @@ function pageHtml(fam, entries) {
   entries.forEach(e => {
     const L = letterFor(e.name);
     if (L !== lastLetter) {
-      if (lastLetter !== null) h += "  </div>\n\n";
+      if (lastLetter !== null) h += "    </div>\n  </div>\n\n";
       h += '  <div class="card" id="letter-' + L + '">\n';
-      h += "    <h3>" + L + "</h3>\n";
+      h += "    <h3>" + L + '</h3>\n    <div class="fam-list">\n';
       lastLetter = L;
     }
     h += entryHtml(e);
   });
-  if (lastLetter !== null) h += "  </div>\n\n";
+  if (lastLetter !== null) h += "    </div>\n  </div>\n\n";
 
   // Cross-links: the ones this family declares, then every other family and
   // the hub. Without those a family page was a dead end, and the hub had one
@@ -517,14 +530,14 @@ function hubHtml(groups) {
   h += '<meta name="twitter:image" content="' + SITE + 'og/' + url.replace(SITE, "").replace(/\.html$/, "") + '.png?v=2">\n';
   h += '<script src="structure-map.js?v=7" defer><\/script>\n';
   h += '<script src="theme.js?v=2"><\/script>\n';
-  h += '<script src="nav.js?v=66" defer><\/script>\n';
+  h += '<script src="nav.js?v=67" defer><\/script>\n';
   h += '<link rel="icon" type="image/svg+xml" href="favicon.svg">\n';
   h += '<link rel="icon" type="image/png" sizes="32x32" href="brand/favicon-32.png">\n';
   h += '<link rel="manifest" href="manifest.json">\n';
   h += '<meta name="theme-color" content="#f5f6f8" media="(prefers-color-scheme: light)">\n';
   h += '<meta name="theme-color" content="#16151a" media="(prefers-color-scheme: dark)">\n';
   h += '<link rel="apple-touch-icon" href="apple-touch-icon.png">\n';
-  h += '<link rel="stylesheet" href="style.css?v=224">\n';
+  h += '<link rel="stylesheet" href="style.css?v=225">\n';
   h += '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9553775926809206" crossorigin="anonymous"><\/script>\n';
   h += "</head>\n<body>\n\n";
 
@@ -713,11 +726,7 @@ const pending = [];
 // bad partition, which left the failing run's pages on disk - a build that
 // fails and still publishes is worse than one that simply fails.
 FAMILIES.forEach(fam => {
-  const entries = DB.filter(fam.match).slice().sort((a, b) => {
-    const ka = indexKey(a.name), kb = indexKey(b.name);
-    if (ka !== kb) return ka < kb ? -1 : 1;
-    return a.name < b.name ? -1 : a.name > b.name ? 1 : 0;
-  });
+  const entries = DB.filter(fam.match).sort((a, b) => byName(a.name, b.name));
   if (!entries.length) { problems.push(fam.slug + " matched no entries"); return; }
   groups.push({ fam, entries });
   written.push([fam.slug, entries.length]);

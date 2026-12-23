@@ -1940,7 +1940,7 @@ function polyamideMelting() {
     // label placement: left of the point for 6,6 and 6,10 (6,10 shares nylon 6's height), below for nylon 6
     const left = p.name === "nylon 6,6" || p.name === "nylon 6,10", below = p.name === "nylon 6";
     const lx = below ? sx(p.x) : sx(p.x) + (left ? -9 : 9), ly = sy(p.tm) + (below ? 20 : p.name === "nylon 12" ? 14 : 4);
-    b += text(lx, ly, p.name + " " + p.tm, "small", below ? ' text-anchor="middle"' : left ? ' text-anchor="end"' : "");
+    b += text(lx, ly, p.name + '<tspan dx="7">' + p.tm + " &#176;C</tspan>", "small", below ? ' text-anchor="middle"' : left ? ' text-anchor="end"' : "");
   });
   // key
   const XK = 500;
@@ -2134,11 +2134,12 @@ function alkylthiophene() {
 // and the navy panel from the card on the right. scripts/build-og-images.py
 // draws those panels (og/tile/<slug>.webp) with the cards, so a tile and the
 // preview someone sees when the link is shared are the same drawing.
+// Grouping and order come from the sidebar list in nav.js, so the two cannot drift.
 const GALLERY = [
   // href, title, what it does, topic label, panel (og/tile/<slug>.webp)
-  ["calculator.html", "Calculator", "Recipes for ATRP, RAFT, ROMP and free-radical polymerization", "Start here", "calculator"],
-  ["polymer-search.html", "Structure search", "Identify a polymer from its repeat unit, name or CAS", "Start here", "polymer-search"],
-  ["polymer-families.html", "Polymer families", "The library by chemistry, acrylates to bottlebrushes", "Start here", "polymer-families"],
+  ["calculator.html", "Calculator", "Recipes for ATRP, RAFT, ROMP and free-radical polymerization", "Recipes", "calculator"],
+  ["polymer-search.html", "Structure search", "Identify a polymer from its repeat unit, name or CAS", "Identify", "polymer-search"],
+  ["polymer-families.html", "Polymer families", "The library by chemistry, acrylates to bottlebrushes", "Library", "polymer-families"],
   ["copolymer-composition.html", "Copolymer composition", "Composition from feed and reactivity ratios", "Copolymers", "copolymer-composition"],
   ["dispersity-predictor.html", "Dispersity predictor", "The narrowest &#272; a controlled polymerization can reach", "Molecular weight", "dispersity-predictor"],
   ["mwd-simulator.html", "Distribution simulator", "The whole molecular weight distribution", "Molecular weight", "mwd-simulator"],
@@ -2150,21 +2151,29 @@ const GALLERY = [
   ["hydrogel-mesh-size.html", "Hydrogel mesh size", "Mesh size, and what diffuses through it", "Networks &amp; gels", "hydrogel-mesh-size"],
   ["network-formation.html", "Network formation", "Gel point and sol fraction by Macosko&ndash;Miller", "Networks &amp; gels", "network-formation"],
   ["radical-kinetics.html", "Free-radical kinetics", "Rate and kinetic chain length from the constants", "Kinetics", "radical-kinetics"],
+  ["recipe-scaling.html", "Recipe scaling", "Scale a recipe by a factor or between batch sizes", "Lab technique", "recipe-scaling"],
   ["thermal-analysis.html", "Thermal analysis", "Live DSC, TGA and DMA curves for 82 materials", "Thermal analysis", "thermal-analysis"],
   ["thermal-instrument-guide.html", "Running DSC, TGA and DMA", "Standard methods in TRIOS and STARe", "Thermal analysis", "thermal-instrument-guide"],
   ["tts-master-curve.html", "Time&ndash;temperature superposition", "Master curves and WLF constants", "Rheology", "tts-master-curve"],
   ["gpc-calibration.html", "GPC calibration", "Polystyrene-equivalent to true molecular weight", "GPC / SEC", "gpc-calibration"],
   ["gpc-trace.html", "GPC trace analyzer", "M<sub>n</sub>, M<sub>w</sub> and &#272; from a raw chromatogram", "GPC / SEC", "gpc-trace"],
   ["gpc-peak-interpretation.html", "GPC peak interpretation", "Detectors, baselines and shoulders", "GPC / SEC", "gpc-peak-interpretation"],
+  ["end-group-analysis.html", "End-group analysis", "M<sub>n</sub> and functionality by NMR, titration, FTIR and MALDI", "Spectroscopy", "end-group-analysis"],
   ["conversion-monitoring.html", "Monitoring conversion", "Aliquots and internal standards by NMR", "Kinetics", "conversion-monitoring"],
   ["isocyanate-cure.html", "Isocyanate cure", "NCO conversion by DSC, FTIR or T<sub>g</sub>", "Kinetics", "isocyanate-cure"],
   ["mechanisms.html", "Polymerization mechanisms", "ATRP, RAFT, ROMP, free-radical and emulsion", "Mechanisms", "mechanisms"],
-  ["air-free-technique.html", "Air-free technique", "Schlenk lines and freeze&ndash;pump&ndash;thaw", "Lab technique", "air-free-technique"]
+  ["air-free-technique.html", "Air-free technique", "Schlenk lines and freeze&ndash;pump&ndash;thaw", "Lab technique", "air-free-technique"],
+  ["glossary.html", "Glossary", "Plain definitions, from M<sub>n</sub> and &#272; to free volume, reptation and the gel point", "Reference", "glossary"]
 ];
 
 function buildGallery() {
+  const nav = /var SIDEBAR_GROUPS = (\[[\s\S]*?\n  \]);/.exec(fs.readFileSync(path.join(ROOT, "nav.js"), "utf8").replace(/\r\n/g, "\n"));
+  if (!nav) throw new Error("gallery: SIDEBAR_GROUPS not found in nav.js");
+  const groups = JSON.parse(nav[1]).filter((g) => g[0] !== "About");
+  const listed = groups.flatMap((g) => g[1].map((l) => l[0]));
+  GALLERY.forEach((t) => { if (!listed.includes(t[0])) throw new Error("gallery: " + t[0] + " is not in the sidebar"); });
   const seen = new Set();
-  const items = GALLERY.map(([href, title, sub, label, art]) => {
+  const tile = ([href, title, sub, label, art]) => {
     if (!fs.existsSync(path.join(ROOT, "og", "tile", art + ".webp")))
       throw new Error("gallery: og/tile/" + art + ".webp is missing; run py -3 scripts/build-og-images.py");
     if (seen.has(art)) throw new Error("gallery: two tiles share the panel " + art);
@@ -2173,8 +2182,16 @@ function buildGallery() {
       '      <span class="tile-text"><span class="tile-label">' + label + '</span><span class="tile-title">' + title + '</span><span class="tile-sub">' + sub + "</span></span>\n" +
       '      <img class="tile-art" src="og/tile/' + art + '.webp" width="400" height="502" alt="" loading="lazy" decoding="async">\n' +
       "    </a>";
-  }).join("\n");
-  return "<!-- gallery:start -->\n  <section class=\"tile-grid\" aria-label=\"Every tool\">\n" + items + "\n  </section>\n  <!-- gallery:end -->";
+  };
+  return "<!-- gallery:start -->\n" + groups.map(([name, links]) => {
+    const id = "group-" + name.toLowerCase().replace(/[^a-z]+/g, "-");
+    return '  <section class="tile-group" aria-labelledby="' + id + '">\n    <h2 id="' + id + '">' + name + '</h2>\n    <div class="tile-grid">\n' +
+      links.map(([href]) => {
+        const t = GALLERY.find((g) => g[0] === href);
+        if (!t) throw new Error("gallery: the sidebar lists " + href + " but it has no tile");
+        return tile(t);
+      }).join("\n") + "\n    </div>\n  </section>\n";
+  }).join("") + "  <!-- gallery:end -->";
 }
 
 // Diagrams that live on generated family pages. build-family-pages.js writes
