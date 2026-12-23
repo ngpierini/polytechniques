@@ -137,7 +137,7 @@ const FAMILIES = [
     match: e => e.cls === "Addition (diene)" || e.cls === "Copolymer (addition, diene)",
     intro: [
       "A 1,3-diene has two double bonds, and polymerisation consumes only one of them. Add across carbons 1 and 4 and the remaining double bond ends up in the backbone; add across 1 and 2 and it ends up as a pendant vinyl group. Every polymer on this page therefore keeps unsaturation that the vinyl polymers do not have, and that surviving double bond is the whole story of the family &ndash; it is what lets these materials be vulcanised into rubbers, and it is also what makes them age.",
-      "The double bond in the chain has a geometry, and the difference between the two options is startling. <em>cis</em>-1,4-polyisoprene has a glass transition of &minus;73&nbsp;&deg;C and melts at 28&nbsp;&deg;C: it is natural rubber, soft and highly elastic at room temperature. <em>trans</em>-1,4-polyisoprene is gutta-percha, a hard horn-like solid that melts at 74&nbsp;&deg;C. The molecular formula, the repeat unit, and the molecular weight can all be identical. The <em>cis</em> kink prevents the chain from packing; the <em>trans</em> chain is straight and crystallises readily.",
+      "The double bond in the chain has a geometry, and the difference between the two options is startling. <em>cis</em>-1,4-polyisoprene has a glass transition of &minus;70&nbsp;&deg;C and melts at 28&nbsp;&deg;C: it is natural rubber, soft and highly elastic at room temperature. <em>trans</em>-1,4-polyisoprene is gutta-percha, a hard horn-like solid that melts at 74&nbsp;&deg;C. The molecular formula, the repeat unit, and the molecular weight can all be identical. The <em>cis</em> kink prevents the chain from packing; the <em>trans</em> chain is straight and crystallises readily.",
     ],
     design: [
       "The same split runs through polybutadiene. The <em>cis</em>-1,4 polymer has a T<sub>g</sub> of about &minus;95&nbsp;&deg;C, the lowest of the hydrocarbon rubbers and the reason it is blended into tyre treads for cold-weather grip; the <em>trans</em>-1,4 polymer sits at &minus;83&nbsp;&deg;C and melts at 145&nbsp;&deg;C, behaving like a semicrystalline plastic instead. Controlling that ratio &ndash; and the fraction of 1,2 addition alongside it &ndash; is the central problem of diene polymerisation, and is why the catalyst matters far more here than in an ordinary vinyl polymerisation. Substituting the diene shifts the whole set: the chlorine in polychloroprene raises T<sub>g</sub> to &minus;46&nbsp;&deg;C and buys the oil and weather resistance that makes it a sealant and wetsuit rubber.",
@@ -594,7 +594,7 @@ function hubHtml(groups) {
   h += '<meta name="twitter:title" content="Polymer families: PolyTechniques">\n';
   h += '<meta name="twitter:description" content="' + esc(desc) + '">\n';
   h += '<meta name="twitter:image" content="' + SITE + 'og/' + url.replace(SITE, "").replace(/\.html$/, "") + '.png?v=2">\n';
-  h += '<script src="structure-map.js?v=9" defer><\/script>\n';
+  h += '<script src="structure-map.js?v=10" defer><\/script>\n';
   h += '<script src="theme.js?v=2"><\/script>\n';
   h += '<script src="nav.js?v=69" defer><\/script>\n';
   h += '<link rel="icon" type="image/svg+xml" href="favicon.svg">\n';
@@ -759,6 +759,7 @@ const CITED = [
   // polyurethanes
   ["Poly(methylenediphenylene ethylene urethane)", "tg", "139 °C"],
   ["Polyurethane (MDI-butanediol)", "tg", "109 °C"],
+  ["Polyisoprene (cis-1,4)", "tg", "-70 °C"],
   ["Poly(methylenediphenylene hexamethylene urethane)", "tg", "91 °C"],
   // ring-opening
   ["Poly(ethylene oxide)", "tg", "-60 °C"],
