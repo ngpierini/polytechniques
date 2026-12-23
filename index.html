@@ -137,6 +137,7 @@
 </head>
 <body>
 
+<header class="home-bar"></header>
 <button class="theme-toggle-btn theme-toggle-fixed" onclick="togglePolyTheme()" aria-label="Toggle theme">🌙</button>
 
 <main class="home-body">
@@ -148,7 +149,9 @@
   </section>
 
   <!-- gallery:start -->
-  <section class="tile-grid" aria-label="Every tool">
+  <section class="tile-group" aria-labelledby="group-start">
+    <h2 id="group-start">Start</h2>
+    <div class="tile-grid">
     <a class="tile" href="calculator.html">
       <span class="tile-text"><span class="tile-label">Start here</span><span class="tile-title">Calculator</span><span class="tile-sub">Recipes for ATRP, RAFT, ROMP and free-radical polymerization</span></span>
       <img class="tile-art" src="og/tile/calculator.webp" width="400" height="502" alt="" loading="lazy" decoding="async">
@@ -161,6 +164,11 @@
       <span class="tile-text"><span class="tile-label">Start here</span><span class="tile-title">Polymer families</span><span class="tile-sub">The library by chemistry, acrylates to bottlebrushes</span></span>
       <img class="tile-art" src="og/tile/polymer-families.webp" width="400" height="502" alt="" loading="lazy" decoding="async">
     </a>
+    </div>
+  </section>
+  <section class="tile-group" aria-labelledby="group-plan-a-polymerization">
+    <h2 id="group-plan-a-polymerization">Plan a polymerization</h2>
+    <div class="tile-grid">
     <a class="tile" href="copolymer-composition.html">
       <span class="tile-text"><span class="tile-label">Copolymers</span><span class="tile-title">Copolymer composition</span><span class="tile-sub">Composition from feed and reactivity ratios</span></span>
       <img class="tile-art" src="og/tile/copolymer-composition.webp" width="400" height="502" alt="" loading="lazy" decoding="async">
@@ -205,6 +213,15 @@
       <span class="tile-text"><span class="tile-label">Kinetics</span><span class="tile-title">Free-radical kinetics</span><span class="tile-sub">Rate and kinetic chain length from the constants</span></span>
       <img class="tile-art" src="og/tile/radical-kinetics.webp" width="400" height="502" alt="" loading="lazy" decoding="async">
     </a>
+    <a class="tile" href="recipe-scaling.html">
+      <span class="tile-text"><span class="tile-label">Lab technique</span><span class="tile-title">Recipe scaling</span><span class="tile-sub">Scale a recipe by a factor or between batch sizes</span></span>
+      <img class="tile-art" src="og/tile/recipe-scaling.webp" width="400" height="502" alt="" loading="lazy" decoding="async">
+    </a>
+    </div>
+  </section>
+  <section class="tile-group" aria-labelledby="group-characterize">
+    <h2 id="group-characterize">Characterize</h2>
+    <div class="tile-grid">
     <a class="tile" href="thermal-analysis.html">
       <span class="tile-text"><span class="tile-label">Thermal analysis</span><span class="tile-title">Thermal analysis</span><span class="tile-sub">Live DSC, TGA and DMA curves for 82 materials</span></span>
       <img class="tile-art" src="og/tile/thermal-analysis.webp" width="400" height="502" alt="" loading="lazy" decoding="async">
@@ -229,6 +246,10 @@
       <span class="tile-text"><span class="tile-label">GPC / SEC</span><span class="tile-title">GPC peak interpretation</span><span class="tile-sub">Detectors, baselines and shoulders</span></span>
       <img class="tile-art" src="og/tile/gpc-peak-interpretation.webp" width="400" height="502" alt="" loading="lazy" decoding="async">
     </a>
+    <a class="tile" href="end-group-analysis.html">
+      <span class="tile-text"><span class="tile-label">Spectroscopy</span><span class="tile-title">End-group analysis</span><span class="tile-sub">M<sub>n</sub> and functionality by NMR, titration, FTIR and MALDI</span></span>
+      <img class="tile-art" src="og/tile/end-group-analysis.webp" width="400" height="502" alt="" loading="lazy" decoding="async">
+    </a>
     <a class="tile" href="conversion-monitoring.html">
       <span class="tile-text"><span class="tile-label">Kinetics</span><span class="tile-title">Monitoring conversion</span><span class="tile-sub">Aliquots and internal standards by NMR</span></span>
       <img class="tile-art" src="og/tile/conversion-monitoring.webp" width="400" height="502" alt="" loading="lazy" decoding="async">
@@ -237,6 +258,11 @@
       <span class="tile-text"><span class="tile-label">Kinetics</span><span class="tile-title">Isocyanate cure</span><span class="tile-sub">NCO conversion by DSC, FTIR or T<sub>g</sub></span></span>
       <img class="tile-art" src="og/tile/isocyanate-cure.webp" width="400" height="502" alt="" loading="lazy" decoding="async">
     </a>
+    </div>
+  </section>
+  <section class="tile-group" aria-labelledby="group-bench-guides">
+    <h2 id="group-bench-guides">Bench guides</h2>
+    <div class="tile-grid">
     <a class="tile" href="mechanisms.html">
       <span class="tile-text"><span class="tile-label">Mechanisms</span><span class="tile-title">Polymerization mechanisms</span><span class="tile-sub">ATRP, RAFT, ROMP, free-radical and emulsion</span></span>
       <img class="tile-art" src="og/tile/mechanisms.webp" width="400" height="502" alt="" loading="lazy" decoding="async">
@@ -245,15 +271,17 @@
       <span class="tile-text"><span class="tile-label">Lab technique</span><span class="tile-title">Air-free technique</span><span class="tile-sub">Schlenk lines and freeze&ndash;pump&ndash;thaw</span></span>
       <img class="tile-art" src="og/tile/air-free-technique.webp" width="400" height="502" alt="" loading="lazy" decoding="async">
     </a>
+    <a class="tile" href="glossary.html">
+      <span class="tile-text"><span class="tile-label">Reference</span><span class="tile-title">Glossary</span><span class="tile-sub">Plain definitions, from M<sub>n</sub> and &#272; to free volume, reptation and the gel point</span></span>
+      <img class="tile-art" src="og/tile/glossary.webp" width="400" height="502" alt="" loading="lazy" decoding="async">
+    </a>
+    </div>
   </section>
   <!-- gallery:end -->
 
   <section class="more-tools" aria-label="More tools and reference">
     <h2>Also on the site</h2>
     <ul>
-      <li><a href="recipe-scaling.html"><span class="dir-title">Recipe scaling</span><span class="dir-desc">Scale a recipe by a factor or between batch sizes.</span></a></li>
-      <li><a href="end-group-analysis.html"><span class="dir-title">End-group analysis</span><span class="dir-desc">M<sub>n</sub> and functionality by NMR, titration, FTIR and MALDI.</span></a></li>
-      <li><a href="glossary.html"><span class="dir-title">Glossary</span><span class="dir-desc">Plain definitions, from M<sub>n</sub> and &#272; to free volume, reptation and the gel point.</span></a></li>
       <li><a href="whats-new.html"><span class="dir-title">What&rsquo;s new</span><span class="dir-desc">Everything added to the site, newest first.</span></a></li>
       <li><a href="founder.html"><span class="dir-title">About the author</span><span class="dir-desc">Who builds this, and why.</span></a></li>
     </ul>
