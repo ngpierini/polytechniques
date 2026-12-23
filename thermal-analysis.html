@@ -1407,7 +1407,7 @@ Predict a copolymer or blend T<sub>g</sub> before you measure it with the <a hre
       for (i = 0; i < xtal.length; i++) {
         tiles += statTile("Crystallinity Xc, " + esc(xtal[i].m.abbr || xtal[i].m.name),
           Math.round(xtal[i].xc * 100) + " %",
-          xtal[i].perSample.toFixed(1) + " J/g of sample ÷ " + Math.round(xtal[i].w * 100) + " wt% ÷ " + xtal[i].m.dHm0);
+          xtal[i].perSample.toFixed(1) + " J/g of sample ÷ " + Math.round(xtal[i].w * 100) + " wt% ÷ " + xtal[i].m.dHm0 + (xtal[i].m.tcc !== null ? ", ΔHcc not subtracted" : ""));
       }
       // If the user has run the mixture and typed in the peak they measured,
       // compare it against the weighted pure-component baseline.
@@ -1602,7 +1602,7 @@ Predict a copolymer or blend T<sub>g</sub> before you measure it with the <a hre
         if (m.tcc !== null) tiles += statTile("Cold cryst. Tcc", Math.round(m.tcc) + " °C", "quenched sample");
         if (m.transT != null) tiles += statTile("Solid-solid transition", Math.round(m.transT) + " °C", m.transH != null ? "≈ " + m.transH + " J/g, endothermic" : "endothermic");
         if (m.tm !== null) tiles += statTile("Melt Tm", Math.round(m.tm) + " °C", m.dHm != null ? "ΔHm ≈ " + m.dHm + " J/g" : "");
-        if (m.tm !== null && m.dHm != null && m.dHm0) tiles += statTile("Crystallinity Xc", Math.round((m.dHm / m.dHm0) * 100) + " %", "ΔHm / " + m.dHm0);
+        if (m.tm !== null && m.dHm != null && m.dHm0) tiles += statTile("Crystallinity Xc", Math.round((m.dHm / m.dHm0) * 100) + " %", "ΔHm / " + m.dHm0 + (m.tcc !== null ? ", ΔHcc not subtracted" : ""));
         if (m.decompT !== null) tiles += statTile("Decomposition", Math.round(m.decompT) + " °C", m.decompH != null ? "ΔH ≈ " + m.decompH + " J/g" : "exotherm");
       }
       $("dsc-stats").innerHTML = tiles;
@@ -1878,7 +1878,9 @@ Predict a copolymer or blend T<sub>g</sub> before you measure it with the <a hre
         tiles += statTile("Residue in N₂", resN2.toFixed(1) + " %", mm && mm.tga.special === "metal-oxidation" ? "metal, unreacted" : "char + inorganic");
         if (state.atm !== "n2") tiles += statTile("Residue in air", ash.toFixed(1) + " %", ash > resN2 + 0.3 ? "gained mass (oxidised)" : "inorganic only");
         if (mm && mm.tga.steps.length) {
-          tiles += statTile("Main step T", Math.round(mm.tga.steps[mm.tga.steps.length - 1].t) + " °C", "peak rate, N₂");
+          // The largest loss, not the last one; an exact tie keeps the later step.
+          var mainStep = mm.tga.steps.reduce(function (a, b) { return b.f >= a.f ? b : a; });
+          tiles += statTile("Main step T", Math.round(mainStep.t) + " °C", "peak rate, N₂");
           tiles += statTile("Steps", String(mm.tga.steps.length), mm.tga.steps.length > 1 ? "resolved by DTG" : "single stage");
         }
         msg = "<strong>" + esc(libLabel(mm)) + ".</strong> ";
