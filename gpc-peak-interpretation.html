@@ -31,14 +31,14 @@
 }
 </script>
 <script src="theme.js?v=2"></script>
-<script src="nav.js?v=64" defer></script>
+<script src="nav.js?v=65" defer></script>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="brand/favicon-32.png">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#f5f6f8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#16151a" media="(prefers-color-scheme: dark)">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="stylesheet" href="style.css?v=222">
+<link rel="stylesheet" href="style.css?v=223">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9553775926809206" crossorigin="anonymous"></script>
 </head>
 <body>
@@ -67,11 +67,9 @@
       <svg class="diagram-svg" width="680" height="382" viewBox="0 0 680 382" role="img" aria-label="A porous column bead cut open: small chains wander through its pores and elute later, large chains are too big to enter, pass around it and elute first.">
         <image href="figures/gpc-bead.webp" width="680" height="382.5"/>
         <g class="on-render">
-          <text x="16" y="24" class="small dim">mobile phase flow &rarr;</text>
-          <text x="664" y="40" text-anchor="end" class="small">large chain, too big for the pores</text>
-          <text x="664" y="56" text-anchor="end" class="small dim">elutes first</text>
-          <text x="664" y="338" text-anchor="end" class="small">small chain, wanders through the pores</text>
-          <text x="664" y="354" text-anchor="end" class="small dim">elutes later</text>
+          <g class="tag"><text class="sub" x="16" y="24">mobile phase flow &rarr;</text></g>
+          <g class="tag pink"><text x="664" y="40" text-anchor="end">Large chain, too big for the pores</text><text class="sub" x="664" y="56" text-anchor="end">elutes first</text></g>
+          <g class="tag green"><text x="664" y="338" text-anchor="end">Small chain, enters the pores</text><text class="sub" x="664" y="354" text-anchor="end">elutes later</text></g>
         </g>
       </svg>
       <div class="diagram-legend">
@@ -406,11 +404,11 @@
         <image href="figures/chain-coupling.webp" width="680" height="382.5"/>
         <g class="on-render">
           <path d="M340,140 L340,226 M333,216 L340,227 L347,216" fill="none" stroke="#f2b84b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-          <text x="340" y="88" text-anchor="middle" class="small">+</text>
-          <text x="160" y="184" text-anchor="middle" class="small">chain A radical (A&#8226;)</text>
-          <text x="545" y="184" text-anchor="middle" class="small">chain B radical (B&#8226;)</text>
-          <text x="354" y="188" class="small">coupling</text>
-          <text x="340" y="370" text-anchor="middle" class="small">one chain, roughly 2&#215; the length, no radical</text>
+          <g class="tag"><text x="340" y="88" text-anchor="middle">+</text></g>
+          <g class="tag blue"><text x="160" y="184" text-anchor="middle">Chain A radical (A&#8226;)</text></g>
+          <g class="tag green"><text x="545" y="184" text-anchor="middle">Chain B radical (B&#8226;)</text></g>
+          <g class="tag gold"><text x="354" y="188">Coupling</text></g>
+          <g class="tag"><text x="340" y="370" text-anchor="middle">One chain, roughly 2&#215; the length, no radical</text></g>
         </g>
       </svg>
       <p class="diagram-caption">Combination termination joins two propagating chain ends into one, which is why coupling shows up as a shoulder near twice the main peak's molecular weight.</p>
@@ -586,7 +584,18 @@
     <div class="diagram-panel">
       <svg class="diagram-svg" width="680" height="382" viewBox="0 0 680 382" role="img" aria-label="Two identical light scattering instruments side by side, seen from above at an angle. In each, a green laser beam crosses a round cell of dissolved blue polymer coils and ends in a beam stop. From the point where the beam meets the coils, ten rays run out to a ring of ten detectors. Left, sixteen short chains send thin, nearly equal rays to every detector. Right, two chains eight times longer, the same mass of polymer, send much wider rays, widest to the forward detectors near the beam stop.">
     <image href="figures/light-scattering.webp" width="680" height="382.5"/>
-    <g class="on-render"><text x="173" y="24" text-anchor="middle">small molecules</text><text x="173" y="41" text-anchor="middle" class="dim">16 short chains</text><text x="173" y="360" text-anchor="middle">faint light, even all round</text><rect x="14" y="210.5" width="45" height="17" rx="4" fill="#04101c" opacity="0.78"/><text x="37" y="223" text-anchor="middle">laser</text><rect x="271" y="210.5" width="71" height="17" rx="4" fill="#04101c" opacity="0.78"/><text x="307" y="223" text-anchor="middle">beam stop</text><text x="507" y="24" text-anchor="middle">big molecules</text><text x="507" y="41" text-anchor="middle" class="dim">2 chains, 8 times longer, same mass</text><text x="507" y="360" text-anchor="middle">strong light, brightest forward</text><rect x="348" y="210.5" width="45" height="17" rx="4" fill="#04101c" opacity="0.78"/><text x="371" y="223" text-anchor="middle">laser</text><rect x="605" y="210.5" width="71" height="17" rx="4" fill="#04101c" opacity="0.78"/><text x="641" y="223" text-anchor="middle">beam stop</text><text x="375" y="102" text-anchor="middle" class="dim">backward</text><text x="641" y="102" text-anchor="middle" class="dim">forward</text></g>
+    <g class="on-render">
+          <g class="tag"><text class="head" x="173" y="24" text-anchor="middle">Small molecules</text><text class="sub" x="173" y="41" text-anchor="middle">16 short chains</text></g>
+          <g class="tag green"><text x="173" y="360" text-anchor="middle">Faint light, even all round</text></g>
+          <g class="tag"><rect class="pill" x="11" y="208.5" width="52" height="21" rx="10.5"/><text x="37" y="223" text-anchor="middle">Laser</text></g>
+          <g class="tag"><rect class="pill" x="253.5" y="208.5" width="85" height="21" rx="10.5"/><text x="296" y="223" text-anchor="middle">Beam stop</text></g>
+          <g class="tag"><text class="head" x="507" y="24" text-anchor="middle">Big molecules</text><text class="sub" x="507" y="41" text-anchor="middle">2 chains, 8 times longer, same mass</text></g>
+          <g class="tag green"><text x="507" y="360" text-anchor="middle">Strong light, brightest forward</text></g>
+          <g class="tag"><rect class="pill" x="352" y="208.5" width="52" height="21" rx="10.5"/><text x="378" y="223" text-anchor="middle">Laser</text></g>
+          <g class="tag"><rect class="pill" x="589" y="208.5" width="85" height="21" rx="10.5"/><text x="631.5" y="223" text-anchor="middle">Beam stop</text></g>
+          <g class="tag"><text class="sub" x="375" y="102" text-anchor="middle">backward</text></g>
+          <g class="tag"><text class="sub" x="641" y="102" text-anchor="middle">forward</text></g>
+        </g>
       </svg>
       <p class="diagram-caption">The same laser shines through the same mass of polymer: 16 short chains on the left, 2 chains eight times longer on the right. Green rays run from the coils to a ring of detectors, and the width of a ray where it arrives shows how much light that detector gets. Scattered light goes as concentration times molar mass, so the long chains send about eight times as much light near the beam, and the molar mass comes straight from the light and the concentration, with no calibration curve (it does need dn/dc). Light from different parts of a big coil partly cancels, most of all backward, so the forward detectors are brighter; that change with angle gives the coil size. Coils are drawn far larger than life next to the instrument.</p>
     </div>

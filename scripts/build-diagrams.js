@@ -222,15 +222,15 @@ function hydrogel() {
   // The solute radii there are 0.15, 0.4 and 1.0 of the mesh size, the same
   // ratios marked on the plot below, so the picture and the graph say the same
   // thing. Label positions are the points that script prints.
-  const tag = (x, y, w, t, cls) => '<rect x="' + (x - w / 2) + '" y="' + (y - 14) + '" width="' + w + '" height="20" rx="4" fill="#04101c" opacity="0.8"/>' + text(x, y, t, cls || "small", ' text-anchor="middle"');
+  const tag = (x, y, w, t, c) => '<g class="tag' + (c ? " " + c : "") + '"><rect class="pill" x="' + (x - w / 2) + '" y="' + (y - 14.5) + '" width="' + w + '" height="21" rx="10.5"/>' + text(x, y, t, "", ' text-anchor="middle"') + "</g>";
   const rs = 'r<tspan baseline-shift="sub" font-size="9">s</tspan> = ';
   b += '<image href="figures/hydrogel-mesh-wide.webp" width="680" height="382.5"/><g class="on-render">';
   // the mesh size, marked across one cell, junction to junction
   b += '<path d="M126,236 L198,236 M126,230 L126,242 M198,230 L198,242" fill="none" stroke="#f2f8ff" stroke-width="1.6"/>';
-  b += tag(162, 260, 92, "&#958;, mesh size");
-  b += tag(163, 190, 84, rs + "0.15 &#958;");
-  b += tag(305, 284, 84, rs + "0.4 &#958;");
-  b += tag(532, 258, 84, rs + "1.0 &#958;");
+  b += tag(162, 260, 104, "&#958;, mesh size");
+  b += tag(163, 190, 84, rs + "0.15 &#958;", "green");
+  b += tag(305, 284, 84, rs + "0.4 &#958;", "gold");
+  b += tag(532, 258, 84, rs + "1.0 &#958;", "red");
   b += "</g>";
   // below: the sieving factor, computed
   const X0 = 60, Y0 = 432, X1 = 330, Y1 = 570;

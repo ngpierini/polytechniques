@@ -32,14 +32,14 @@
 }
 </script>
 <script src="theme.js?v=2"></script>
-<script src="nav.js?v=64" defer></script>
+<script src="nav.js?v=65" defer></script>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="brand/favicon-32.png">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#f5f6f8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#16151a" media="(prefers-color-scheme: dark)">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="stylesheet" href="style.css?v=222">
+<link rel="stylesheet" href="style.css?v=223">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9553775926809206" crossorigin="anonymous"></script>
 </head>
 <body>
@@ -134,14 +134,10 @@
       <svg class="diagram-svg" width="680" height="382" viewBox="0 0 680 382" role="img" aria-label="Three trifunctional junctions hanging from a polymer network: one with all three arms reaching the infinite network, one with two, one with one. Only the first counts as a crosslink.">
         <image href="figures/network-junctions.webp" width="680" height="382.5"/>
         <g class="on-render">
-          <rect x="8" y="10" width="132" height="22" rx="4" fill="#04101c" opacity="0.8"/>
-          <text x="16" y="25" class="small">the infinite network</text>
-          <text x="122" y="350" text-anchor="middle" class="small">all three arms reach it</text>
-          <text x="122" y="366" text-anchor="middle" class="small dim">elastic junction: counts</text>
-          <text x="340" y="350" text-anchor="middle" class="small">two reach, one dangles</text>
-          <text x="340" y="366" text-anchor="middle" class="small dim">chain extender: does not count</text>
-          <text x="560" y="350" text-anchor="middle" class="small">one reaches, two dangle</text>
-          <text x="560" y="366" text-anchor="middle" class="small dim">dangling end: does not count</text>
+          <g class="tag"><rect class="pill" x="7" y="10.5" width="145.3" height="21" rx="10.5"/><text x="16" y="25">The infinite network</text></g>
+          <g class="tag green"><text x="122" y="350" text-anchor="middle">All three arms reach it</text><text class="sub" x="122" y="366" text-anchor="middle">elastic junction: counts</text></g>
+          <g class="tag gold"><text x="340" y="350" text-anchor="middle">Two reach, one dangles</text><text class="sub" x="340" y="366" text-anchor="middle">chain extender: does not count</text></g>
+          <g class="tag gold"><text x="560" y="350" text-anchor="middle">One reaches, two dangle</text><text class="sub" x="560" y="366" text-anchor="middle">dangling end: does not count</text></g>
         </g>
       </svg>
       <p class="diagram-caption">
@@ -171,15 +167,11 @@
       <svg class="diagram-svg" width="680" height="382" viewBox="0 0 680 382" role="img" aria-label="Three views of one polymer network cut by a crack. Left: the two faces are apart and sixteen open bonding groups glow at the ends of the cut chains. Middle: the faces touch and chain ends from each side reach into the other. Right: the same sixteen groups have paired up across the join.">
     <image href="figures/self-healing.webp" width="680" height="382.5"/>
     <g class="on-render">
-      <rect x="95" y="181" width="46" height="21" rx="4" fill="#04101c" opacity="0.78"/>
-      <text x="118" y="196" text-anchor="middle">crack</text>
-      <rect x="56" y="351" width="124" height="21" rx="4" fill="#04101c" opacity="0.78"/>
-      <text x="118" y="366" text-anchor="middle">1. cut: open ends</text>
-      <rect x="245" y="351" width="190" height="21" rx="4" fill="#04101c" opacity="0.78"/>
-      <text x="340" y="366" text-anchor="middle">2. touch: chains cross over</text>
-      <rect x="480" y="351" width="164" height="21" rx="4" fill="#04101c" opacity="0.78"/>
-      <text x="562" y="366" text-anchor="middle">3. healed: ends pair up</text>
-    </g>
+          <g class="tag"><rect class="pill" x="91" y="181.5" width="54" height="21" rx="10.5"/><text x="118" y="196" text-anchor="middle">Crack</text></g>
+          <g class="tag gold"><rect class="pill" x="49.4" y="351.5" width="137.2" height="21" rx="10.5"/><circle class="num" cx="66.9" cy="361.5" r="8.5"/><text class="num" x="66.9" y="365.5" text-anchor="middle">1</text><text x="130" y="366" text-anchor="middle">Cut: open ends</text></g>
+          <g class="tag gold"><rect class="pill" x="240.7" y="351.5" width="198.5" height="21" rx="10.5"/><circle class="num" cx="258.2" cy="361.5" r="8.5"/><text class="num" x="258.2" y="365.5" text-anchor="middle">2</text><text x="352" y="366" text-anchor="middle">Touch: chains cross over</text></g>
+          <g class="tag gold"><rect class="pill" x="477" y="351.5" width="169.9" height="21" rx="10.5"/><circle class="num" cx="494.5" cy="361.5" r="8.5"/><text class="num" x="494.5" y="365.5" text-anchor="middle">3</text><text x="574" y="366" text-anchor="middle">Healed: ends pair up</text></g>
+        </g>
       </svg>
       <p class="diagram-caption">A crack pulls the reversible bonds (gold pairs) apart and leaves open groups at both faces, while the permanent crosslinks (white) hold each half together. When the faces touch, chain ends diffuse across and pair with partners on the other side; every view has the same sixteen cut chains, each with one gold group at its end. Healing is faster when the faces meet soon after the cut, before open groups on the same side find each other. The halves are one material, colored blue and green only to show which chains crossed; not to scale.</p>
     </div>
@@ -192,25 +184,16 @@
       <svg class="diagram-svg" width="680" height="382" viewBox="0 0 680 382" role="img" aria-label="Three stages of bond exchange in a vitrimer. Left: an ester links a blue chain to a white chain while a hydroxyl group on a green chain approaches the carbonyl carbon. Middle: a tetrahedral carbon is bonded to all three chains and carries one hydroxyl. Right: the ester now links blue to green, and the white chain has the free hydroxyl.">
     <image href="figures/vitrimer.webp" width="680" height="382.5"/>
     <g class="on-render">
-      <rect x="161" y="135" width="60" height="21" rx="4" fill="#04101c" opacity="0.78"/>
-      <text x="168" y="150" text-anchor="start">free OH</text>
-      <rect x="27" y="175" width="46" height="21" rx="4" fill="#04101c" opacity="0.78"/>
-      <text x="66" y="190" text-anchor="end">ester</text>
-      <rect x="237" y="155" width="66" height="21" rx="4" fill="#04101c" opacity="0.78"/>
-      <text x="296" y="170" text-anchor="end">old link</text>
-      <rect x="377" y="155" width="66" height="21" rx="4" fill="#04101c" opacity="0.78"/>
-      <text x="384" y="170" text-anchor="start">new link</text>
-      <rect x="460" y="135" width="60" height="21" rx="4" fill="#04101c" opacity="0.78"/>
-      <text x="513" y="150" text-anchor="end">free OH</text>
-      <rect x="607" y="175" width="46" height="21" rx="4" fill="#04101c" opacity="0.78"/>
-      <text x="614" y="190" text-anchor="start">ester</text>
-      <rect x="31" y="351" width="164" height="21" rx="4" fill="#04101c" opacity="0.78"/>
-      <text x="113" y="366" text-anchor="middle">1. OH attacks the ester</text>
-      <rect x="245" y="351" width="190" height="21" rx="4" fill="#04101c" opacity="0.78"/>
-      <text x="340" y="366" text-anchor="middle">2. tetrahedral intermediate</text>
-      <rect x="475.5" y="351" width="183" height="21" rx="4" fill="#04101c" opacity="0.78"/>
-      <text x="567" y="366" text-anchor="middle">3. ester has a new partner</text>
-    </g>
+          <g class="tag red"><rect class="pill" x="159" y="135.5" width="65.7" height="21" rx="10.5"/><text x="168" y="150">Free OH</text></g>
+          <g class="tag"><rect class="pill" x="24.4" y="175.5" width="50.6" height="21" rx="10.5"/><text x="66" y="190" text-anchor="end">Ester</text></g>
+          <g class="tag gold"><rect class="pill" x="240.9" y="155.5" width="64.1" height="21" rx="10.5"/><text x="296" y="170" text-anchor="end">Old link</text></g>
+          <g class="tag green"><rect class="pill" x="375" y="155.5" width="70" height="21" rx="10.5"/><text x="384" y="170">New link</text></g>
+          <g class="tag red"><rect class="pill" x="456.3" y="135.5" width="65.7" height="21" rx="10.5"/><text x="513" y="150" text-anchor="end">Free OH</text></g>
+          <g class="tag"><rect class="pill" x="605" y="175.5" width="50.6" height="21" rx="10.5"/><text x="614" y="190">Ester</text></g>
+          <g class="tag gold"><rect class="pill" x="26.9" y="351.5" width="172.2" height="21" rx="10.5"/><circle class="num" cx="44.4" cy="361.5" r="8.5"/><text class="num" x="44.4" y="365.5" text-anchor="middle">1</text><text x="125" y="366" text-anchor="middle">OH attacks the ester</text></g>
+          <g class="tag gold"><rect class="pill" x="239.8" y="351.5" width="200.3" height="21" rx="10.5"/><circle class="num" cx="257.3" cy="361.5" r="8.5"/><text class="num" x="257.3" y="365.5" text-anchor="middle">2</text><text x="352" y="366" text-anchor="middle">Tetrahedral intermediate</text></g>
+          <g class="tag gold"><rect class="pill" x="471.6" y="351.5" width="190.9" height="21" rx="10.5"/><circle class="num" cx="489.1" cy="361.5" r="8.5"/><text class="num" x="489.1" y="365.5" text-anchor="middle">3</text><text x="579" y="366" text-anchor="middle">Ester has a new partner</text></g>
+        </g>
       </svg>
       <p class="diagram-caption">Transesterification, the reaction in the first vitrimers: a free hydroxyl adds to the ester carbon, a short-lived tetrahedral intermediate holds all three chains, and then the old alkoxy group leaves with a hydrogen as a new free hydroxyl. The new link forms before the old one breaks (associative exchange), so the number of crosslinks does not drop. In a dissociative network, such as one held by Diels&ndash;Alder links, the bond opens first, and enough heat can take the network apart. Catalyst and proton shuttling are left out; atoms are drawn far larger than the chains.</p>
     </div>
