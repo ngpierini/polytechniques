@@ -4499,6 +4499,12 @@ p, li, .guide-note, .hint {
   .lead-art img { height: 340px; object-position: 50% 0; }
   .lead-art .lead-title { max-width: 9em; }
 }
+/* The same dark picture as a lower band on a content page, with no words over it. */
+.lead-art.art-band { margin: 0; }
+.card > .art-band { margin-block: 14px; }
+.art-band img { height: clamp(220px, 22vw, 260px); object-position: 50% 50%; }
+.art-band figcaption { padding-inline: 20px; }
+@media (max-width: 620px) { .art-band img { height: 200px; } }
 
 /* Each tool is a small version of its link-preview card (og/*.png): topic
    label, title and one line on the left, the card's navy drawing on the right,
