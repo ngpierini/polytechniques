@@ -362,6 +362,61 @@
     } catch (e) { /* an ad must never break a page */ }
   }
 
+  // ---- Sponsor spots ----
+  //
+  // One sponsor per topic, credited twice on each of its pages: a line under
+  // the page title and a note above the footer. A topic with no sponsor shows
+  // nothing. To add one, fill in its entry, for example
+  //   sponsor: { name: "Acme Glass", url: "https://example.com/", logo: "brand/acme.svg" }
+  // (logo is optional), and add a sentence on sponsorship to privacy.html,
+  // which today says AdSense is the only advertising.
+  //
+  // Any page with ?sponsor-preview in its address shows the spots with a
+  // placeholder. The placeholder is fixed on purpose: taking a name from the
+  // address would let anyone make the site appear to claim a sponsor.
+  var SPONSOR_TOPICS = [
+    { sponsor: null, pages: ["air-free-technique", "mechanisms", "radical-kinetics", "copolymer-composition", "recipe-scaling"] },
+    { sponsor: null, pages: ["gpc-calibration", "gpc-trace", "gpc-peak-interpretation", "mwd-simulator", "dispersity-predictor"] },
+    { sponsor: null, pages: ["thermal-analysis", "thermal-instrument-guide", "tts-master-curve", "tg-predictor"] },
+    { sponsor: null, pages: ["polymer-search", "polymer-families"] }
+  ];
+
+  function addSponsor() {
+    var page = pageKey(location.pathname);
+    var topic = SPONSOR_TOPICS.filter(function (t) { return t.pages.indexOf(page) !== -1; })[0];
+    if (!topic) return;
+    var preview = new URLSearchParams(location.search).has("sponsor-preview");
+    var s = topic.sponsor || (preview ? { name: "Your company" } : null);
+    if (!s) return;
+
+    function credit() {
+      var el = document.createElement(s.url ? "a" : "span");
+      el.className = "sponsor-name";
+      if (s.url) { el.href = s.url; el.target = "_blank"; el.rel = "sponsored noopener"; }
+      if (s.logo) {
+        var img = document.createElement("img");
+        img.src = s.logo; img.alt = s.name;
+        el.appendChild(img);
+      } else el.textContent = s.name;
+      return el;
+    }
+    var subtitle = document.querySelector("header.topbar .subtitle");
+    if (subtitle) {
+      var line = document.createElement("p");
+      line.className = "sponsor-line";
+      line.append("Supported by ", credit());
+      subtitle.after(line);
+    }
+    var footer = document.querySelector("footer");
+    if (footer) {
+      var note = document.createElement("aside");
+      note.className = "sponsor-note";
+      note.setAttribute("aria-label", "Sponsor");
+      note.append("This page is free to use, supported by ", credit(), ". Sponsors have no say in the data, the methods or the recommendations.");
+      footer.before(note);
+    }
+  }
+
   // ---- Proprietary copyright notice, injected site-wide ----
   // Keeps a single source of truth for the notice instead of hand-editing
   // every page footer. Adds a machine-readable <meta name="copyright"> and a
@@ -1171,6 +1226,7 @@
   document.addEventListener("DOMContentLoaded", function () {
     addLegalNotice();
     addAdSlot();
+    addSponsor();
     watchTables();
     buildSidebar(pageKey(location.pathname));
 

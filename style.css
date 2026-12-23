@@ -3420,6 +3420,17 @@ input.input-invalid {
    element keeps its own display instead of being reverted to block. */
 #panel-pu:not(.pu-simple) .pu-simple-only, #panel-pu.pu-simple .pu-advanced-only { display: none !important; }
 
+/* Sponsor credits, placed by addSponsor() in nav.js */
+.sponsor-line { margin: 6px 0 0; font-size: var(--fs-sm); color: var(--text-dim); }
+.sponsor-name { color: var(--text); font-weight: 600; }
+.sponsor-name img { height: 22px; width: auto; vertical-align: middle; }
+.sponsor-note {
+  max-width: 720px; margin: 28px auto; padding: 16px 20px; text-align: center;
+  border: 1px solid var(--border); border-radius: 12px;
+  font-size: var(--fs-sm); color: var(--text-dim);
+}
+.sponsor-note .sponsor-name img { height: 28px; margin: 0 4px; }
+
 /* ---------- Sponsor slot ----------
    One cookieless ad unit, injected by nav.js and only when a publisher id is
    configured. Deliberately quiet: it sits below the content, carries a label
