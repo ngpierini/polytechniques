@@ -184,7 +184,11 @@
       '<button type="button" class="install-banner-yes">Install</button>' +
       '<button type="button" class="install-banner-no">Not now</button>' +
       "</span>";
-    document.body.appendChild(banner);
+    // In the page flow above the footer, so it never covers content. The home
+    // page has a footnote instead of a footer.
+    var foot = document.querySelector("footer, .home-footnote");
+    if (foot) foot.before(banner);
+    else document.body.appendChild(banner);
 
     banner.querySelector(".install-banner-yes").addEventListener("click", function () {
       banner.remove();
