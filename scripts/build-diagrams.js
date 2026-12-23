@@ -2137,9 +2137,9 @@ function alkylthiophene() {
 // Grouping and order come from the sidebar list in nav.js, so the two cannot drift.
 const GALLERY = [
   // href, title, what it does, topic label, panel (og/tile/<slug>.webp)
-  ["calculator.html", "Calculator", "Recipes for ATRP, RAFT, ROMP and free-radical polymerization", "Start here", "calculator"],
-  ["polymer-search.html", "Structure search", "Identify a polymer from its repeat unit, name or CAS", "Start here", "polymer-search"],
-  ["polymer-families.html", "Polymer families", "The library by chemistry, acrylates to bottlebrushes", "Start here", "polymer-families"],
+  ["calculator.html", "Calculator", "Recipes for ATRP, RAFT, ROMP and free-radical polymerization", "Recipes", "calculator"],
+  ["polymer-search.html", "Structure search", "Identify a polymer from its repeat unit, name or CAS", "Identify", "polymer-search"],
+  ["polymer-families.html", "Polymer families", "The library by chemistry, acrylates to bottlebrushes", "Library", "polymer-families"],
   ["copolymer-composition.html", "Copolymer composition", "Composition from feed and reactivity ratios", "Copolymers", "copolymer-composition"],
   ["dispersity-predictor.html", "Dispersity predictor", "The narrowest &#272; a controlled polymerization can reach", "Molecular weight", "dispersity-predictor"],
   ["mwd-simulator.html", "Distribution simulator", "The whole molecular weight distribution", "Molecular weight", "mwd-simulator"],
