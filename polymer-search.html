@@ -43,8 +43,10 @@
 <style>
 /* The name box is the page's main control, so it outranks the ask box under it. */
 #guide #mol-name-search { min-height: 54px; padding: 12px 16px; border: 2px solid var(--primary); font-size: 1.125rem; }
-/* Nothing searched yet: only the status line shows. */
+/* Nothing searched yet: only the status line shows, as a line of text rather than a card. */
 .card:has(> #mol-results:empty) > h3, #mol-results:empty ~ .mol-suggest-note { display: none; }
+#guide > .card:has(> #mol-results:empty) { background: none; border-color: transparent; box-shadow: none; padding-block: 0; }
+#guide > .card:has(> #mol-results:empty) > #mol-status { margin: 0; max-width: none; color: var(--text-dim); }
 /* style.css dresses button.copy-btn only; this one is a label. */
 label.mol-upload-btn { border: 1px solid var(--border); background: var(--card-bg); color: var(--text); padding: 7px 14px; border-radius: 7px; font-size: var(--fs-xs); font-weight: 600; }
 label.mol-upload-btn:hover { border-color: var(--primary); color: var(--primary); }

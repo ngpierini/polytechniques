@@ -8871,13 +8871,17 @@
     }
 
     var nameInput = document.getElementById('mol-name-search');
-    if (nameInput) {
-      nameInput.addEventListener('input', function () {
+    // Also run by the Tg/Tm boxes: with a range set, every list found here goes
+    // through runExploreFilter, so the two narrow each other.
+    function runNameSearch() {
         var q = nameInput.value.trim().toLowerCase();
         if (activeFacets.length) { activeFacets = []; renderFacetBar(); }
         var statusEl = document.getElementById('mol-status');
         clearTimeout(recentTimer);
-        if (!q) { renderResults([]); if (statusEl) statusEl.textContent = ''; return; }
+        if (!q) {
+          if (propRangeOn()) { runExploreFilter(); return; }
+          renderResults([]); if (statusEl) statusEl.textContent = ''; return;
+        }
         var db = window.POLYMER_DB || [];
 
         // A formula or a repeat mass is the question you have after an
@@ -8901,6 +8905,7 @@
             found.sort(special.kind === 'mass'
               ? function (a, b) { return Math.abs(entryFormula(a).mass - special.target) - Math.abs(entryFormula(b).mass - special.target); }
               : function (a, b) { return entryFormula(a).mass - entryFormula(b).mass; });
+            if (propRangeOn()) { runExploreFilter({ list: found, scheme: schemeCandidate(found.slice(0, 1)) }); return; }
             if (statusEl) {
               statusEl.textContent = special.kind === 'formula'
                 ? found.length + (found.length === 1 ? ' polymer has' : ' polymers have') +
@@ -9038,7 +9043,9 @@
           // One entry answering to the typed name is a confident answer; two
           // polymers sharing an abbreviation (PPO, PEA) is not, and a category
           // query is a list rather than an answer at all.
-          renderFacetResults(matches, statusEl, msg, (exact.length === 1 && !(facet && facet.exact)) ? exact[0].p : null);
+          var scheme = (exact.length === 1 && !(facet && facet.exact)) ? exact[0].p : null;
+          if (propRangeOn()) runExploreFilter({ list: matches, scheme: scheme });
+          else renderFacetResults(matches, statusEl, msg, scheme);
         } else if (facet) {
           renderFacetResults(facet.list, statusEl, facet.list.length + ' ' +
             (facet.list.length === 1 ? 'polymer is' : 'polymers are') + ' ' + facetLabel(facet.terms.join(' + ')) + ':');
@@ -9049,7 +9056,9 @@
           var toSave = nameInput.value.trim();
           recentTimer = setTimeout(function () { saveRecent(toSave); }, 1500);
         }
-      });
+    }
+    if (nameInput) {
+      nameInput.addEventListener('input', runNameSearch);
 
       // Deep link: polymer-search.html?q=name prefills the name search
       // (used by the Ctrl+K palette)
@@ -9182,10 +9191,15 @@
       // A typed copolymer name ("poly(styrene-co-MMA)") that isn't a library
       // entry: identify its components and report it with the stated architecture.
       var copoly = parseCopolymerQuery(q);
+      var ranged = propRangeOn();
+      // A copolymer that is not an entry has no Tg or Tm, so a range drops it.
+      if (copoly && ranged) { runExploreFilter({ list: [] }); return; }
       if (copoly) { renderCopolymer(copoly.parts, copoly.arch); return; }
       var byMonomer = db.filter(function (p) {
         return p.monomer && p.monomer.toLowerCase().indexOf(q) !== -1;
-      }).slice(0, 20);
+      });
+      if (ranged && byMonomer.length) { runExploreFilter({ list: byMonomer, how: 'made from ' }); return; }
+      byMonomer = byMonomer.slice(0, 20);
       if (byMonomer.length) {
         if (statusEl) statusEl.textContent = 'No polymer is named that, but ' + byMonomer.length + (byMonomer.length === 1 ? ' is' : ' are') + ' made from it:';
         renderResults(byMonomer);
@@ -9283,7 +9297,13 @@
     // (biomedical). Picking "acrylic" and "block" returned 21 acrylics plus 2
     // block copolymers and presented the union as though every hit were both.
     // Narrowing is the only reading that makes sense across different facets.
-    function runExploreFilter() {
+    //
+    // `named` is what the name box found, in its own order: { list, how, scheme }.
+    // Without it, text in the name box sends the range through that search first.
+    function propRangeOn() {
+      return ['mol-tg-min', 'mol-tg-max', 'mol-tm-min', 'mol-tm-max'].some(function (id) { return propInput(id) != null; });
+    }
+    function runExploreFilter(named) {
       var active = Array.prototype.slice.call(document.querySelectorAll('#mol-tag-filter .mol-tag-chip.active')).map(function (b) { return b.getAttribute('data-tag'); });
       var tgMin = propInput('mol-tg-min'), tgMax = propInput('mol-tg-max');
       var tmMin = propInput('mol-tm-min'), tmMax = propInput('mol-tm-max');
@@ -9291,9 +9311,11 @@
       var tmOn = tmMin != null || tmMax != null;
       var clearBtn = document.getElementById('mol-prop-clear');
       if (clearBtn) clearBtn.hidden = !(tgOn || tmOn);
+      var typed = nameInput ? nameInput.value.trim() : '';
+      if (!named && typed && (tgOn || tmOn || !active.length)) { runNameSearch(); return; }
       var statusEl = document.getElementById('mol-status');
       if (!active.length && !tgOn && !tmOn) { if (statusEl) statusEl.textContent = ''; renderResults([]); return; }
-      var db = window.POLYMER_DB || [];
+      var db = named ? named.list : (window.POLYMER_DB || []);
       var noData = 0;
       var matches = db.filter(function (p) {
         var tags = p.tags || [];
@@ -9321,6 +9343,7 @@
           return trueMinus(label + ' ≤ ' + hi + ' °C');
         };
         var parts = [];
+        if (named) parts.push((matches.length ? named.how || 'matching ' : '') + '"' + typed + '"');
         // " + " rather than ", ": a comma list reads as "any of these", which is
         // exactly the wrong impression now that the tags narrow.
         if (active.length) parts.push('tagged ' + active.join(' + '));
@@ -9338,13 +9361,13 @@
         statusEl.textContent = head +
           (noData ? ' (' + noData + ' more lack the filtered data)' : '') + (matches.length ? ':' : '');
       }
-      renderResults(matches);
+      renderResults(matches, named && matches.indexOf(named.scheme) !== -1 ? named.scheme : null);
     }
     var runTagFilter = runExploreFilter;   // tag chips and property inputs share one filter
     (function wirePropFilter() {
       ['mol-tg-min', 'mol-tg-max', 'mol-tm-min', 'mol-tm-max'].forEach(function (id) {
         var el = document.getElementById(id);
-        if (el) el.addEventListener('input', runExploreFilter);
+        if (el) el.addEventListener('input', function () { runExploreFilter(); });
       });
       var clearBtn = document.getElementById('mol-prop-clear');
       if (clearBtn) clearBtn.addEventListener('click', function () {

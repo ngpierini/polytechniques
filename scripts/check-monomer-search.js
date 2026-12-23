@@ -11,6 +11,8 @@
 // check-ring-geometry.js does, so a copy here cannot drift from the page.
 // Molecules are written as SMILES and converted by the vendored RDKit, the
 // same way scripts/build-monomer-library.js converts its precursors.
+//
+// It also checks that the name box and the Tg/Tm boxes narrow each other.
 "use strict";
 
 const fs = require("fs");
@@ -62,6 +64,52 @@ const ctx = {
 };
 vm.createContext(ctx);
 vm.runInContext(VARS.map(grabVar).join("\n") + "\n" + FUNCS.map(grab).join("\n"), ctx);
+
+// The name box and the Tg/Tm range, run against a stand-in page.
+function checkNameWithRange(errors) {
+  const els = {}, el = (id) => els[id] || (els[id] = { value: "", textContent: "", hidden: false });
+  let shown = null;
+  const c = {
+    window, PG, nameInput: el("mol-name-search"), document: { getElementById: el, querySelectorAll: () => [] },
+    renderResults(list) { shown = list.map((p) => p.name); },
+    renderFacetResults(list, statusEl, msg) { shown = list.map((p) => p.name); statusEl.textContent = msg; },
+    renderCopolymer() { shown = ["(copolymer report)"]; },
+    renderFacetBar() {}, renderPublications() {}, specialQuery: () => null, escapeHtml: String,
+    setTimeout() {}, clearTimeout() {}
+  };
+  vm.createContext(c);
+  vm.runInContext(["activeFacets", "recentTimer"].map(grabVar).join("\n") +
+    ["runNameSearch", "runExploreFilter", "propRangeOn", "propInput", "parseTemp", "trueMinus", "facetNorm", "classTerms",
+      "facetTermsOf", "tacticityState", "termMatches", "facetQuery", "facetLabel", "canonName", "resolveComponent",
+      "parseCopolymerQuery", "rescueNameSearch", "editDistLe2"].map(grab).join("\n"), c);
+  const search = (q, tg, tm) => {
+    [["mol-tg-min", tg[0]], ["mol-tg-max", tg[1]], ["mol-tm-min", tm[0]], ["mol-tm-max", tm[1]]]
+      .forEach(([id, v]) => { el(id).value = v == null ? "" : String(v); });
+    el("mol-name-search").value = q;
+    c.runExploreFilter();   // what typing in a range box, or Clear, runs
+    return shown;
+  };
+  const byName = {};
+  window.POLYMER_DB.forEach((p) => { byName[p.name] = p; });
+  const none = [null, null];
+  for (const [q, tg, tm] of [["polyester", [100, null], none], ["polyester", none, [200, 260]], ["nylon", [40, 60], [200, null]],
+    ["caprolactam", [0, null], none], ["polystyrene", [100, 150], none]]) {
+    const label = q + " Tg " + tg + " Tm " + tm;
+    const all = search(q, none, none);
+    const within = (v, r) => (r[0] == null && r[1] == null) || (v != null && (r[0] == null || v >= r[0]) && (r[1] == null || v <= r[1]));
+    const want = all.filter((n) => within(c.parseTemp(byName[n].tg), tg) && within(c.parseTemp(byName[n].tm), tm));
+    const got = search(q, tg, tm);
+    if (!want.length) errors.push(label + ": the test itself expects nothing");
+    if (got.join("|") !== want.join("|")) errors.push(label + ": got " + got.join("; ") + ", want " + want.join("; "));
+    if (el("mol-status").textContent.indexOf('"' + q + '"') < 0) errors.push(label + ": status does not name the search");
+    if (search(q, none, none).join("|") !== all.join("|")) errors.push(label + ": clearing the range lost the name results");
+  }
+  if (search("polyester", [900, null], none).length || !/^No polymers match "polyester", Tg ≥ 900/.test(el("mol-status").textContent)) {
+    errors.push("polyester with Tg over 900: should match nothing and say so");
+  }
+  if (search("PS-b-PCL", [0, null], none).length) errors.push("an unlisted copolymer has no Tg, so a range should drop it");
+  if (search("", [100, 150], none).length < 20) errors.push("a range with no name should search the whole library");
+}
 
 const Z = { 0: "*", 5: "B", 6: "C", 7: "N", 8: "O", 9: "F", 14: "Si", 15: "P", 16: "S", 17: "Cl", 35: "Br", 53: "I" };
 
@@ -220,12 +268,13 @@ function run(R) {
   for (const [s, want] of [["-110 °C", -110], ["~92 °C", 92], ["185 °C (dry)", 185], ["170-180 °C", 180], ["55 – 65 °C", 65]]) {
     if (ctx.tgOf({ tg: s }) !== want) errors.push("tgOf(" + JSON.stringify(s) + ") gave " + ctx.tgOf({ tg: s }) + ", want " + want);
   }
+  checkNameWithRange(errors);
   if (errors.length) {
     console.error("check-monomer-search: " + errors.length + " failure(s)\n  " + errors.join("\n  "));
     process.exit(1);
   }
   console.log("check-monomer-search: " + CASES.length + " drawings answered as expected; all " + roundTrips +
-    " monomer records find their polymers; all " + framings + " reframed repeat units match their polymer.");
+    " monomer records find their polymers; all " + framings + " reframed repeat units match their polymer; name and Tg/Tm searches combine.");
 }
 
 require(path.join(ROOT, "vendor", "RDKit_minimal.js"))({ locateFile: () => path.join(ROOT, "vendor", "RDKit_minimal.wasm") })
