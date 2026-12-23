@@ -163,6 +163,58 @@
       <li><strong>One reaction.</strong> Side reactions that consume groups without linking (isocyanate with water, for instance) are not modelled. Subtract them from the functionality or the moles before you start, because the page cannot see them.</li>
       <li><strong>A mean-field count, not a structure.</strong> This returns how much network there is, not how it is arranged. Two formulations with the same strand density and very different spatial heterogeneity will behave differently, and nothing here will tell you that.</li>
     </ul>
+
+    <p class="guide-note">
+      <strong>Bonds that never open.</strong> This page also counts every bond as permanent. If some of the links are reversible, such as hydrogen bonds or ionic pairs, a crack mostly opens those weaker links, and they can close again.
+    </p>
+    <div class="diagram-panel">
+      <svg class="diagram-svg" width="680" height="382" viewBox="0 0 680 382" role="img" aria-label="Three views of one polymer network cut by a crack. Left: the two faces are apart and sixteen open bonding groups glow at the ends of the cut chains. Middle: the faces touch and chain ends from each side reach into the other. Right: the same sixteen groups have paired up across the join.">
+    <image href="figures/self-healing.webp" width="680" height="382.5"/>
+    <g class="on-render">
+      <rect x="95" y="181" width="46" height="21" rx="4" fill="#04101c" opacity="0.78"/>
+      <text x="118" y="196" text-anchor="middle">crack</text>
+      <rect x="56" y="351" width="124" height="21" rx="4" fill="#04101c" opacity="0.78"/>
+      <text x="118" y="366" text-anchor="middle">1. cut: open ends</text>
+      <rect x="245" y="351" width="190" height="21" rx="4" fill="#04101c" opacity="0.78"/>
+      <text x="340" y="366" text-anchor="middle">2. touch: chains cross over</text>
+      <rect x="480" y="351" width="164" height="21" rx="4" fill="#04101c" opacity="0.78"/>
+      <text x="562" y="366" text-anchor="middle">3. healed: ends pair up</text>
+    </g>
+      </svg>
+      <p class="diagram-caption">A crack pulls the reversible bonds (gold pairs) apart and leaves open groups at both faces, while the permanent crosslinks (white) hold each half together. When the faces touch, chain ends diffuse across and pair with partners on the other side; every view has the same sixteen cut chains, each with one gold group at its end. Healing is faster when the faces meet soon after the cut, before open groups on the same side find each other. The halves are one material, colored blue and green only to show which chains crossed; not to scale.</p>
+    </div>
+
+
+    <p class="guide-note">
+      <strong>Links that change partners.</strong> In a vitrimer, crosslinks trade places without ever letting go, so the network can flow when hot while its crosslink count stays the same. The count on this page still holds, but the arrangement does not.
+    </p>
+    <div class="diagram-panel">
+      <svg class="diagram-svg" width="680" height="382" viewBox="0 0 680 382" role="img" aria-label="Three stages of bond exchange in a vitrimer. Left: an ester links a blue chain to a white chain while a hydroxyl group on a green chain approaches the carbonyl carbon. Middle: a tetrahedral carbon is bonded to all three chains and carries one hydroxyl. Right: the ester now links blue to green, and the white chain has the free hydroxyl.">
+    <image href="figures/vitrimer.webp" width="680" height="382.5"/>
+    <g class="on-render">
+      <rect x="161" y="135" width="60" height="21" rx="4" fill="#04101c" opacity="0.78"/>
+      <text x="168" y="150" text-anchor="start">free OH</text>
+      <rect x="27" y="175" width="46" height="21" rx="4" fill="#04101c" opacity="0.78"/>
+      <text x="66" y="190" text-anchor="end">ester</text>
+      <rect x="237" y="155" width="66" height="21" rx="4" fill="#04101c" opacity="0.78"/>
+      <text x="296" y="170" text-anchor="end">old link</text>
+      <rect x="377" y="155" width="66" height="21" rx="4" fill="#04101c" opacity="0.78"/>
+      <text x="384" y="170" text-anchor="start">new link</text>
+      <rect x="460" y="135" width="60" height="21" rx="4" fill="#04101c" opacity="0.78"/>
+      <text x="513" y="150" text-anchor="end">free OH</text>
+      <rect x="607" y="175" width="46" height="21" rx="4" fill="#04101c" opacity="0.78"/>
+      <text x="614" y="190" text-anchor="start">ester</text>
+      <rect x="31" y="351" width="164" height="21" rx="4" fill="#04101c" opacity="0.78"/>
+      <text x="113" y="366" text-anchor="middle">1. OH attacks the ester</text>
+      <rect x="245" y="351" width="190" height="21" rx="4" fill="#04101c" opacity="0.78"/>
+      <text x="340" y="366" text-anchor="middle">2. tetrahedral intermediate</text>
+      <rect x="475.5" y="351" width="183" height="21" rx="4" fill="#04101c" opacity="0.78"/>
+      <text x="567" y="366" text-anchor="middle">3. ester has a new partner</text>
+    </g>
+      </svg>
+      <p class="diagram-caption">Transesterification, the reaction in the first vitrimers: a free hydroxyl adds to the ester carbon, a short-lived tetrahedral intermediate holds all three chains, and then the old alkoxy group leaves with a hydrogen as a new free hydroxyl. The new link forms before the old one breaks (associative exchange), so the number of crosslinks does not drop. In a dissociative network, such as one held by Diels&ndash;Alder links, the bond opens first, and enough heat can take the network apart. Catalyst and proton shuttling are left out; atoms are drawn far larger than the chains.</p>
+    </div>
+
   </div>
 
   <div class="card">
