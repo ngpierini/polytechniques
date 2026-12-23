@@ -138,6 +138,35 @@
       <li><strong>Absorbed water.</strong> Anything with amide, hydroxyl, or acid groups picks up water from the air, and water is the most effective plasticiser of all. This is why the reference table above marks several values &ldquo;dry&rdquo;; a conditioned sample will read tens of degrees lower.</li>
       <li><strong>Low molecular weight.</strong> Chain ends have more free volume than chain middles, so short chains have a lower T<sub>g</sub>. Fox and Flory measured this on polystyrene as T<sub>g</sub> = T<sub>g,&infin;</sub> &minus; K&nbsp;&divide;&nbsp;M<sub>n</sub>, with T<sub>g,&infin;</sub> = 373&nbsp;K and K = 1.0&nbsp;&times;&nbsp;10<sup>5</sup>&nbsp;K&nbsp;g/mol (<i>J. Appl. Phys.</i> 21 (1950) 581). That puts a 100,000&nbsp;g/mol sample 1&nbsp;K below the high polymer, a 20,000 one 5&nbsp;K below and a 5,000 one 20&nbsp;K below; a later DSC study on narrow anionic polystyrene found K closer to 2.1&nbsp;&times;&nbsp;10<sup>5</sup> (<i>Can. J. Chem.</i> 1974, doi:10.1139/v74-465), which doubles each of those. K differs from one polymer to the next, so treat these as the size of the effect rather than a correction to apply, and do not expect an oligomer to match a value tabulated for a high polymer.</li>
     </ul>
+
+    <div class="diagram-panel">
+      <svg class="diagram-svg" width="680" height="382" viewBox="0 0 680 382" role="img" aria-label="The same polymer chains packed in two boxes. Left, below the glass transition: chains packed tight with a few small gold pockets between them. Right, above it: a slightly larger box, more and larger gold pockets, and pale ghosts showing chain segments moving. One chain is green in both boxes.">
+    <image href="figures/free-volume.webp" width="680" height="382.5"/>
+    <defs><g id="fv-ghosts">
+        <path d="M605,233 L607,226 L610,220 L611,214 L609,209 L605,204 L603,199 L605,193 L608,187 L610,180 L612,174 L613,169 L614,164 L616,157 L619,150 L618,145 L612,143 L602,143 L592,142"/>
+        <path d="M604,238 L606,231 L609,225 L610,218 L611,213 L612,208 L611,202 L608,195 L605,187 L602,180 L603,176 L606,173 L609,170 L613,166 L617,160 L617,156 L611,153 L601,151 L591,150"/>
+        <path d="M365,258 L365,255 L365,252 L365,248 L364,241 L362,232 L363,225 L366,218 L371,212 L374,207 L370,201 L364,196 L362,192 L365,190 L371,189 L376,188"/>
+        <path d="M368,253 L365,248 L363,244 L361,238 L361,230 L362,221 L364,212 L365,205 L366,199 L366,193 L363,189 L359,186 L359,184 L364,183 L373,184 L382,184"/>
+        <path d="M400,288 L407,288 L414,287 L420,287 L424,286 L428,286 L433,286 L440,287 L449,289 L457,292 L465,296 L474,300 L481,301 L486,296 L491,288 L496,281 L502,275 L510,271 L517,266"/>
+        <path d="M399,284 L405,282 L411,280 L416,279 L419,278 L422,278 L427,279 L434,279 L443,279 L452,280 L459,284 L466,290 L473,292 L479,288 L484,281 L490,275 L497,270 L505,266 L513,262"/>
+        <path d="M494,182 L489,189 L483,195 L477,199 L470,201 L463,201 L459,198 L459,193 L461,187 L463,180 L462,172 L460,165 L456,159 L450,158 L443,158 L436,159"/>
+        <path d="M494,190 L486,195 L478,200 L471,201 L463,197 L457,190 L454,184 L459,179 L468,175 L473,170 L469,163 L461,157 L453,153 L446,155 L438,160 L429,166"/>
+    </g></defs>
+    <g fill="none" stroke="#d6ecff" stroke-opacity="0.09" stroke-linecap="round" stroke-linejoin="round">
+        <use href="#fv-ghosts" stroke-width="22"/>
+        <use href="#fv-ghosts" stroke-width="16"/>
+        <use href="#fv-ghosts" stroke-width="9"/>
+    </g>
+    <g class="on-render">
+      <text x="172" y="58" text-anchor="middle">below T<tspan baseline-shift="sub" font-size="9">g</tspan>: segments locked in place</text>
+      <text x="495" y="50" text-anchor="middle">above T<tspan baseline-shift="sub" font-size="9">g</tspan>: segments on the move</text>
+      <text x="179" y="338" text-anchor="middle">few pockets, small and frozen in</text>
+      <text x="488" y="346" text-anchor="middle">more and larger pockets, always shifting</text>
+    </g>
+      </svg>
+      <p class="diagram-caption">The free-volume picture of the glass transition: the same chains, equal in number and length, in both boxes, with one in green to follow. Gold marks room that no chain fills. Above T<sub>g</sub> there is enough of it for whole segments to move (pale ghosts); below T<sub>g</sub> too little is left, and what remains is trapped. This is a model, not a photograph: estimates of the free volume at T<sub>g</sub> run from about 2.5% to 11%, depending on how it is defined. The pockets and the swelling of the box are exaggerated.</p>
+    </div>
+
     <p class="guide-note">
       A measured T<sub>g</sub> <em>above</em> the calculation, or two transitions where you expected one, points the other way: the components are interacting or are not actually mixed. Strong hydrogen bonding between unlike repeat units raises T<sub>g</sub> above the Fox line, which is why acid- or amide-containing copolymers often read high. Two separate transitions at, or near, the two homopolymer values mean the blend has phase separated and the calculation does not apply at all &ndash; see <a href="thermal-analysis.html">thermal analysis</a> for reading that off a DSC trace.
     </p>

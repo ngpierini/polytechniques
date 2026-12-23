@@ -193,6 +193,25 @@
     <p class="guide-note">
       DSC records the difference in heat flow between your sample and an empty reference pan as both follow the same temperature program. A step in the baseline is the <strong>glass transition (T<sub>g</sub>)</strong>, where the amorphous fraction gains segmental mobility and its heat capacity jumps. A peak is a first-order event: an <strong>endotherm</strong> (melting) absorbs heat, an <strong>exotherm</strong> (crystallization) releases it. A quenched semicrystalline polymer like PET shows a <strong>cold-crystallization</strong> exotherm on heating, between T<sub>g</sub> and melting, as frozen chains finally crystallize. Because a crystallization exotherm and a melting endotherm point in opposite directions, the plot is meaningless without an endo-up or endo-down arrow.
     </p>
+
+    <div class="diagram-panel">
+      <svg class="diagram-svg" width="680" height="382" viewBox="0 0 680 382" role="img" aria-label="A heat-flux DSC cell sliced in half. A silver block with a lid holds a thin metal disk with two raised platforms. A pan with a blue polymer sample sits on the left platform and an empty reference pan on the right one. Two thermocouple wires leave the underside of each platform. Purge gas rises through the block, enters between the pans and leaves through the vent in the lid.">
+    <image href="figures/dsc-cell.webp" width="680" height="382.5"/>
+    <g class="on-render">
+      <text x="262" y="155" text-anchor="middle" style="fill:#04101c;font-weight:600">sample</text>
+      <rect x="390" y="149" width="66" height="17" rx="4" fill="#04101c" opacity="0.62"/><text x="423" y="161.5" text-anchor="middle">reference</text>
+      <rect x="299" y="199" width="84" height="20" rx="4" fill="#04101c" opacity="0.78"/><text x="341" y="213" text-anchor="middle">sensor disk</text>
+      <text x="356" y="34">gas out</text>
+      <rect x="196" y="70" width="70" height="19" rx="4" fill="#04101c" opacity="0.62"/><text x="231" y="83.5" text-anchor="middle">silver lid</text>
+      <rect x="174" y="264" width="84" height="19" rx="4" fill="#04101c" opacity="0.62"/><text x="216" y="277.5" text-anchor="middle">silver block</text>
+      <text x="94" y="184" text-anchor="end">heater</text>
+      <text x="314" y="325" text-anchor="end">thermocouple wires</text>
+      <text x="510" y="345" text-anchor="end">purge gas in</text>
+    </g>
+      </svg>
+      <p class="diagram-caption">A heat-flux DSC cell, sliced through both pans. The heated silver block feeds heat through one thin disk to two raised platforms, so the sample and the empty reference pan see the same temperature program; thermocouples under the platforms read the small temperature difference between them, which gives the difference in heat flow. The purge gas is warmed by the block before it reaches the pans. Generic design, not to scale; sensor layouts differ between instruments.</p>
+    </div>
+
     <p class="guide-note">
       The first heat carries the sample's processing history, including a small enthalpy-relaxation overshoot on the T<sub>g</sub> step if the glass has aged. A controlled cool followed by a second heat erases that history, which is why intrinsic values are quoted from the second heat. Percent crystallinity comes from the melting enthalpy: X<sub>c</sub> = (&Delta;H<sub>m</sub> &minus; &Delta;H<sub>cc</sub>) / &Delta;H<sub>m</sub>&deg; &times; 100, subtracting the cold-crystallization enthalpy so you count only crystals that were there before the scan.
     </p>
