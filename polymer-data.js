@@ -168,7 +168,7 @@ window.POLYMER_DB = [
     },
     name: "Poly(vinyl acetate)", aka: ["PVAc"], monomer: "Vinyl acetate", cls: "Addition (vinyl)",
     cas: "9003-20-7", tg: "32 °C", tgSource: "Andrews and Grulke, Glass Transition Temperatures of Polymers, in Polymer Handbook 4th ed., p. VI/213 (1999), Table 1: 305 K. Second source: Sigma-Aldrich, Thermal Transitions of Homopolymers: 30 °C.", tags: ["coating", "adhesive"],
-    note: "Odian's Table 1-3 gives Tg 32 °C, 2 K above the figure here, and lists no melting point - poly(vinyl acetate) is atactic and amorphous as ordinarily made.",
+    note: "Odian's Table 1-3 gives Tg 32 °C, the figure here, and lists no melting point - poly(vinyl acetate) is atactic and amorphous as ordinarily made.",
     atoms: [{ id: 1, el: "C" }, { id: 2, el: "C" }, { id: 3, el: "O" }, { id: 4, el: "C" }, { id: 5, el: "O" }, { id: 6, el: "C" }, { id: "S0", el: "*" }, { id: "S1", el: "*" }],
     bonds: [{ a: "S0", b: 1, order: 1 }, { a: 1, b: 2, order: 1 }, { a: 2, b: 3, order: 1 }, { a: 3, b: 4, order: 1 }, { a: 4, b: 5, order: 2 }, { a: 4, b: 6, order: 1 }, { a: 2, b: "S1", order: 1 }]
   },
@@ -375,7 +375,7 @@ window.POLYMER_DB = [
     },
     name: "Nylon 6", aka: ["Polycaprolactam", "PA6"], monomer: "Caprolactam", cls: "Ring-opening (polyamide)",
     cas: "25038-54-4", tg: "53 °C", tgSource: "Greco and Nicolais, Polymer 17, 1049 (1976), doi:10.1016/0032-3861(76)90005-7, table: 53 °C by DSC. Second source: Sigma-Aldrich Thermal Transitions of Homopolymers: 52; Illers, Polymer 18, 551 (1977): 47 (quenched, DSC).", tm: "220 °C", tmSource: "BASF, Ultramid B3K (PA6) Product Information: melting temperature 220 °C by DSC, ISO 11357-1/-3.", tags: ["polyamide", "engineering", "fiber"],
-    note: "Odian's Table 1-3 gives Tg 40 °C and Tm 223 °C. The Tm here is BASF's datasheet value; the Tg is 7 K above Odian's and not yet attributed to a source.",
+    note: "Odian's Table 1-3 gives Tg 40 °C and Tm 223 °C. The Tm here is BASF's datasheet value; the Tg is 13 K above Odian's and not yet attributed to a source.",
     atoms: [{ id: 1, el: "N" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "C" }, { id: 7, el: "C" }, { id: 8, el: "O" }, { id: "S0", el: "*" }, { id: "S1", el: "*" }],
     bonds: [{ a: "S0", b: 1, order: 1 }, { a: 1, b: 2, order: 1 }, { a: 2, b: 3, order: 1 }, { a: 3, b: 4, order: 1 }, { a: 4, b: 5, order: 1 }, { a: 5, b: 6, order: 1 }, { a: 6, b: 7, order: 1 }, { a: 7, b: 8, order: 2 }, { a: 7, b: "S1", order: 1 }]
   },
@@ -1829,7 +1829,7 @@ window.POLYMER_DB = [
   {
     name: "Cellulose", aka: ["cellulose", "alpha-cellulose", "cotton linters"],
     noScheme: "the backbone is a glycosidic linkage built by enzymes from an activated sugar nucleotide, not by condensing the free sugar, so a monomer derived by cutting the linkage would name a reagent no organism uses",
-    monomer: "D-glucose (beta-1,4 linked)", cls: "Step-growth (polyester)", cas: "9004-34-6",
+    monomer: "D-glucose (beta-1,4 linked)", cls: "Polysaccharide", cas: "9004-34-6",
     tags: ["biopolymer", "bio-based", "biodegradable", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "O" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "O" }, { id: 7, el: "O" }, { id: 8, el: "C" }, { id: "S1", el: "*" }, { id: 10, el: "C" }, { id: 11, el: "O" }, { id: 12, el: "C" }, { id: 13, el: "O" }],
@@ -1839,7 +1839,7 @@ window.POLYMER_DB = [
   {
     name: "Chitin", aka: ["chitin", "poly(N-acetylglucosamine)"],
     noScheme: "the backbone is a glycosidic linkage built by enzymes from an activated sugar nucleotide, not by condensing the free sugar, so a monomer derived by cutting the linkage would name a reagent no organism uses",
-    monomer: "N-acetyl-D-glucosamine (beta-1,4 linked)", cls: "Step-growth (polyester)", cas: null,
+    monomer: "N-acetyl-D-glucosamine (beta-1,4 linked)", cls: "Polysaccharide", cas: null,
     tags: ["biopolymer", "bio-based", "biodegradable", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "O" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "O" }, { id: 7, el: "O" }, { id: 8, el: "C" }, { id: "S1", el: "*" }, { id: 10, el: "C" }, { id: 11, el: "N" }, { id: 12, el: "C" }, { id: 13, el: "C" }, { id: 14, el: "O" }, { id: 15, el: "C" }, { id: 16, el: "O" }],
@@ -1849,7 +1849,7 @@ window.POLYMER_DB = [
   {
     name: "Chitosan", aka: ["chitosan", "deacetylated chitin", "poly(D-glucosamine)"],
     noScheme: "the backbone is a glycosidic linkage built by enzymes from an activated sugar nucleotide, not by condensing the free sugar, so a monomer derived by cutting the linkage would name a reagent no organism uses",
-    monomer: "D-glucosamine (beta-1,4 linked)", cls: "Step-growth (polyester)", cas: "9012-76-4",
+    monomer: "D-glucosamine (beta-1,4 linked)", cls: "Polysaccharide", cas: "9012-76-4",
     tags: ["biopolymer", "bio-based", "biodegradable", "water-soluble", "polyelectrolyte", "biomedical", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "O" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "O" }, { id: 7, el: "O" }, { id: 8, el: "C" }, { id: "S1", el: "*" }, { id: 10, el: "C" }, { id: 11, el: "N" }, { id: 12, el: "C" }, { id: 13, el: "O" }],
@@ -1858,7 +1858,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Amylose", aka: ["amylose", "starch (linear fraction)", "alpha-1,4-glucan"],
-    monomer: "D-glucose (alpha-1,4 linked)", cls: "Step-growth (polyester)", cas: "9005-82-7",
+    monomer: "D-glucose (alpha-1,4 linked)", cls: "Polysaccharide", cas: "9005-82-7",
     tags: ["biopolymer", "bio-based", "biodegradable", "specialty"],
     verified: false,
     atoms: [], bonds: [],
@@ -1868,7 +1868,7 @@ window.POLYMER_DB = [
   {
     name: "Hyaluronan", aka: ["hyaluronic acid", "HA", "hyaluronate", "sodium hyaluronate"],
     noScheme: "the backbone is a glycosidic linkage built by enzymes from an activated sugar nucleotide, not by condensing the free sugar, so a monomer derived by cutting the linkage would name a reagent no organism uses",
-    monomer: "glucuronic acid + N-acetylglucosamine disaccharide", cls: "Step-growth (polyester)", cas: "9004-61-9",
+    monomer: "glucuronic acid + N-acetylglucosamine disaccharide", cls: "Polysaccharide", cas: "9004-61-9",
     tags: ["biopolymer", "water-soluble", "polyelectrolyte", "biomedical", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "O" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "O" }, { id: 7, el: "O" }, { id: 8, el: "O" }, { id: 9, el: "C" }, { id: 10, el: "O" }, { id: 11, el: "C" }, { id: 12, el: "C" }, { id: 13, el: "O" }, { id: 14, el: "C" }, { id: 15, el: "C" }, { id: 16, el: "O" }, { id: 17, el: "O" }, { id: 18, el: "C" }, { id: "S1", el: "*" }, { id: 20, el: "C" }, { id: 21, el: "N" }, { id: 22, el: "C" }, { id: 23, el: "C" }, { id: 24, el: "O" }, { id: 25, el: "C" }, { id: 26, el: "O" }, { id: 27, el: "C" }, { id: 28, el: "O" }],
@@ -1878,7 +1878,7 @@ window.POLYMER_DB = [
   {
     name: "Alginate", aka: ["alginic acid", "sodium alginate", "algin"],
     noScheme: "the backbone is a glycosidic linkage built by enzymes from an activated sugar nucleotide, not by condensing the free sugar, so a monomer derived by cutting the linkage would name a reagent no organism uses",
-    monomer: "mannuronic and guluronic acid", cls: "Step-growth (polyester)", cas: null,
+    monomer: "mannuronic and guluronic acid", cls: "Polysaccharide", cas: null,
     tags: ["biopolymer", "bio-based", "water-soluble", "polyelectrolyte", "biomedical", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "O" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "O" }, { id: 7, el: "O" }, { id: 8, el: "O" }, { id: 9, el: "C" }, { id: "S1", el: "*" }, { id: 11, el: "C" }, { id: 12, el: "O" }, { id: 13, el: "C" }, { id: 14, el: "O" }],
@@ -1888,7 +1888,7 @@ window.POLYMER_DB = [
   {
     name: "Dextran", aka: ["dextran", "alpha-1,6-glucan"],
     noScheme: "the backbone is a glycosidic linkage built by enzymes from an activated sugar nucleotide, not by condensing the free sugar, so a monomer derived by cutting the linkage would name a reagent no organism uses",
-    monomer: "D-glucose (alpha-1,6 linked)", cls: "Step-growth (polyester)", cas: "9004-54-0", tg: "223 °C", tgSource: "Scandola et al., Int. J. Biol. Macromol. 13, 254-260 (1991), doi:10.1016/0141-8130(91)90069-7: 223 °C, DSC. Second source: Dextran 70 kDa about 224 °C, quoted in a pullulan/trehalose paper (pure.rug.nl/ws/portalfiles/portal/48246636).",
+    monomer: "D-glucose (alpha-1,6 linked)", cls: "Polysaccharide", cas: "9004-54-0", tg: "223 °C", tgSource: "Scandola et al., Int. J. Biol. Macromol. 13, 254-260 (1991), doi:10.1016/0141-8130(91)90069-7: 223 °C, DSC. Second source: Dextran 70 kDa about 224 °C, quoted in a pullulan/trehalose paper (pure.rug.nl/ws/portalfiles/portal/48246636).",
     tags: ["biopolymer", "water-soluble", "biomedical", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "O" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "O" }, { id: 6, el: "C" }, { id: "S1", el: "*" }, { id: 8, el: "C" }, { id: 9, el: "O" }, { id: 10, el: "C" }, { id: 11, el: "O" }, { id: 12, el: "C" }, { id: 13, el: "O" }],
@@ -2415,7 +2415,7 @@ window.POLYMER_DB = [
   {
     name: "Cellulose acetate", aka: ["CA", "acetylated cellulose", "cellulose triacetate"],
     noScheme: "the backbone is a glycosidic linkage built by enzymes from an activated sugar nucleotide, not by condensing the free sugar, so a monomer derived by cutting the linkage would name a reagent no organism uses",
-    monomer: "cellulose + acetic anhydride", cls: "Step-growth (polyester)", cas: null, tg: "200 °C", tgSource: "Kamide and Saito, Polym. J. 17, 919-928 (1985), doi:10.1295/polymj.17.919: 472.5 K average for DS 2.46, DSC. Second source: DMA alpha relaxation 197 °C (Polymer 1985, pii 0032386185901740); HAL thesis tel-01186696: 190 °C at DS 2.5.",
+    monomer: "cellulose + acetic anhydride", cls: "Polysaccharide", cas: null, tg: "200 °C", tgSource: "Kamide and Saito, Polym. J. 17, 919-928 (1985), doi:10.1295/polymj.17.919: 472.5 K average for DS 2.46, DSC. Second source: DMA alpha relaxation 197 °C (Polymer 1985, pii 0032386185901740); HAL thesis tel-01186696: 190 °C at DS 2.5.",
     tags: ["biopolymer", "bio-based", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "O" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "O" }, { id: 7, el: "C" }, { id: 8, el: "C" }, { id: 9, el: "O" }, { id: 10, el: "O" }, { id: 11, el: "C" }, { id: "S1", el: "*" }, { id: 13, el: "C" }, { id: 14, el: "O" }, { id: 15, el: "C" }, { id: 16, el: "C" }, { id: 17, el: "O" }, { id: 18, el: "C" }, { id: 19, el: "O" }, { id: 20, el: "C" }, { id: 21, el: "C" }, { id: 22, el: "O" }],
@@ -2424,7 +2424,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Chondroitin sulfate", aka: ["CS", "chondroitin 4-sulfate", "chondroitin sulphate"],
-    monomer: "glucuronic acid + N-acetylgalactosamine, sulfated", cls: "Step-growth (polyester)", cas: null,
+    monomer: "glucuronic acid + N-acetylgalactosamine, sulfated", cls: "Polysaccharide", cas: null,
     tags: ["biopolymer", "water-soluble", "polyelectrolyte", "biomedical", "specialty"],
     verified: false,
     atoms: [], bonds: [],
@@ -3163,7 +3163,7 @@ window.POLYMER_DB = [
 ,
   {
     name: "Pullulan", aka: ["pullulan", "alpha-1,4/1,6-glucan"],
-    monomer: "maltotriose (alpha-1,4 and alpha-1,6 linked)", cls: "Step-growth (polyester)", cas: null,
+    monomer: "maltotriose (alpha-1,4 and alpha-1,6 linked)", cls: "Polysaccharide", cas: null,
     tags: ["biopolymer", "bio-based", "water-soluble", "packaging", "specialty"],
     verified: false,
     atoms: [], bonds: [],
@@ -3173,7 +3173,7 @@ window.POLYMER_DB = [
   {
     name: "Curdlan", aka: ["curdlan", "beta-1,3-glucan"],
     noScheme: "the backbone is a glycosidic linkage built by enzymes from an activated sugar nucleotide, not by condensing the free sugar, so a monomer derived by cutting the linkage would name a reagent no organism uses",
-    monomer: "D-glucose (beta-1,3 linked)", cls: "Step-growth (polyester)", cas: null,
+    monomer: "D-glucose (beta-1,3 linked)", cls: "Polysaccharide", cas: null,
     tags: ["biopolymer", "bio-based", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "O" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "O" }, { id: 6, el: "C" }, { id: 7, el: "C" }, { id: 8, el: "O" }, { id: 9, el: "O" }, { id: 10, el: "C" }, { id: "S1", el: "*" }, { id: 12, el: "C" }, { id: 13, el: "O" }],
@@ -3182,7 +3182,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Xanthan gum", aka: ["xanthan", "E415"],
-    monomer: "glucose backbone with mannose/glucuronic acid trisaccharide side chains", cls: "Step-growth (polyester)", cas: null,
+    monomer: "glucose backbone with mannose/glucuronic acid trisaccharide side chains", cls: "Polysaccharide", cas: null,
     tags: ["biopolymer", "bio-based", "water-soluble", "polyelectrolyte", "specialty"],
     verified: false,
     atoms: [], bonds: [],
@@ -3192,7 +3192,7 @@ window.POLYMER_DB = [
   {
     name: "Pectin", aka: ["pectin", "polygalacturonic acid", "E440"],
     noScheme: "the backbone is a glycosidic linkage built by enzymes from an activated sugar nucleotide, not by condensing the free sugar, so a monomer derived by cutting the linkage would name a reagent no organism uses",
-    monomer: "D-galacturonic acid, partly methyl-esterified", cls: "Step-growth (polyester)", cas: null,
+    monomer: "D-galacturonic acid, partly methyl-esterified", cls: "Polysaccharide", cas: null,
     tags: ["biopolymer", "bio-based", "water-soluble", "polyelectrolyte", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "O" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "O" }, { id: 7, el: "O" }, { id: 8, el: "C" }, { id: 9, el: "O" }, { id: 10, el: "C" }, { id: "S1", el: "*" }, { id: 12, el: "C" }, { id: 13, el: "O" }, { id: 14, el: "C" }, { id: 15, el: "O" }],
@@ -3201,7 +3201,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Agarose", aka: ["agarose", "agar (gelling fraction)"],
-    monomer: "agarobiose (galactose + 3,6-anhydrogalactose)", cls: "Step-growth (polyester)", cas: null,
+    monomer: "agarobiose (galactose + 3,6-anhydrogalactose)", cls: "Polysaccharide", cas: null,
     tags: ["biopolymer", "bio-based", "water-soluble", "biomedical", "specialty"],
     verified: false,
     atoms: [], bonds: [],
@@ -3210,7 +3210,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Carrageenan", aka: ["carrageenan", "kappa-carrageenan", "E407"],
-    monomer: "sulfated galactose disaccharide", cls: "Step-growth (polyester)", cas: null,
+    monomer: "sulfated galactose disaccharide", cls: "Polysaccharide", cas: null,
     tags: ["biopolymer", "bio-based", "water-soluble", "polyelectrolyte", "specialty"],
     verified: false,
     atoms: [], bonds: [],
@@ -3219,7 +3219,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Guar gum", aka: ["guar", "guaran", "E412"],
-    monomer: "mannose backbone with galactose side groups", cls: "Step-growth (polyester)", cas: null,
+    monomer: "mannose backbone with galactose side groups", cls: "Polysaccharide", cas: null,
     tags: ["biopolymer", "bio-based", "water-soluble", "specialty"],
     verified: false,
     atoms: [], bonds: [],
@@ -3229,7 +3229,7 @@ window.POLYMER_DB = [
   {
     name: "Inulin", aka: ["inulin", "chicory fibre", "fructan", "chicory inulin", "polyfructose"],
     noScheme: "the backbone is a glycosidic linkage built by enzymes from an activated sugar nucleotide, not by condensing the free sugar, so a monomer derived by cutting the linkage would name a reagent no organism uses",
-    monomer: "D-fructose (beta-2,1 linked) with a terminal glucose", cls: "Step-growth (polyester)", cas: null,
+    monomer: "D-fructose (beta-2,1 linked) with a terminal glucose", cls: "Polysaccharide", cas: null,
     tags: ["biopolymer", "bio-based", "water-soluble", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "O" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: "S1", el: "*" }, { id: 6, el: "O" }, { id: 7, el: "C" }, { id: 8, el: "C" }, { id: 9, el: "O" }, { id: 10, el: "C" }, { id: 11, el: "O" }, { id: 12, el: "C" }, { id: 13, el: "O" }],
@@ -3238,7 +3238,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Heparin", aka: ["heparin", "unfractionated heparin", "heparin sodium"],
-    monomer: "sulfated glucosamine + uronic acid disaccharide", cls: "Step-growth (polyester)", cas: null,
+    monomer: "sulfated glucosamine + uronic acid disaccharide", cls: "Polysaccharide", cas: null,
     tags: ["biopolymer", "water-soluble", "polyelectrolyte", "biomedical", "specialty"],
     verified: false,
     atoms: [], bonds: [],
@@ -3319,7 +3319,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Polysialic acid", aka: ["PSA", "polysialic acid", "colominic acid"],
-    monomer: "N-acetylneuraminic acid (alpha-2,8 linked)", cls: "Step-growth (polyester)", cas: null,
+    monomer: "N-acetylneuraminic acid (alpha-2,8 linked)", cls: "Polysaccharide", cas: null,
     tags: ["biopolymer", "water-soluble", "polyelectrolyte", "biomedical", "specialty"],
     verified: false,
     atoms: [], bonds: [],
@@ -3448,7 +3448,7 @@ window.POLYMER_DB = [
     name: "Cellulose nanocrystal", aka: ["CNC", "nanocrystalline cellulose", "cellulose nanowhisker"],
     noScheme: "the backbone is a glycosidic linkage built by enzymes from an activated sugar nucleotide, not by condensing the free sugar, so a monomer derived by cutting the linkage would name a reagent no organism uses",
     form: "acid-hydrolysed nanocrystal",
-    monomer: "cellulose (acid-hydrolysed to the crystalline domains)", cls: "Step-growth (polyester)", cas: null,
+    monomer: "cellulose (acid-hydrolysed to the crystalline domains)", cls: "Polysaccharide", cas: null,
     tags: ["biopolymer", "bio-based", "specialty"],
     verified: false,
     atoms: [{"id":"S0","el":"*"},{"id":2,"el":"O"},{"id":3,"el":"C"},{"id":4,"el":"C"},{"id":5,"el":"C"},{"id":6,"el":"O"},{"id":7,"el":"O"},{"id":8,"el":"C"},{"id":"S1","el":"*"},{"id":10,"el":"C"},{"id":11,"el":"O"},{"id":12,"el":"C"},{"id":13,"el":"O"}], bonds: [{"a":"S0","b":2,"order":1},{"a":2,"b":3,"order":1},{"a":3,"b":4,"order":1},{"a":4,"b":5,"order":1},{"a":5,"b":6,"order":1},{"a":4,"b":7,"order":1},{"a":7,"b":8,"order":1},{"a":8,"b":"S1","order":1},{"a":8,"b":10,"order":1},{"a":10,"b":11,"order":1},{"a":10,"b":12,"order":1},{"a":3,"b":12,"order":1},{"a":12,"b":13,"order":1}],
@@ -3466,7 +3466,7 @@ window.POLYMER_DB = [
   {
     name: "Methylcellulose", aka: ["MC", "methyl cellulose", "E461"],
     noScheme: "the backbone is a glycosidic linkage built by enzymes from an activated sugar nucleotide, not by condensing the free sugar, so a monomer derived by cutting the linkage would name a reagent no organism uses",
-    monomer: "cellulose + methyl chloride", cls: "Step-growth (polyester)", cas: null,
+    monomer: "cellulose + methyl chloride", cls: "Polysaccharide", cas: null,
     tags: ["biopolymer", "bio-based", "water-soluble", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "O" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "O" }, { id: 7, el: "C" }, { id: 8, el: "O" }, { id: 9, el: "C" }, { id: "S1", el: "*" }, { id: 11, el: "C" }, { id: 12, el: "O" }, { id: 13, el: "C" }, { id: 14, el: "C" }, { id: 15, el: "O" }, { id: 16, el: "C" }],
@@ -3476,7 +3476,7 @@ window.POLYMER_DB = [
   {
     name: "Carboxymethylcellulose", aka: ["CMC", "cellulose gum", "sodium carboxymethylcellulose", "E466"],
     noScheme: "the backbone is a glycosidic linkage built by enzymes from an activated sugar nucleotide, not by condensing the free sugar, so a monomer derived by cutting the linkage would name a reagent no organism uses",
-    monomer: "cellulose + sodium chloroacetate", cls: "Step-growth (polyester)", cas: null,
+    monomer: "cellulose + sodium chloroacetate", cls: "Polysaccharide", cas: null,
     tags: ["biopolymer", "bio-based", "water-soluble", "polyelectrolyte", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "O" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "O" }, { id: 7, el: "C" }, { id: 8, el: "C" }, { id: 9, el: "O" }, { id: 10, el: "O" }, { id: 11, el: "O" }, { id: 12, el: "C" }, { id: "S1", el: "*" }, { id: 14, el: "C" }, { id: 15, el: "O" }, { id: 16, el: "C" }, { id: 17, el: "C" }, { id: 18, el: "O" }, { id: 19, el: "O" }, { id: 20, el: "C" }, { id: 21, el: "O" }, { id: 22, el: "C" }, { id: 23, el: "C" }, { id: 24, el: "O" }, { id: 25, el: "O" }],
@@ -3486,7 +3486,7 @@ window.POLYMER_DB = [
   {
     name: "Hydroxyethylcellulose", aka: ["HEC", "hydroxyethyl cellulose"],
     noScheme: "the backbone is a glycosidic linkage built by enzymes from an activated sugar nucleotide, not by condensing the free sugar, so a monomer derived by cutting the linkage would name a reagent no organism uses",
-    monomer: "cellulose + ethylene oxide", cls: "Step-growth (polyester)", cas: null, tg: "115 °C", tgSource: "McMullen et al., Cosmetics 9, 52 (2022), doi:10.3390/cosmetics9030052, Table 7: 115 °C, DSC after drying step. Second source: Kararli et al. 1990 (doi:10.1002/jps.2600790922): 120 °C, DMA.",
+    monomer: "cellulose + ethylene oxide", cls: "Polysaccharide", cas: null, tg: "115 °C", tgSource: "McMullen et al., Cosmetics 9, 52 (2022), doi:10.3390/cosmetics9030052, Table 7: 115 °C, DSC after drying step. Second source: Kararli et al. 1990 (doi:10.1002/jps.2600790922): 120 °C, DMA.",
     tags: ["biopolymer", "bio-based", "water-soluble", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "O" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "O" }, { id: 7, el: "C" }, { id: 8, el: "C" }, { id: 9, el: "O" }, { id: 10, el: "O" }, { id: 11, el: "C" }, { id: "S1", el: "*" }, { id: 13, el: "C" }, { id: 14, el: "O" }, { id: 15, el: "C" }, { id: 16, el: "C" }, { id: 17, el: "O" }, { id: 18, el: "C" }, { id: 19, el: "O" }, { id: 20, el: "C" }, { id: 21, el: "C" }, { id: 22, el: "O" }],
@@ -3495,7 +3495,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Hydroxypropyl methylcellulose", aka: ["HPMC", "hypromellose", "E464"],
-    monomer: "cellulose + methyl chloride + propylene oxide", cls: "Step-growth (polyester)", cas: null,
+    monomer: "cellulose + methyl chloride + propylene oxide", cls: "Polysaccharide", cas: null,
     tags: ["biopolymer", "bio-based", "water-soluble", "biomedical", "specialty"],
     verified: false,
     atoms: [], bonds: [],
@@ -3505,7 +3505,7 @@ window.POLYMER_DB = [
   {
     name: "Ethylcellulose", aka: ["EC", "ethyl cellulose"],
     noScheme: "the backbone is a glycosidic linkage built by enzymes from an activated sugar nucleotide, not by condensing the free sugar, so a monomer derived by cutting the linkage would name a reagent no organism uses",
-    monomer: "cellulose + ethyl chloride", cls: "Step-growth (polyester)", cas: null, tg: "130 °C", tgSource: "Characterisation of the thermal properties of ethylcellulose, UEA (2010), PubMed 19932159: about 128-130 °C, MTDSC. Second source: Sakellariou et al. 1985 (doi:10.1016/0378-5173(85)90075-4): 133 °C by DSC and DTA.",
+    monomer: "cellulose + ethyl chloride", cls: "Polysaccharide", cas: null, tg: "130 °C", tgSource: "Characterisation of the thermal properties of ethylcellulose, UEA (2010), PubMed 19932159: about 128-130 °C, MTDSC. Second source: Sakellariou et al. 1985 (doi:10.1016/0378-5173(85)90075-4): 133 °C by DSC and DTA.",
     tags: ["biopolymer", "bio-based", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "O" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "O" }, { id: 7, el: "C" }, { id: 8, el: "C" }, { id: 9, el: "O" }, { id: 10, el: "C" }, { id: "S1", el: "*" }, { id: 12, el: "C" }, { id: 13, el: "O" }, { id: 14, el: "C" }, { id: 15, el: "C" }, { id: 16, el: "C" }, { id: 17, el: "O" }, { id: 18, el: "C" }, { id: 19, el: "C" }],
@@ -3514,7 +3514,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Amylopectin", aka: ["amylopectin", "branched starch"],
-    monomer: "D-glucose (alpha-1,4 with alpha-1,6 branches)", cls: "Step-growth (polyester)", cas: null,
+    monomer: "D-glucose (alpha-1,4 with alpha-1,6 branches)", cls: "Polysaccharide", cas: null,
     tags: ["biopolymer", "bio-based", "specialty"],
     verified: false,
     atoms: [], bonds: [],
@@ -3523,7 +3523,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Glycogen", aka: ["glycogen", "animal starch"],
-    monomer: "D-glucose (alpha-1,4 with alpha-1,6 branches)", cls: "Step-growth (polyester)", cas: null,
+    monomer: "D-glucose (alpha-1,4 with alpha-1,6 branches)", cls: "Polysaccharide", cas: null,
     tags: ["biopolymer", "specialty"],
     verified: false,
     atoms: [], bonds: [],
@@ -3532,7 +3532,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Gellan gum", aka: ["gellan", "E418"],
-    monomer: "glucose, glucuronic acid and rhamnose tetrasaccharide", cls: "Step-growth (polyester)", cas: null,
+    monomer: "glucose, glucuronic acid and rhamnose tetrasaccharide", cls: "Polysaccharide", cas: null,
     tags: ["biopolymer", "bio-based", "water-soluble", "polyelectrolyte", "specialty"],
     verified: false,
     atoms: [], bonds: [],
@@ -3542,7 +3542,7 @@ window.POLYMER_DB = [
   {
     name: "Xylan", aka: ["xylan", "arabinoxylan", "hemicellulose"],
     noScheme: "the backbone is a glycosidic linkage built by enzymes from an activated sugar nucleotide, not by condensing the free sugar, so a monomer derived by cutting the linkage would name a reagent no organism uses",
-    monomer: "D-xylose (beta-1,4 linked)", cls: "Step-growth (polyester)", cas: null,
+    monomer: "D-xylose (beta-1,4 linked)", cls: "Polysaccharide", cas: null,
     tags: ["biopolymer", "bio-based", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "O" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "O" }, { id: 6, el: "C" }, { id: "S1", el: "*" }, { id: 8, el: "C" }, { id: 9, el: "O" }, { id: 10, el: "C" }, { id: 11, el: "O" }],
@@ -3551,7 +3551,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Konjac glucomannan", aka: ["glucomannan", "konjac", "KGM", "E425"],
-    monomer: "glucose and mannose (beta-1,4 linked)", cls: "Step-growth (polyester)", cas: null,
+    monomer: "glucose and mannose (beta-1,4 linked)", cls: "Polysaccharide", cas: null,
     tags: ["biopolymer", "bio-based", "water-soluble", "specialty"],
     verified: false,
     atoms: [], bonds: [],
@@ -3560,7 +3560,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Dermatan sulfate", aka: ["chondroitin sulfate B", "dermatan sulphate"],
-    monomer: "iduronic acid + N-acetylgalactosamine, sulfated", cls: "Step-growth (polyester)", cas: null,
+    monomer: "iduronic acid + N-acetylgalactosamine, sulfated", cls: "Polysaccharide", cas: null,
     tags: ["biopolymer", "water-soluble", "polyelectrolyte", "biomedical", "specialty"],
     verified: false,
     atoms: [], bonds: [],
@@ -3569,7 +3569,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Heparan sulfate", aka: ["heparan sulphate", "HS", "heparitin sulfate"],
-    monomer: "glucuronic/iduronic acid + glucosamine, variably sulfated", cls: "Step-growth (polyester)", cas: null,
+    monomer: "glucuronic/iduronic acid + glucosamine, variably sulfated", cls: "Polysaccharide", cas: null,
     tags: ["biopolymer", "water-soluble", "polyelectrolyte", "biomedical", "specialty"],
     verified: false,
     atoms: [], bonds: [],
@@ -3578,7 +3578,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Keratan sulfate", aka: ["keratan sulphate", "KS"],
-    monomer: "galactose + N-acetylglucosamine, sulfated", cls: "Step-growth (polyester)", cas: null,
+    monomer: "galactose + N-acetylglucosamine, sulfated", cls: "Polysaccharide", cas: null,
     tags: ["biopolymer", "water-soluble", "polyelectrolyte", "biomedical", "specialty"],
     verified: false,
     atoms: [], bonds: [],
@@ -3587,7 +3587,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Fucoidan", aka: ["fucoidan", "sulfated fucan"],
-    monomer: "L-fucose, sulfated", cls: "Step-growth (polyester)", cas: null,
+    monomer: "L-fucose, sulfated", cls: "Polysaccharide", cas: null,
     tags: ["biopolymer", "bio-based", "water-soluble", "polyelectrolyte", "biomedical", "specialty"],
     verified: false,
     atoms: [], bonds: [],
@@ -3652,7 +3652,7 @@ window.POLYMER_DB = [
   {
     name: "Hydroxypropylcellulose", aka: ["HPC", "hydroxypropyl cellulose", "E463"],
     noScheme: "the backbone is a glycosidic linkage built by enzymes from an activated sugar nucleotide, not by condensing the free sugar, so a monomer derived by cutting the linkage would name a reagent no organism uses",
-    monomer: "cellulose + propylene oxide", cls: "Step-growth (polyester)", cas: null,
+    monomer: "cellulose + propylene oxide", cls: "Polysaccharide", cas: null,
     tags: ["biopolymer", "bio-based", "water-soluble", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "O" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "O" }, { id: 7, el: "C" }, { id: 8, el: "C" }, { id: 9, el: "C" }, { id: 10, el: "O" }, { id: 11, el: "O" }, { id: 12, el: "C" }, { id: "S1", el: "*" }, { id: 14, el: "C" }, { id: 15, el: "O" }, { id: 16, el: "C" }, { id: 17, el: "C" }, { id: 18, el: "C" }, { id: 19, el: "O" }, { id: 20, el: "C" }, { id: 21, el: "O" }, { id: 22, el: "C" }, { id: 23, el: "C" }, { id: 24, el: "C" }, { id: 25, el: "O" }],
@@ -3662,7 +3662,7 @@ window.POLYMER_DB = [
   {
     name: "Cellulose sulfate", aka: ["cellulose sulphate", "sodium cellulose sulfate"],
     noScheme: "the backbone is a glycosidic linkage built by enzymes from an activated sugar nucleotide, not by condensing the free sugar, so a monomer derived by cutting the linkage would name a reagent no organism uses",
-    monomer: "cellulose + sulfating agent", cls: "Step-growth (polyester)", cas: null,
+    monomer: "cellulose + sulfating agent", cls: "Polysaccharide", cas: null,
     tags: ["biopolymer", "bio-based", "water-soluble", "polyelectrolyte", "biomedical", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "O" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "O" }, { id: 7, el: "S" }, { id: 8, el: "O" }, { id: 9, el: "O" }, { id: 10, el: "O" }, { id: 11, el: "O" }, { id: 12, el: "C" }, { id: "S1", el: "*" }, { id: 14, el: "C" }, { id: 15, el: "O" }, { id: 16, el: "S" }, { id: 17, el: "O" }, { id: 18, el: "O" }, { id: 19, el: "O" }, { id: 20, el: "C" }, { id: 21, el: "O" }, { id: 22, el: "S" }, { id: 23, el: "O" }, { id: 24, el: "O" }, { id: 25, el: "O" }],
@@ -3671,7 +3671,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Curdlan sulfate", aka: ["sulfated curdlan", "curdlan sulphate"],
-    monomer: "curdlan + sulfating agent", cls: "Step-growth (polyester)", cas: null,
+    monomer: "curdlan + sulfating agent", cls: "Polysaccharide", cas: null,
     tags: ["biopolymer", "water-soluble", "polyelectrolyte", "biomedical", "specialty"],
     verified: false,
     atoms: [], bonds: [],
@@ -3700,7 +3700,7 @@ window.POLYMER_DB = [
     name: "Chitosan oligosaccharide", aka: ["COS", "chitooligosaccharide", "oligochitosan"],
     noScheme: "the backbone is a glycosidic linkage built by enzymes from an activated sugar nucleotide, not by condensing the free sugar, so a monomer derived by cutting the linkage would name a reagent no organism uses",
     form: "oligosaccharide",
-    monomer: "D-glucosamine (short chains)", cls: "Step-growth (polyester)", cas: null,
+    monomer: "D-glucosamine (short chains)", cls: "Polysaccharide", cas: null,
     tags: ["biopolymer", "bio-based", "water-soluble", "biomedical", "specialty"],
     verified: false,
     atoms: [{"id":"S0","el":"*"},{"id":2,"el":"O"},{"id":3,"el":"C"},{"id":4,"el":"C"},{"id":5,"el":"C"},{"id":6,"el":"O"},{"id":7,"el":"O"},{"id":8,"el":"C"},{"id":"S1","el":"*"},{"id":10,"el":"C"},{"id":11,"el":"N"},{"id":12,"el":"C"},{"id":13,"el":"O"}], bonds: [{"a":"S0","b":2,"order":1},{"a":2,"b":3,"order":1},{"a":3,"b":4,"order":1},{"a":4,"b":5,"order":1},{"a":5,"b":6,"order":1},{"a":4,"b":7,"order":1},{"a":7,"b":8,"order":1},{"a":8,"b":"S1","order":1},{"a":8,"b":10,"order":1},{"a":10,"b":11,"order":1},{"a":10,"b":12,"order":1},{"a":3,"b":12,"order":1},{"a":12,"b":13,"order":1}],
@@ -3708,7 +3708,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Alginate lyase-degraded oligoalginate", aka: ["oligoalginate", "alginate oligosaccharide", "AOS"],
-    monomer: "alginate, enzymatically depolymerised", cls: "Step-growth (polyester)", cas: null,
+    monomer: "alginate, enzymatically depolymerised", cls: "Polysaccharide", cas: null,
     tags: ["biopolymer", "bio-based", "water-soluble", "biomedical", "specialty"],
     verified: false,
     atoms: [], bonds: [],
@@ -3719,7 +3719,7 @@ window.POLYMER_DB = [
     name: "Bacterial cellulose", aka: ["nata de coco", "microbial cellulose", "Acetobacter cellulose"],
     noScheme: "the backbone is a glycosidic linkage built by enzymes from an activated sugar nucleotide, not by condensing the free sugar, so a monomer derived by cutting the linkage would name a reagent no organism uses",
     form: "bacterially synthesised",
-    monomer: "D-glucose (beta-1,4 linked, bacterially synthesised)", cls: "Step-growth (polyester)", cas: null,
+    monomer: "D-glucose (beta-1,4 linked, bacterially synthesised)", cls: "Polysaccharide", cas: null,
     tags: ["biopolymer", "bio-based", "biomedical", "specialty"],
     verified: false,
     atoms: [{"id":"S0","el":"*"},{"id":2,"el":"O"},{"id":3,"el":"C"},{"id":4,"el":"C"},{"id":5,"el":"C"},{"id":6,"el":"O"},{"id":7,"el":"O"},{"id":8,"el":"C"},{"id":"S1","el":"*"},{"id":10,"el":"C"},{"id":11,"el":"O"},{"id":12,"el":"C"},{"id":13,"el":"O"}], bonds: [{"a":"S0","b":2,"order":1},{"a":2,"b":3,"order":1},{"a":3,"b":4,"order":1},{"a":4,"b":5,"order":1},{"a":5,"b":6,"order":1},{"a":4,"b":7,"order":1},{"a":7,"b":8,"order":1},{"a":8,"b":"S1","order":1},{"a":8,"b":10,"order":1},{"a":10,"b":11,"order":1},{"a":10,"b":12,"order":1},{"a":3,"b":12,"order":1},{"a":12,"b":13,"order":1}],
@@ -5109,7 +5109,7 @@ window.POLYMER_DB = [
   {
     name: "Levan", aka: ["beta-2,6-fructan", "levan polysaccharide"],
     noScheme: "the backbone is a glycosidic linkage built by enzymes from an activated sugar nucleotide, not by condensing the free sugar, so a monomer derived by cutting the linkage would name a reagent no organism uses",
-    monomer: "D-fructose", cls: "Step-growth (polyester)", cas: null,
+    monomer: "D-fructose", cls: "Polysaccharide", cas: null,
     tags: ["biopolymer", "water-soluble", "bio-based", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "O" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "O" }, { id: 6, el: "O" }, { id: 7, el: "C" }, { id: 8, el: "C" }, { id: "S1", el: "*" }, { id: 10, el: "C" }, { id: 11, el: "O" }, { id: 12, el: "C" }, { id: 13, el: "O" }],
@@ -5262,7 +5262,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Gum arabic", aka: ["acacia gum", "gum acacia", "arabinogalactan protein"],
-    monomer: "arabinose + galactose + glucuronic acid + protein", cls: "Step-growth (polyester)", cas: null,
+    monomer: "arabinose + galactose + glucuronic acid + protein", cls: "Polysaccharide", cas: null,
     tags: ["biopolymer", "water-soluble", "surfactant", "specialty"],
     verified: false,
     atoms: [], bonds: [],
@@ -5969,7 +5969,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Beta-glucan", aka: ["cereal beta-glucan", "oat beta-glucan", "mixed-linkage glucan"],
-    monomer: "D-glucose (beta-1,3 and beta-1,4)", cls: "Step-growth (polyester)", cas: null,
+    monomer: "D-glucose (beta-1,3 and beta-1,4)", cls: "Polysaccharide", cas: null,
     tags: ["biopolymer", "water-soluble", "bio-based", "specialty"],
     verified: false,
     atoms: [], bonds: [],
@@ -5978,7 +5978,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Galactomannan", aka: ["galactomannan", "mannan-galactose polysaccharide"],
-    monomer: "D-mannose backbone with D-galactose branches", cls: "Step-growth (polyester)", cas: null,
+    monomer: "D-mannose backbone with D-galactose branches", cls: "Polysaccharide", cas: null,
     tags: ["biopolymer", "water-soluble", "bio-based", "specialty"],
     verified: false,
     atoms: [], bonds: [],
@@ -6005,7 +6005,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Heparosan", aka: ["heparosan", "N-acetylheparosan", "unsulfated heparin precursor"],
-    monomer: "glucuronic acid + N-acetylglucosamine", cls: "Step-growth (polyester)", cas: null,
+    monomer: "glucuronic acid + N-acetylglucosamine", cls: "Polysaccharide", cas: null,
     tags: ["biopolymer", "water-soluble", "biomedical", "specialty"],
     verified: false,
     atoms: [], bonds: [],
@@ -6032,7 +6032,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Lipopolysaccharide", aka: ["LPS", "endotoxin", "lipopolysaccharide"],
-    monomer: "lipid A + core oligosaccharide + O-antigen", cls: "Step-growth (polyester)", cas: null,
+    monomer: "lipid A + core oligosaccharide + O-antigen", cls: "Polysaccharide", cas: null,
     tags: ["biopolymer", "specialty"],
     verified: false,
     atoms: [], bonds: [],

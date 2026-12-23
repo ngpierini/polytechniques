@@ -1406,7 +1406,7 @@ h4.guide-subhead { margin: 14px 0 8px; font-size: var(--fs-sm); }
 .on-render .pink { --c: #ff9fe0; }
 .on-render .red { --c: #ffa79c; }
 .diagram-svg .on-render .tag text {
-  font: 600 13.5px "Source Serif 4", Georgia, serif; fill: var(--c);
+  font: 600 13.5px "Source Serif 4", "Palatino Linotype", "Book Antiqua", Cambria, serif; fill: var(--c);
   paint-order: stroke; stroke: #04101c; stroke-opacity: 0.6; stroke-width: 3px; stroke-linejoin: round;
 }
 .diagram-svg .on-render .tag .head { font-size: 15.5px; }
@@ -4543,7 +4543,7 @@ p, li, .guide-note, .hint {
 }
 .tile-title {
   margin-top: 14px;
-  font-family: "Source Serif 4", Georgia, serif;
+  font-family: "Source Serif 4", "Palatino Linotype", "Book Antiqua", Cambria, serif;
   font-weight: 600;
   font-size: clamp(1.15rem, 1.3vw, 1.6rem);
   line-height: 1.12;

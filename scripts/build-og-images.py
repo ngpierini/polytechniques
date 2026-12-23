@@ -93,6 +93,7 @@ TOPICS = {
     "diene-elastomers": ("Polymer families", "diene"),
     "polyesters": ("Polymer families", "ester"),
     "polyamides": ("Polymer families", "amide"),
+    "polysaccharides": ("Polymer families", "glycoside"),
     "ring-opening-polymers": ("Polymer families", "rop"),
     "conjugated-polymers": ("Polymer families", "thiophene"),
     "block-copolymers": ("Polymer families", "block"),
@@ -767,6 +768,30 @@ def m_amide(d):
         ys = [a[1] + 20 + j * 10 for j in range(int((b[1] - a[1] - 40) / 10))]
         for yy in ys[::2]:
             line(d, [(a[0], yy), (a[0], yy + 5)], LIGHT, 3)
+
+
+def m_glycoside(d):
+    """Cellulose repeat unit, flat: C1 at the right corner of the ring, C4 at the
+    left, the ring O upper right beside C1, and the glycosidic O on C1."""
+    r, cy = 78, CY
+    cx = CX - 22
+    c1, c2, c3, c4, c5, o5 = [polar(cx, cy, r, a) for a in (0, 60, 120, 180, 240, 300)]
+    for a, b in zip((c1, c2, c3, c4, c5, o5), (c2, c3, c4, c5, o5, c1)):
+        line(d, [a, b], ORANGE, 6)
+    bridge = (c1[0] + 54, cy)
+    line(d, [(c4[0] - 62, cy), c4], ORANGE, 6)
+    line(d, [c1, bridge, (bridge[0] + 62, cy)], ORANGE, 6)
+    for c, deg in ((c2, 60), (c3, 120)):
+        q = polar(*c, 50, deg)
+        line(d, [c, q], ORANGE, 6)
+        atom(d, *q, "OH")
+    c6 = polar(*c5, 50, 240)
+    q = polar(*c6, 50, 300)
+    line(d, [c5, c6, q], ORANGE, 6)
+    atom(d, *q, "OH")
+    atom(d, *o5, "O")
+    atom(d, *bridge, "O")
+    brackets(d, c4[0] - 32, bridge[0] + 34, cy - 150, cy + 150)
 
 
 def m_rop(d):
