@@ -332,6 +332,8 @@ const FAMILY = [
   ["Conjugated", (e) => e.cls === "Step-growth (coupling)" || !e.cls],
   ["Block", (e) => /^Block copolymer|^Segmented block/.test(e.cls || "")],
   ["Bottlebrush", (e) => /^Bottlebrush/.test(e.cls || "")],
+  // Last, so that the families above keep their colors.
+  ["Polysaccharides", (e) => e.cls === "Polysaccharide"],
 ];
 const familyOf = (e) => {
   for (let i = 0; i < FAMILY.length; i++) if (FAMILY[i][1](e)) return i;

@@ -239,6 +239,7 @@
     ["diene-elastomers.html", "Diene Elastomers", "diene elastomer rubber polybutadiene polyisoprene natural rubber sbr nbr"],
     ["polyamides.html", "Polyamides", "polyamide nylon aramid hydrogen bonding"],
     ["polyesters.html", "Polyesters", "polyester pet pbt terephthalate step growth"],
+    ["polysaccharides.html", "Polysaccharides", "polysaccharide cellulose starch amylose dextran chitosan chitin alginate hyaluronan glycosidic sugar"],
     ["ring-opening-polymers.html", "Polyethers, Lactones & Ring-Opening Polymers", "polyether peo peg lactone pcl pla ring opening rop"],
     ["silicone-polymers.html", "Silicones & Siloxanes", "silicone siloxane pdms polydimethylsiloxane"],
     ["block-copolymers.html", "Block Copolymers", "block copolymer diblock triblock sbs microphase self assembly"],
@@ -632,8 +633,8 @@
     // Distinguishable at small size in both themes, and deliberately not the
     // per-card accent palette: these are categories, not brand colours.
     var COLOURS = ["#2563eb", "#7c3aed", "#0e9f6e", "#d97706", "#0891b2",
-                   "#dc2626", "#4f46e5", "#65a30d", "#db2777", "#0d9488", "#9333ea"];
-    // Eleven hues cannot be told apart without full color vision, so the colorblind
+                   "#dc2626", "#4f46e5", "#65a30d", "#db2777", "#0d9488", "#9333ea", "#8d6e63"];
+    // Twelve hues cannot be told apart without full color vision, so the colorblind
     // palette uses five colors checked against simulated color blindness, and shape.
     var CVD = ["#1f5fc4", "#c23b00", "#5cc4e8", "#a0379b", "#e0a800"];
     var SIDES = [0, 4, 3];                                            // circle, square, triangle
@@ -1796,10 +1797,12 @@
   function withPictures(panel, done) {
     var s = standaloneSvg(panel);
     var hrefs = [].map.call(panel.querySelectorAll("svg.diagram-svg image"), function (i) { return i.getAttribute("href"); });
-    var font = "fonts/space-grotesk-700.woff";
-    if (s.text.indexOf("Space Grotesk") > 0) {
-      s.text = s.text.replace("<desc>", '<style>@font-face{font-family:"Space Grotesk";font-weight:700;src:url("' + font + '")}</style><desc>');
-      hrefs.push(font);
+    var fonts = ["fonts/source-serif-600.woff2", "fonts/source-serif-600-greek.woff2"];
+    if (s.text.indexOf("Source Serif 4") > 0) {
+      s.text = s.text.replace("<desc>", "<style>" + fonts.map(function (f, i) {
+        return '@font-face{font-family:"Source Serif 4";font-weight:600;src:url("' + f + '")' + (i ? ";unicode-range:U+370-3FF" : "") + "}";
+      }).join("") + "</style><desc>");
+      hrefs = hrefs.concat(fonts);
     }
     Promise.all(hrefs.map(function (h) {
       return fetch(h).then(function (r) { if (!r.ok) throw new Error(h); return r.blob(); }).then(function (b) {

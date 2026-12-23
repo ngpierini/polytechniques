@@ -194,6 +194,27 @@ const FAMILIES = [
     ],
   },
   {
+    slug: "polysaccharides",
+    title: "Polysaccharides",
+    nav: "Polysaccharides",
+    lede: "Sugar rings joined by glycosidic bonds &ndash; one change of linkage separates starch from cellulose",
+    match: e => e.cls === "Polysaccharide",
+    intro: [
+      "A polysaccharide is a chain of sugar rings joined by glycosidic bonds. The glycosidic bond is an acetal, not an ester, and enzymes build it from an activated sugar, usually a sugar nucleotide and for dextran sucrose, rather than by condensing the free sugar.",
+      "The derivatives are here too. Cellulose acetate, carboxymethylcellulose and the cellulose ethers carry their ester or ether groups on the ring, as substituents, and the backbone underneath is still glycosidic.",
+    ],
+    design: [
+      "Linkage geometry comes first. Cellulose joins glucose beta-1,4, so successive rings flip, the chain lies flat, and it hydrogen-bonds to its neighbors in sheets: crystalline, infusible, and soluble in almost nothing. Amylose joins the same glucose alpha-1,4 and coils into a helix instead, which makes it digestible and swellable. Dextran joins it 1,6, which puts a freely rotating CH<sub>2</sub> in every linkage and makes the chain flexible and very soluble. Curdlan joins it beta-1,3 and coils into a triple helix.",
+      "Hydroxyl substitution comes second, and for cellulose it is the way around the hydrogen bonding. Capped as acetates, the material dissolves and can be spun, cast or molded. Capped as methyl ethers, it dissolves in cold water and gels on heating. Hydroxyethyl groups keep it soluble however hot the water gets, and ethyl groups tip the balance the other way, to a polymer that dissolves in organic solvents and not in water.",
+      "Charge comes third. Chitosan carries a free amine that protonates below about pH 6.5, so it is a polycation that dissolves in dilute acid. Alginate and low-ester pectin carry carboxylates that bind calcium and set to a gel. The sulfated members, heparin and chondroitin sulfate among them, are strong polyanions, and their irregular sulfation is why many of them are described here in words rather than drawn.",
+    ],
+    related: [
+      ["polyesters.html", "Polyesters &ndash; the ester-linked backbones"],
+      ["chain-dimensions.html", "Chain dimensions &ndash; persistence length for cellulose, chitosan and others"],
+      ["thermal-analysis.html", "Thermal analysis &ndash; cellulose, chitosan, starch and dextran in its library"],
+    ],
+  },
+  {
     slug: "ring-opening-polymers",
     diagram: "ringStrain",
     title: "Polyethers, lactones and other ring-opening polymers",
@@ -417,13 +438,13 @@ function pageHtml(fam, entries) {
     publisher: { "@type": "Organization", name: "PolyTechniques" },
   }, null, 2) + "\n<\/script>\n";
   h += '<script src="theme.js?v=2"><\/script>\n';
-  h += '<script src="nav.js?v=67" defer><\/script>\n';
+  h += '<script src="nav.js?v=68" defer><\/script>\n';
   h += '<link rel="icon" type="image/svg+xml" href="favicon.svg">\n<link rel="icon" type="image/png" sizes="32x32" href="brand/favicon-32.png">\n';
   h += '<link rel="manifest" href="manifest.json">\n';
   h += '<meta name="theme-color" content="#f5f6f8" media="(prefers-color-scheme: light)">\n';
   h += '<meta name="theme-color" content="#16151a" media="(prefers-color-scheme: dark)">\n';
   h += '<link rel="apple-touch-icon" href="apple-touch-icon.png">\n';
-  h += '<link rel="stylesheet" href="style.css?v=225">\n';
+  h += '<link rel="stylesheet" href="style.css?v=226">\n';
   h += '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9553775926809206" crossorigin="anonymous"><\/script>\n';
   h += "</head>\n<body>\n\n";
 
@@ -528,16 +549,16 @@ function hubHtml(groups) {
   h += '<meta name="twitter:title" content="Polymer families: PolyTechniques">\n';
   h += '<meta name="twitter:description" content="' + esc(desc) + '">\n';
   h += '<meta name="twitter:image" content="' + SITE + 'og/' + url.replace(SITE, "").replace(/\.html$/, "") + '.png?v=2">\n';
-  h += '<script src="structure-map.js?v=7" defer><\/script>\n';
+  h += '<script src="structure-map.js?v=8" defer><\/script>\n';
   h += '<script src="theme.js?v=2"><\/script>\n';
-  h += '<script src="nav.js?v=67" defer><\/script>\n';
+  h += '<script src="nav.js?v=68" defer><\/script>\n';
   h += '<link rel="icon" type="image/svg+xml" href="favicon.svg">\n';
   h += '<link rel="icon" type="image/png" sizes="32x32" href="brand/favicon-32.png">\n';
   h += '<link rel="manifest" href="manifest.json">\n';
   h += '<meta name="theme-color" content="#f5f6f8" media="(prefers-color-scheme: light)">\n';
   h += '<meta name="theme-color" content="#16151a" media="(prefers-color-scheme: dark)">\n';
   h += '<link rel="apple-touch-icon" href="apple-touch-icon.png">\n';
-  h += '<link rel="stylesheet" href="style.css?v=225">\n';
+  h += '<link rel="stylesheet" href="style.css?v=226">\n';
   h += '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9553775926809206" crossorigin="anonymous"><\/script>\n';
   h += "</head>\n<body>\n\n";
 
@@ -589,7 +610,7 @@ function hubHtml(groups) {
     "acrylate-polymers": "Poly(methyl acrylate)", "methacrylate-polymers": "Poly(methyl methacrylate)",
     "silicone-polymers": "Poly(dimethylsiloxane)", "vinyl-polymers": "Polystyrene",
     "diene-elastomers": "Polyisoprene (cis-1,4)", "polyesters": "Poly(ethylene terephthalate)",
-    "polyamides": "Nylon 6", "ring-opening-polymers": "Poly(ethylene oxide)",
+    "polyamides": "Nylon 6", "polysaccharides": "Cellulose", "ring-opening-polymers": "Poly(ethylene oxide)",
     "conjugated-polymers": "Poly(3-hexylthiophene)",
   };
   groups.forEach(g => {

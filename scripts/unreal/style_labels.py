@@ -7,10 +7,9 @@ from the repo root. Groups that are already styled are skipped. LOOK holds what
 the plain text cannot say: the color of the thing a label names, and the point
 a pointer line should reach. CSS: ".on-render .tag" in style.css.
 """
-import glob, html, re
-from fontTools.ttLib import TTFont
+import glob, html, json, re
 
-F = TTFont('fonts/space-grotesk-700.woff'); CM = F.getBestCmap(); HM = F['hmtx']
+WIDE = json.load(open('scripts/unreal/source-serif-widths.json', encoding='utf-8'))   # em widths of the label font, Source Serif 4 at 600
 
 # picture: {start of label: (color, pointer target or None, flags)}; h = heading size, s = second-line style,
 # t = not a second line, b = starts a new label, i = keep the lower-case start
@@ -62,12 +61,12 @@ LOOK = {
  'tacticity': {'': (W, None, 'h')},
  'polymer-helices': {'poly': (W, None, 'h'), 'iso': (W, None, 'h'), 'PTFE': (W, None, 'h'), 'end': (W, None, 's')},
 }
-SIZE = {'h': 15, 't': 13, 's': 12}
+SIZE = {'h': 15.5, 't': 13.5, 's': 12}
 
 def width(t, role):
     plain = html.unescape(re.sub(r'<[^>]+>', '', t))
-    w = sum(HM[CM[ord(c)]][0] if ord(c) in CM else 620 for c in plain) / 1000 * SIZE[role]
-    return w * (.95 if role == 's' else 1)
+    w = sum(WIDE.get(c, .62) for c in plain) * SIZE[role]
+    return w
 
 n1 = lambda v: ('%.1f' % v).rstrip('0').rstrip('.')
 attr = lambda s, k, d='': (re.search(r'(?<![\w-])%s="([^"]*)"' % k, s) or [0, d])[1]
