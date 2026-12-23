@@ -31,14 +31,14 @@
 }
 </script>
 <script src="theme.js?v=2"></script>
-<script src="nav.js?v=64" defer></script>
+<script src="nav.js?v=65" defer></script>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="brand/favicon-32.png">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#f5f6f8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#16151a" media="(prefers-color-scheme: dark)">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="stylesheet" href="style.css?v=222">
+<link rel="stylesheet" href="style.css?v=223">
 <style>
   .mech-film { margin: 16px 0 20px; max-width: 760px; }
   .mech-film video { display: block; width: 100%; height: auto; border-radius: var(--radius); background: #000; }
@@ -126,19 +126,13 @@
       <svg class="diagram-svg" width="680" height="382" viewBox="0 0 680 382" role="img" aria-label="Eight polymer chains of nearly equal length in a solution of monomer. Seven are dormant, each capped by a red-brown bromine; one ends in a magenta radical, and a copper(II) complex beside it holds the bromine it took. A copper(I) complex waits with its open site facing a dormant chain.">
     <image href="figures/atrp-equilibrium.webp" width="680" height="382.5"/>
     <g class="on-render">
-      <rect x="261" y="186" width="114" height="19" rx="4" fill="#04101c" opacity="0.78"/>
-      <text x="318" y="200" text-anchor="middle">Radical (active)</text>
-      <rect x="395" y="211" width="82" height="19" rx="4" fill="#04101c" opacity="0.78"/>
-      <text x="436" y="225" text-anchor="middle">Br&#8211;Cu(II)/L</text>
-      <rect x="360" y="355" width="57" height="19" rx="4" fill="#04101c" opacity="0.78"/>
-      <text x="388" y="369" text-anchor="middle">Cu(I)/L</text>
-      <rect x="123" y="343" width="146" height="19" rx="4" fill="#04101c" opacity="0.78"/>
-      <text x="196" y="357" text-anchor="middle">Dormant chain, Br cap</text>
-      <rect x="493" y="347" width="146" height="19" rx="4" fill="#04101c" opacity="0.78"/>
-      <text x="566" y="361" text-anchor="middle">Dormant chain, Br cap</text>
-      <rect x="324" y="82" width="57" height="19" rx="4" fill="#04101c" opacity="0.78"/>
-      <text x="352" y="96" text-anchor="middle">Monomer</text>
-    </g>
+          <g class="tag pink"><rect class="pill" x="259.6" y="185.5" width="116.8" height="21" rx="10.5"/><text x="318" y="200" text-anchor="middle">Radical (active)</text></g>
+          <g class="tag gold"><rect class="pill" x="393.5" y="210.5" width="85" height="21" rx="10.5"/><text x="436" y="225" text-anchor="middle">Br&#8211;Cu(II)/L</text></g>
+          <g class="tag gold"><rect class="pill" x="357.9" y="354.5" width="60.1" height="21" rx="10.5"/><text x="388" y="369" text-anchor="middle">Cu(I)/L</text></g>
+          <g class="tag red"><rect class="pill" x="117.1" y="342.5" width="157.9" height="21" rx="10.5"/><text x="196" y="357" text-anchor="middle">Dormant chain, Br cap</text></g>
+          <g class="tag red"><rect class="pill" x="487.1" y="346.5" width="157.9" height="21" rx="10.5"/><text x="566" y="361" text-anchor="middle">Dormant chain, Br cap</text></g>
+          <g class="tag blue"><rect class="pill" x="313.4" y="81.5" width="77.1" height="21" rx="10.5"/><text x="352" y="96" text-anchor="middle">Monomer</text></g>
+        </g>
       </svg>
       <p class="diagram-caption">One chain is awake: copper(I) has pulled off its bromine and become Br&ndash;Cu(II)/L, leaving a <span class="radical">radical</span> that adds monomer until the bromine is handed back. All the other chains sleep under a bromine cap, and because every chain gets the same short turns, all grow from their initiators (white beads) to nearly the same length. Not to scale: in a real flask dormant chains outnumber radicals by about a million to one.</p>
     </div>
@@ -520,11 +514,11 @@
       <svg class="diagram-svg" width="680" height="183" viewBox="0 0 680 183" role="img" aria-label="A segmented polyurethane chain from its HO end to its NCO end: a coiled polyol, two rigid diisocyanate units joined by a chain extender (the hard segment), a second coiled polyol (the soft segment) and a last diisocyanate.">
         <image href="figures/polyurethane-segments.webp" width="680" height="183.6"/>
         <g class="on-render">
-          <text x="32" y="102" text-anchor="middle" class="small">HO</text>
-          <text x="650" y="102" text-anchor="middle" class="small">NCO</text>
           <path d="M203,126 L203,118 L394,118 L394,126 M401,126 L401,118 L558,118 L558,126" fill="none" stroke="#b9cfe2" stroke-width="1.5"/>
-          <text x="298.5" y="143" text-anchor="middle" class="small">Hard segment</text>
-          <text x="479.5" y="143" text-anchor="middle" class="small">Soft segment</text>
+          <g class="tag red"><text x="32" y="102" text-anchor="middle">HO</text></g>
+          <g class="tag violet"><text x="650" y="102" text-anchor="middle">NCO</text></g>
+          <g class="tag blue"><text x="298.5" y="143" text-anchor="middle">Hard segment</text></g>
+          <g class="tag gold"><text x="479.5" y="143" text-anchor="middle">Soft segment</text></g>
         </g>
       </svg>
       <div class="diagram-legend">
@@ -543,13 +537,19 @@
       <svg class="diagram-svg" width="680" height="382" viewBox="0 0 680 382" role="img" aria-label="Six boxes, each holding 120 monomer units. Step growth, top row: at 30% conversion mostly monomer and dimers, at 70% short oligomers, at 95% six molecules averaging 20 units, the longest 49. Chain growth, bottom row: two chains of 17 and 19 units among unreacted monomer at 30%, four chains at 70%, six chains and six monomers at 95%.">
     <image href="figures/step-vs-chain.webp" width="680" height="382.5"/>
     <g class="on-render">
-      <text x="30" y="27">Step growth, 30%</text><text x="226" y="27" text-anchor="end" class="dim">longest 6</text>
-      <text x="243" y="27">Step growth, 70%</text><text x="439" y="27" text-anchor="end" class="dim">longest 13</text>
-      <text x="455" y="27">Step growth, 95%</text><text x="651" y="27" text-anchor="end" class="dim">longest 49</text>
-      <text x="30" y="204">Chain growth, 30%</text><text x="226" y="204" text-anchor="end" class="dim">longest 19</text>
-      <text x="243" y="204">Chain growth, 70%</text><text x="439" y="204" text-anchor="end" class="dim">longest 27</text>
-      <text x="455" y="204">Chain growth, 95%</text><text x="651" y="204" text-anchor="end" class="dim">longest 27</text>
-    </g>
+          <g class="tag"><text x="30" y="27">Step growth, 30%</text></g>
+          <g class="tag gold"><text x="226" y="27" text-anchor="end">Longest 6</text></g>
+          <g class="tag"><text x="243" y="27">Step growth, 70%</text></g>
+          <g class="tag gold"><text x="439" y="27" text-anchor="end">Longest 13</text></g>
+          <g class="tag"><text x="455" y="27">Step growth, 95%</text></g>
+          <g class="tag gold"><text x="651" y="27" text-anchor="end">Longest 49</text></g>
+          <g class="tag"><text x="30" y="204">Chain growth, 30%</text></g>
+          <g class="tag gold"><text x="226" y="204" text-anchor="end">Longest 19</text></g>
+          <g class="tag"><text x="243" y="204">Chain growth, 70%</text></g>
+          <g class="tag gold"><text x="439" y="204" text-anchor="end">Longest 27</text></g>
+          <g class="tag"><text x="455" y="204">Chain growth, 95%</text></g>
+          <g class="tag gold"><text x="651" y="204" text-anchor="end">Longest 27</text></g>
+        </g>
       </svg>
       <div class="diagram-legend">
     <span><span class="swatch" style="background:#2fbf92;border-radius:50%;"></span> unreacted monomer</span>
@@ -612,19 +612,19 @@
         <g class="on-render">
           <defs><marker id="em-flow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f2b84b"/></marker></defs>
           <g fill="none" stroke="#f2b84b" stroke-width="2.4" stroke-linecap="round"><path d="M410,68 Q398,72 384,82" marker-end="url(#em-flow)"/><path d="M288,152 Q258,176 224,190" marker-end="url(#em-flow)"/></g>
-          <text x="16" y="25" class="small dim">continuous water phase (persulfate initiator dissolved here)</text>
-          <circle cx="280" cy="72" r="10" fill="#04101c" stroke="#5fe0b4" stroke-width="1.6"/><text x="280" y="76.5" text-anchor="middle" style="font-weight:700">1</text>
-          <text x="331" y="184" text-anchor="middle" class="small">swollen micelle</text>
-          <text x="425" y="42" text-anchor="middle" class="small">radical entry</text>
-          <circle cx="446" cy="64" r="10" fill="#04101c" stroke="#ff6fd0" stroke-width="1.6"/><text x="446" y="68.5" text-anchor="middle" style="font-weight:700">2</text>
-          <text x="296" y="230" text-anchor="middle" class="small">nucleation &amp; growth</text>
-          <circle cx="84" cy="176" r="10" fill="#04101c" stroke="#6ea8ff" stroke-width="1.6"/><text x="84" y="180.5" text-anchor="middle" style="font-weight:700">3</text>
-          <text x="155" y="347" text-anchor="middle" class="small">growing particle</text>
-          <text x="338" y="300" text-anchor="middle" class="small dim">monomer diffuses through the water</text>
-          <text x="338" y="316" text-anchor="middle" class="small dim">to feed the particles</text>
-          <rect x="548" y="180" width="114" height="42" rx="4" fill="#04101c" opacity="0.8"/>
-          <text x="605" y="197" text-anchor="middle" class="small">monomer droplet</text>
-          <text x="605" y="213" text-anchor="middle" class="small dim">(reservoir)</text>
+          <circle cx="280" cy="72" r="10" fill="#04101c" stroke="#5fe0b4" stroke-width="1.6"/>
+          <circle cx="446" cy="64" r="10" fill="#04101c" stroke="#ff6fd0" stroke-width="1.6"/>
+          <circle cx="84" cy="176" r="10" fill="#04101c" stroke="#6ea8ff" stroke-width="1.6"/>
+          <text x="280" y="76.5" text-anchor="middle" style="font-weight:700">1</text>
+          <text x="446" y="68.5" text-anchor="middle" style="font-weight:700">2</text>
+          <text x="84" y="180.5" text-anchor="middle" style="font-weight:700">3</text>
+          <g class="tag"><text class="sub" x="16" y="25">continuous water phase (persulfate initiator dissolved here)</text></g>
+          <g class="tag green"><text x="331" y="184" text-anchor="middle">Swollen micelle</text></g>
+          <g class="tag pink"><text x="425" y="42" text-anchor="middle">Radical entry</text></g>
+          <g class="tag"><text x="307" y="230" text-anchor="middle">Nucleation &amp; growth</text></g>
+          <g class="tag blue"><text x="155" y="347" text-anchor="middle">Growing particle</text></g>
+          <g class="tag"><text class="sub" x="338" y="300" text-anchor="middle">monomer diffuses through the water</text><text class="sub" x="338" y="316" text-anchor="middle">to feed the particles</text></g>
+          <g class="tag green"><rect class="pill" x="541.5" y="182.5" width="127" height="37" rx="10.5"/><text x="605" y="197" text-anchor="middle">Monomer droplet</text><text class="sub" x="605" y="213" text-anchor="middle">(reservoir)</text></g>
         </g>
       </svg>
       <div class="diagram-legend">

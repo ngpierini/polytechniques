@@ -30,14 +30,14 @@
 }
 </script>
 <script src="theme.js?v=2"></script>
-<script src="nav.js?v=64" defer></script>
+<script src="nav.js?v=65" defer></script>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="brand/favicon-32.png">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#f5f6f8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#16151a" media="(prefers-color-scheme: dark)">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="stylesheet" href="style.css?v=222">
+<link rel="stylesheet" href="style.css?v=223">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9553775926809206" crossorigin="anonymous"></script>
 </head>
 <body>
@@ -200,12 +200,17 @@
       <svg class="diagram-svg" width="680" height="299" viewBox="0 0 680 299" role="img" aria-label="Five dendrimers side by side, generations 0 to 4, drawn to the same scale. A white core carries four arms; at each generation every end splits into two, giving 4, 8, 16, 32 and 64 gold end groups while the diameter grows from 1.5 to 4.5 nanometers.">
     <image href="figures/dendrimer.webp" width="680" height="299"/>
     <g class="on-render">
-      <text x="53" y="250" text-anchor="middle">G0</text><text x="53" y="267" text-anchor="middle">4 ends</text><text x="53" y="284" text-anchor="middle" class="dim">1.5 nm</text>
-      <text x="145" y="250" text-anchor="middle">G1</text><text x="145" y="267" text-anchor="middle">8 ends</text><text x="145" y="284" text-anchor="middle" class="dim">2.2 nm</text>
-      <text x="262" y="250" text-anchor="middle">G2</text><text x="262" y="267" text-anchor="middle">16 ends</text><text x="262" y="284" text-anchor="middle" class="dim">2.9 nm</text>
-      <text x="404" y="250" text-anchor="middle">G3</text><text x="404" y="267" text-anchor="middle">32 ends</text><text x="404" y="284" text-anchor="middle" class="dim">3.6 nm</text>
-      <text x="574" y="250" text-anchor="middle">G4</text><text x="574" y="267" text-anchor="middle">64 ends</text><text x="574" y="284" text-anchor="middle" class="dim">4.5 nm</text>
-    </g>
+          <g class="tag"><text class="head" x="53" y="250" text-anchor="middle">G0</text></g>
+          <g class="tag gold"><text x="53" y="267" text-anchor="middle">4 ends</text><text class="sub" x="53" y="284" text-anchor="middle">1.5 nm</text></g>
+          <g class="tag"><text class="head" x="145" y="250" text-anchor="middle">G1</text></g>
+          <g class="tag gold"><text x="145" y="267" text-anchor="middle">8 ends</text><text class="sub" x="145" y="284" text-anchor="middle">2.2 nm</text></g>
+          <g class="tag"><text class="head" x="262" y="250" text-anchor="middle">G2</text></g>
+          <g class="tag gold"><text x="262" y="267" text-anchor="middle">16 ends</text><text class="sub" x="262" y="284" text-anchor="middle">2.9 nm</text></g>
+          <g class="tag"><text class="head" x="404" y="250" text-anchor="middle">G3</text></g>
+          <g class="tag gold"><text x="404" y="267" text-anchor="middle">32 ends</text><text class="sub" x="404" y="284" text-anchor="middle">3.6 nm</text></g>
+          <g class="tag"><text class="head" x="574" y="250" text-anchor="middle">G4</text></g>
+          <g class="tag gold"><text x="574" y="267" text-anchor="middle">64 ends</text><text class="sub" x="574" y="284" text-anchor="middle">4.5 nm</text></g>
+        </g>
       </svg>
       <p class="diagram-caption">A dendrimer grows one generation at a time: every end group (gold) becomes a branch point with two new ends, so four ends at G0 become 64 at G4. The ends double each time but the width grows only slowly, so from G1 on each end has less room and the outside gets crowded, which is why high generations are hard to finish without defects. The branches are drawn stretched out so they can be followed; in solution flexible arms fold back and many ends sit inside.</p>
       <p class="diagram-source">Widths and end-group counts: PAMAM dendrimers with an ethylenediamine core, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6886473/">PMC6886473, Table 1</a>. Crowding: Odian, <i>Principles of Polymerization</i>, 4th ed., Sec. 2-16b. Folded-back ends: Ballauff and Likos, <i>Angew. Chem. Int. Ed.</i> 43 (2004) 2998.</p>
@@ -331,10 +336,10 @@
       <svg class="diagram-svg" width="680" height="382" viewBox="0 0 680 382" role="img" aria-label="A gold polymer chain winds through a clear tube outlined by the blue chains around it. On the right its head has left the tube and moves among new neighbors. On the left the tail has moved on, and the empty end of the tube is breaking up.">
     <image href="figures/reptation.webp" width="680" height="382.5"/>
     <g class="on-render">
-      <rect x="9" y="248" width="140" height="20" rx="4" fill="#04101c" opacity="0.78"/><text x="16" y="262" text-anchor="start">empty tube end fades</text>
-      <rect x="176" y="106" width="172" height="20" rx="4" fill="#04101c" opacity="0.78"/><text x="262" y="120" text-anchor="middle">tube set by the neighbors</text>
-      <rect x="506" y="250" width="165" height="20" rx="4" fill="#04101c" opacity="0.78"/><text x="664" y="264" text-anchor="end">head in new surroundings</text>
-    </g>
+          <g class="tag"><path class="lead" d="M146,247.5 L146,236"/><circle class="dot" cx="146" cy="236" r="2.8"/><rect class="pill" x="7" y="247.5" width="157.8" height="21" rx="10.5"/><text x="16" y="262">Empty tube end fades</text></g>
+          <g class="tag"><path class="lead" d="M345.1,126.5 L352,150"/><circle class="dot" cx="352" cy="150" r="2.8"/><rect class="pill" x="169.9" y="105.5" width="184.1" height="21" rx="10.5"/><text x="262" y="120" text-anchor="middle">Tube set by the neighbors</text></g>
+          <g class="tag gold"><path class="lead" d="M633,249.5 L633,205"/><circle class="dot" cx="633" cy="205" r="2.8"/><rect class="pill" x="492.1" y="249.5" width="180.9" height="21" rx="10.5"/><text x="664" y="264" text-anchor="end">Head in new surroundings</text></g>
+        </g>
       </svg>
       <p class="diagram-caption">One chain in an entangled melt. Its blue neighbors block it sideways, so it can only slide along its own path, as if in a tube; the tube is a model, not a real wall. The end that slides out finds a new path, and the part it left behind is forgotten. A longer chain has a longer tube to leave and moves more slowly, so its melt is much thicker.</p>
     </div>
@@ -385,15 +390,15 @@
       <svg class="diagram-svg" width="680" height="382" viewBox="0 0 680 382" role="img" aria-label="Electrospinning. A syringe pushes polymer solution through a metal needle held at high voltage. A cone forms at the needle tip, shown enlarged in a ring. A thin jet leaves the cone, runs straight for a short way, then bends into coils that widen until they land as a mat of randomly laid fibers on a grounded plate.">
     <image href="figures/electrospinning.webp" width="680" height="382.5"/>
     <g class="on-render">
-      <path d="M241,202 L268,152" stroke="#b9cfe2" stroke-width="1.1" stroke-dasharray="3 3" fill="none"/>
-      <text x="118" y="170" text-anchor="middle">polymer solution</text>
-      <text x="110" y="106" text-anchor="middle">high voltage</text>
-      <text x="300" y="34" text-anchor="middle">Taylor cone, enlarged</text>
-      <text x="292" y="230" text-anchor="middle">straight jet</text>
-      <text x="398" y="280" text-anchor="middle">bending coils, solvent evaporates</text>
-      <text x="566" y="80" text-anchor="middle">fiber mat on the collector</text>
-      <text x="500" y="336" text-anchor="end">ground</text>
-    </g>
+          <path d="M241,202 L268,152" stroke="#b9cfe2" stroke-width="1.1" stroke-dasharray="3 3" fill="none"/>
+          <g class="tag blue"><text x="118" y="170" text-anchor="middle">Polymer solution</text></g>
+          <g class="tag red"><text x="110" y="106" text-anchor="middle">High voltage</text></g>
+          <g class="tag gold"><text x="300" y="34" text-anchor="middle">Taylor cone, enlarged</text></g>
+          <g class="tag blue"><text x="292" y="230" text-anchor="middle">Straight jet</text></g>
+          <g class="tag blue"><path class="lead" d="M402,264.5 L402,233"/><circle class="dot" cx="402" cy="233" r="2.8"/><text x="398" y="280" text-anchor="middle">Bending coils, solvent evaporates</text></g>
+          <g class="tag"><text x="566" y="80" text-anchor="middle">Fiber mat on the collector</text></g>
+          <g class="tag green"><text x="500" y="336" text-anchor="end">Ground</text></g>
+        </g>
       </svg>
       <p class="diagram-caption">Entanglement also decides whether a solution can be electrospun. The electric field pulls the drop at the needle into a cone and draws a jet from its tip; charges along the jet repel each other, so it bends into widening coils that stretch it thin while the solvent evaporates. In good solvents, chains with about one entanglement each start to give fibers mixed with beads, and about 2.5 or more per chain give fibers alone. Not to scale: real fibers are usually under a micrometer thick.</p>
     </div>

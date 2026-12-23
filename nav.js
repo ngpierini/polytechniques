@@ -1741,7 +1741,7 @@
   // background rectangle painted the panel's own colour, so the file looks the
   // same opened anywhere, in either theme.
   var FIG_PROPS = ["fill", "fill-opacity", "stroke", "stroke-width", "stroke-dasharray",
-    "stroke-opacity", "opacity", "font-size", "font-family", "font-weight", "font-style"];
+    "stroke-opacity", "stroke-linejoin", "paint-order", "opacity", "font-size", "font-family", "font-weight", "font-style"];
 
   function figureFileName(panel, i) {
     var page = (location.pathname.split("/").pop() || "index").replace(/\.html$/, "") || "index";
@@ -1778,10 +1778,15 @@
     return { text: new XMLSerializer().serializeToString(clone), w: vb.width, h: vb.height };
   }
 
-  // a file opened elsewhere cannot reach the page's pictures: put them inside it
+  // a file opened elsewhere cannot reach the page's pictures or label font: put them inside it
   function withPictures(panel, done) {
     var s = standaloneSvg(panel);
     var hrefs = [].map.call(panel.querySelectorAll("svg.diagram-svg image"), function (i) { return i.getAttribute("href"); });
+    var font = "fonts/space-grotesk-700.woff";
+    if (s.text.indexOf("Space Grotesk") > 0) {
+      s.text = s.text.replace("<desc>", '<style>@font-face{font-family:"Space Grotesk";font-weight:700;src:url("' + font + '")}</style><desc>');
+      hrefs.push(font);
+    }
     Promise.all(hrefs.map(function (h) {
       return fetch(h).then(function (r) { if (!r.ok) throw new Error(h); return r.blob(); }).then(function (b) {
         return new Promise(function (ok) {

@@ -32,14 +32,14 @@
 }
 </script>
 <script src="theme.js?v=2"></script>
-<script src="nav.js?v=64" defer></script>
+<script src="nav.js?v=65" defer></script>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="brand/favicon-32.png">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#f5f6f8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#16151a" media="(prefers-color-scheme: dark)">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="stylesheet" href="style.css?v=222">
+<link rel="stylesheet" href="style.css?v=223">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9553775926809206" crossorigin="anonymous"></script>
 </head>
 <body>
@@ -124,17 +124,11 @@
       <svg class="diagram-svg" width="680" height="382" viewBox="0 0 680 382" role="img" aria-label="Four chains of beads, each with 20 blue and 20 gold units. Alternating: blue and gold take strict turns. Random: no pattern. Gradient: mostly blue at the left end, changing to gold at the right end. Block: all 20 blue units, then all 20 gold units.">
     <image href="figures/copolymer-sequences.webp" width="680" height="382.5"/>
     <g class="on-render">
-      <text x="14" y="62">Alternating</text>
-      <text x="14" y="79" class="dim">both ratios near 0</text>
-      <text x="14" y="144">Random</text>
-      <text x="14" y="161" class="dim">both ratios near 1</text>
-      <text x="14" y="219">Gradient</text>
-      <text x="14" y="236" class="dim">ratios far apart,</text>
-      <text x="14" y="253" class="dim">living batch</text>
-      <text x="14" y="310">Block</text>
-      <text x="14" y="327" class="dim">living, one monomer</text>
-      <text x="14" y="344" class="dim">after the other</text>
-    </g>
+          <g class="tag"><text class="head" x="14" y="62">Alternating</text><text class="sub" x="14" y="79">both ratios near 0</text></g>
+          <g class="tag"><text class="head" x="14" y="144">Random</text><text class="sub" x="14" y="161">both ratios near 1</text></g>
+          <g class="tag"><text class="head" x="14" y="219">Gradient</text><text class="sub" x="14" y="236">ratios far apart,</text><text class="sub" x="14" y="253">living batch</text></g>
+          <g class="tag"><text class="head" x="14" y="310">Block</text><text class="sub" x="14" y="327">living, one monomer</text><text class="sub" x="14" y="344">after the other</text></g>
+        </g>
       </svg>
       <p class="diagram-caption">Four chains with the same overall composition: each has 20 blue units (monomer 1) and 20 gold units (monomer 2). Only the order differs, and the reactivity ratios decide it. When both reactivity ratios are near 0, each chain end adds only the other monomer and the units take turns; when both are near 1, it has no preference and the order is random. When one ratio is well above 1 and the other well below, the favored monomer (blue here) is used up first, so a living chain, which grows through the whole batch, starts mostly blue and ends mostly gold. A clean block needs a second step: use up the blue monomer, then add the gold one to the same living chains.</p>
       <p class="diagram-source">Alternating and random limits, and blocks by sequential addition: Odian, <i>Principles of Polymerization</i>, 4th ed., Secs. 6-2 and 5-4a. Spontaneous gradients: <a href="https://doi.org/10.1016/S1369-7021(05)00745-5">Matyjaszewski and Spanswick, Materials Today 8 (2005)</a>. The random chain is a computer shuffle; the gradient chain is one simulated chain for r<sub>1</sub>&nbsp;=&nbsp;5, r<sub>2</sub>&nbsp;=&nbsp;0.2, an equimolar feed and full conversion. Real chains are much longer.</p>

@@ -32,14 +32,14 @@
 }
 </script>
 <script src="theme.js?v=2"></script>
-<script src="nav.js?v=64" defer></script>
+<script src="nav.js?v=65" defer></script>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="brand/favicon-32.png">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#f5f6f8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#16151a" media="(prefers-color-scheme: dark)">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="stylesheet" href="style.css?v=222">
+<link rel="stylesheet" href="style.css?v=223">
 <style>
   .cd-controls { display: flex; flex-wrap: wrap; gap: 14px; margin: 4px 0 12px; }
   .cd-control { display: flex; flex-direction: column; gap: 4px; flex: 1 1 220px; min-width: 0; }
@@ -113,7 +113,17 @@
     <div class="diagram-panel">
       <svg class="diagram-svg" width="680" height="382" viewBox="0 0 680 382" role="img" aria-label="Three boxes of the same size holding polymer coils of equal length. Left, dilute: four separate coils. Middle, overlap concentration: twelve coils just touching and filling the box. Right, semidilute: thirty-six coils threaded through one another, with four chains in color.">
     <image href="figures/coil-overlap.webp" width="680" height="382.5"/>
-    <g class="on-render"><text x="121" y="28" text-anchor="middle">dilute</text><text x="121" y="45" text-anchor="middle">c below c*</text><text x="340" y="28" text-anchor="middle">overlap</text><text x="340" y="45" text-anchor="middle">c = c*</text><text x="559" y="28" text-anchor="middle">semidilute</text><text x="559" y="45" text-anchor="middle">c above c*</text><text x="121" y="349" text-anchor="middle">coils apart</text><text x="340" y="349" text-anchor="middle">coils just touch</text><text x="559" y="349" text-anchor="middle">coils interpenetrate</text><path d="M59,264 H119 M59,260 V268 M119,260 V268" stroke="#f2f8ff" stroke-width="1.4" fill="none"/><text x="89" y="282" text-anchor="middle">coil size</text><path d="M507,367 H533 M507,363 V371 M533,363 V371" stroke="#f2f8ff" stroke-width="1.4" fill="none"/><text x="540" y="371">mesh size &xi;</text></g>
+    <g class="on-render">
+          <path d="M59,264 H119 M59,260 V268 M119,260 V268" stroke="#f2f8ff" stroke-width="1.4" fill="none"/><path d="M507,367 H533 M507,363 V371 M533,363 V371" stroke="#f2f8ff" stroke-width="1.4" fill="none"/>
+          <g class="tag"><text class="head" x="121" y="28" text-anchor="middle">Dilute</text><text class="sub" x="121" y="45" text-anchor="middle">c below c*</text></g>
+          <g class="tag"><text class="head" x="340" y="28" text-anchor="middle">Overlap</text><text class="sub" x="340" y="45" text-anchor="middle">c = c*</text></g>
+          <g class="tag"><text class="head" x="559" y="28" text-anchor="middle">Semidilute</text><text class="sub" x="559" y="45" text-anchor="middle">c above c*</text></g>
+          <g class="tag"><text class="sub" x="121" y="349" text-anchor="middle">coils apart</text></g>
+          <g class="tag"><text class="sub" x="340" y="349" text-anchor="middle">coils just touch</text></g>
+          <g class="tag"><text class="sub" x="559" y="349" text-anchor="middle">coils interpenetrate</text></g>
+          <g class="tag gold"><text x="89" y="282" text-anchor="middle">Coil size</text></g>
+          <g class="tag"><text x="540" y="371">Mesh size &xi;</text></g>
+        </g>
       </svg>
       <p class="diagram-caption">The same chain at three concentrations, with 4, 12 and 36 chains of equal length in equal boxes. At the overlap concentration c* the coils just fill the space; above it they thread through one another, and the distance from one chain to the next, the correlation length or mesh size &xi;, becomes smaller than a coil and no longer depends on chain length. Bigger coils fill space sooner, so longer chains overlap at a lower concentration.</p>
     </div>

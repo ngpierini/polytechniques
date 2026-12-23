@@ -1374,6 +1374,26 @@ h4.guide-subhead { margin: 14px 0 8px; font-size: var(--fs-sm); }
 /* labels over a rendered picture: the picture is dark in both themes */
 .diagram-svg .on-render text { fill: #f2f8ff; font-size: 12.5px; }
 .diagram-svg .on-render .dim { fill: #b9cfe2; }
+/* Labels written by scripts/unreal/style_labels.py. A label takes the color of the
+   part it names, so --c is a fixed light tint for a dark picture, not a theme color. */
+.on-render .tag { --c: #f2f8ff; }
+.on-render .gold { --c: #ffcb6b; }
+.on-render .green { --c: #7be8c3; }
+.on-render .blue { --c: #9accff; }
+.on-render .violet { --c: #d6c3ff; }
+.on-render .pink { --c: #ff9fe0; }
+.on-render .red { --c: #ffa79c; }
+.diagram-svg .on-render .tag text {
+  font: 700 13px "Space Grotesk", system-ui, sans-serif; fill: var(--c);
+  paint-order: stroke; stroke: #04101c; stroke-opacity: 0.6; stroke-width: 3px; stroke-linejoin: round;
+}
+.diagram-svg .on-render .tag .head { font-size: 15px; }
+.diagram-svg .on-render .tag .sub { font: 400 12px system-ui, sans-serif; fill: #c9dced; }
+.diagram-svg .on-render .tag text.num { font-size: 11.5px; fill: #04101c; stroke: none; }
+.on-render circle.num, .on-render .dot { fill: var(--c); }
+.on-render .pill { fill: #061a2b; fill-opacity: 0.86; stroke: var(--c); stroke-opacity: 0.45; }
+.diagram-svg .on-render .tag .pill ~ text { stroke: none; }
+.on-render .lead { fill: none; stroke: var(--c); stroke-width: 1.4; }
 .diagram-svg .small { font-size: var(--fs-4xs); }
 /* A rendered picture runs edge to edge in its card, with the caption as body text
    under it, so it reads as part of the page instead of a figure in a box.

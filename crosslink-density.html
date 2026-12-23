@@ -32,14 +32,14 @@
 }
 </script>
 <script src="theme.js?v=2"></script>
-<script src="nav.js?v=64" defer></script>
+<script src="nav.js?v=65" defer></script>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="brand/favicon-32.png">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#f5f6f8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#16151a" media="(prefers-color-scheme: dark)">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="stylesheet" href="style.css?v=222">
+<link rel="stylesheet" href="style.css?v=223">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9553775926809206" crossorigin="anonymous"></script>
 </head>
 <body>
@@ -71,17 +71,15 @@
       <svg class="diagram-svg" width="680" height="382" viewBox="0 0 680 382" role="img" aria-label="The same crosslinked network twice. Left, dry: a small block of tightly coiled blue strands joined at white crosslinks. Right, swollen: a block 1.59 times wider, taller and deeper, with the same strands opened out and small green solvent spheres between them. Beside it, two arrows of equal length: a green one pointing out for the push of the solvent and a blue one pointing in for the pull of the network.">
     <image href="figures/gel-swelling.webp" width="680" height="382.5"/>
     <g class="on-render">
-      <text x="126" y="92" text-anchor="middle">Dry</text>
-      <text x="126" y="300" text-anchor="middle" class="dim">coiled strands</text>
-      <text x="251" y="174" text-anchor="middle">solvent</text>
-      <text x="251" y="216" text-anchor="middle">goes in</text>
-      <text x="419" y="50" text-anchor="middle">Swollen: 4 times the volume</text>
-      <text x="419" y="350" text-anchor="middle" class="dim">each edge 1.59 times longer, strands opened out</text>
-      <text x="564" y="130">solvent</text>
-      <text x="564" y="147">pushes out</text>
-      <text x="564" y="243">network</text>
-      <text x="564" y="260">pulls back</text>
-    </g>
+          <g class="tag"><text class="head" x="126" y="92" text-anchor="middle">Dry</text></g>
+          <g class="tag"><text class="sub" x="126" y="300" text-anchor="middle">coiled strands</text></g>
+          <g class="tag green"><text x="251" y="174" text-anchor="middle">Solvent</text></g>
+          <g class="tag green"><text x="251" y="216" text-anchor="middle">goes in</text></g>
+          <g class="tag"><text class="head" x="419" y="50" text-anchor="middle">Swollen: 4 times the volume</text></g>
+          <g class="tag"><text class="sub" x="419" y="350" text-anchor="middle">each edge 1.59 times longer, strands opened out</text></g>
+          <g class="tag green"><text x="564" y="130">Solvent</text><text x="564" y="147">pushes out</text></g>
+          <g class="tag blue"><text x="564" y="243">Network</text><text x="564" y="260">pulls back</text></g>
+        </g>
       </svg>
       <p class="diagram-caption">One piece of network, dry and swollen: the same 64 strands (blue, with one in gold to follow), the same 20 white crosslinks and the same strand lengths. Solvent (small green spheres) mixes in and pushes the network apart; the strands straighten and pull back harder, and swelling stops when the two are equal. Here the volume grows to 4 times the dry volume, so each edge grows by the cube root of 4, or 1.59 times. More crosslinks pull back harder: in the worked example below, doubling the number of strands would cut the swelling from 4 times to about 3.1 times.</p>
       <p class="diagram-source">Balance of mixing and elasticity: Flory&ndash;Rehner, affine model with four strands per crosslink, as in <a href="https://hal.science/hal-03767664/document">Polymers 14 (2022) 9</a>. Not to scale: a real dry rubber has no gaps, solvent fills all the space between the strands, and real strands are far longer.</p>
@@ -95,14 +93,11 @@
       <svg class="diagram-svg" width="680" height="382" viewBox="0 0 680 382" role="img" aria-label="The same piece of crosslinked rubber twice. Relaxed, it is a block of coiled blue strands joined at white crosslinks. Stretched to three times its length it is narrower, and the same strands are nearly straight and lined up with the pull. One strand is gold in both views and has the same contour length.">
     <image href="figures/rubber-elasticity.webp" width="680" height="382.5"/>
     <g class="on-render">
-      <text x="228" y="92" text-anchor="end">Relaxed</text>
-      <text x="228" y="109" text-anchor="end">coiled strands,</text>
-      <text x="228" y="126" text-anchor="end">many possible shapes</text>
-      <text x="446" y="92">white: crosslinks</text>
-      <text x="446" y="109">gold: the same strand,</text>
-      <text x="446" y="126">same contour length</text>
-      <text x="340" y="373" text-anchor="middle">Stretched to 3 times its length: strands line up, fewer shapes</text>
-    </g>
+          <g class="tag"><text class="head" x="228" y="92" text-anchor="end">Relaxed</text><text class="sub" x="228" y="109" text-anchor="end">coiled strands,</text><text class="sub" x="228" y="126" text-anchor="end">many possible shapes</text></g>
+          <g class="tag"><text x="446" y="92">White: crosslinks</text></g>
+          <g class="tag gold"><text x="446" y="109">Gold: the same strand,</text><text class="sub" x="446" y="126">same contour length</text></g>
+          <g class="tag"><text x="340" y="373" text-anchor="middle">Stretched to 3 times its length: strands line up, fewer shapes</text></g>
+        </g>
       </svg>
       <p class="diagram-caption">One piece of network, relaxed and stretched: the same 64 strands, the same crosslinks and the same contour lengths, in a sample that gets narrower so its volume stays constant. Stretching mostly uncoils the strands, and a straighter strand has fewer shapes to choose from; that loss of entropy is what pulls the rubber back. Real strands are far longer and more coiled than these.</p>
     </div>
