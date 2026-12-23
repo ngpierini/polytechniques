@@ -2009,27 +2009,37 @@ Predict a copolymer or blend T<sub>g</sub> before you measure it with the <a hre
       var tandH = kind === "semicry" ? clamp(0.12 * drop, 0.15, 0.8)
                 : kind === "network" ? clamp(0.42 * drop, 0.25, 1.6)
                 : clamp(0.40 * drop, 0.4, 1.8);
-      var tandW = kind === "semicry" ? 34 : 26;
-      return { kind: kind, m: m, GLASSY: GLASSY, fshift: fshift, nu: nu, tgOnset: tgOnset, tgEpp: tgEpp, tgTand: tgTand, Er: Er, tandH: tandH, tandW: tandW, Trub: Trub };
+      return { kind: kind, m: m, GLASSY: GLASSY, fshift: fshift, nu: nu, tgOnset: tgOnset, tgEpp: tgEpp, tgTand: tgTand, Er: Er, tandH: tandH, Trub: Trub };
     }
 
-    // The E'(T) and tan-delta functions for one material, in linear Pa.
+    // E'(T), E''(T) and tan-delta for one material. E'' IS E' times tan delta, so
+    // the three curves always agree. tan delta follows the slope of log E' (the
+    // usual linear-viscoelastic approximation), so both are centred on the tan
+    // delta marker. That leaves one unknown, the breadth, solved so that E''
+    // peaks exactly at its own marker: a deeper drop comes out sharper.
     function curvesFor(d) {
       var s = d.kind, m = d.m, GLASSY = d.GLASSY;
       var logG = Math.log10(GLASSY), logEr = Math.log10(d.Er);
+      // A stiff semicrystalline plastic barely softens at Tg, and E'' can then
+      // only peak 9 C before tan delta if the damping peak is broad. Its E' drop
+      // stops widening at 35 C; past that only the tan delta peak broadens.
+      var width = 35, MAX_DROP_W = 35;
       function logE(t) {
-        var g = sig(t, d.tgEpp, 20);
+        var g = sig(t, d.tgTand, Math.min(width, MAX_DROP_W));   // 0 glassy -> 1 rubbery
         var y = logG + (logEr - logG) * g;
-        if (s === "linear") y -= 3.2 * sig(t, d.tgEpp + 75, 30);
-        if (s === "semicry" && m.tm != null) y -= 3.6 * sig(t, m.tm, 12);
-        if (s === "network") y += Math.log10((t + 273.15) / d.Trub) * g;
+        if (s === "linear") y -= 3.2 * sig(t, d.tgEpp + 75, 30);           // terminal flow
+        if (s === "semicry" && m.tm != null) y -= 3.6 * sig(t, m.tm, 12);   // melt collapse at Tm
+        if (s === "network") y += Math.log10((t + 273.15) / d.Trub) * g;    // slight rise with T (E' proportional to T)
         return y;
       }
-      return {
-        E: function (t) { return Math.pow(10, logE(t)); },
-        logE: logE,
-        tand: function (t) { return 0.03 + d.tandH * gau(t, d.tgTand, d.tandW); }
-      };
+      function tand(t) { var g = sig(t, d.tgTand, width); return 0.03 + d.tandH * 4 * g * (1 - g); }
+      function logE2(t) { return logE(t) + Math.log10(tand(t)); }
+      var a = 4, b = 350, i;
+      for (i = 0; i < 40; i++) {
+        width = (a + b) / 2;
+        if (logE2(d.tgEpp + 0.01) > logE2(d.tgEpp - 0.01)) a = width; else b = width;
+      }
+      return { E: function (t) { return Math.pow(10, logE(t)); }, logE: logE, logE2: logE2, tand: tand };
     }
 
     /* ---- Mixture: mechanical properties are NOT mass-additive ----------------
@@ -2063,7 +2073,9 @@ Predict a copolymer or blend T<sub>g</sub> before you measure it with the <a hre
 
       function voigt(t) { var s = 0, k; for (k = 0; k < parts.length; k++) s += parts[k].w * parts[k].cv.E(t); return s; }
       function reuss(t) { var s = 0, k; for (k = 0; k < parts.length; k++) s += parts[k].w / Math.max(parts[k].cv.E(t), 1); return 1 / Math.max(s, 1e-30); }
-      function tandMix(t) { var s = 0, k; for (k = 0; k < parts.length; k++) s += parts[k].w * parts[k].cv.tand(t); return s; }
+      // Averaging the phase angles is exact for the logarithmic mixing rule, whose
+      // E' stays inside the band to within 10%, so this is E''/E' of one such blend.
+      function tandMix(t) { var s = 0, k; for (k = 0; k < parts.length; k++) s += parts[k].w * Math.atan(parts[k].cv.tand(t)); return Math.tan(s); }
       function lgV(t) { return Math.log10(voigt(t)); }
       function lgR(t) { return Math.log10(reuss(t)); }
 
@@ -2091,7 +2103,7 @@ Predict a copolymer or blend T<sub>g</sub> before you measure it with the <a hre
       path(f, up, "ta-curve-e1");
       path(f, dn, "ta-curve-ref");
 
-      var tdPts = samplePts(tandMix, lo, hi, 2);
+      var tdPts = samplePts(tandMix, lo, hi, 1);
       var dtd = "", j;
       for (j = 0; j < tdPts.length; j++) dtd += (j ? " L " : "M ") + f.sx(tdPts[j][0]).toFixed(1) + " " + syT(clamp(tdPts[j][1], 0, tdMax)).toFixed(1);
       f.parts.push('<path class="ta-curve ta-curve-tand" d="' + dtd + '"/>');
@@ -2149,18 +2161,7 @@ Predict a copolymer or blend T<sub>g</sub> before you measure it with the <a hre
       lo = Math.max(-180, lo); hi = Math.min(700, hi);
       if (hi - lo < 200) hi = lo + 200;
       var xd = [lo, hi];
-      var logG = Math.log10(GLASSY), logEr = Math.log10(d.Er);
-      function logE1(t) {
-        var g = sig(t, d.tgEpp, 20);                    // 0 glassy -> 1 rubbery (drop centred at the E'' peak)
-        var y = logG + (logEr - logG) * g;
-        if (s === "linear") y -= 3.2 * sig(t, d.tgEpp + 75, 30);           // terminal flow
-        if (s === "semicry" && m.tm != null) y -= 3.6 * sig(t, m.tm, 12);   // melt collapse at Tm
-        if (s === "network") y += Math.log10((t + 273.15) / d.Trub) * g;    // slight rise with T (E' proportional to T)
-        return y;
-      }
-      function tand(t) { return 0.03 + d.tandH * gau(t, d.tgTand, d.tandW); }
-      // Loss modulus as an independent peak riding ~1.4 decades below E', apex at the E'' marker.
-      function logE2(t) { return logE1(t) - 1.4 + 0.85 * gau(t, d.tgEpp, 20); }
+      var cv = curvesFor(d), logE1 = cv.logE, logE2 = cv.logE2, tand = cv.tand;
 
       // y = log10(E in Pa), snapped to whole decades that contain both curves.
       var fit = decadeFit([logE1, logE2], lo, hi);
@@ -2178,9 +2179,9 @@ Predict a copolymer or blend T<sub>g</sub> before you measure it with the <a hre
       }
       f.parts.push('<text class="ta-axis-label" x="' + (f.W - 11) + '" y="' + (f.m.t + f.ph / 2) + '" text-anchor="middle" transform="rotate(90 ' + (f.W - 11) + ' ' + (f.m.t + f.ph / 2) + ')">tan δ</text>');
 
-      path(f, samplePts(logE1, xd[0], xd[1], 2), "ta-curve-e1");
-      path(f, samplePts(logE2, xd[0], xd[1], 2), "ta-curve-e2");
-      var tdPts = samplePts(tand, xd[0], xd[1], 2);
+      path(f, samplePts(logE1, xd[0], xd[1], 1), "ta-curve-e1");
+      path(f, samplePts(logE2, xd[0], xd[1], 1), "ta-curve-e2");
+      var tdPts = samplePts(tand, xd[0], xd[1], 1);
       var dtd = "", j;
       for (j = 0; j < tdPts.length; j++) dtd += (j ? " L " : "M ") + f.sx(tdPts[j][0]).toFixed(1) + " " + syT(clamp(tdPts[j][1], 0, tdMax)).toFixed(1);
       f.parts.push('<path class="ta-curve ta-curve-tand" d="' + dtd + '"/>');
@@ -2220,7 +2221,7 @@ Predict a copolymer or blend T<sub>g</sub> before you measure it with the <a hre
       // E' and E'' go out in Pa rather than the log values the chart plots, so
       // the numbers are usable without undoing the axis first.
       var exRows = [], et;
-      for (et = xd[0]; et <= xd[1] + 0.0001; et += 2) {
+      for (et = xd[0]; et <= xd[1] + 0.0001; et += 1) {
         exRows.push([et.toFixed(1), Math.pow(10, logE1(et)).toExponential(4),
                      Math.pow(10, logE2(et)).toExponential(4), tand(et).toFixed(4)]);
       }
