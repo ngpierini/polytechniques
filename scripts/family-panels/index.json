@@ -28,5 +28,15 @@
     "page": "bottlebrush-polymers.html",
     "after": "anything about backbone bond angles.</p>",
     "file": "bottlebrush-architecture.html"
+  },
+  {
+    "page": "diene-elastomers.html",
+    "after": "the <em>trans</em> chain is straight and crystallises readily.</p>",
+    "file": "polyisoprene-isomers.html"
+  },
+  {
+    "page": "conjugated-polymers.html",
+    "after": "so its conductivity depends on pH.</p>",
+    "file": "p3ht-packing.html"
   }
 ]
