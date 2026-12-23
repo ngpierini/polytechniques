@@ -119,7 +119,7 @@ if N == "network":
 
 def mark(name, p):                         # where a point lands on the page's 680-wide picture
     a, b = V3(*cam["at"]), V3(*cam["to"]); w = (b - a) / np.linalg.norm(b - a); x = np.cross(w, V3(0, 0, 1)); x /= np.linalg.norm(x); y = np.cross(x, w); d = V3(*p) - a; k = cam["lens"] / 36 * 680 / (d @ w)
-    print("MARK %s %.0f %.0f" % (name, 340 + k * (d @ x), 191.25 - k * (d @ y)))
+    print("MARK %s %.0f %.0f" % (name, 340 + k * (d @ x), 340 * cam.get("aspect", .5625) - k * (d @ y)))
 if N == "schlenk" or N[:3] == "fpt":                         # modelled on photographs of real lines and flasks; about 1.94 cm to the unit; the flask pictures are closer in, 1.42
     ln = lambda p, q, n=24: np.linspace(V3(*p), V3(*q), n); unit = lambda v: V3(*v) / np.linalg.norm(v)
     def lip(m, c, d, r, w):                # the fire-polished end that closes a glass wall
@@ -306,7 +306,7 @@ def wander(n, step, amp, d=(1, 0, 0), stiff=.7, seed=0):      # a chain running 
     for _ in range(n): u = stiff * u + d * .22 + r.normal(size=3) * amp - .05 * (P[-1] - d * (P[-1] @ d)); u /= np.linalg.norm(u); P.append(P[-1] + u * step)
     return np.array(P)
 def fib(n): i = np.arange(n) + .5; q = np.arccos(1 - 2 * i / n); a = np.pi * (1 + 5 ** .5) * i; return np.stack([np.cos(a) * np.sin(q), np.sin(a) * np.sin(q), np.cos(q)], -1)
-STUDIO = lambda: (light((-18, -30, 22), (0, 0, 0), 760, (1, .96, .9), 80), light((24, -14, 2), (0, 0, 0), 260, (.55, .75, 1), 90), light((4, 24, 20), (0, 0, 0), 850, (.45, .8, 1), 100))
+STUDIO = lambda k=1: (light((-18, -30, 22), (0, 0, 0), 760 * k, (1, .96, .9), 80), light((24, -14, 2), (0, 0, 0), 260 * k, (.55, .75, 1), 90), light((4, 24, 20), (0, 0, 0), 850 * k, (.45, .8, 1), 100))
 
 if N == "mesh":
     c = 6.0; nx, nz = 9, 5; sol = [("small", V3(-1.5 * c, 0, .5 * c), .15 * c), ("mid", V3(-.5 * c, 0, -.5 * c), .6 * c), ("big", V3(1.5 * c, 0, .5 * c), 1.0 * c)]
@@ -327,19 +327,28 @@ if N == "mesh":
                 if j < nz - 1: strand(m, a, J(i, j + 1, k), .17)
                 if k < 2 and (i + j) % 2 == 0: strand("net_back", a, J(i, j, k + 1), .15)
     for n_, s_, r_ in sol: sphere(n_, s_, r_, 64)
-    mat("net", (.06, .30, 1.0), .3, 1, .12); mat("node", (.30, .55, 1.0), .3, 1, .1); mat("net_back", (.05, .16, .48), .5, .4); mat("small", (.05, .80, .45), .25, 1, .2); mat("mid", (1.0, .50, .10), .28, 1, .06); mat("big", (.90, .12, .12), .28, 1, .05)
-    frame(50, 0); cam["fstop"] = .9; STUDIO()
+    mat("net", (.06, .30, 1.0), .3, 1, .12); mat("node", (.30, .55, 1.0), .3, 1, .1); mat("net_back", (.05, .16, .48), .5, .4); mat("small", (.05, .80, .45), .25, 1, .2); mat("mid", (.90, .40, .07), .36, .6); mat("big", (.62, .05, .05), .42, .45)
+    frame(52, .7); cam["fstop"] = .9; STUDIO(.62)
     for n_, s_, r_ in sol: mark(n_, s_); mark(n_ + "_low", s_ - V3(0, 0, r_))
-    mark("xi0", J(0, 1, 0)); mark("cellL", V3(-2 * c, 0, -c)); mark("cellR", V3(-c, 0, -c))
+    [mark("node%d%d" % (i, j), J(i, j, 0)) for i in (2, 3) for j in (1, 2)]
 
 if N == "coupling":
-    A = wander(46, .42, .55, (1, 0, 0), .7, 3); B_ = wander(46, .42, .55, (-1, 0, 0), .7, 8); r = .30; e = .95
-    zt, zb = 3.7, -3.9; a, b = A - A[-1] + V3(-1.15, 0, zt), B_ - B_[-1] + V3(1.15, 0, zt)
-    tube("a", spline(a, 6), r, 28); tube("b", spline(b, 6), r, 28); sphere("radical", a[-1] + V3(.42, 0, 0), .52, 40); sphere("radical", b[-1] - V3(.42, 0, 0), .52, 40)
-    a2, b2 = A - A[-1] + V3(-.16, 0, zb), B_ - B_[-1] + V3(.16, 0, zb); tube("a", spline(a2, 6), r, 28); tube("b", spline(b2, 6), r, 28); tube("bond", np.linspace(V3(-.45, 0, zb), V3(.45, 0, zb), 12), .40, 32)
+    r = .17; zt, zb = 4.0, -3.2
+    def grow(seed):                        # a coil that never touches itself, grown back from its live end; the first steps lead away from it
+        q = np.random.default_rng(seed); P = [V3(0, 0, 0)]; u = V3(-1, 0, 0); c = V3(-6.0, 0, 0); tries = 0
+        while len(P) < 190:
+            pull = V3(-1, 0, 0) * .6 if len(P) < 9 else (c - P[-1]) * .05 * (np.linalg.norm((c - P[-1]) / (1, .9, .75)) / 2.9) ** 2
+            v = .8 * u + q.normal(size=3) * .5 + pull; v /= np.linalg.norm(v); n_ = P[-1] + v * .42; tries += 1
+            if len(P) < 4 or np.linalg.norm(np.array(P[:-3]) - n_, axis=1).min() > .56: P.append(n_); u = v
+            elif tries % 12 == 0: P = P[:-6] if len(P) > 12 else P; u = P[-1] - P[-2]
+        return np.array(P)[::-1]
+    A, B_ = grow(57), grow(20) * (-1, 1, 1)
+    a, b = A + V3(-1.25, 0, zt), B_ + V3(1.25, 0, zt); a2, b2 = A + V3(-.30, 0, zb), B_ + V3(.30, 0, zb)
+    for m_, P in (("a", a), ("b", b), ("a", a2), ("b", b2)): tube(m_, spline(P, 5), r, 20)
+    sphere("radical", a[-1] + V3(.30, 0, 0), .42, 40); sphere("radical", b[-1] - V3(.30, 0, 0), .42, 40); tube("bond", np.linspace(V3(-.42, 0, zb), V3(.42, 0, zb), 12), .23, 32)
     ln_ = lambda P: np.linalg.norm(np.diff(P, axis=0), axis=1).sum(); print("LENGTH before %.1f + %.1f after %.1f" % (ln_(a), ln_(b), ln_(np.vstack([a2, b2[::-1]]))))
     mat("a", (.06, .30, 1.0), .28, 1, .12); mat("b", (.04, .75, .42), .28, 1, .1); mat("radical", (1.0, .02, .55), .3, .8, .9); mat("bond", (.92, .95, 1.0), .25, 1, .1)
-    half = max(abs(np.vstack([a, b])[:, 0]).max(), 12); frame(half * 2 * 50 / 36 * 1.10, 0); STUDIO()
+    half = max(abs(np.vstack([a, b])[:, 0]).max(), 11); frame(half * 2 * 50 / 36 * 1.12, 0); cam["fstop"] = 4; STUDIO(.75)
     for q, P in (("a", a), ("b", b), ("a2", a2), ("b2", b2)): mark(q + "_end", P[-1]); mark(q + "_far", P[0]); mark(q + "_low", V3(P[:, 0].mean(), 0, P[:, 2].min()))
 
 if N == "segments":
@@ -351,8 +360,8 @@ if N == "segments":
     p = V3(-15.4, 0, 0); sphere("oh", p, .46, 32); s0 = p; p = soft(p, 7.0, 4); p = hard(p); sphere("ext", p + V3(.5, 0, 0), .62, 40); p = hard(p + V3(1.0, 0, 0)); p = soft(p, 7.0, 9); p = hard(p); sphere("nco", p + V3(.2, 0, 0), .46, 32)
     cx = (s0[0] + p[0]) / 2
     mat("soft", (1.0, .52, .08), .3, 1, .06); mat("hard", (.05, .24, .95), .25, 1, .1); mat("link", (.55, .62, .72), .35, .8); mat("ext", (.04, .75, .42), .25, 1, .12); mat("oh", (.95, .12, .10), .28, 1, .1); mat("nco", (.55, .35, 1.0), .28, 1, .12)
-    print("CENTRE", cx); frame((p[0] - s0[0]) * 50 / 36 * 1.16, 0, dx=cx); STUDIO()
-    for q, P in (("HO", s0), ("h0", s0 + V3(7, 0, 0)), ("h1", s0 + V3(15, 0, 0)), ("ext", s0 + V3(11, 0, 0)), ("s1", s0 + V3(22, 0, 0)), ("NCO", p)): mark(q, P)
+    print("CENTRE", cx); frame((p[0] - s0[0]) * 50 / 36 * 1.12, -.9, dx=cx); cam["aspect"] = .27; STUDIO(.75)
+    for q, P in (("HO", s0), ("h0", s0 + V3(7, 0, 0)), ("h1", s0 + V3(15, 0, 0)), ("ext", s0 + V3(11, 0, 0)), ("s0", s0 + V3(15.2, 0, 0)), ("s1", s0 + V3(22, 0, 0)), ("NCO", p)): mark(q, P)
 
 if N == "emulsion":
     frame(54, 0); front = -.30             # surfactant facing the camera is left out, so the inside shows
@@ -377,9 +386,9 @@ if N == "emulsion":
     stream((10.0, 0, 1.6), (2.9, 0, 4.0), .5, 7, 2); stream((10.4, 0, -3.2), (-5.6, 0, -3.6), -1.3, 12, 3)
     R0 = V3(4.6, -.3, 7.3); sphere("radical", R0, .52, 36)
     for p in ((-15.6, 1, 3.6), (-4.2, 2, -8.4), (8.8, -1, 8.6), (-8.4, 3, 8.2)): sphere("radical", V3(*p), .40, 30)
-    for p in ((-13.2, 0, 6.6), (-6.0, -1, 2.0), (4.6, 1, -7.6), (-16.4, 1, -8.0), (6.6, 2, .2), (-1.8, -1, -1.0)): d = rng.normal(size=3); d /= np.linalg.norm(d); surf(V3(*p), d, 0)
-    mat("head", (.88, .93, 1.0), .3, 1, .04); mat("tail", (.42, .52, .66), .5, .4); mat("mono", (.04, .78, .44), .28, 1, .14); mat("poly", (.06, .30, 1.0), .28, 1, .18); mat("radical", (1.0, .02, .55), .3, .8, .9); mat("drop", (.02, .42, .26), .22, 1)
-    STUDIO()
+    for p in ((-13.2, 0, 6.6), (-6.0, -1, 2.0), (4.6, 1, -7.6), (-16.4, 1, -8.0), (6.6, 2, .2), (-1.8, -1, -1.0)): d = rng.normal(size=3) * (1, .3, 1); d /= np.linalg.norm(d); surf(V3(*p), d, 0)
+    mat("head", (.88, .93, 1.0), .3, 1, .04); mat("tail", (.42, .52, .66), .5, .4); mat("mono", (.04, .78, .44), .28, 1, .14); mat("poly", (.06, .30, 1.0), .28, 1, .18); mat("radical", (1.0, .02, .55), .3, .8, .9); mat("drop", (.02, .36, .22), .5, .35)
+    STUDIO(.65)
     for n_, p in (("micelle", M), ("micelle_low", M - V3(0, 0, 3.1)), ("micelle_R", M + V3(2.4, 0, 1.9)), ("micelle_L", M + V3(-2.6, 0, -1.8)), ("particle", Q), ("particle_low", Q - V3(0, 0, 4.7)), ("particle_top", Q + V3(3.6, 0, 3.2)), ("radical", R0), ("drop", V3(14, 0, -.6)), ("stream", V3(2, 0, -5.4))): mark(n_, p)
 
 flip = lambda p: [p[0] * S, -p[1] * S, p[2] * S]
