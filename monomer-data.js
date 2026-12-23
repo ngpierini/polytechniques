@@ -1172,7 +1172,7 @@ window.MONOMER_DB = [
   {
     name: "2,2-bis(trifluoromethyl)oxetane", aka: [],
     formula: "C5H4F6O", mass: 194.07, role: "other", kind: "ring",
-    polymers: ["Poly(hexafluoroisopropylidene oxide)"],
+    polymers: ["Poly(2,2-bis(trifluoromethyl)oxetane)"],
     atoms: [{"id":2,"el":"O"},{"id":3,"el":"C"},{"id":4,"el":"C"},{"id":5,"el":"F"},{"id":6,"el":"F"},{"id":7,"el":"F"},{"id":8,"el":"C"},{"id":9,"el":"F"},{"id":10,"el":"F"},{"id":11,"el":"F"},{"id":12,"el":"C"},{"id":13,"el":"C"}],
     bonds: [{"a":2,"b":3,"order":1},{"a":3,"b":4,"order":1},{"a":4,"b":5,"order":1},{"a":4,"b":6,"order":1},{"a":4,"b":7,"order":1},{"a":3,"b":8,"order":1},{"a":8,"b":9,"order":1},{"a":8,"b":10,"order":1},{"a":8,"b":11,"order":1},{"a":3,"b":12,"order":1},{"a":12,"b":13,"order":1},{"a":2,"b":13,"order":1}]
   },
