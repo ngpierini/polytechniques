@@ -10,3 +10,4 @@ scripts/.step-growth-cache.json
 # served by Cloudflare Pages, and these carry formulation data.
 Isocyanate_Conversion_Workbook*.xlsx
 Isocyanate_Cure_Workbook*.xls*
+__pycache__/
