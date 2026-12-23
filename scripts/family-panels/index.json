@@ -22,6 +22,11 @@
   {
     "page": "block-copolymers.html",
     "after": "<!-- diagram:block-phases:end -->",
+    "file": "art-fingerprint.html"
+  },
+  {
+    "page": "block-copolymers.html",
+    "after": "<!-- diagram:block-phases:end -->",
     "file": "block-phases.html"
   },
   {

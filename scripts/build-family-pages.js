@@ -175,6 +175,9 @@ const FAMILIES = [
     slug: "polyamides",
     title: "Polyamides",
     nav: "Polyamides",
+    art: { file: "nylonrope", h: 1097, ph: 638,
+      alt: "A pale nylon film drawn up from a wide disk into a thick rope, its surface folding into hundreds of fine lengthwise pleats.",
+      caption: "Where two liquids that do not mix meet, nylon forms as a thin film; pull it from the middle and it folds into a rope while new film forms behind it. Artistic rendering, folds idealized." },
     lede: "Hydrogen bonds across every repeat unit &ndash; the nylons, and why they take up water",
     match: e => e.cls === "Step-growth (polyamide)" || e.cls === "Ring-opening (polyamide)",
     intro: [
@@ -284,6 +287,9 @@ const FAMILIES = [
     slug: "conjugated-polymers",
     title: "Conjugated and high-performance polymers",
     nav: "Conjugated",
+    art: { file: "emitter", h: 1097, ph: 735,
+      alt: "Many thin blue polymer chains in the dark, each a row of small rings. One chain glows green along part of its length.",
+      caption: "Chains of the light-emitting polymer PPV; one of them glows. Artistic rendering." },
     lede: "Aromatic rings linked ring-to-ring &ndash; conduct electricity if the conjugation is continuous, survive 300 &deg;C if it is not",
     match: e => /^Step-growth \((coupling|aromatic ether or sulfide|polyimide|aromatic heterocycle)\)$|^Addition \(p-xylylene\)$/.test(e.cls),
     intro: [
@@ -307,6 +313,9 @@ const FAMILIES = [
     diagram: "blockPhases",
     title: "Block copolymers",
     nav: "Blocks",
+    art: { file: "gyroidhall", h: 1097, ph: 705,
+      alt: "View along a channel inside a gyroid: one smooth wall winds inward like a snail shell toward a bright opening.",
+      caption: "Inside a gyroid, one of the shapes block copolymers build, looking along a channel. Artistic rendering." },
     lede: "Two incompatible polymers tied together, unable to separate &ndash; so they organize instead",
     match: e => /^Block copolymer|^Segmented block/.test(e.cls || ""),
     intro: [
@@ -441,6 +450,15 @@ function entryHtml(e) {
   return h;
 }
 
+// A wide artwork above the first card: fam.art = { file, h, ph, alt, caption }; h and ph are the heights of the 2560 px and phone files.
+function artBand(a) {
+  const f = "figures/art-" + a.file;
+  return '  <figure class="lead-art art-band">\n    <picture>\n'
+    + '      <source media="(max-width: 620px)" srcset="' + f + '-phone.webp" width="960" height="' + a.ph + '">\n'
+    + '      <img src="' + f + '.webp" srcset="' + f + '-1600.webp 1600w, ' + f + '.webp 2560w" sizes="(min-width: 1060px) 1032px, 100vw" width="2560" height="' + a.h + '" fetchpriority="high" alt="' + esc(a.alt) + '">\n'
+    + "    </picture>\n    <figcaption>" + a.caption + "</figcaption>\n  </figure>\n\n";
+}
+
 function pageHtml(fam, entries) {
   const url = SITE + fam.slug + ".html";
   const withNote = entries.filter(e => e.note).length;
@@ -499,6 +517,7 @@ function pageHtml(fam, entries) {
   h += "    </div>\n  </div>\n</header>\n\n";
 
   h += '<main id="guide">\n\n';
+  if (fam.art) h += artBand(fam.art);
 
   // Introduction - the hand-written part.
   h += '  <div class="card">\n    <h2>About this family</h2>\n';
