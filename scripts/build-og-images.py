@@ -94,6 +94,8 @@ TOPICS = {
     "polyesters": ("Polymer families", "ester"),
     "polyamides": ("Polymer families", "amide"),
     "polysaccharides": ("Polymer families", "glycoside"),
+    "polyurethanes": ("Polymer families", "urethane"),
+    "other-polymers": ("Polymer families", "epoxide"),
     "ring-opening-polymers": ("Polymer families", "rop"),
     "conjugated-polymers": ("Polymer families", "thiophene"),
     "block-copolymers": ("Polymer families", "block"),
@@ -792,6 +794,34 @@ def m_glycoside(d):
     atom(d, *o5, "O")
     atom(d, *bridge, "O")
     brackets(d, c4[0] - 32, bridge[0] + 34, cy - 150, cy + 150)
+
+
+def m_urethane(d):
+    """The urethane link in a chain: CH2-NH-C(=O)-O-CH2."""
+    pts = centred_zigzag(6, 58, CY)
+    chain(d, pts)
+    up = is_upper(pts, 3)
+    q = polar(*pts[3], 60, -90 if up else 90)
+    dbond(d, pts[3], q, ORANGE, 5)
+    atom(d, *q, "O")
+    h = polar(*pts[2], 34, 90 if up else -90)
+    atom(d, *h, "H")
+    atom(d, *pts[2], "N")
+    atom(d, *pts[4], "O")
+
+
+def m_epoxide(d):
+    """One end of an epoxy resin: phenyl glycidyl ether."""
+    y = CY + 20
+    benzene(d, CX - 110, y, 52)
+    pts = [(CX - 110 + 52 * math.cos(math.radians(30)), y - 26)]
+    for deg in (-30, 30, -30, 30):
+        pts.append(polar(*pts[-1], 54, deg))
+    line(d, pts, ORANGE, 6)
+    apex = ((pts[3][0] + pts[4][0]) / 2 + 22, (pts[3][1] + pts[4][1]) / 2 - 40)
+    line(d, [pts[3], apex, pts[4]], ORANGE, 6)
+    atom(d, *pts[1], "O")
+    atom(d, *apex, "O")
 
 
 def m_rop(d):

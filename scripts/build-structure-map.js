@@ -329,11 +329,13 @@ const FAMILY = [
   ["Polyesters", (e) => e.cls === "Step-growth (polyester)" || e.cls === "Copolymer (ring-opening, polyester)"],
   ["Polyamides", (e) => e.cls === "Step-growth (polyamide)" || e.cls === "Ring-opening (polyamide)"],
   ["Ring-opening", (e) => e.cls === "Ring-opening"],
-  ["Conjugated", (e) => e.cls === "Step-growth (coupling)" || !e.cls],
+  ["Conjugated", (e) => e.cls === "Step-growth (coupling)" || e.cls === "Step-growth (aromatic ether or sulfide)"],
   ["Block", (e) => /^Block copolymer|^Segmented block/.test(e.cls || "")],
   ["Bottlebrush", (e) => /^Bottlebrush/.test(e.cls || "")],
   // Last, so that the families above keep their colors.
   ["Polysaccharides", (e) => e.cls === "Polysaccharide"],
+  ["Polyurethanes", (e) => e.cls === "Step-growth (polyurethane)"],
+  ["Other", (e) => /^Step-growth \((thermoset resin|polysulfide|polyketal|inorganic)\)$|^Nucleic acid$|^Natural aromatic polymer$/.test(e.cls || "")],
 ];
 const familyOf = (e) => {
   for (let i = 0; i < FAMILY.length; i++) if (FAMILY[i][1](e)) return i;

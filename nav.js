@@ -238,6 +238,8 @@
     ["polyamides.html", "Polyamides", "polyamide nylon aramid hydrogen bonding"],
     ["polyesters.html", "Polyesters", "polyester pet pbt terephthalate step growth"],
     ["polysaccharides.html", "Polysaccharides", "polysaccharide cellulose starch amylose dextran chitosan chitin alginate hyaluronan glycosidic sugar"],
+    ["polyurethanes.html", "Polyurethanes & Polyureas", "polyurethane polyurea urethane hard segment mdi tdi hdi ipdi isocyanate butanediol spandex thiourethane"],
+    ["other-polymers.html", "Thermosets, Lignins, Nucleic Acids & Others", "thermoset epoxy phenolic resin melamine cyanate ester furan polysulfide thiokol lignin tannin dna rna nucleic acid polyphosphate silicate inorganic"],
     ["ring-opening-polymers.html", "Polyethers, Lactones & Ring-Opening Polymers", "polyether peo peg lactone pcl pla ring opening rop"],
     ["silicone-polymers.html", "Silicones & Siloxanes", "silicone siloxane pdms polydimethylsiloxane"],
     ["block-copolymers.html", "Block Copolymers", "block copolymer diblock triblock sbs microphase self assembly"],
@@ -631,8 +633,9 @@
     // Distinguishable at small size in both themes, and deliberately not the
     // per-card accent palette: these are categories, not brand colours.
     var COLOURS = ["#2563eb", "#7c3aed", "#0e9f6e", "#d97706", "#0891b2",
-                   "#dc2626", "#4f46e5", "#65a30d", "#db2777", "#0d9488", "#9333ea", "#8d6e63"];
-    // Twelve hues cannot be told apart without full color vision, so the colorblind
+                   "#dc2626", "#4f46e5", "#65a30d", "#db2777", "#0d9488", "#9333ea", "#8d6e63",
+                   "#c387d2", "#64748b"];
+    // Fourteen hues cannot be told apart without full color vision, so the colorblind
     // palette uses five colors checked against simulated color blindness, and shape.
     var CVD = ["#1f5fc4", "#c23b00", "#5cc4e8", "#a0379b", "#e0a800"];
     var SIDES = [0, 4, 3];                                            // circle, square, triangle

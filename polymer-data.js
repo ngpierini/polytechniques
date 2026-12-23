@@ -328,7 +328,7 @@ window.POLYMER_DB = [
     },
     name: "Poly(ethylene oxide)", aka: ["PEO", "PEG", "polyethylene glycol"], monomer: "Ethylene oxide",
     cls: "Ring-opening", cas: "25322-68-3", tg: "-60 °C", tgSource: "213 K for poly(ethylene glycol), from Törmälä, Eur. Polym. J. 10, 519 (1974) (their ref. 11), as compiled in Epure et al., Polymers 13, 4151 (2021), doi:10.3390/polym13234151, Supplementary Table S1 (read from the page image). Odian Table 1-3 gives -53 °C; the assignment is disputed because crystallinity masks the glass transition.", tm: "65 °C", tags: ["polyether", "water-soluble", "biomedical"],
-    note: "Odian's Table 1-3 gives Tg −53 °C and Tm 66 °C; the figures here are 7 K and 1 K away from those and are not yet attributed to a source.",
+    note: "Odian's Table 1-3 gives Tg −53 °C and Tm 66 °C; the figures here are 7 K and 1 K away from those. The Tg is from Törmälä (1974); the Tm is not yet attributed to a source.",
     atoms: [{ id: 1, el: "C" }, { id: 2, el: "C" }, { id: 3, el: "O" }, { id: "S0", el: "*" }, { id: "S1", el: "*" }],
     bonds: [{ a: "S0", b: 1, order: 1 }, { a: 1, b: 2, order: 1 }, { a: 2, b: 3, order: 1 }, { a: 3, b: "S1", order: 1 }]
   },
@@ -375,7 +375,7 @@ window.POLYMER_DB = [
     },
     name: "Nylon 6", aka: ["Polycaprolactam", "PA6"], monomer: "Caprolactam", cls: "Ring-opening (polyamide)",
     cas: "25038-54-4", tg: "53 °C", tgSource: "Greco and Nicolais, Polymer 17, 1049 (1976), doi:10.1016/0032-3861(76)90005-7, table: 53 °C by DSC. Second source: Sigma-Aldrich Thermal Transitions of Homopolymers: 52; Illers, Polymer 18, 551 (1977): 47 (quenched, DSC).", tm: "220 °C", tmSource: "BASF, Ultramid B3K (PA6) Product Information: melting temperature 220 °C by DSC, ISO 11357-1/-3.", tags: ["polyamide", "engineering", "fiber"],
-    note: "Odian's Table 1-3 gives Tg 40 °C and Tm 223 °C. The Tm here is BASF's datasheet value; the Tg is 13 K above Odian's and not yet attributed to a source.",
+    note: "Odian's Table 1-3 gives Tg 40 °C and Tm 223 °C. The Tm here is BASF's datasheet value; the Tg is a DSC value from Greco and Nicolais (1976), 13 K above Odian's.",
     atoms: [{ id: 1, el: "N" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "C" }, { id: 7, el: "C" }, { id: 8, el: "O" }, { id: "S0", el: "*" }, { id: "S1", el: "*" }],
     bonds: [{ a: "S0", b: 1, order: 1 }, { a: 1, b: 2, order: 1 }, { a: 2, b: 3, order: 1 }, { a: 3, b: 4, order: 1 }, { a: 4, b: 5, order: 1 }, { a: 5, b: 6, order: 1 }, { a: 6, b: 7, order: 1 }, { a: 7, b: 8, order: 2 }, { a: 7, b: "S1", order: 1 }]
   },
@@ -764,7 +764,7 @@ window.POLYMER_DB = [
       { a: 10, b: 11, order: 1 }, { a: 11, b: 12, order: 2 }, { a: 11, b: "S1", order: 1 }]
   },
   {
-    name: "Poly(p-phenylene sulfide)", aka: ["PPS", "Ryton"], monomer: "p-Dichlorobenzene + sodium sulfide",
+    name: "Poly(p-phenylene sulfide)", aka: ["PPS", "Ryton"], monomer: "p-Dichlorobenzene + sodium sulfide", cls: "Step-growth (aromatic ether or sulfide)",
     noScheme: "built by nucleophilic aromatic substitution, where a difluoro or dichloro aromatic displaces a bisphenoxide or thiolate, so the two leaving groups are the whole reaction and the repeat unit keeps no trace of them",
     cas: "25212-74-2", tg: "90 °C", tgSource: "Celanese, Fortron PPS Short-Term Properties Guide (PPS-012): every unreinforced grade lists melting temperature 280 °C and glass transition 90 °C by DSC at 10 °C/min, ISO 11357.", tm: "280 °C", tmSource: "Celanese, Fortron PPS Short-Term Properties Guide (PPS-012): every unreinforced grade lists melting temperature 280 °C and glass transition 90 °C by DSC at 10 °C/min, ISO 11357.", tags: ["engineering", "specialty"],
     atoms: [{ id: 1, el: "C" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "C" }, { id: 7, el: "S" }, { id: "S0", el: "*" }, { id: "S1", el: "*" }],
@@ -817,7 +817,7 @@ window.POLYMER_DB = [
       detail: "Made by bubbling oxygen through a solution of the 2,6-disubstituted phenol in an organic solvent, typically toluene, containing a catalytic complex of a cuprous salt and an amine; amine complexes of cobalt and manganese salts also work. The amine — diethylamine, morpholine, pyridine or tetramethylethylenediamine — solubilises the metal salt and raises the pH so as to lower the oxidation potential of the phenol, and an amine that forms an insoluble metal complex stops the polymerisation entirely. Water is the by-product and hydrolyses some copper–amine catalysts, so a desiccant such as anhydrous magnesium sulfate or 4 Å molecular sieve is kept in the mixture. It runs rapidly under mild conditions, 25–50 °C. The competing reaction is dimerisation rather than polymerisation: a higher amine-to-cuprous ratio and a lower temperature favour carbon–oxygen coupling and so the polymer, while higher temperatures and lower ratios favour carbon–carbon coupling and the dimer. Phenols carrying a bulky ortho substituent such as isopropyl or t-butyl dimerise instead of polymerising. The reaction is terminated by sweeping with nitrogen, and the catalyst removed with an aqueous chelating agent.",
       source: "Odian, Principles of Polymerization (4th ed.), §2-14b"
     },
-    name: "Poly(2,6-dimethyl-1,4-phenylene oxide)", aka: ["PPO", "PPE", "poly(phenylene oxide)"], monomer: "2,6-Dimethylphenol",
+    name: "Poly(2,6-dimethyl-1,4-phenylene oxide)", aka: ["PPO", "PPE", "poly(phenylene oxide)"], monomer: "2,6-Dimethylphenol", cls: "Step-growth (aromatic ether or sulfide)",
     noScheme: "built by oxidative coupling of a single phenol, where a copper-amine catalyst and oxygen join the ring to the oxygen of its neighbour and the only by-product is water, so nothing in the repeat unit records which of the two coupling partners it came from",
     cas: "25134-01-4", tg: "215 °C", tgSource: "SABIC, PPO 640 resin datasheet (poly(2,6-dimethyl-1,4-phenylene ether), Mn 19,900): Tg 216 °C (half width). SABIC's own product literature gives PPE resins a Tg of up to 215 °C.", tags: ["engineering", "polyether"],
     note: "Oxidative-coupling polymer; usually blended with polystyrene (Noryl).",
@@ -843,7 +843,7 @@ window.POLYMER_DB = [
       detail: "The polyketones are made by the same nucleophilic aromatic substitution as the polysulfones, the carbonyl rather than the sulfone activating the aryl halide, but typically from aromatic difluorides in diphenyl sulfone at 200–350 °C. The much higher temperature is not about reaction rate: it is there to keep the polymer from precipitating prematurely, which would cap the molar mass. Phase-transfer catalysts such as crown ethers or quaternary ammonium salts are one route to milder conditions, complexing the phenolate counterion so as to raise both its nucleophilicity and its solubility in a less polar medium.",
       source: "Odian, Principles of Polymerization (4th ed.), §2-14c"
     },
-    name: "Poly(ether ether ketone)", aka: ["PEEK"], monomer: "4,4'-Difluorobenzophenone + hydroquinone",
+    name: "Poly(ether ether ketone)", aka: ["PEEK"], monomer: "4,4'-Difluorobenzophenone + hydroquinone", cls: "Step-growth (aromatic ether or sulfide)",
     noScheme: "built by nucleophilic aromatic substitution, where a difluoro or dichloro aromatic displaces a bisphenoxide or thiolate, so the two leaving groups are the whole reaction and the repeat unit keeps no trace of them",
     cas: "31694-16-3", tg: "143 °C", tgSource: "Odian, Principles of Polymerization, 4th ed., Sec. 2-14c (p. 150), which states that PEEK and PEK have glass transition temperatures of 143 and 165 °C respectively. The melting point here is not Odian's; see the note.", tm: "343 °C", tmSource: "Victrex, VICTREX PEEK POLYMER 450G technical data sheet, Thermal: melting temperature 343 °C by ISO 11357-3, glass transition 143 °C onset / 150 °C midpoint by ISO 11357-2. Read from the rendered page, because the extraction shifts this table's values against their labels.", tags: ["engineering"],
     note: "High-performance semicrystalline thermoplastic; three aryl rings per repeat. The two available sources disagree on the melting point: Odian prints 334 °C (Sec. 2-14c, p. 150) where Victrex, who invented the polymer, publishes 343 °C against ISO 11357-3. The datasheet figure is the one used here. Note also that its 143 °C glass transition is the DSC <em>onset</em>; the midpoint on the same sheet is 150 °C, which is worth knowing before comparing this number with someone else's.",
@@ -909,7 +909,7 @@ window.POLYMER_DB = [
       detail: "Made by the same route as the other polyethersulfones: nucleophilic aromatic substitution between an aromatic dihalide and a bisphenolate salt, with the sulfone group activating a halide that would otherwise be unreactive. Aromatic dichlorides in a polar aprotic solvent — 1-methyl-2-pyrrolidinone or dimethyl sulfoxide — at 130–160 °C, a temperature set mainly by the poor solubility of the diphenolate salt rather than by the reaction rate. The system must be dry and oxygen-free: water hydrolyses the phenolate and unbalances the stoichiometry, and oxygen oxidises the bisphenolate. An excess of a monohydric phenol or a monochloroalkane controls the molar mass.",
       source: "Odian, Principles of Polymerization (4th ed.), §2-14c"
     },
-    name: "Poly(ether sulfone)", aka: ["PES", "PESU"], monomer: "4,4'-Dichlorodiphenyl sulfone + bisphenol S",
+    name: "Poly(ether sulfone)", aka: ["PES", "PESU"], monomer: "4,4'-Dichlorodiphenyl sulfone + bisphenol S", cls: "Step-growth (aromatic ether or sulfide)",
     noScheme: "built by nucleophilic aromatic substitution, where a difluoro or dichloro aromatic displaces a bisphenoxide or thiolate, so the two leaving groups are the whole reaction and the repeat unit keeps no trace of them",
     cas: "25608-63-3", tg: "225 °C", tgSource: "BASF, Ultrason E, S, P (PESU, PSU, PPSU) Product Brochure, Thermal properties (p. 21), which gives glass transition temperatures of 187 °C for Ultrason S (PSU), 220 °C for Ultrason P (PPSU) and 225 °C for Ultrason E (PESU). A product-family figure, not a single grade.", tags: ["engineering"],
     note: "Amorphous, transparent high-temperature thermoplastic; the sulfone group stiffens the chain.",
@@ -974,7 +974,7 @@ window.POLYMER_DB = [
   {
     name: "Poly(ethylene disulfide)", aka: ["ethylene polysulfide", "polyethylene disulfide", "Thiokol"],
     noScheme: "made by displacing halide from a dihalide with a polysulfide salt, so both leaving groups are gone from the repeat unit and the sulfur rank in the chain is set by the salt rather than by anything the drawing shows",
-    monomer: "1,2-Dichloroethane + sodium disulfide", tg: "-27 °C", tags: ["specialty", "elastomer"],
+    monomer: "1,2-Dichloroethane + sodium disulfide", cls: "Step-growth (polysulfide)", tg: "-27 °C", tags: ["specialty", "elastomer"],
     note: "A Thiokol-type polysulfide rubber; the S-S linkages give the solvent and weathering resistance used in sealants. The repeat unit is drawn disulfide-centered (-CH2-S-S-CH2-).",
     atoms: [{ id: 1, el: "C" }, { id: 2, el: "S" }, { id: 3, el: "S" }, { id: 4, el: "C" }, { id: "S0", el: "*" }, { id: "S1", el: "*" }],
     bonds: [{ a: "S0", b: 1, order: 1 }, { a: 1, b: 2, order: 1 }, { a: 2, b: 3, order: 1 }, { a: 3, b: 4, order: 1 }, { a: 4, b: "S1", order: 1 }]
@@ -1265,7 +1265,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Deoxyribonucleic acid", aka: ["DNA", "dsDNA", "deoxyribonucleic acid", "double-stranded DNA"], monomer: "deoxyribonucleoside 5'-triphosphates (dA, dC, dG, dT)",
-    cls: "Step-growth (polyester)", cas: "9007-49-2",
+    cls: "Nucleic acid", cas: "9007-49-2",
     tags: ["biopolymer", "biomedical", "water-soluble", "self-assembly", "specialty"],
     verified: false,
     needsStructure: true,
@@ -1522,7 +1522,7 @@ window.POLYMER_DB = [
   {
     name: "Self-assembled DNA bottlebrush", aka: ["protein-grafted DNA bottlebrush", "electrostatic DNA brush", "C4K12 DNA bottlebrush"],
     arch: "bottlebrush",
-    monomer: "duplex DNA with a diblock protein polymer adsorbed along it", cls: "Step-growth (polyester)", cas: null,
+    monomer: "duplex DNA with a diblock protein polymer adsorbed along it", cls: "Bottlebrush copolymer (nucleic acid hybrid)", cas: null,
     tags: ["bottlebrush", "biopolymer", "water-soluble", "self-assembly", "specialty"],
     atoms: [], bonds: [],
     needsStructure: true,
@@ -1897,7 +1897,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Lignin", aka: ["lignin","kraft lignin"],
-    monomer: "coniferyl, sinapyl and p-coumaryl alcohol", cls: "Step-growth (polyester)", cas: "9005-53-2",
+    monomer: "coniferyl, sinapyl and p-coumaryl alcohol", cls: "Natural aromatic polymer", cas: "9005-53-2",
     tags: ["biopolymer", "bio-based", "specialty"],
     verified: false,
     atoms: [], bonds: [],
@@ -1953,7 +1953,7 @@ window.POLYMER_DB = [
     },
     name: "Polysulfone", tg: "187 °C", tgSource: "BASF, Ultrason E, S, P (PESU, PSU, PPSU) Product Brochure, Thermal properties (p. 21), which gives glass transition temperatures of 187 °C for Ultrason S (PSU), 220 °C for Ultrason P (PPSU) and 225 °C for Ultrason E (PESU). A product-family figure, not a single grade.", aka: ["PSU", "polysulfone (bisphenol A)", "Udel"],
     noScheme: "built by nucleophilic aromatic substitution, where a difluoro or dichloro aromatic displaces a bisphenoxide or thiolate, so the two leaving groups are the whole reaction and the repeat unit keeps no trace of them",
-    monomer: "bisphenol A + 4,4'-dichlorodiphenyl sulfone", cls: "Step-growth (polyester)", cas: "25154-01-2",
+    monomer: "bisphenol A + 4,4'-dichlorodiphenyl sulfone", cls: "Step-growth (aromatic ether or sulfide)", cas: "25154-01-2",
     tags: ["engineering", "high-temperature", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "O" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "C" }, { id: 7, el: "C" }, { id: 8, el: "C" }, { id: 9, el: "C" }, { id: 10, el: "C" }, { id: 11, el: "C" }, { id: 12, el: "C" }, { id: 13, el: "C" }, { id: 14, el: "C" }, { id: 15, el: "C" }, { id: 16, el: "C" }, { id: 17, el: "C" }, { id: 18, el: "O" }, { id: 19, el: "C" }, { id: 20, el: "C" }, { id: 21, el: "C" }, { id: 22, el: "C" }, { id: 23, el: "C" }, { id: 24, el: "C" }, { id: 25, el: "S" }, { id: 26, el: "O" }, { id: 27, el: "O" }, { id: 28, el: "C" }, { id: 29, el: "C" }, { id: 30, el: "C" }, { id: 31, el: "C" }, { id: 32, el: "C" }, { id: 33, el: "C" }, { id: "S1", el: "*" }],
@@ -1989,7 +1989,7 @@ window.POLYMER_DB = [
     },
     name: "Poly(phenylene ether ketone)", aka: ["PEK", "poly(ether ketone)", "polyetherketone"],
     noScheme: "built by nucleophilic aromatic substitution, where a difluoro or dichloro aromatic displaces a bisphenoxide or thiolate, so the two leaving groups are the whole reaction and the repeat unit keeps no trace of them",
-    monomer: "4,4'-difluorobenzophenone + 4,4'-dihydroxybenzophenone", cls: "Step-growth (polyester)", cas: null, tg: "154 °C", tgSource: "Smith et al., RSC Adv. 6, 13809-13819 (2016), doi:10.1039/C5RA25253A, Table 1 (literature values): 154 °C. Second source: PAEK comparison table, peekmfg.com: about 152 °C; Virginia Tech thesis Table 1.1: 154 °C.",
+    monomer: "4,4'-difluorobenzophenone + 4,4'-dihydroxybenzophenone", cls: "Step-growth (aromatic ether or sulfide)", cas: null, tg: "154 °C", tgSource: "Smith et al., RSC Adv. 6, 13809-13819 (2016), doi:10.1039/C5RA25253A, Table 1 (literature values): 154 °C. Second source: PAEK comparison table, peekmfg.com: about 152 °C; Virginia Tech thesis Table 1.1: 154 °C.",
     tags: ["engineering", "high-temperature", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "O" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "C" }, { id: 7, el: "C" }, { id: 8, el: "C" }, { id: 9, el: "C" }, { id: 10, el: "O" }, { id: 11, el: "C" }, { id: 12, el: "C" }, { id: 13, el: "C" }, { id: 14, el: "C" }, { id: 15, el: "C" }, { id: 16, el: "C" }, { id: "S1", el: "*" }],
@@ -1998,7 +1998,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(phthalazinone ether sulfone)", aka: ["PPES", "phthalazinone polymer"],
-    monomer: "4-(4-hydroxyphenyl)phthalazin-1(2H)-one + dihalosulfone", cls: "Step-growth (polyester)", cas: null,
+    monomer: "4-(4-hydroxyphenyl)phthalazin-1(2H)-one + dihalosulfone", cls: "Step-growth (aromatic ether or sulfide)", cas: null,
     tags: ["engineering", "high-temperature", "specialty"],
     verified: false,
     atoms: [], bonds: [],
@@ -2013,7 +2013,7 @@ window.POLYMER_DB = [
       source: "Odian, Principles of Polymerization (4th ed.), §2-12e"
     },
     name: "Polyurethane (MDI-butanediol)", aka: ["PU", "polyurethane", "MDI-BDO hard segment"],
-    monomer: "4,4'-methylenediphenyl diisocyanate + 1,4-butanediol", cls: "Step-growth (polyester)", cas: null, tg: "109 °C", tgSource: "MacKnight, Yang and Kajiyama, in Analytical Calorimetry, Plenum, 99-105 (1968), doi:10.1007/978-1-4757-0001-5_14, Table I: D.P. series, x = 4, 109 °C, DSC. Second source: Chen et al., Macromolecules 30, 5068 (1997), doi:10.1021/ma9618639: 108 °C; CRC Handbook table (Fox) 382 K.",
+    monomer: "4,4'-methylenediphenyl diisocyanate + 1,4-butanediol", cls: "Step-growth (polyurethane)", cas: null, tg: "109 °C", tgSource: "MacKnight, Yang and Kajiyama, in Analytical Calorimetry, Plenum, 99-105 (1968), doi:10.1007/978-1-4757-0001-5_14, Table I: D.P. series, x = 4, 109 °C, DSC. Second source: Chen et al., Macromolecules 30, 5068 (1997), doi:10.1021/ma9618639: 108 °C; CRC Handbook table (Fox) 382 K.",
     tags: ["elastomer", "engineering", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "O" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "C" }, { id: 7, el: "O" }, { id: 8, el: "C" }, { id: 9, el: "O" }, { id: 10, el: "N" }, { id: 11, el: "C" }, { id: 12, el: "C" }, { id: 13, el: "C" }, { id: 14, el: "C" }, { id: 15, el: "C" }, { id: 16, el: "C" }, { id: 17, el: "C" }, { id: 18, el: "C" }, { id: 19, el: "C" }, { id: 20, el: "C" }, { id: 21, el: "C" }, { id: 22, el: "C" }, { id: 23, el: "C" }, { id: 24, el: "N" }, { id: 25, el: "C" }, { id: 26, el: "O" }, { id: "S1", el: "*" }],
@@ -2023,7 +2023,7 @@ window.POLYMER_DB = [
   {
     name: "Polyurea", aka: ["polyurea", "poly(urea)", "MDI-diamine polyurea"],
     noScheme: "a urea linkage is symmetric in its two nitrogens, so nothing in the repeat unit says which of them came from the diamine and which from the diisocyanate; both readings fit the structure and choosing one would be a guess",
-    monomer: "diisocyanate + diamine", cls: "Step-growth (polyamide)", cas: null,
+    monomer: "diisocyanate + diamine", cls: "Step-growth (polyurethane)", cas: null,
     tags: ["elastomer", "engineering", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "N" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "C" }, { id: 7, el: "C" }, { id: 8, el: "C" }, { id: 9, el: "N" }, { id: 10, el: "C" }, { id: 11, el: "O" }, { id: "S1", el: "*" }],
@@ -2365,7 +2365,7 @@ window.POLYMER_DB = [
   {
     name: "Poly(ether ketone ketone)", aka: ["PEKK", "poly(ether ketone ketone)"],
     noScheme: "made by Friedel-Crafts acylation of diphenyl ether with terephthaloyl and isophthaloyl chloride: each new link is a carbon-carbon bond between a ketone and a ring, which is not a bond this tool reverses",
-    monomer: "diphenyl ether + terephthaloyl/isophthaloyl chloride", cls: "Step-growth (polyester)", cas: null, tg: "165 °C", tgSource: "Smith et al., RSC Adv. 6, 13809-13819 (2016), doi:10.1039/C5RA25253A, Table 1 (literature values): 165 °C, all-para. Second source: Arkema Kepstan 8000 datasheet: 165 °C, DSC 20 °C/min.",
+    monomer: "diphenyl ether + terephthaloyl/isophthaloyl chloride", cls: "Step-growth (aromatic ether or sulfide)", cas: null, tg: "165 °C", tgSource: "Smith et al., RSC Adv. 6, 13809-13819 (2016), doi:10.1039/C5RA25253A, Table 1 (literature values): 165 °C, all-para. Second source: Arkema Kepstan 8000 datasheet: 165 °C, DSC 20 °C/min.",
     tags: ["engineering", "high-temperature", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "O" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "C" }, { id: 7, el: "C" }, { id: 8, el: "C" }, { id: 9, el: "C" }, { id: 10, el: "O" }, { id: 11, el: "C" }, { id: 12, el: "C" }, { id: 13, el: "C" }, { id: 14, el: "C" }, { id: 15, el: "C" }, { id: 16, el: "C" }, { id: 17, el: "C" }, { id: 18, el: "O" }, { id: 19, el: "C" }, { id: 20, el: "C" }, { id: 21, el: "C" }, { id: 22, el: "C" }, { id: 23, el: "C" }, { id: 24, el: "C" }, { id: "S1", el: "*" }],
@@ -2460,7 +2460,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Phenol-formaldehyde resin", aka: ["Bakelite", "phenolic resin", "novolac", "resole"],
-    monomer: "phenol + formaldehyde", cls: "Step-growth (polyester)", cas: null,
+    monomer: "phenol + formaldehyde", cls: "Step-growth (thermoset resin)", cas: null,
     tags: ["engineering", "high-temperature", "specialty"],
     verified: false,
     atoms: [], bonds: [],
@@ -2469,7 +2469,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Melamine-formaldehyde resin", aka: ["melamine resin", "MF resin", "Formica"],
-    monomer: "melamine + formaldehyde", cls: "Step-growth (polyamide)", cas: null,
+    monomer: "melamine + formaldehyde", cls: "Step-growth (thermoset resin)", cas: null,
     tags: ["engineering", "specialty"],
     verified: false,
     atoms: [], bonds: [],
@@ -2478,7 +2478,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Epoxy (DGEBA-amine)", aka: ["epoxy resin", "DGEBA", "bisphenol A diglycidyl ether network"],
-    monomer: "bisphenol A diglycidyl ether + polyamine", cls: "Step-growth (polyester)", cas: null,
+    monomer: "bisphenol A diglycidyl ether + polyamine", cls: "Step-growth (thermoset resin)", cas: null,
     tags: ["engineering", "specialty"],
     verified: false,
     atoms: [], bonds: [],
@@ -2988,7 +2988,7 @@ window.POLYMER_DB = [
   {
     name: "Polyphenylsulfone", tg: "220 °C", tgSource: "BASF, Ultrason E, S, P (PESU, PSU, PPSU) Product Brochure, Thermal properties (p. 21), which gives glass transition temperatures of 187 °C for Ultrason S (PSU), 220 °C for Ultrason P (PPSU) and 225 °C for Ultrason E (PESU). A product-family figure, not a single grade.", aka: ["PPSU", "Radel", "poly(phenyl sulfone)"],
     noScheme: "built by nucleophilic aromatic substitution, where a difluoro or dichloro aromatic displaces a bisphenoxide or thiolate, so the two leaving groups are the whole reaction and the repeat unit keeps no trace of them",
-    monomer: "4,4'-biphenol + 4,4'-dichlorodiphenyl sulfone", cls: "Step-growth (polyester)", cas: null,
+    monomer: "4,4'-biphenol + 4,4'-dichlorodiphenyl sulfone", cls: "Step-growth (aromatic ether or sulfide)", cas: null,
     tags: ["engineering", "high-temperature", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "C" }, { id: 7, el: "C" }, { id: 8, el: "C" }, { id: 9, el: "C" }, { id: 10, el: "C" }, { id: 11, el: "C" }, { id: 12, el: "C" }, { id: 13, el: "C" }, { id: 14, el: "O" }, { id: 15, el: "C" }, { id: 16, el: "C" }, { id: 17, el: "C" }, { id: 18, el: "C" }, { id: 19, el: "C" }, { id: 20, el: "C" }, { id: 21, el: "S" }, { id: 22, el: "O" }, { id: 23, el: "O" }, { id: 24, el: "C" }, { id: 25, el: "C" }, { id: 26, el: "C" }, { id: 27, el: "C" }, { id: 28, el: "C" }, { id: 29, el: "C" }, { id: 30, el: "O" }, { id: "S1", el: "*" }],
@@ -2998,7 +2998,7 @@ window.POLYMER_DB = [
   {
     name: "Poly(aryl ether nitrile)", aka: ["PEN (nitrile)", "poly(phthalazinone ether nitrile)", "PAEN"],
     noScheme: "built by nucleophilic aromatic substitution, where a difluoro or dichloro aromatic displaces a bisphenoxide or thiolate, so the two leaving groups are the whole reaction and the repeat unit keeps no trace of them",
-    monomer: "bisphenol + 2,6-dichlorobenzonitrile", cls: "Step-growth (polyester)", cas: null, tg: "216 °C", tgSource: "Liu et al., J. Appl. Polym. Sci. 138, 50522 (2021), doi:10.1002/app.50522: 216 °C, biphenol-based. Second source: PMC13029975: 204.9 °C for untreated PEN film.",
+    monomer: "bisphenol + 2,6-dichlorobenzonitrile", cls: "Step-growth (aromatic ether or sulfide)", cas: null, tg: "216 °C", tgSource: "Liu et al., J. Appl. Polym. Sci. 138, 50522 (2021), doi:10.1002/app.50522: 216 °C, biphenol-based. Second source: PMC13029975: 204.9 °C for untreated PEN film.",
     tags: ["engineering", "high-temperature", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "O" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "C" }, { id: 7, el: "C" }, { id: 8, el: "C" }, { id: 9, el: "C" }, { id: 10, el: "C" }, { id: 11, el: "C" }, { id: 12, el: "C" }, { id: 13, el: "C" }, { id: 14, el: "C" }, { id: 15, el: "O" }, { id: 16, el: "C" }, { id: 17, el: "C" }, { id: 18, el: "C" }, { id: 19, el: "C" }, { id: 20, el: "C" }, { id: 21, el: "C" }, { id: 22, el: "C" }, { id: 23, el: "N" }, { id: "S1", el: "*" }],
@@ -3018,7 +3018,7 @@ window.POLYMER_DB = [
   {
     name: "Poly(phenylene sulfide sulfone)", aka: ["PPSS", "poly(phenylene sulfide sulfone)"],
     noScheme: "built by nucleophilic aromatic substitution, where a difluoro or dichloro aromatic displaces a bisphenoxide or thiolate, so the two leaving groups are the whole reaction and the repeat unit keeps no trace of them",
-    monomer: "4,4'-dichlorodiphenyl sulfone + sodium sulfide", cls: "Step-growth (polyester)", cas: null, tg: "215 °C", tgSource: "Seo et al., Polymer 34, 2524-2527 (1993), doi:10.1016/0032-3861(93)90583-V, Table 1: 214.9 °C, DSC. Second source: US5298574A Table 1: 220 °C; doi:10.1039/C7RA04627H: 206 °C measured, 215 °C cited.",
+    monomer: "4,4'-dichlorodiphenyl sulfone + sodium sulfide", cls: "Step-growth (aromatic ether or sulfide)", cas: null, tg: "215 °C", tgSource: "Seo et al., Polymer 34, 2524-2527 (1993), doi:10.1016/0032-3861(93)90583-V, Table 1: 214.9 °C, DSC. Second source: US5298574A Table 1: 220 °C; doi:10.1039/C7RA04627H: 206 °C measured, 215 °C cited.",
     tags: ["engineering", "high-temperature", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "S" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "C" }, { id: 7, el: "C" }, { id: 8, el: "C" }, { id: 9, el: "S" }, { id: 10, el: "O" }, { id: 11, el: "O" }, { id: 12, el: "C" }, { id: 13, el: "C" }, { id: 14, el: "C" }, { id: 15, el: "C" }, { id: 16, el: "C" }, { id: 17, el: "C" }, { id: "S1", el: "*" }],
@@ -3292,7 +3292,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Ribonucleic acid", aka: ["RNA", "ribonucleic acid", "mRNA"],
-    monomer: "ribonucleoside 5'-triphosphates (A, C, G, U)", cls: "Step-growth (polyester)", cas: null,
+    monomer: "ribonucleoside 5'-triphosphates (A, C, G, U)", cls: "Nucleic acid", cas: null,
     tags: ["biopolymer", "water-soluble", "polyelectrolyte", "biomedical", "specialty"],
     verified: false,
     atoms: [], bonds: [],
@@ -3328,7 +3328,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(2-ethyl-2-oxazoline)-graft chitosan", aka: ["chitosan-g-POx", "grafted chitosan"],
-    monomer: "chitosan backbone grafted with poly(2-ethyl-2-oxazoline)", cls: "Ring-opening (polyamide)", cas: null,
+    monomer: "chitosan backbone grafted with poly(2-ethyl-2-oxazoline)", cls: "Polysaccharide", cas: null,
     tags: ["copolymer", "biopolymer", "water-soluble", "biomedical", "specialty"],
     verified: false,
     atoms: [], bonds: [],
@@ -3456,7 +3456,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Lignosulfonate", aka: ["lignosulphonate", "sulfite lignin", "lignin sulfonate"],
-    monomer: "lignin, sulfonated during sulfite pulping", cls: "Step-growth (polyester)", cas: null,
+    monomer: "lignin, sulfonated during sulfite pulping", cls: "Natural aromatic polymer", cas: null,
     tags: ["biopolymer", "bio-based", "water-soluble", "polyelectrolyte", "specialty"],
     verified: false,
     atoms: [], bonds: [],
@@ -3807,7 +3807,7 @@ window.POLYMER_DB = [
   {
     name: "Polysulfide rubber", aka: ["Thiokol", "polysulfide sealant", "poly(alkylene sulfide)"],
     noScheme: "made by displacing halide from a dihalide with a polysulfide salt, so both leaving groups are gone from the repeat unit and the sulfur rank in the chain is set by the salt rather than by anything the drawing shows",
-    monomer: "bis(2-chloroethyl) formal + sodium polysulfide", cls: "Step-growth (polyester)", cas: null, tg: "-59 °C", tgSource: "Usmani, Polym.-Plast. Technol. Eng. 19, 165-199 (1982), doi:10.1080/03602558208067730, Table 6, poly(ethyl formal disulfide): -59 °C. Second source: EP2881418 Table 1, Thiokol LP-3/LP-2 blend: -57 °C.",
+    monomer: "bis(2-chloroethyl) formal + sodium polysulfide", cls: "Step-growth (polysulfide)", cas: null, tg: "-59 °C", tgSource: "Usmani, Polym.-Plast. Technol. Eng. 19, 165-199 (1982), doi:10.1080/03602558208067730, Table 6, poly(ethyl formal disulfide): -59 °C. Second source: EP2881418 Table 1, Thiokol LP-3/LP-2 blend: -57 °C.",
     tags: ["elastomer", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "S" }, { id: 3, el: "S" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "O" }, { id: 7, el: "C" }, { id: 8, el: "O" }, { id: 9, el: "C" }, { id: 10, el: "C" }, { id: "S1", el: "*" }],
@@ -3970,7 +3970,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(ester urethane)", aka: ["polyester polyurethane", "PEU (ester)", "ester-based PU"],
-    monomer: "polyester polyol + diisocyanate + chain extender", cls: "Step-growth (polyester)", cas: null,
+    monomer: "polyester polyol + diisocyanate + chain extender", cls: "Step-growth (polyurethane)", cas: null,
     tags: ["copolymer", "elastomer", "engineering", "specialty"],
     verified: false,
     atoms: [], bonds: [],
@@ -3979,7 +3979,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(ether urethane)", aka: ["polyether polyurethane", "PEU (ether)", "ether-based PU"],
-    monomer: "polyether polyol + diisocyanate + chain extender", cls: "Step-growth (polyester)", cas: null,
+    monomer: "polyether polyol + diisocyanate + chain extender", cls: "Step-growth (polyurethane)", cas: null,
     tags: ["copolymer", "elastomer", "biomedical", "specialty"],
     verified: false,
     atoms: [], bonds: [],
@@ -3988,7 +3988,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(urethane urea)", aka: ["PUU", "polyurethane-urea", "spandex", "Lycra"],
-    monomer: "polyether polyol + diisocyanate + diamine chain extender", cls: "Step-growth (polyamide)", cas: null,
+    monomer: "polyether polyol + diisocyanate + diamine chain extender", cls: "Step-growth (polyurethane)", cas: null,
     tags: ["copolymer", "elastomer", "specialty"],
     verified: false,
     atoms: [], bonds: [],
@@ -4015,7 +4015,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(phenylene ether)-polystyrene blend", aka: ["modified PPE", "Noryl", "PPO/PS blend"],
-    monomer: "poly(2,6-dimethylphenylene oxide) + polystyrene", cls: "Step-growth (polyester)", cas: null,
+    monomer: "poly(2,6-dimethylphenylene oxide) + polystyrene", cls: "Step-growth (aromatic ether or sulfide)", cas: null,
     tags: ["copolymer", "engineering", "specialty"],
     verified: false,
     atoms: [], bonds: [],
@@ -4135,7 +4135,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Sulfonated poly(ether ether ketone)", aka: ["SPEEK", "sulfonated PEEK"],
-    monomer: "PEEK + sulfuric acid", cls: "Step-growth (polyester)", cas: null,
+    monomer: "PEEK + sulfuric acid", cls: "Step-growth (aromatic ether or sulfide)", cas: null,
     tags: ["polyelectrolyte", "engineering", "high-temperature", "specialty"],
     verified: false,
     atoms: [], bonds: [],
@@ -4144,7 +4144,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Sulfonated polysulfone", aka: ["SPSU", "sulfonated polysulfone", "SPSf"],
-    monomer: "polysulfone + sulfonating agent", cls: "Step-growth (polyester)", cas: null,
+    monomer: "polysulfone + sulfonating agent", cls: "Step-growth (aromatic ether or sulfide)", cas: null,
     tags: ["polyelectrolyte", "engineering", "specialty"],
     verified: false,
     atoms: [], bonds: [],
@@ -4153,7 +4153,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(arylene ether sulfone) with quaternary ammonium", aka: ["QAPSU", "anion exchange membrane polymer", "quaternised polysulfone"],
-    monomer: "chloromethylated polysulfone, quaternised", cls: "Step-growth (polyester)", cas: null,
+    monomer: "chloromethylated polysulfone, quaternised", cls: "Step-growth (aromatic ether or sulfide)", cas: null,
     tags: ["polyelectrolyte", "engineering", "specialty"],
     verified: false,
     atoms: [], bonds: [],
@@ -4883,7 +4883,7 @@ window.POLYMER_DB = [
   {
     name: "Poly(thiourethane)", aka: ["PTU", "polythiourethane", "thiourethane"],
     noScheme: "made from a dithiol and a diisocyanate; reversing the thiourethane the way a urethane is reversed puts the carbonyl on the sulfur half, giving a bis(thiocarbonic acid) and a diamine instead of the monomers actually used",
-    monomer: "polythiol + diisocyanate", cls: "Step-growth (polyester)", cas: null,
+    monomer: "polythiol + diisocyanate", cls: "Step-growth (polyurethane)", cas: null,
     tags: ["engineering", "optical", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "S" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "S" }, { id: 6, el: "C" }, { id: 7, el: "O" }, { id: 8, el: "N" }, { id: 9, el: "C" }, { id: 10, el: "C" }, { id: 11, el: "C" }, { id: 12, el: "C" }, { id: 13, el: "C" }, { id: 14, el: "C" }, { id: 15, el: "N" }, { id: 16, el: "C" }, { id: 17, el: "O" }, { id: "S1", el: "*" }],
@@ -4893,7 +4893,7 @@ window.POLYMER_DB = [
   {
     name: "Poly(disulfide)", aka: ["polydisulfide", "poly(disulphide)", "dynamic disulfide polymer"],
     noScheme: "made by oxidising a dithiol, which joins two thiols into a disulfide and loses only two hydrogens; that S-S bond is not a link this tool reverses, and the monomer field names no particular dithiol to draw",
-    monomer: "dithiol, oxidatively coupled", cls: "Step-growth (polyester)", cas: null,
+    monomer: "dithiol, oxidatively coupled", cls: "Step-growth (polysulfide)", cas: null,
     tags: ["biodegradable", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "S" }, { id: 3, el: "S" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "C" }, { id: 7, el: "C" }, { id: "S1", el: "*" }],
@@ -5079,7 +5079,7 @@ window.POLYMER_DB = [
   {
     name: "Poly(furfuryl alcohol)", aka: ["PFA resin", "polyfurfuryl alcohol", "furan resin"],
     noScheme: "formed by acid-catalysed condensation of furfuryl alcohol with itself, which loses water and then keeps going - the linear methylene-bridged chain drawn here is only the first stage before it crosslinks, so no single monomer closure describes the material",
-    monomer: "furfuryl alcohol", cls: "Step-growth (polyester)", cas: null,
+    monomer: "furfuryl alcohol", cls: "Step-growth (thermoset resin)", cas: null,
     tags: ["bio-based", "high-temperature", "coating", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "C" }, { id: "S1", el: "*" }, { id: 8, el: "O" }],
@@ -5181,7 +5181,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Cyanate ester network", aka: ["polycyanurate", "cyanate ester resin", "triazine network"],
-    monomer: "bisphenol dicyanate", cls: "Step-growth (polyamide)", cas: null,
+    monomer: "bisphenol dicyanate", cls: "Step-growth (thermoset resin)", cas: null,
     tags: ["high-temperature", "specialty"],
     verified: false,
     atoms: [], bonds: [],
@@ -5244,7 +5244,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Sporopollenin", aka: ["pollen exine polymer", "sporopollenin"],
-    monomer: "polyhydroxylated fatty acids + phenolics", cls: "Step-growth (polyester)", cas: null,
+    monomer: "polyhydroxylated fatty acids + phenolics", cls: "Natural aromatic polymer", cas: null,
     tags: ["biopolymer", "bio-based", "specialty"],
     verified: false,
     atoms: [], bonds: [],
@@ -5253,7 +5253,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Condensed tannin", aka: ["proanthocyanidin", "condensed tannins", "polyflavonoid"],
-    monomer: "flavan-3-ol (catechin)", cls: "Step-growth (polyester)", cas: null,
+    monomer: "flavan-3-ol (catechin)", cls: "Natural aromatic polymer", cas: null,
     tags: ["biopolymer", "bio-based", "specialty"],
     verified: false,
     atoms: [], bonds: [],
@@ -5518,7 +5518,7 @@ window.POLYMER_DB = [
   {
     name: "Poly(ether ether ketone ketone)", aka: ["PEEKK", "poly(ether ether ketone ketone)"],
     noScheme: "built by nucleophilic aromatic substitution, where a difluoro or dichloro aromatic displaces a bisphenoxide or thiolate, so the two leaving groups are the whole reaction and the repeat unit keeps no trace of them",
-    monomer: "hydroquinone + terephthaloyl chloride derivatives", cls: "Step-growth (polyester)", cas: null, tg: "158 °C", tgSource: "Smith et al., RSC Adv. 6, 13809-13819 (2016), doi:10.1039/C5RA25253A, Table 1 (literature values): 158 °C. Second source: Virginia Tech thesis Table 1.1: 163 °C; mpm.spbstu.ru review Table 2: 150 °C.",
+    monomer: "hydroquinone + terephthaloyl chloride derivatives", cls: "Step-growth (aromatic ether or sulfide)", cas: null, tg: "158 °C", tgSource: "Smith et al., RSC Adv. 6, 13809-13819 (2016), doi:10.1039/C5RA25253A, Table 1 (literature values): 158 °C. Second source: Virginia Tech thesis Table 1.1: 163 °C; mpm.spbstu.ru review Table 2: 150 °C.",
     tags: ["high-temperature", "engineering", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "O" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "C" }, { id: 7, el: "C" }, { id: 8, el: "C" }, { id: 9, el: "C" }, { id: 10, el: "O" }, { id: 11, el: "C" }, { id: 12, el: "C" }, { id: 13, el: "C" }, { id: 14, el: "C" }, { id: 15, el: "C" }, { id: 16, el: "C" }, { id: 17, el: "C" }, { id: 18, el: "O" }, { id: 19, el: "C" }, { id: 20, el: "C" }, { id: 21, el: "C" }, { id: 22, el: "C" }, { id: 23, el: "C" }, { id: 24, el: "C" }, { id: 25, el: "O" }, { id: 26, el: "C" }, { id: 27, el: "C" }, { id: 28, el: "C" }, { id: 29, el: "C" }, { id: 30, el: "C" }, { id: 31, el: "C" }, { id: "S1", el: "*" }],
@@ -5528,7 +5528,7 @@ window.POLYMER_DB = [
   {
     name: "Poly(phenylene sulfide ketone)", aka: ["PPSK", "poly(phenylene sulfide ketone)", "PTK", "poly(thioether ketone)", "PEKS"],
     noScheme: "built by nucleophilic aromatic substitution, where a difluoro or dichloro aromatic displaces a bisphenoxide or thiolate, so the two leaving groups are the whole reaction and the repeat unit keeps no trace of them",
-    monomer: "sodium sulfide + dichlorobenzophenone", cls: "Step-growth (polyester)", cas: null, tg: "144 °C", tgSource: "Phillips Petroleum patent EP0258866A2, Example (Run 5): 144 °C, DSC 20 °C/min. Second source: Kirk-Othmer, Sulfur-Containing Polymers: 152 °C; EP0552977A2 comparative examples: 135 °C.",
+    monomer: "sodium sulfide + dichlorobenzophenone", cls: "Step-growth (aromatic ether or sulfide)", cas: null, tg: "144 °C", tgSource: "Phillips Petroleum patent EP0258866A2, Example (Run 5): 144 °C, DSC 20 °C/min. Second source: Kirk-Othmer, Sulfur-Containing Polymers: 152 °C; EP0552977A2 comparative examples: 135 °C.",
     tags: ["high-temperature", "engineering", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "S" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "C" }, { id: 7, el: "C" }, { id: 8, el: "C" }, { id: 9, el: "C" }, { id: 10, el: "O" }, { id: 11, el: "C" }, { id: 12, el: "C" }, { id: 13, el: "C" }, { id: 14, el: "C" }, { id: 15, el: "C" }, { id: 16, el: "C" }, { id: "S1", el: "*" }],
@@ -5537,7 +5537,7 @@ window.POLYMER_DB = [
   },
   {
     name: "PIM-1", aka: ["polymer of intrinsic microporosity", "PIM-1", "poly(benzodioxane nitrile)"],
-    monomer: "tetrahydroxyspirobisindane + tetrafluoroterephthalonitrile", cls: "Step-growth (polyester)", cas: null,
+    monomer: "tetrahydroxyspirobisindane + tetrafluoroterephthalonitrile", cls: "Step-growth (aromatic ether or sulfide)", cas: null,
     tags: ["specialty"],
     verified: false,
     atoms: [], bonds: [],
@@ -5764,8 +5764,8 @@ window.POLYMER_DB = [
   {
     name: "Poly(semicarbazide)", aka: ["polysemicarbazide", "poly(semicarbazide)"],
     noScheme: "a urea linkage is symmetric in its two nitrogens, so nothing in the repeat unit says which of them came from the diamine and which from the diisocyanate; both readings fit the structure and choosing one would be a guess",
-    monomer: "diisocyanate + hydrazine", cls: "Step-growth (polyamide)", cas: null,
-    tags: ["polyamide", "specialty"],
+    monomer: "diisocyanate + hydrazine", cls: "Step-growth (polyurethane)", cas: null,
+    tags: ["specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "N" }, { id: 3, el: "C" }, { id: 4, el: "O" }, { id: 5, el: "N" }, { id: 6, el: "N" }, { id: 7, el: "C" }, { id: 8, el: "O" }, { id: 9, el: "N" }, { id: 10, el: "C" }, { id: 11, el: "C" }, { id: 12, el: "C" }, { id: 13, el: "C" }, { id: 14, el: "C" }, { id: 15, el: "C" }, { id: "S1", el: "*" }],
     bonds: [{ a: "S0", b: 2, order: 1 }, { a: 2, b: 3, order: 1 }, { a: 3, b: 4, order: 2 }, { a: 3, b: 5, order: 1 }, { a: 5, b: 6, order: 1 }, { a: 6, b: 7, order: 1 }, { a: 7, b: 8, order: 2 }, { a: 7, b: 9, order: 1 }, { a: 9, b: 10, order: 1 }, { a: 10, b: 11, order: 1 }, { a: 11, b: 12, order: 1 }, { a: 12, b: 13, order: 1 }, { a: 13, b: 14, order: 1 }, { a: 14, b: 15, order: 1 }, { a: 15, b: "S1", order: 1 }],
@@ -5774,7 +5774,7 @@ window.POLYMER_DB = [
   {
     name: "Poly(thiosemicarbazide)", aka: ["polythiosemicarbazide", "poly(thiosemicarbazide)"],
     noScheme: "made by adding hydrazine across the N=C=S groups of a diisothiocyanate, an addition that expels nothing, so the monomers are a diisothiocyanate and hydrazine rather than the diamine and diisocyanate of a urea; the monomer field names no particular diisothiocyanate to draw",
-    monomer: "diisothiocyanate + hydrazine", cls: "Step-growth (polyamide)", cas: null,
+    monomer: "diisothiocyanate + hydrazine", cls: "Step-growth (polyurethane)", cas: null,
     tags: ["specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "N" }, { id: 3, el: "C" }, { id: 4, el: "S" }, { id: 5, el: "N" }, { id: 6, el: "N" }, { id: 7, el: "C" }, { id: 8, el: "S" }, { id: 9, el: "N" }, { id: 10, el: "C" }, { id: 11, el: "C" }, { id: 12, el: "C" }, { id: 13, el: "C" }, { id: 14, el: "C" }, { id: 15, el: "C" }, { id: "S1", el: "*" }],
@@ -5784,7 +5784,7 @@ window.POLYMER_DB = [
   {
     name: "Poly(hydroxyurethane)", aka: ["PHU", "non-isocyanate polyurethane", "NIPU"],
     noScheme: "made by aminolysis of a bis(cyclic carbonate), which opens each ring to a urethane beside a hydroxyl and expels nothing, so no cut of this repeat unit gives back the cyclic carbonate and the amine",
-    monomer: "bis(cyclic carbonate) + diamine", cls: "Step-growth (polyester)", cas: null,
+    monomer: "bis(cyclic carbonate) + diamine", cls: "Step-growth (polyurethane)", cas: null,
     tags: ["coating", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "N" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "C" }, { id: 7, el: "C" }, { id: 8, el: "C" }, { id: 9, el: "N" }, { id: 10, el: "C" }, { id: 11, el: "O" }, { id: 12, el: "O" }, { id: 13, el: "C" }, { id: 14, el: "C" }, { id: 15, el: "O" }, { id: 16, el: "C" }, { id: 17, el: "O" }, { id: 18, el: "C" }, { id: 19, el: "C" }, { id: 20, el: "O" }, { id: 21, el: "C" }, { id: 22, el: "O" }, { id: 23, el: "C" }, { id: "S1", el: "*" }, { id: 25, el: "O" }],
@@ -5822,7 +5822,7 @@ window.POLYMER_DB = [
   {
     name: "Poly(ketal)", aka: ["polyketal", "PK (ketal)", "acid-degradable polyketal"],
     noScheme: "made from a diol and 2,2-dimethoxypropane, which contributes only its ketal carbon and leaves both methoxy groups behind as methanol - so one of the two reagents is largely absent from the repeat unit",
-    monomer: "diol + 2,2-dimethoxypropane", cls: "Step-growth (polyester)", cas: null,
+    monomer: "diol + 2,2-dimethoxypropane", cls: "Step-growth (polyketal)", cas: null,
     tags: ["biodegradable", "drug delivery", "biomedical", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "O" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "O" }, { id: 6, el: "C" }, { id: 7, el: "C" }, { id: 8, el: "C" }, { id: "S1", el: "*" }],
@@ -5842,7 +5842,7 @@ window.POLYMER_DB = [
   {
     name: "Poly(ether sulfone ketone)", aka: ["PESK", "poly(ether sulfone ketone)"],
     noScheme: "built by nucleophilic aromatic substitution, where a difluoro or dichloro aromatic displaces a bisphenoxide or thiolate, so the two leaving groups are the whole reaction and the repeat unit keeps no trace of them",
-    monomer: "bisphenol + dihalodiphenyl sulfone and ketone", cls: "Step-growth (polyester)", cas: null,
+    monomer: "bisphenol + dihalodiphenyl sulfone and ketone", cls: "Step-growth (aromatic ether or sulfide)", cas: null,
     tags: ["high-temperature", "engineering", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "O" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "C" }, { id: 7, el: "C" }, { id: 8, el: "C" }, { id: 9, el: "S" }, { id: 10, el: "O" }, { id: 11, el: "O" }, { id: 12, el: "C" }, { id: 13, el: "C" }, { id: 14, el: "C" }, { id: 15, el: "C" }, { id: 16, el: "C" }, { id: 17, el: "C" }, { id: 18, el: "O" }, { id: 19, el: "C" }, { id: 20, el: "C" }, { id: 21, el: "C" }, { id: 22, el: "C" }, { id: 23, el: "C" }, { id: 24, el: "C" }, { id: 25, el: "C" }, { id: 26, el: "O" }, { id: 27, el: "C" }, { id: 28, el: "C" }, { id: 29, el: "C" }, { id: 30, el: "C" }, { id: 31, el: "C" }, { id: 32, el: "C" }, { id: "S1", el: "*" }],
@@ -5897,7 +5897,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(carbonate urethane)", aka: ["PCU", "polycarbonate urethane", "Bionate"],
-    monomer: "polycarbonate diol + diisocyanate + chain extender", cls: "Step-growth (polyester)", cas: null,
+    monomer: "polycarbonate diol + diisocyanate + chain extender", cls: "Step-growth (polyurethane)", cas: null,
     tags: ["elastomer", "biomedical", "specialty"],
     verified: false,
     atoms: [], bonds: [],
@@ -5906,7 +5906,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(phthalazinone ether ketone)", aka: ["PPEK", "poly(phthalazinone ether ketone)", "PPESK"],
-    monomer: "phenolphthalein azine + dihalobenzophenone", cls: "Step-growth (polyester)", cas: null,
+    monomer: "phenolphthalein azine + dihalobenzophenone", cls: "Step-growth (aromatic ether or sulfide)", cas: null,
     tags: ["high-temperature", "engineering", "specialty"],
     verified: false,
     atoms: [], bonds: [],
@@ -5960,7 +5960,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Organosolv lignin", aka: ["organosolv lignin", "ethanol lignin", "sulfur-free lignin"],
-    monomer: "coniferyl and sinapyl alcohol", cls: "Step-growth (polyester)", cas: null,
+    monomer: "coniferyl and sinapyl alcohol", cls: "Natural aromatic polymer", cas: null,
     tags: ["biopolymer", "bio-based", "specialty"],
     verified: false,
     atoms: [], bonds: [],
@@ -5987,7 +5987,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Humic acid", aka: ["humic substances", "humate", "soil organic matter"],
-    monomer: "decayed plant aromatics and carbohydrates", cls: "Step-growth (polyester)", cas: null,
+    monomer: "decayed plant aromatics and carbohydrates", cls: "Natural aromatic polymer", cas: null,
     tags: ["biopolymer", "specialty"],
     verified: false,
     atoms: [], bonds: [],
@@ -6014,7 +6014,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Peptidoglycan", aka: ["murein", "peptidoglycan", "bacterial cell wall polymer"],
-    monomer: "N-acetylglucosamine + N-acetylmuramic acid + peptide", cls: "Step-growth (polyamide)", cas: null,
+    monomer: "N-acetylglucosamine + N-acetylmuramic acid + peptide", cls: "Polysaccharide", cas: null,
     tags: ["biopolymer", "specialty"],
     verified: false,
     atoms: [], bonds: [],
@@ -6060,7 +6060,7 @@ window.POLYMER_DB = [
   {
     name: "Polyphosphate", aka: ["inorganic polyphosphate", "polyP", "sodium hexametaphosphate"],
     noScheme: "a chain of phosphate anhydride bonds condensed from orthophosphate at high temperature, not a pair of organic monomers, so the derivation this tool performs does not describe it",
-    monomer: "orthophosphate", cls: "Step-growth (polyester)", cas: null,
+    monomer: "orthophosphate", cls: "Step-growth (inorganic)", cas: null,
     tags: ["water-soluble", "polyelectrolyte", "biopolymer", "specialty"],
     verified: false,
     atoms: [{"id":"S0","el":"*"},{"id":2,"el":"O"},{"id":3,"el":"P"},{"id":4,"el":"O"},{"id":5,"el":"O"},{"id":"S1","el":"*"}], bonds: [{"a":"S0","b":2,"order":1},{"a":2,"b":3,"order":1},{"a":3,"b":4,"order":2},{"a":3,"b":5,"order":1},{"a":3,"b":"S1","order":1}],
@@ -6068,7 +6068,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Polysilicate", aka: ["water glass", "sodium silicate", "polysilicic acid"],
-    monomer: "silicic acid", cls: "Step-growth (polyester)", cas: null,
+    monomer: "silicic acid", cls: "Step-growth (inorganic)", cas: null,
     tags: ["specialty"],
     verified: false,
     atoms: [], bonds: [],
@@ -6077,7 +6077,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(aluminium chloride)", aka: ["PAC", "polyaluminium chloride", "PACl"],
-    monomer: "aluminium hydroxychloride", cls: "Step-growth (polyester)", cas: null,
+    monomer: "aluminium hydroxychloride", cls: "Step-growth (inorganic)", cas: null,
     tags: ["water-soluble", "specialty"],
     verified: false,
     atoms: [], bonds: [],
@@ -6150,7 +6150,7 @@ window.POLYMER_DB = [
   {
     name: "Poly(2,6-diphenyl-1,4-phenylene oxide)", aka: ["Tenax TA", "PPPO", "poly(2,6-diphenylphenylene oxide)"],
     noScheme: "made by oxidative coupling of 2,6-diphenylphenol with a copper-amine catalyst and oxygen: each ether joins a phenol oxygen to the para C-H of the next ring, so the repeat unit is the monomer less two hydrogens and no cut of an ether gives it back",
-    monomer: "2,6-diphenylphenol", cls: "Step-growth (polyester)", cas: null, tg: "228 °C", tgSource: "O'Connell et al., Polymer 180, 121652 (2019), doi:10.1016/j.polymer.2019.121652: 228 °C (Mn 176 kg/mol). Second source: UMass dissertation (dissertations_1/1661): 230 °C; NIST polyoxides review: 493 K (220 °C).",
+    monomer: "2,6-diphenylphenol", cls: "Step-growth (aromatic ether or sulfide)", cas: null, tg: "228 °C", tgSource: "O'Connell et al., Polymer 180, 121652 (2019), doi:10.1016/j.polymer.2019.121652: 228 °C (Mn 176 kg/mol). Second source: UMass dissertation (dissertations_1/1661): 230 °C; NIST polyoxides review: 493 K (220 °C).",
     tags: ["high-temperature", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "O" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "C" }, { id: 7, el: "C" }, { id: 8, el: "C" }, { id: 9, el: "C" }, { id: 10, el: "C" }, { id: 11, el: "C" }, { id: 12, el: "C" }, { id: 13, el: "C" }, { id: 14, el: "C" }, { id: 15, el: "C" }, { id: 16, el: "C" }, { id: 17, el: "C" }, { id: 18, el: "C" }, { id: 19, el: "C" }, { id: 20, el: "C" }, { id: "S1", el: "*" }],
@@ -6415,7 +6415,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Liquid bisphenol A epoxy resin (EEW 185-192)", aka: ["EPON 828","EPON Resin 828","DER 331","D.E.R. 331","liquid epoxy resin","DGEBA resin","BADGE resin"],
-    monomer: "bisphenol A + epichlorohydrin", cls: "Step-growth (polyester)", cas: null,
+    monomer: "bisphenol A + epichlorohydrin", cls: "Step-growth (thermoset resin)", cas: null,
     tags: ["telechelic","prepolymer","epoxy","adhesive","composite","engineering"],
     needsStructure: true,
     atoms: [],
@@ -6451,7 +6451,7 @@ window.POLYMER_DB = [
   },
   {
     name: "TDI-terminated polyether prepolymer (Adiprene L 100)", aka: ["Adiprene L 100","ADIPRENE L100","TDI-terminated urethane prepolymer","isocyanate prepolymer","castable urethane prepolymer"],
-    monomer: "polyether polyol capped with toluene diisocyanate", cls: "Step-growth (polyester)", cas: null,
+    monomer: "polyether polyol capped with toluene diisocyanate", cls: "Step-growth (polyurethane)", cas: null,
     tags: ["telechelic","prepolymer","polyurethane","elastomer","engineering"],
     needsStructure: true,
     atoms: [],
@@ -9717,7 +9717,7 @@ window.POLYMER_DB = [
   {
     // Built on the shared step-growth template; formula C12H22N2O4, repeat mass 258.3. Derives C4H10O2 + C8H12N2O2, which is the pair named below.
     name: "Poly(hexamethylene butylene urethane)", aka: ["HDI-BDO hard segment"], monomer: "1,4-butanediol + hexamethylene diisocyanate",
-    cls: "Step-growth (polyester)", cas: null,
+    cls: "Step-growth (polyurethane)", cas: null,
     tags: ["polyurethane","elastomer","specialty"],
     note: "An aliphatic polyurethane hard segment. Aliphatic isocyanates do not yellow in sunlight the way the aromatic ones do, which is the whole reason they cost more.",
     verified: false,
@@ -9727,7 +9727,7 @@ window.POLYMER_DB = [
   {
     // Built on the shared step-growth template; formula C10H18N2O4, repeat mass 230.3. Derives C2H6O2 + C8H12N2O2, which is the pair named below.
     name: "Poly(hexamethylene ethylene urethane)", aka: ["HDI-EG hard segment"], monomer: "ethylene glycol + hexamethylene diisocyanate",
-    cls: "Step-growth (polyester)", cas: null,
+    cls: "Step-growth (polyurethane)", cas: null,
     tags: ["polyurethane","elastomer","specialty"],
     note: "The shortest common aliphatic urethane hard segment, with the highest urethane density and the strongest hydrogen bonding of the aliphatic family.",
     verified: false,
@@ -9737,7 +9737,7 @@ window.POLYMER_DB = [
   {
     // Built on the shared step-growth template; formula C13H16N2O4, repeat mass 264.3. Derives C4H10O2 + C9H6N2O2, which is the pair named below.
     name: "Poly(tolylene butylene urethane)", aka: ["TDI-BDO hard segment"], monomer: "1,4-butanediol + toluene diisocyanate",
-    cls: "Step-growth (polyester)", cas: null,
+    cls: "Step-growth (polyurethane)", cas: null,
     tags: ["polyurethane","elastomer","specialty"],
     note: "The flexible-foam workhorse. Toluene diisocyanate is cheaper than MDI and more volatile, which is why its handling is the more hazardous of the two.",
     verified: false,
@@ -9747,7 +9747,7 @@ window.POLYMER_DB = [
   {
     // Built on the shared step-growth template; formula C17H16N2O4, repeat mass 312.3. Derives C15H10N2O2 + C2H6O2, which is the pair named below.
     name: "Poly(methylenediphenylene ethylene urethane)", aka: ["MDI-EG hard segment"], monomer: "ethylene glycol + 4,4'-methylenediphenyl diisocyanate",
-    cls: "Step-growth (polyester)", cas: null, tg: "139 °C", tgSource: "MacKnight, Yang and Kajiyama, in Analytical Calorimetry, Plenum, 99-105 (1968), doi:10.1007/978-1-4757-0001-5_14, Table I: D.P. series, x = 2, 139 °C, DSC. Second source: Polymer Handbook 4th ed. as quoted in EP0893459: 139 °C; CRC Handbook table (Fox) 412 K.",
+    cls: "Step-growth (polyurethane)", cas: null, tg: "139 °C", tgSource: "MacKnight, Yang and Kajiyama, in Analytical Calorimetry, Plenum, 99-105 (1968), doi:10.1007/978-1-4757-0001-5_14, Table I: D.P. series, x = 2, 139 °C, DSC. Second source: Polymer Handbook 4th ed. as quoted in EP0893459: 139 °C; CRC Handbook table (Fox) 412 K.",
     tags: ["polyurethane","elastomer","specialty"],
     note: "A short, densely hydrogen-bonded aromatic hard segment; the ethylene glycol chain extender packs the urethane groups closer than butanediol does, raising the hard-segment melting point.",
     verified: false,
@@ -9757,7 +9757,7 @@ window.POLYMER_DB = [
   {
     // Built on the shared step-growth template; formula C19H32N2O4, repeat mass 352.5. Derives C15H22N2O2 + C4H10O2, which is the pair named below.
     name: "Poly(methylenedicyclohexylene butylene urethane)", aka: ["H12MDI-BDO hard segment"], monomer: "1,4-butanediol + 4,4'-methylenebis(cyclohexyl isocyanate)",
-    cls: "Step-growth (polyester)", cas: null,
+    cls: "Step-growth (polyurethane)", cas: null,
     tags: ["polyurethane","elastomer","specialty"],
     note: "The hydrogenated MDI: same geometry, no aromatic ring, so it keeps the stiffness while losing the ultraviolet yellowing - the basis of light-stable elastomers and coatings.",
     verified: false,
@@ -9767,7 +9767,7 @@ window.POLYMER_DB = [
   {
     // Built on the shared step-growth template; formula C12H14N2O4, repeat mass 250.3. Derives C4H10O2 + C8H4N2O2, which is the pair named below.
     name: "Poly(phenylene butylene urethane)", aka: ["PPDI-BDO hard segment"], monomer: "1,4-butanediol + p-phenylene diisocyanate",
-    cls: "Step-growth (polyester)", cas: null,
+    cls: "Step-growth (polyurethane)", cas: null,
     tags: ["polyurethane","elastomer","specialty"],
     note: "A rigid, symmetric aromatic hard segment that crystallises far better than MDI, giving elastomers with unusually good high-temperature performance and rebound.",
     verified: false,
@@ -9957,7 +9957,7 @@ window.POLYMER_DB = [
   {
     // Built on the shared step-growth template; formula C16H28N2O4, repeat mass 312.4. Derives C12H18N2O2 + C4H10O2, which is the pair named below.
     name: "Poly(isophoronylene butylene urethane)", aka: ["IPDI-BDO hard segment"], monomer: "1,4-butanediol + isophorone diisocyanate",
-    cls: "Step-growth (polyester)", cas: null,
+    cls: "Step-growth (polyurethane)", cas: null,
     tags: ["polyurethane","elastomer","specialty"],
     note: "A cycloaliphatic diisocyanate with two very different NCO groups - one on the ring, one on a methylene - which react at different rates and give the staged cure that coatings formulators exploit.",
     verified: false,
@@ -9967,7 +9967,7 @@ window.POLYMER_DB = [
   {
     // Built on the shared step-growth template; formula C14H26N2O4, repeat mass 286.4. Derives C6H14O2 + C8H12N2O2, which is the pair named below.
     name: "Poly(hexamethylene hexamethylene urethane)", aka: ["HDI-HDO hard segment"], monomer: "1,6-hexanediol + hexamethylene diisocyanate",
-    cls: "Step-growth (polyester)", cas: null,
+    cls: "Step-growth (polyurethane)", cas: null,
     tags: ["polyurethane","elastomer","specialty"],
     note: "Both halves six carbons: the most symmetric of the aliphatic urethanes, and the most crystalline hard segment the family offers.",
     verified: false,
@@ -9977,7 +9977,7 @@ window.POLYMER_DB = [
   {
     // Built on the shared step-growth template; formula C11H12N2O4, repeat mass 236.2. Derives C2H6O2 + C9H6N2O2, which is the pair named below.
     name: "Poly(tolylene ethylene urethane)", aka: ["TDI-EG hard segment"], monomer: "ethylene glycol + toluene diisocyanate",
-    cls: "Step-growth (polyester)", cas: null,
+    cls: "Step-growth (polyurethane)", cas: null,
     tags: ["polyurethane","elastomer","specialty"],
     note: "The shortest chain extender on the cheapest aromatic isocyanate, giving the highest urethane density and the hardest segment of the TDI family.",
     verified: false,
@@ -9987,7 +9987,7 @@ window.POLYMER_DB = [
   {
     // Built on the shared step-growth template; formula C21H24N2O4, repeat mass 368.4. Derives C15H10N2O2 + C6H14O2, which is the pair named below.
     name: "Poly(methylenediphenylene hexamethylene urethane)", aka: ["MDI-HDO hard segment"], monomer: "1,6-hexanediol + 4,4'-methylenediphenyl diisocyanate",
-    cls: "Step-growth (polyester)", cas: null, tg: "91 °C", tgSource: "MacKnight, Yang and Kajiyama, in Analytical Calorimetry, Plenum, 99-105 (1968), doi:10.1007/978-1-4757-0001-5_14, Table I: D.P. series, x = 6, 91 °C, DSC.",
+    cls: "Step-growth (polyurethane)", cas: null, tg: "91 °C", tgSource: "MacKnight, Yang and Kajiyama, in Analytical Calorimetry, Plenum, 99-105 (1968), doi:10.1007/978-1-4757-0001-5_14, Table I: D.P. series, x = 6, 91 °C, DSC.",
     tags: ["polyurethane","elastomer","specialty"],
     note: "A longer chain extender softens the MDI hard segment and drops its melting point, which is how a formulator tunes processing temperature without changing isocyanate.",
     verified: false,

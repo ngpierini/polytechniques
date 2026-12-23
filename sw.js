@@ -47,6 +47,8 @@ const PRECACHE_URLS = [
   "polyesters.html",
   "polyamides.html",
   "polysaccharides.html",
+  "polyurethanes.html",
+  "other-polymers.html",
   "ring-opening-polymers.html",
   "conjugated-polymers.html",
   "block-copolymers.html",
