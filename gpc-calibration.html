@@ -60,6 +60,15 @@
     <p class="guide-note">
       Most GPC/SEC systems are calibrated with narrow polystyrene (or PMMA) standards, so the molecular weight your software reports is a "PS equivalent" value, the molecular weight a polystyrene chain would need to elute at the same retention time. Your actual polymer almost never has the same relationship between chain length and hydrodynamic size as polystyrene, so that number is only a true molecular weight if your sample happens to be polystyrene too.
     </p>
+
+    <div class="diagram-panel">
+      <svg class="diagram-svg" width="680" height="382" viewBox="0 0 680 382" role="img" aria-label="A size exclusion column cut open lengthwise, packed with porous beads that are sliced to show their pores. Large pink coils are between the beads near the outlet, gold medium coils are behind them, and small green coils are in the pores and farthest behind.">
+    <image href="figures/gpc-column.webp" width="680" height="382.5"/>
+    <g class="on-render"><path d="M24,40 L72,40 M65,36 L72,40 L65,44" stroke="#f2f8ff" stroke-width="1.4" fill="none"/><text x="24" y="28">solvent flow</text><rect x="441" y="42" width="118" height="20" rx="4" fill="#04101c" opacity="0.78"/><text x="500" y="56" text-anchor="middle">large: out first</text><rect x="313" y="42" width="70" height="20" rx="4" fill="#04101c" opacity="0.78"/><text x="348" y="56" text-anchor="middle">medium</text><rect x="198" y="42" width="96" height="20" rx="4" fill="#04101c" opacity="0.78"/><text x="246" y="56" text-anchor="middle">small: last</text><text x="24" y="334">inlet</text><text x="656" y="334" text-anchor="end">outlet</text><text x="340" y="362" text-anchor="middle">steel column, front half cut away; beads sliced to show their pores</text></g>
+      </svg>
+      <p class="diagram-caption">One moment in a size exclusion run, after all three sizes entered at the left together. Large coils do not fit in the pores, so they travel only in the solvent between the beads and leave first; medium coils enter the wider pores, and small coils wander through most of the pore space and leave last. Not to scale: a real column holds a vast number of beads a few micrometers across, and the coils are far smaller than drawn.</p>
+    </div>
+
     <p class="guide-note">
       The universal calibration principle says two polymers that elute at the same retention volume have the same hydrodynamic volume, which is proportional to [&eta;]&middot;M. Since intrinsic viscosity follows the Mark Houwink equation [&eta;] = K&middot;M<sup>&alpha;</sup>, you can convert between the calibration standard's apparent molecular weight and your polymer's true molecular weight if you know both polymers' K and &alpha; values in the same solvent.
     </p>
