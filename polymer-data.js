@@ -1421,7 +1421,7 @@ window.POLYMER_DB = [
   {
     name: "Macrocyclic bottlebrush", aka: ["cyclic bottlebrush", "ring bottlebrush polymer", "macrocyclic brush"],
     arch: "bottlebrush",
-    monomer: "cyclic polymer backbone by ring-expansion polymerisation, then grafting-from", cls: "Addition (vinyl)", cas: null,
+    monomer: "cyclic polymer backbone by ring-expansion polymerisation, then grafting-from", cls: "Bottlebrush copolymer (ATRP grafting-from)", cas: null,
     tags: ["bottlebrush", "self-assembly", "specialty"],
     atoms: [], bonds: [],
     needsStructure: true,
@@ -1430,7 +1430,7 @@ window.POLYMER_DB = [
   {
     name: "Core-shell cyclic bottlebrush", aka: ["nanobowl bottlebrush", "amphiphilic cyclic bottlebrush", "core-shell brush macrocycle"],
     type: "copolymer", arch: "bottlebrush", components: ["Polystyrene", "Poly(acrylic acid)"],
-    monomer: "cyclic backbone grafted with polystyrene-block-poly(acrylic acid) side chains", cls: "Bottlebrush copolymer (ROMP grafting-through)", cas: null,
+    monomer: "cyclic backbone grafted with polystyrene-block-poly(acrylic acid) side chains", cls: "Bottlebrush copolymer", cas: null,
     tags: ["copolymer", "bottlebrush", "styrenic", "self-assembly", "specialty"],
     note: "A macrocyclic bottlebrush whose side chains are themselves diblocks, hydrophobic polystyrene next to the backbone and hydrophilic poly(acrylic acid) outside, so each molecule is a core-shell cylinder closed into a ring. Exchanging the solvent from tetrahydrofuran to water walks the assemblies through spheres, then porous spheres, then nanobowls - spheres with a single large opening. A linear bottlebrush of matched backbone and side-chain lengths stops at porous spheres under the same conditions, so the ring topology is doing the work, apparently by changing how fast the aggregate's interior stiffens as solvent leaves. Pal, Garrison, Miao, Diodati, Veige and Sumerlin, Macromolecules 2022, 55, 7446."
   },
@@ -1472,7 +1472,7 @@ window.POLYMER_DB = [
   {
     name: "DNA-grafted polypeptide bottlebrush", aka: ["DNA-polypeptide molecular brush", "polypeptide bottlebrush", "DNA-g-polypeptide"],
     arch: "bottlebrush",
-    monomer: "alkyne-bearing polypeptide backbone, then azide-DNA by click coupling", cls: "Ring-opening (polyamide)", cas: null,
+    monomer: "alkyne-bearing polypeptide backbone, then azide-DNA by click coupling", cls: "Bottlebrush copolymer (nucleic acid hybrid)", cas: null,
     tags: ["bottlebrush", "biopolymer", "self-assembly", "biomedical", "specialty"],
     atoms: [], bonds: [],
     needsStructure: true,
@@ -1482,7 +1482,7 @@ window.POLYMER_DB = [
     name: "Poly(vinyl alcohol)-graft-poly(ethylene oxide)", aka: ["PVA-g-PEO", "PVA-g-PEO bottlebrush", "polyvinyl alcohol bottlebrush"],
     noScheme: "a bottlebrush is made from a macromonomer or by growing side chains off a finished backbone, so there is no small-molecule monomer that closes to this repeat unit - the backbone and the side chain come from different polymerisations",
     type: "copolymer", arch: "bottlebrush", components: ["Poly(vinyl alcohol)", "Poly(ethylene oxide)"],
-    monomer: "poly(vinyl alcohol) backbone grafted with poly(ethylene oxide)", cls: "Bottlebrush copolymer (ROMP grafting-through)", cas: null,
+    monomer: "poly(vinyl alcohol) backbone grafted with poly(ethylene oxide)", cls: "Bottlebrush copolymer", cas: null,
     tags: ["copolymer", "bottlebrush", "polyether", "water-soluble", "specialty"],
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: "S1", el: "*" }, { id: 5, el: "O" }, { id: 6, el: "C" }, { id: 7, el: "C" }, { id: 8, el: "O" }, { id: 9, el: "C" }, { id: 10, el: "C" }, { id: 11, el: "O" }, { id: 12, el: "C" }],
     bonds: [{ a: "S0", b: 2, order: 1 }, { a: 2, b: 3, order: 1 }, { a: 3, b: "S1", order: 1 }, { a: 3, b: 5, order: 1 }, { a: 5, b: 6, order: 1 }, { a: 6, b: 7, order: 1 }, { a: 7, b: 8, order: 1 }, { a: 8, b: 9, order: 1 }, { a: 9, b: 10, order: 1 }, { a: 10, b: 11, order: 1 }, { a: 11, b: 12, order: 1 }],
@@ -1513,7 +1513,7 @@ window.POLYMER_DB = [
   {
     name: "Bottlebrush by grafting-onto", aka: ["grafting-onto bottlebrush", "graft-onto molecular brush", "coupled-side-chain bottlebrush"],
     arch: "bottlebrush",
-    monomer: "reactive backbone plus end-functional side chains, coupled together", cls: "Addition (vinyl)", cas: null,
+    monomer: "reactive backbone plus end-functional side chains, coupled together", cls: "Bottlebrush copolymer (grafting-onto)", cas: null,
     tags: ["bottlebrush", "self-assembly", "specialty"],
     atoms: [], bonds: [],
     needsStructure: true,
@@ -1549,7 +1549,7 @@ window.POLYMER_DB = [
   {
     name: "Bottlebrush oil-additive friction modifier", aka: ["bottlebrush friction modifier", "anchor group bottlebrush", "graft copolymer lubricant additive", "poly(lauryl acrylate) brush"],
     arch: "bottlebrush",
-    monomer: "lauryl acrylate macromonomer with a poly(4-acryloylmorpholine) anchor block", cls: "Addition (acrylate)", cas: null,
+    monomer: "lauryl acrylate macromonomer with a poly(4-acryloylmorpholine) anchor block", cls: "Bottlebrush copolymer (RAFT grafting-through)", cas: null,
     tags: ["bottlebrush", "acrylate", "specialty"],
     atoms: [], bonds: [],
     needsStructure: true,
@@ -1559,7 +1559,7 @@ window.POLYMER_DB = [
     name: "Polypentenamer bottlebrush", aka: ["PCP bottlebrush", "polypentenamer-g-polystyrene", "cyclopentene-based bottlebrush"],
     noScheme: "a bottlebrush is made from a macromonomer or by growing side chains off a finished backbone, so there is no small-molecule monomer that closes to this repeat unit - the backbone and the side chain come from different polymerisations",
     arch: "bottlebrush",
-    monomer: "cyclopentene-based macromonomer, polymerised by ROMP", cls: "Ring-opening", cas: null,
+    monomer: "cyclopentene-based macromonomer, polymerised by ROMP", cls: "Bottlebrush copolymer (ROMP grafting-through)", cas: null,
     tags: ["bottlebrush", "styrenic", "specialty"],
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "C" }, { id: "S1", el: "*" }, { id: 8, el: "C" }, { id: 9, el: "C" }, { id: 10, el: "C" }, { id: 11, el: "C" }, { id: 12, el: "C" }, { id: 13, el: "C" }, { id: 14, el: "C" }, { id: 15, el: "C" }, { id: 16, el: "C" }, { id: 17, el: "C" }, { id: 18, el: "C" }, { id: 19, el: "C" }, { id: 20, el: "C" }, { id: 21, el: "C" }, { id: 22, el: "C" }, { id: 23, el: "C" }, { id: 24, el: "C" }],
     bonds: [{ a: "S0", b: 2, order: 1 }, { a: 2, b: 3, order: 1 }, { a: 3, b: 4, order: 2 }, { a: 4, b: 5, order: 1 }, { a: 5, b: 6, order: 1 }, { a: 6, b: "S1", order: 1 }, { a: 6, b: 8, order: 1 }, { a: 8, b: 9, order: 1 }, { a: 9, b: 10, order: 1 }, { a: 10, b: 11, order: 2 }, { a: 11, b: 12, order: 1 }, { a: 12, b: 13, order: 2 }, { a: 13, b: 14, order: 1 }, { a: 14, b: 15, order: 2 }, { a: 10, b: 15, order: 1 }, { a: 9, b: 16, order: 1 }, { a: 16, b: 17, order: 1 }, { a: 17, b: 18, order: 1 }, { a: 18, b: 19, order: 2 }, { a: 19, b: 20, order: 1 }, { a: 20, b: 21, order: 2 }, { a: 21, b: 22, order: 1 }, { a: 22, b: 23, order: 2 }, { a: 18, b: 23, order: 1 }, { a: 17, b: 24, order: 1 }],
@@ -1572,7 +1572,7 @@ window.POLYMER_DB = [
   {
     name: "Bottlebrush by RAFT grafting-through", aka: ["RAFT bottlebrush", "RAFT macromonomer brush", "graft-through RAFT polymer"],
     arch: "bottlebrush",
-    monomer: "vinyl-terminated macromonomer polymerised under RAFT control", cls: "Addition (vinyl)", cas: null,
+    monomer: "vinyl-terminated macromonomer polymerised under RAFT control", cls: "Bottlebrush copolymer (RAFT grafting-through)", cas: null,
     tags: ["bottlebrush", "specialty"],
     atoms: [], bonds: [],
     needsStructure: true,
@@ -1618,7 +1618,7 @@ window.POLYMER_DB = [
   {
     name: "Core-shell bottlebrush", aka: ["core-shell brush", "block-side-chain bottlebrush", "amphiphilic bottlebrush"],
     arch: "bottlebrush",
-    monomer: "backbone grafted with diblock side chains", cls: "Ring-opening (polyamide)", cas: null,
+    monomer: "backbone grafted with diblock side chains", cls: "Bottlebrush copolymer (grafting-onto)", cas: null,
     tags: ["bottlebrush", "polyester", "polyether", "self-assembly", "biomedical", "specialty"],
     atoms: [], bonds: [],
     needsStructure: true,
@@ -1634,7 +1634,7 @@ window.POLYMER_DB = [
   {
     name: "Synthetic mucin mimic", aka: ["lubricin mimic", "bottlebrush glycopolymer", "mucin-mimetic brush", "biolubricant mimic"],
     arch: "bottlebrush",
-    monomer: "glycosylated or polyelectrolyte side chains on a surface-binding backbone", cls: "Addition (vinyl)", cas: null,
+    monomer: "glycosylated or polyelectrolyte side chains on a surface-binding backbone", cls: "Bottlebrush copolymer", cas: null,
     tags: ["bottlebrush", "biomedical", "water-soluble", "specialty"],
     atoms: [], bonds: [],
     needsStructure: true,
@@ -1697,7 +1697,7 @@ window.POLYMER_DB = [
   {
     name: "Poly(p-phenylene vinylene)", aka: ["PPV", "poly(1,4-phenylene vinylene)"],
     noScheme: "made by eliminating from a precursor polymer (the Gilch or Wessling route) rather than by polymerising a monomer, so closing this repeat unit would invent a monomer that was never in the pot",
-    monomer: "p-xylylene precursor (Gilch or Wessling route)", cls: "Addition (vinyl)", cas: "26009-24-5",
+    monomer: "p-xylylene precursor (Gilch or Wessling route)", cls: "Addition (p-xylylene)", cas: "26009-24-5",
     tags: ["conductive", "optical", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "C" }, { id: 7, el: "C" }, { id: 8, el: "C" }, { id: 9, el: "C" }, { id: "S1", el: "*" }],
@@ -1773,7 +1773,7 @@ window.POLYMER_DB = [
   {
     name: "Poly(2-methyl-2-oxazoline)", aka: ["PMeOx", "PMOXA", "poly(2-methyl oxazoline)"],
     noScheme: "a 2-oxazoline rearranges as it polymerises: the five-membered ring becomes an amide-linked backbone, so closing this repeat unit gives a three-membered acetylaziridine with the right molecular formula and the wrong structure entirely",
-    monomer: "2-methyl-2-oxazoline", cls: "Ring-opening (polyamide)", cas: null, tg: "79 °C", tgSource: "Eindhoven University of Technology thesis 200513223, Table 3.5: 79 °C. Second source: University of Reading (poly(2-oxazoline) solid dispersions), DSC second heating: 82.7.",
+    monomer: "2-methyl-2-oxazoline", cls: "Ring-opening", cas: null, tg: "79 °C", tgSource: "Eindhoven University of Technology thesis 200513223, Table 3.5: 79 °C. Second source: University of Reading (poly(2-oxazoline) solid dispersions), DSC second heating: 82.7.",
     tags: ["water-soluble", "biomedical", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "N" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "O" }, { id: 6, el: "C" }, { id: 7, el: "C" }, { id: "S1", el: "*" }],
@@ -1783,7 +1783,7 @@ window.POLYMER_DB = [
   {
     name: "Poly(2-isopropyl-2-oxazoline)", aka: ["PiPrOx", "PIPOZ", "poly(2-isopropyl oxazoline)"],
     noScheme: "a 2-oxazoline rearranges as it polymerises: the five-membered ring becomes an amide-linked backbone, so closing this repeat unit gives a three-membered acetylaziridine with the right molecular formula and the wrong structure entirely",
-    monomer: "2-isopropyl-2-oxazoline", cls: "Ring-opening (polyamide)", cas: null, tg: "69 °C", tgSource: "University of Reading (poly(2-oxazoline) solid dispersions), DSC second heating: 69.3 °C. Second source: Macromolecules (2019), doi:10.1021/acs.macromol.9b01234, Table 1: 66.9.",
+    monomer: "2-isopropyl-2-oxazoline", cls: "Ring-opening", cas: null, tg: "69 °C", tgSource: "University of Reading (poly(2-oxazoline) solid dispersions), DSC second heating: 69.3 °C. Second source: Macromolecules (2019), doi:10.1021/acs.macromol.9b01234, Table 1: 66.9.",
     tags: ["water-soluble", "thermoresponsive", "biomedical", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "N" }, { id: 3, el: "C" }, { id: 4, el: "O" }, { id: 5, el: "C" }, { id: 6, el: "C" }, { id: 7, el: "C" }, { id: 8, el: "C" }, { id: 9, el: "C" }, { id: "S1", el: "*" }],
@@ -1963,7 +1963,7 @@ window.POLYMER_DB = [
   {
     name: "Polyimide (PMDA-ODA)", aka: ["PI", "Kapton", "PMDA-ODA polyimide", "poly(pyromellitimide)", "aromatic polyimide"],
     noScheme: "an imide is closed in a second step: the dianhydride and diamine first give a poly(amic acid), which is then cyclodehydrated, so reversing this repeat unit cuts inside the imide ring and returns a macrocyclic amic acid nobody makes",
-    monomer: "pyromellitic dianhydride + 4,4'-oxydianiline", cls: "Step-growth (polyamide)", cas: null, tg: "383 °C", tgSource: "Polymers 17, 1385 (2025), doi:10.3390/polym17101385: 383.2 °C by DSC, second scan, film from DMAc. Second source: PMC11991488: 396 by DMA; US DOE report 948581: 360-410.",
+    monomer: "pyromellitic dianhydride + 4,4'-oxydianiline", cls: "Step-growth (polyimide)", cas: null, tg: "383 °C", tgSource: "Polymers 17, 1385 (2025), doi:10.3390/polym17101385: 383.2 °C by DSC, second scan, film from DMAc. Second source: PMC11991488: 396 by DMA; US DOE report 948581: 360-410.",
     tags: ["engineering", "high-temperature", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "N" }, { id: 3, el: "C" }, { id: 4, el: "O" }, { id: 5, el: "C" }, { id: 6, el: "C" }, { id: 7, el: "C" }, { id: 8, el: "C" }, { id: 9, el: "C" }, { id: 10, el: "C" }, { id: 11, el: "C" }, { id: 12, el: "O" }, { id: 13, el: "C" }, { id: 14, el: "O" }, { id: 15, el: "N" }, { id: 16, el: "C" }, { id: 17, el: "O" }, { id: 18, el: "C" }, { id: 19, el: "C" }, { id: 20, el: "C" }, { id: 21, el: "C" }, { id: 22, el: "C" }, { id: 23, el: "C" }, { id: 24, el: "O" }, { id: 25, el: "C" }, { id: 26, el: "C" }, { id: 27, el: "C" }, { id: 28, el: "C" }, { id: 29, el: "C" }, { id: 30, el: "C" }, { id: "S1", el: "*" }],
@@ -1973,7 +1973,7 @@ window.POLYMER_DB = [
   {
     name: "Polybenzimidazole", aka: ["PBI", "poly(2,2'-m-phenylene-5,5'-bibenzimidazole)", "Celazole"],
     noScheme: "made by condensing a bis(o-diamine) with a diacid or its diphenyl ester: each amide that forms closes onto the neighbouring amine and loses a second water to become the imidazole ring, so the ring holds atoms of both monomers and no single cut returns them",
-    monomer: "3,3'-diaminobenzidine + isophthalic acid", cls: "Step-growth (polyamide)", cas: "32075-68-6", tg: "427 °C", tgSource: "PBI Performance Products, Celazole U-60 Typical Properties: 427 °C by DMA. Second source: US DOE report 948581: about 427.",
+    monomer: "3,3'-diaminobenzidine + isophthalic acid", cls: "Step-growth (aromatic heterocycle)", cas: "32075-68-6", tg: "427 °C", tgSource: "PBI Performance Products, Celazole U-60 Typical Properties: 427 °C by DMA. Second source: US DOE report 948581: about 427.",
     tags: ["engineering", "high-temperature", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "C" }, { id: 7, el: "C" }, { id: 8, el: "N" }, { id: 9, el: "C" }, { id: 10, el: "C" }, { id: 11, el: "C" }, { id: 12, el: "C" }, { id: 13, el: "C" }, { id: 14, el: "C" }, { id: 15, el: "C" }, { id: 16, el: "N" }, { id: 17, el: "C" }, { id: "S1", el: "*" }, { id: 19, el: "N" }, { id: 20, el: "C" }, { id: 21, el: "C" }, { id: 22, el: "C" }, { id: 23, el: "C" }, { id: 24, el: "C" }, { id: 25, el: "N" }, { id: 26, el: "C" }],
@@ -2245,8 +2245,8 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(N,N-diethylacrylamide)", aka: ["PDEAAm", "poly(diethylacrylamide)"],
-    monomer: "N,N-diethylacrylamide", cls: "Addition (acrylate)", cas: null, tg: "87 °C", tgSource: "ACS Macro Lett. supporting information mz6c00300: 87.0 °C, DSC. Second source: Polymer Source P18100-DEAMD: 81 °C, DSC midpoint.",
-    tags: ["acrylate", "water-soluble", "thermoresponsive", "specialty"],
+    monomer: "N,N-diethylacrylamide", cls: "Addition (vinyl)", cas: null, tg: "87 °C", tgSource: "ACS Macro Lett. supporting information mz6c00300: 87.0 °C, DSC. Second source: Polymer Source P18100-DEAMD: 81 °C, DSC midpoint.",
+    tags: ["acrylic", "water-soluble", "thermoresponsive", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: "S1", el: "*" }, { id: 5, el: "C" }, { id: 6, el: "O" }, { id: 7, el: "N" }, { id: 8, el: "C" }, { id: 9, el: "C" }, { id: 10, el: "C" }, { id: 11, el: "C" }],
     bonds: [{ a: "S0", b: 2, order: 1 }, { a: 2, b: 3, order: 1 }, { a: 3, b: "S1", order: 1 }, { a: 3, b: 5, order: 1 }, { a: 5, b: 6, order: 2 }, { a: 5, b: 7, order: 1 }, { a: 7, b: 8, order: 1 }, { a: 8, b: 9, order: 1 }, { a: 7, b: 10, order: 1 }, { a: 10, b: 11, order: 1 }],
@@ -2283,7 +2283,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(methacrylamide)", aka: ["PMAAm", "poly(methacrylamide)"],
-    monomer: "methacrylamide", cls: "Addition (methacrylate)", cas: null,
+    monomer: "methacrylamide", cls: "Addition (vinyl)", cas: null,
     tags: ["water-soluble", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: "S1", el: "*" }, { id: 6, el: "C" }, { id: 7, el: "N" }, { id: 8, el: "O" }],
@@ -2385,7 +2385,7 @@ window.POLYMER_DB = [
   {
     name: "Poly(benzoxazole)", aka: ["PBO", "Zylon", "poly(p-phenylene benzobisoxazole)"],
     noScheme: "made by condensing a bis(o-aminophenol) with a diacid in polyphosphoric acid: each amide closes onto the neighbouring hydroxyl and loses a second water to become the oxazole ring, so the ring holds atoms of both monomers and no single cut returns them",
-    monomer: "diaminoresorcinol + terephthalic acid", cls: "Step-growth (polyamide)", cas: null,
+    monomer: "diaminoresorcinol + terephthalic acid", cls: "Step-growth (aromatic heterocycle)", cas: null,
     tags: ["engineering", "high-temperature", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "C" }, { id: 7, el: "C" }, { id: 8, el: "C" }, { id: 9, el: "N" }, { id: 10, el: "C" }, { id: 11, el: "C" }, { id: 12, el: "C" }, { id: 13, el: "C" }, { id: 14, el: "C" }, { id: 15, el: "C" }, { id: 16, el: "O" }, { id: 17, el: "O" }, { id: 18, el: "C" }, { id: 19, el: "N" }, { id: "S1", el: "*" }],
@@ -2720,7 +2720,7 @@ window.POLYMER_DB = [
   {
     name: "Parylene N", aka: ["poly(p-xylylene)", "parylene", "PPX"],
     noScheme: "formed by vapour-phase polymerisation of the p-xylylene diradical cracked from [2.2]paracyclophane, so the species that polymerises is a transient diradical rather than the cyclophane the drawing would close to",
-    monomer: "[2.2]paracyclophane (vapour-phase pyrolysis)", cls: "Addition (vinyl)", cas: null,
+    monomer: "[2.2]paracyclophane (vapour-phase pyrolysis)", cls: "Addition (p-xylylene)", cas: null,
     tags: ["engineering", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "C" }, { id: 7, el: "C" }, { id: 8, el: "C" }, { id: 9, el: "C" }, { id: "S1", el: "*" }],
@@ -2730,7 +2730,7 @@ window.POLYMER_DB = [
   {
     name: "Parylene C", aka: ["poly(chloro-p-xylylene)", "parylene C coating"],
     noScheme: "the same vapour-phase diradical route as Parylene N, from dichloro[2.2]paracyclophane, so closing this repeat unit names a cyclophane rather than the diradical that actually polymerises",
-    monomer: "dichloro[2.2]paracyclophane", cls: "Addition (vinyl)", cas: null, tg: "53 °C", tgSource: "Caltech thesis 7053, Chapter 5: 53.4 °C by DMA, as deposited. Second source: Purdue, MEMS 2017 paper: about 52 °C by DSC.",
+    monomer: "dichloro[2.2]paracyclophane", cls: "Addition (p-xylylene)", cas: null, tg: "53 °C", tgSource: "Caltech thesis 7053, Chapter 5: 53.4 °C by DMA, as deposited. Second source: Purdue, MEMS 2017 paper: about 52 °C by DSC.",
     tags: ["engineering", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "C" }, { id: 7, el: "C" }, { id: 8, el: "C" }, { id: 9, el: "Cl" }, { id: 10, el: "C" }, { id: "S1", el: "*" }],
@@ -2894,8 +2894,8 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(N-acryloylmorpholine)", aka: ["PNAM", "poly(4-acryloylmorpholine)", "PAcM"],
-    monomer: "4-acryloylmorpholine", cls: "Addition (acrylate)", cas: null, tg: "147 °C", tgSource: "Andrews & Grulke, Glass Transition Temperatures of Polymers, in Polymer Handbook, 4th ed., Wiley (1999), Sect. VI, Table 1: 420 K. Second source: Du et al., Polymers 17, 3125 (2025), doi:10.3390/polym17233125: 155 °C, DSC; ACS Macro Lett. SI mz6c00300: 135.1 °C, DSC.",
-    tags: ["acrylate", "water-soluble", "biomedical", "specialty"],
+    monomer: "4-acryloylmorpholine", cls: "Addition (vinyl)", cas: null, tg: "147 °C", tgSource: "Andrews & Grulke, Glass Transition Temperatures of Polymers, in Polymer Handbook, 4th ed., Wiley (1999), Sect. VI, Table 1: 420 K. Second source: Du et al., Polymers 17, 3125 (2025), doi:10.3390/polym17233125: 155 °C, DSC; ACS Macro Lett. SI mz6c00300: 135.1 °C, DSC.",
+    tags: ["acrylic", "water-soluble", "biomedical", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: "S1", el: "*" }, { id: 5, el: "C" }, { id: 6, el: "O" }, { id: 7, el: "N" }, { id: 8, el: "C" }, { id: 9, el: "C" }, { id: 10, el: "O" }, { id: 11, el: "C" }, { id: 12, el: "C" }],
     bonds: [{ a: "S0", b: 2, order: 1 }, { a: 2, b: 3, order: 1 }, { a: 3, b: "S1", order: 1 }, { a: 3, b: 5, order: 1 }, { a: 5, b: 6, order: 2 }, { a: 5, b: 7, order: 1 }, { a: 7, b: 8, order: 1 }, { a: 8, b: 9, order: 1 }, { a: 9, b: 10, order: 1 }, { a: 10, b: 11, order: 1 }, { a: 11, b: 12, order: 1 }, { a: 7, b: 12, order: 1 }],
@@ -2912,8 +2912,8 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(2-acrylamido-2-methylpropane sulfonic acid)", aka: ["PAMPS", "poly(AMPS)", "polyAMPS"],
-    monomer: "2-acrylamido-2-methylpropane sulfonic acid", cls: "Addition (acrylate)", cas: null,
-    tags: ["acrylate", "water-soluble", "polyelectrolyte", "specialty"],
+    monomer: "2-acrylamido-2-methylpropane sulfonic acid", cls: "Addition (vinyl)", cas: null,
+    tags: ["acrylic", "water-soluble", "polyelectrolyte", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: "S1", el: "*" }, { id: 5, el: "C" }, { id: 6, el: "O" }, { id: 7, el: "N" }, { id: 8, el: "C" }, { id: 9, el: "C" }, { id: 10, el: "C" }, { id: 11, el: "C" }, { id: 12, el: "S" }, { id: 13, el: "O" }, { id: 14, el: "O" }, { id: 15, el: "O" }],
     bonds: [{ a: "S0", b: 2, order: 1 }, { a: 2, b: 3, order: 1 }, { a: 3, b: "S1", order: 1 }, { a: 3, b: 5, order: 1 }, { a: 5, b: 6, order: 2 }, { a: 5, b: 7, order: 1 }, { a: 7, b: 8, order: 1 }, { a: 8, b: 9, order: 1 }, { a: 8, b: 10, order: 1 }, { a: 8, b: 11, order: 1 }, { a: 11, b: 12, order: 1 }, { a: 12, b: 13, order: 2 }, { a: 12, b: 14, order: 2 }, { a: 12, b: 15, order: 1 }],
@@ -2941,7 +2941,7 @@ window.POLYMER_DB = [
   {
     name: "Poly(2-methoxy-5-(2-ethylhexyloxy)-p-phenylene vinylene)", aka: ["MEH-PPV", "MEH PPV"],
     noScheme: "the same precursor-polymer elimination route as unsubstituted PPV - a substituted p-xylylene precursor is polymerised and then eliminated, so no monomer closes to this repeat unit",
-    monomer: "substituted p-xylylene precursor", cls: "Addition (vinyl)", cas: null, tg: "66 °C", tgSource: "Solvent effects on MEH-PPV thin films, Rutgers thesis 45092, Table 3.1: 64 to 68 °C by DSC. Second source: OSTI 1657243, table: 65 and 66 °C by DSC.",
+    monomer: "substituted p-xylylene precursor", cls: "Addition (p-xylylene)", cas: null, tg: "66 °C", tgSource: "Solvent effects on MEH-PPV thin films, Rutgers thesis 45092, Table 3.1: 64 to 68 °C by DSC. Second source: OSTI 1657243, table: 65 and 66 °C by DSC.",
     tags: ["conductive", "optical", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "C" }, { id: 7, el: "C" }, { id: 8, el: "C" }, { id: 9, el: "C" }, { id: 10, el: "O" }, { id: 11, el: "C" }, { id: "S1", el: "*" }, { id: 13, el: "O" }, { id: 14, el: "C" }, { id: 15, el: "C" }, { id: 16, el: "C" }, { id: 17, el: "C" }, { id: 18, el: "C" }, { id: 19, el: "C" }, { id: 20, el: "C" }, { id: 21, el: "C" }],
@@ -2979,7 +2979,7 @@ window.POLYMER_DB = [
   {
     name: "Polyetherimide", aka: ["PEI (Ultem)", "Ultem", "poly(ether imide)"],
     noScheme: "an imide is closed in a second step: the dianhydride and diamine first give a poly(amic acid), which is then cyclodehydrated, so reversing this repeat unit cuts inside the imide ring and returns a macrocyclic amic acid nobody makes",
-    monomer: "bisphenol A dianhydride + m-phenylenediamine", cls: "Step-growth (polyamide)", cas: "61128-46-9", tg: "217 °C", tgSource: "SABIC ULTEM Resin 1000 data sheet: 217 °C. Second source: Curbell Plastics thermoplastics guide: about 217.",
+    monomer: "bisphenol A dianhydride + m-phenylenediamine", cls: "Step-growth (polyimide)", cas: "61128-46-9", tg: "217 °C", tgSource: "SABIC ULTEM Resin 1000 data sheet: 217 °C. Second source: Curbell Plastics thermoplastics guide: about 217.",
     tags: ["engineering", "high-temperature", "specialty"],
     verified: false,
     atoms: [{"id":"S0","el":"*"},{"id":1,"el":"C"},{"id":2,"el":"C"},{"id":3,"el":"C"},{"id":4,"el":"C"},{"id":5,"el":"C"},{"id":6,"el":"C"},{"id":7,"el":"C"},{"id":8,"el":"O"},{"id":9,"el":"C"},{"id":10,"el":"O"},{"id":11,"el":"N"},{"id":12,"el":"O"},{"id":13,"el":"C"},{"id":14,"el":"C"},{"id":15,"el":"C"},{"id":16,"el":"C"},{"id":17,"el":"C"},{"id":18,"el":"C"},{"id":19,"el":"C"},{"id":20,"el":"O"},{"id":21,"el":"C"},{"id":22,"el":"O"},{"id":23,"el":"N"},{"id":24,"el":"O"},{"id":25,"el":"C"},{"id":26,"el":"C"},{"id":27,"el":"C"},{"id":28,"el":"C"},{"id":29,"el":"C"},{"id":30,"el":"C"},{"id":31,"el":"C"},{"id":32,"el":"C"},{"id":33,"el":"C"},{"id":34,"el":"C"},{"id":35,"el":"C"},{"id":36,"el":"C"},{"id":37,"el":"C"},{"id":38,"el":"C"},{"id":39,"el":"C"},{"id":40,"el":"C"},{"id":41,"el":"C"},{"id":42,"el":"C"},{"id":43,"el":"C"},{"id":44,"el":"C"},{"id":45,"el":"C"},{"id":"S1","el":"*"}], bonds: [{"a":1,"b":2,"order":2},{"a":2,"b":3,"order":1},{"a":3,"b":4,"order":2},{"a":4,"b":5,"order":1},{"a":5,"b":6,"order":2},{"a":6,"b":1,"order":1},{"a":1,"b":7,"order":1},{"a":7,"b":8,"order":2},{"a":7,"b":11,"order":1},{"a":11,"b":9,"order":1},{"a":9,"b":10,"order":2},{"a":9,"b":2,"order":1},{"a":4,"b":12,"order":1},{"a":13,"b":14,"order":2},{"a":14,"b":15,"order":1},{"a":15,"b":16,"order":2},{"a":16,"b":17,"order":1},{"a":17,"b":18,"order":2},{"a":18,"b":13,"order":1},{"a":13,"b":19,"order":1},{"a":19,"b":20,"order":2},{"a":19,"b":23,"order":1},{"a":23,"b":21,"order":1},{"a":21,"b":22,"order":2},{"a":21,"b":14,"order":1},{"a":16,"b":24,"order":1},{"a":25,"b":26,"order":2},{"a":26,"b":27,"order":1},{"a":27,"b":28,"order":2},{"a":28,"b":29,"order":1},{"a":29,"b":30,"order":2},{"a":30,"b":25,"order":1},{"a":31,"b":32,"order":2},{"a":32,"b":33,"order":1},{"a":33,"b":34,"order":2},{"a":34,"b":35,"order":1},{"a":35,"b":36,"order":2},{"a":36,"b":31,"order":1},{"a":12,"b":25,"order":1},{"a":28,"b":37,"order":1},{"a":37,"b":38,"order":1},{"a":37,"b":39,"order":1},{"a":37,"b":31,"order":1},{"a":34,"b":24,"order":1},{"a":40,"b":41,"order":2},{"a":41,"b":42,"order":1},{"a":42,"b":43,"order":2},{"a":43,"b":44,"order":1},{"a":44,"b":45,"order":2},{"a":45,"b":40,"order":1},{"a":23,"b":40,"order":1},{"a":"S0","b":11,"order":1},{"a":42,"b":"S1","order":1}],
@@ -3008,7 +3008,7 @@ window.POLYMER_DB = [
   {
     name: "Poly(1,3,4-oxadiazole)", aka: ["POD", "polyoxadiazole", "poly(aryl oxadiazole)"],
     noScheme: "made from a diacid and hydrazine in oleum or polyphosphoric acid: a polyhydrazide forms first and each hydrazide cyclodehydrates to the oxadiazole ring, so the ring holds atoms of both monomers and no single cut returns them",
-    monomer: "terephthalic acid + hydrazine sulfate", cls: "Step-growth (polyamide)", cas: null,
+    monomer: "terephthalic acid + hydrazine sulfate", cls: "Step-growth (aromatic heterocycle)", cas: null,
     tags: ["engineering", "high-temperature", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "C" }, { id: 7, el: "C" }, { id: 8, el: "C" }, { id: 9, el: "N" }, { id: 10, el: "N" }, { id: 11, el: "C" }, { id: 12, el: "O" }, { id: "S1", el: "*" }],
@@ -3072,7 +3072,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(lactide-co-caprolactone)", aka: ["PLCL", "poly(L-lactide-co-caprolactone)"],
-    monomer: "lactide + caprolactone", cls: "Step-growth (polyester)", cas: null,
+    monomer: "lactide + caprolactone", cls: "Copolymer (ring-opening, polyester)", cas: null,
     tags: ["copolymer", "biodegradable", "biomedical", "specialty"],
     verified: false,
     atoms: [], bonds: [],
@@ -3373,8 +3373,8 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(N-isopropylacrylamide-co-acrylic acid)", aka: ["PNIPAM-co-AA", "poly(NIPAM-co-AA)"],
-    monomer: "N-isopropylacrylamide + acrylic acid", cls: "Addition (acrylate)", cas: null,
-    tags: ["copolymer", "acrylate", "water-soluble", "thermoresponsive", "biomedical", "specialty"],
+    monomer: "N-isopropylacrylamide + acrylic acid", cls: "Addition (vinyl)", cas: null,
+    tags: ["copolymer", "acrylic", "water-soluble", "thermoresponsive", "biomedical", "specialty"],
     verified: false,
     atoms: [], bonds: [],
     needsStructure: true,
@@ -3418,7 +3418,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(glycolide-co-trimethylene carbonate)", aka: ["PGA-co-TMC", "Maxon", "poly(glycolide-co-trimethylene carbonate)"],
-    monomer: "glycolide + trimethylene carbonate", cls: "Step-growth (polyester)", cas: null,
+    monomer: "glycolide + trimethylene carbonate", cls: "Copolymer (ring-opening, polyester)", cas: null,
     tags: ["copolymer", "biodegradable", "biomedical", "specialty"],
     verified: false,
     atoms: [], bonds: [],
@@ -3437,7 +3437,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(acrylonitrile-co-butadiene-co-styrene) high-rubber", aka: ["HRG ABS", "high rubber graft ABS"],
-    monomer: "butadiene rubber grafted with styrene and acrylonitrile", cls: "Addition (diene)", cas: null,
+    monomer: "butadiene rubber grafted with styrene and acrylonitrile", cls: "Terpolymer (addition)", cas: null,
     tags: ["copolymer", "engineering", "specialty"],
     verified: false,
     atoms: [], bonds: [],
@@ -3624,7 +3624,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Polypropylenimine dendrimer", aka: ["PPI dendrimer", "DAB dendrimer", "Astramol"],
-    monomer: "diaminobutane core + acrylonitrile, then hydrogenation, iterated", cls: "Step-growth (polyamide)", cas: null,
+    monomer: "diaminobutane core + acrylonitrile, then hydrogenation, iterated", cls: "Step-growth (polyamine)", cas: null,
     tags: ["water-soluble", "polyelectrolyte", "drug delivery", "specialty"],
     verified: false,
     atoms: [], bonds: [],
@@ -3642,7 +3642,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(2-oxazoline) gradient copolymer", aka: ["POx gradient copolymer", "poly(2-oxazoline) copolymer"],
-    monomer: "two 2-substituted oxazolines of differing reactivity", cls: "Ring-opening (polyamide)", cas: null,
+    monomer: "two 2-substituted oxazolines of differing reactivity", cls: "Ring-opening", cas: null,
     tags: ["copolymer", "water-soluble", "biomedical", "specialty"],
     verified: false,
     atoms: [], bonds: [],
@@ -3689,7 +3689,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(malic acid-co-lactide)", aka: ["PMLA-co-PLA", "poly(malic acid-co-lactic acid)"],
-    monomer: "malic acid + lactide", cls: "Step-growth (polyester)", cas: null,
+    monomer: "malic acid + lactide", cls: "Copolymer (ring-opening, polyester)", cas: null,
     tags: ["copolymer", "biodegradable", "drug delivery", "biomedical", "specialty"],
     verified: false,
     atoms: [], bonds: [],
@@ -3779,7 +3779,7 @@ window.POLYMER_DB = [
       source: "Odian, Principles of Polymerization (4th ed.), §5-2i-1"
     },
     name: "Butyl rubber", aka: ["IIR", "isobutylene-isoprene rubber", "poly(isobutylene-co-isoprene)"],
-    monomer: "isobutylene + a little isoprene", cls: "Addition (diene)", cas: null,
+    monomer: "isobutylene + a little isoprene", cls: "Copolymer (addition)", cas: null,
     tags: ["copolymer", "elastomer", "specialty"],
     verified: false,
     atoms: [], bonds: [],
@@ -3788,7 +3788,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Halobutyl rubber", aka: ["CIIR", "BIIR", "chlorobutyl", "bromobutyl", "halogenated butyl rubber"],
-    monomer: "butyl rubber + chlorine or bromine", cls: "Addition (diene)", cas: null,
+    monomer: "butyl rubber + chlorine or bromine", cls: "Copolymer (addition)", cas: null,
     tags: ["copolymer", "elastomer", "specialty"],
     verified: false,
     atoms: [], bonds: [],
@@ -3797,7 +3797,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Ethylene propylene diene monomer rubber", aka: ["EPDM", "ethylene propylene diene rubber"],
-    monomer: "ethylene + propylene + a non-conjugated diene", cls: "Addition (diene)", cas: null,
+    monomer: "ethylene + propylene + a non-conjugated diene", cls: "Terpolymer (addition)", cas: null,
     tags: ["copolymer", "elastomer", "specialty"],
     verified: false,
     atoms: [], bonds: [],
@@ -3825,7 +3825,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Hydrogenated nitrile rubber", aka: ["HNBR", "hydrogenated acrylonitrile butadiene rubber"],
-    monomer: "nitrile rubber, selectively hydrogenated", cls: "Addition (diene)", cas: null,
+    monomer: "nitrile rubber, selectively hydrogenated", cls: "Copolymer (addition)", cas: null,
     tags: ["copolymer", "elastomer", "specialty"],
     verified: false,
     atoms: [], bonds: [],
@@ -3862,7 +3862,7 @@ window.POLYMER_DB = [
   {
     name: "Aliphatic polyketone", aka: ["POK", "Carilon", "poly(ethylene-alt-carbon monoxide)"],
     noScheme: "an alternating copolymer: the repeat unit spans one of each monomer, so cutting it in half is the whole question and the drawing does not say where the join was",
-    monomer: "carbon monoxide + ethylene", cls: "Addition (vinyl)", cas: null, tg: "7 °C", tgSource: "PerkinElmer application note, Characterization of Polyketone Copolymer by High Speed DSC: onset 7 °C. Second source: Russ. Chem. Rev., RCR840: 12 °C for the terpolymer with 6 mol% propylene.",
+    monomer: "carbon monoxide + ethylene", cls: "Copolymer (addition)", cas: null, tg: "7 °C", tgSource: "PerkinElmer application note, Characterization of Polyketone Copolymer by High Speed DSC: onset 7 °C. Second source: Russ. Chem. Rev., RCR840: 12 °C for the terpolymer with 6 mol% propylene.",
     tags: ["engineering", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "O" }, { id: "S1", el: "*" }],
@@ -4024,7 +4024,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Styrene-ethylene-butylene-styrene", aka: ["SEBS", "hydrogenated SBS", "Kraton G"],
-    monomer: "styrene-butadiene-styrene, hydrogenated", cls: "Addition (diene)", cas: null,
+    monomer: "styrene-butadiene-styrene, hydrogenated", cls: "Block copolymer (thermoplastic elastomer)", cas: null,
     tags: ["copolymer", "elastomer", "specialty"],
     verified: false,
     atoms: [], bonds: [],
@@ -4116,7 +4116,7 @@ window.POLYMER_DB = [
   {
     name: "Poly(2,5-dialkoxy-p-phenylene vinylene)", aka: ["OC1C10-PPV", "dialkoxy PPV", "DO-PPV"],
     noScheme: "made by eliminating from a dialkoxy p-xylylene precursor polymer, not by polymerising a monomer, so a derived monomer would misstate the route",
-    monomer: "2,5-dialkoxy-p-xylylene precursor", cls: "Addition (vinyl)", cas: null,
+    monomer: "2,5-dialkoxy-p-xylylene precursor", cls: "Addition (p-xylylene)", cas: null,
     tags: ["conductive", "optical", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "C" }, { id: 7, el: "C" }, { id: 8, el: "C" }, { id: 9, el: "C" }, { id: 10, el: "O" }, { id: 11, el: "C" }, { id: "S1", el: "*" }, { id: 13, el: "O" }, { id: 14, el: "C" }],
@@ -4319,16 +4319,16 @@ window.POLYMER_DB = [
   {
     name: "Poly(acrylamide) crosslinked gel", aka: ["polyacrylamide gel", "PAGE gel", "bis-acrylamide crosslinked polyacrylamide"],
     form: "crosslinked gel",
-    monomer: "acrylamide + N,N'-methylenebisacrylamide", cls: "Addition (acrylate)", cas: null,
-    tags: ["acrylate", "water-soluble", "biomedical", "specialty"],
+    monomer: "acrylamide + N,N'-methylenebisacrylamide", cls: "Addition (vinyl)", cas: null,
+    tags: ["acrylic", "water-soluble", "biomedical", "specialty"],
     verified: false,
     atoms: [{"id":1,"el":"C"},{"id":2,"el":"C"},{"id":3,"el":"C"},{"id":4,"el":"O"},{"id":5,"el":"N"},{"id":"S0","el":"*"},{"id":"S1","el":"*"}], bonds: [{"a":"S0","b":1,"order":1},{"a":1,"b":2,"order":1},{"a":2,"b":3,"order":1},{"a":3,"b":4,"order":2},{"a":3,"b":5,"order":1},{"a":2,"b":"S1","order":1}],
     note: "Polyacrylamide as a network rather than a soluble chain, tied together by a few percent of a bis-acrylamide that carries two vinyl groups and so ends up in two chains at once. The repeat unit is unchanged; the crosslink ratio is what sets the pore size, which is the entire basis of using these gels to sieve proteins and nucleic acids by size."
   },
   {
     name: "Poly(N,N'-methylenebisacrylamide)", aka: ["bis-acrylamide", "MBA crosslinker"],
-    monomer: "N,N'-methylenebisacrylamide", cls: "Addition (acrylate)", cas: null,
-    tags: ["acrylate", "specialty"],
+    monomer: "N,N'-methylenebisacrylamide", cls: "Addition (vinyl)", cas: null,
+    tags: ["acrylic", "specialty"],
     verified: false,
     atoms: [], bonds: [],
     needsStructure: true,
@@ -4578,7 +4578,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Polyazulene", aka: ["poly(azulene)", "PAz"],
-    monomer: "azulene", cls: "Addition (vinyl)", cas: null,
+    monomer: "azulene", cls: "Step-growth (coupling)", cas: null,
     tags: ["conductive", "optical", "specialty"],
     verified: false,
     atoms: [], bonds: [],
@@ -4679,7 +4679,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(styrene-b-ethylene oxide-b-styrene)", aka: ["SEOS", "PS-b-PEO-b-PS"],
-    monomer: "styrene + ethylene oxide", cls: "Addition (vinyl)", cas: null,
+    monomer: "styrene + ethylene oxide", cls: "Block copolymer (amphiphilic)", cas: null,
     tags: ["copolymer", "styrenic", "polyether", "self-assembly", "specialty"],
     verified: false,
     atoms: [], bonds: [],
@@ -4759,7 +4759,7 @@ window.POLYMER_DB = [
   {
     name: "Poly(2-butyl-2-oxazoline)", aka: ["PBuOx", "poly(2-n-butyl-2-oxazoline)"],
     noScheme: "a 2-oxazoline rearranges as it polymerises: the five-membered ring becomes an amide-linked backbone, so closing this repeat unit gives a three-membered acetylaziridine with the right molecular formula and the wrong structure entirely",
-    monomer: "2-butyl-2-oxazoline", cls: "Ring-opening (polyamide)", cas: null,
+    monomer: "2-butyl-2-oxazoline", cls: "Ring-opening", cas: null,
     tags: ["water-soluble", "biomedical", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "N" }, { id: 3, el: "C" }, { id: 4, el: "O" }, { id: 5, el: "C" }, { id: 6, el: "C" }, { id: 7, el: "C" }, { id: 8, el: "C" }, { id: 9, el: "C" }, { id: 10, el: "C" }, { id: "S1", el: "*" }],
@@ -4769,7 +4769,7 @@ window.POLYMER_DB = [
   {
     name: "Poly(2-phenyl-2-oxazoline)", aka: ["PPhOx", "poly(2-phenyl-2-oxazoline)"],
     noScheme: "a 2-oxazoline rearranges as it polymerises: the five-membered ring becomes an amide-linked backbone, so closing this repeat unit gives a three-membered acetylaziridine with the right molecular formula and the wrong structure entirely",
-    monomer: "2-phenyl-2-oxazoline", cls: "Ring-opening (polyamide)", cas: null, tg: "107 °C", tgSource: "Eindhoven University of Technology thesis 200513223, Table 3.5: 107 °C. Second source: Glassner, Vergaelen and Hoogenboom review: 103-107.",
+    monomer: "2-phenyl-2-oxazoline", cls: "Ring-opening", cas: null, tg: "107 °C", tgSource: "Eindhoven University of Technology thesis 200513223, Table 3.5: 107 °C. Second source: Glassner, Vergaelen and Hoogenboom review: 103-107.",
     tags: ["specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "N" }, { id: 3, el: "C" }, { id: 4, el: "O" }, { id: 5, el: "C" }, { id: 6, el: "C" }, { id: 7, el: "C" }, { id: 8, el: "C" }, { id: 9, el: "C" }, { id: 10, el: "C" }, { id: 11, el: "C" }, { id: 12, el: "C" }, { id: "S1", el: "*" }],
@@ -4779,7 +4779,7 @@ window.POLYMER_DB = [
   {
     name: "Poly(2-nonyl-2-oxazoline)", aka: ["PNonOx", "poly(2-nonyl-2-oxazoline)"],
     noScheme: "a 2-oxazoline rearranges as it polymerises: the five-membered ring becomes an amide-linked backbone, so closing this repeat unit gives a three-membered acetylaziridine with the right molecular formula and the wrong structure entirely",
-    monomer: "2-nonyl-2-oxazoline", cls: "Ring-opening (polyamide)", cas: null,
+    monomer: "2-nonyl-2-oxazoline", cls: "Ring-opening", cas: null,
     tags: ["specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "N" }, { id: 3, el: "C" }, { id: 4, el: "O" }, { id: 5, el: "C" }, { id: 6, el: "C" }, { id: 7, el: "C" }, { id: 8, el: "C" }, { id: 9, el: "C" }, { id: 10, el: "C" }, { id: 11, el: "C" }, { id: 12, el: "C" }, { id: 13, el: "C" }, { id: 14, el: "C" }, { id: 15, el: "C" }, { id: "S1", el: "*" }],
@@ -4789,7 +4789,7 @@ window.POLYMER_DB = [
   {
     name: "Poly(2-oxazine)", aka: ["poly(2-methyl-2-oxazine)", "PMeOzi", "polyoxazine"],
     noScheme: "a cyclic imino ether that rearranges as it polymerises, exactly as the 2-oxazolines do: the ring becomes an amide-linked backbone, so closing this repeat unit gives a small ring with the right formula and the wrong structure",
-    monomer: "2-methyl-2-oxazine", cls: "Ring-opening (polyamide)", cas: null,
+    monomer: "2-methyl-2-oxazine", cls: "Ring-opening", cas: null,
     tags: ["water-soluble", "biomedical", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "N" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "O" }, { id: 6, el: "C" }, { id: 7, el: "C" }, { id: 8, el: "C" }, { id: "S1", el: "*" }],
@@ -4809,7 +4809,7 @@ window.POLYMER_DB = [
   {
     name: "Polysilazane", aka: ["perhydropolysilazane", "PHPS", "polysilazane"],
     noScheme: "made by ammonolysis of a chlorosilane - ammonia rather than water - so the nitrogen in the backbone comes from the reagent and the chlorides are gone, neither of which this repeat unit records",
-    monomer: "dichlorosilane + ammonia", cls: "Ring-opening (silicone)", cas: null,
+    monomer: "dichlorosilane + ammonia", cls: "Step-growth (inorganic)", cas: null,
     tags: ["high-temperature", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "N" }, { id: 3, el: "Si" }, { id: "S1", el: "*" }],
@@ -4827,7 +4827,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(sulfur nitride)", aka: ["polythiazyl", "(SN)x", "poly(sulphur nitride)"],
-    monomer: "disulfur dinitride", cls: "Addition (vinyl)", cas: null,
+    monomer: "disulfur dinitride", cls: "Ring-opening", cas: null,
     tags: ["conductive", "specialty"],
     verified: false,
     atoms: [], bonds: [],
@@ -4845,7 +4845,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(ferrocenyldimethylsilane)", aka: ["PFS", "PFDMS", "poly(ferrocenylsilane)"],
-    monomer: "dimethylsila[1]ferrocenophane", cls: "Ring-opening (silicone)", cas: null,
+    monomer: "dimethylsila[1]ferrocenophane", cls: "Ring-opening", cas: null,
     tags: ["conductive", "self-assembly", "specialty"],
     verified: false,
     atoms: [], bonds: [],
@@ -4911,7 +4911,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(sarcosine-b-lactide)", aka: ["PSar-b-PLA", "polysarcosine-polylactide"],
-    monomer: "sarcosine N-carboxyanhydride + lactide", cls: "Ring-opening (polyamide)", cas: null,
+    monomer: "sarcosine N-carboxyanhydride + lactide", cls: "Block copolymer (amphiphilic, degradable)", cas: null,
     tags: ["copolymer", "biodegradable", "drug delivery", "biomedical", "specialty"],
     verified: false,
     atoms: [], bonds: [],
@@ -5013,7 +5013,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(butyl cyanoacrylate)", aka: ["PBCA", "poly(n-butyl cyanoacrylate)", "Histoacryl"],
-    monomer: "n-butyl 2-cyanoacrylate", cls: "Addition (vinyl)", cas: null, tg: "85 °C", tgSource: "Andrews and Grulke, Glass Transition Temperatures of Polymers, in Polymer Handbook 4th ed., p. VI/205 (1999), Table 1: 358 K. Second source: Rev. Adhesion Adhesives 5(4) (2017), Table 1: 90 °C.",
+    monomer: "n-butyl 2-cyanoacrylate", cls: "Addition (acrylate)", cas: null, tg: "85 °C", tgSource: "Andrews and Grulke, Glass Transition Temperatures of Polymers, in Polymer Handbook 4th ed., p. VI/205 (1999), Table 1: 358 K. Second source: Rev. Adhesion Adhesives 5(4) (2017), Table 1: 90 °C.",
     tags: ["adhesive", "biomedical", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: "S1", el: "*" }, { id: 5, el: "C" }, { id: 6, el: "N" }, { id: 7, el: "C" }, { id: 8, el: "O" }, { id: 9, el: "O" }, { id: 10, el: "C" }, { id: 11, el: "C" }, { id: 12, el: "C" }, { id: 13, el: "C" }],
@@ -5022,7 +5022,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(octyl cyanoacrylate)", aka: ["POCA", "poly(2-octyl cyanoacrylate)", "Dermabond"],
-    monomer: "2-octyl 2-cyanoacrylate", cls: "Addition (vinyl)", cas: null,
+    monomer: "2-octyl 2-cyanoacrylate", cls: "Addition (acrylate)", cas: null,
     tags: ["adhesive", "biomedical", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: "S1", el: "*" }, { id: 5, el: "C" }, { id: 6, el: "N" }, { id: 7, el: "C" }, { id: 8, el: "O" }, { id: 9, el: "O" }, { id: 10, el: "C" }, { id: 11, el: "C" }, { id: 12, el: "C" }, { id: 13, el: "C" }, { id: 14, el: "C" }, { id: 15, el: "C" }, { id: 16, el: "C" }, { id: 17, el: "C" }],
@@ -5089,7 +5089,7 @@ window.POLYMER_DB = [
   {
     name: "Poly(1,2,3-triazole)", aka: ["click polytriazole", "CuAAC polymer", "polytriazole"],
     noScheme: "made by azide-alkyne cycloaddition, which builds each triazole ring from atoms of both monomers and expels nothing, so no single cut returns the diazide and the dialkyne",
-    monomer: "diazide + dialkyne", cls: "Step-growth (polyamide)", cas: null,
+    monomer: "diazide + dialkyne", cls: "Step-growth (aromatic heterocycle)", cas: null,
     tags: ["specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "C" }, { id: 7, el: "C" }, { id: 8, el: "N" }, { id: 9, el: "C" }, { id: 10, el: "C" }, { id: 11, el: "C" }, { id: 12, el: "O" }, { id: 13, el: "C" }, { id: 14, el: "C" }, { id: 15, el: "O" }, { id: 16, el: "C" }, { id: 17, el: "C" }, { id: 18, el: "O" }, { id: 19, el: "C" }, { id: 20, el: "C" }, { id: 21, el: "C" }, { id: 22, el: "N" }, { id: "S1", el: "*" }, { id: 24, el: "N" }, { id: 25, el: "N" }, { id: 26, el: "N" }, { id: 27, el: "N" }],
@@ -5136,7 +5136,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Polydiketoenamine", aka: ["PDK", "poly(diketoenamine)"],
-    monomer: "triketone + diamine", cls: "Step-growth (polyamide)", cas: null,
+    monomer: "triketone + diamine", cls: "Step-growth (imine or enamine)", cas: null,
     tags: ["specialty"],
     verified: false,
     atoms: [], bonds: [],
@@ -5217,7 +5217,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Polydopamine", aka: ["PDA", "polydopamine coating", "mussel-inspired polymer"],
-    monomer: "dopamine", cls: "Addition (vinyl)", cas: null,
+    monomer: "dopamine", cls: "Step-growth (coupling)", cas: null,
     tags: ["biopolymer", "coating", "biomedical", "specialty"],
     verified: false,
     atoms: [], bonds: [],
@@ -5370,8 +5370,8 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(N-hydroxyethyl acrylamide)", aka: ["PHEAA", "poly(N-(2-hydroxyethyl)acrylamide)", "HEAA"],
-    monomer: "N-(2-hydroxyethyl)acrylamide", cls: "Addition (acrylate)", cas: null, tg: "118 °C", tgSource: "Poly(N-hydroxyethylacrylamide) by ATRP, Macromol. Chem. Phys. (2009), doi:10.1002/macp.200800509: 70.6-117.8 °C, DSC. Second source: JKU Linz thesis quotes 115.6 °C from other literature; ACS Macro Lett. SI mz7b00896: 91 °C, DSC.",
-    tags: ["acrylate", "water-soluble", "biomedical", "hydrogel", "specialty"],
+    monomer: "N-(2-hydroxyethyl)acrylamide", cls: "Addition (vinyl)", cas: null, tg: "118 °C", tgSource: "Poly(N-hydroxyethylacrylamide) by ATRP, Macromol. Chem. Phys. (2009), doi:10.1002/macp.200800509: 70.6-117.8 °C, DSC. Second source: JKU Linz thesis quotes 115.6 °C from other literature; ACS Macro Lett. SI mz7b00896: 91 °C, DSC.",
+    tags: ["acrylic", "water-soluble", "biomedical", "hydrogel", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: "S1", el: "*" }, { id: 5, el: "C" }, { id: 6, el: "O" }, { id: 7, el: "N" }, { id: 8, el: "C" }, { id: 9, el: "C" }, { id: 10, el: "O" }],
     bonds: [{ a: "S0", b: 2, order: 1 }, { a: 2, b: 3, order: 1 }, { a: 3, b: "S1", order: 1 }, { a: 3, b: 5, order: 1 }, { a: 5, b: 6, order: 2 }, { a: 5, b: 7, order: 1 }, { a: 7, b: 8, order: 1 }, { a: 8, b: 9, order: 1 }, { a: 9, b: 10, order: 1 }],
@@ -5379,8 +5379,8 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(diacetone acrylamide)", aka: ["PDAAM", "poly(diacetone acrylamide)", "DAAM"],
-    monomer: "diacetone acrylamide", cls: "Addition (acrylate)", cas: null, tg: "92 °C", tgSource: "ChemRxiv 64a578259ea64cc1677c7e7c, room-temperature phosphorescence paper: 92.4 °C, DSC. Second source: Chiantore et al., Makromol. Chem. Rapid Commun. 3, 303 (1982), doi:10.1002/marc.1982.030030509: 358-361 K (85-88 °C).",
-    tags: ["acrylate", "coating", "specialty"],
+    monomer: "diacetone acrylamide", cls: "Addition (vinyl)", cas: null, tg: "92 °C", tgSource: "ChemRxiv 64a578259ea64cc1677c7e7c, room-temperature phosphorescence paper: 92.4 °C, DSC. Second source: Chiantore et al., Makromol. Chem. Rapid Commun. 3, 303 (1982), doi:10.1002/marc.1982.030030509: 358-361 K (85-88 °C).",
+    tags: ["acrylic", "coating", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: "S1", el: "*" }, { id: 5, el: "C" }, { id: 6, el: "O" }, { id: 7, el: "N" }, { id: 8, el: "C" }, { id: 9, el: "C" }, { id: 10, el: "C" }, { id: 11, el: "C" }, { id: 12, el: "C" }, { id: 13, el: "C" }, { id: 14, el: "O" }],
     bonds: [{ a: "S0", b: 2, order: 1 }, { a: 2, b: 3, order: 1 }, { a: 3, b: "S1", order: 1 }, { a: 3, b: 5, order: 1 }, { a: 5, b: 6, order: 2 }, { a: 5, b: 7, order: 1 }, { a: 7, b: 8, order: 1 }, { a: 8, b: 9, order: 1 }, { a: 8, b: 10, order: 1 }, { a: 8, b: 11, order: 1 }, { a: 11, b: 12, order: 1 }, { a: 12, b: 13, order: 1 }, { a: 12, b: 14, order: 2 }],
@@ -5388,8 +5388,8 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(N-tert-butylacrylamide)", aka: ["PNtBAM", "poly(N-tert-butylacrylamide)"],
-    monomer: "N-tert-butylacrylamide", cls: "Addition (acrylate)", cas: null, tg: "128 °C", tgSource: "Andrews & Grulke, Glass Transition Temperatures of Polymers, in Polymer Handbook, 4th ed., Wiley (1999), Sect. VI, Table 1: 401 K. Second source: Sigma-Aldrich Thermal Transitions of Homopolymers: 128 °C; EP 1867664: 135 °C.",
-    tags: ["acrylate", "specialty"],
+    monomer: "N-tert-butylacrylamide", cls: "Addition (vinyl)", cas: null, tg: "128 °C", tgSource: "Andrews & Grulke, Glass Transition Temperatures of Polymers, in Polymer Handbook, 4th ed., Wiley (1999), Sect. VI, Table 1: 401 K. Second source: Sigma-Aldrich Thermal Transitions of Homopolymers: 128 °C; EP 1867664: 135 °C.",
+    tags: ["acrylic", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: "S1", el: "*" }, { id: 5, el: "C" }, { id: 6, el: "O" }, { id: 7, el: "N" }, { id: 8, el: "C" }, { id: 9, el: "C" }, { id: 10, el: "C" }, { id: 11, el: "C" }],
     bonds: [{ a: "S0", b: 2, order: 1 }, { a: 2, b: 3, order: 1 }, { a: 3, b: "S1", order: 1 }, { a: 3, b: 5, order: 1 }, { a: 5, b: 6, order: 2 }, { a: 5, b: 7, order: 1 }, { a: 7, b: 8, order: 1 }, { a: 8, b: 9, order: 1 }, { a: 8, b: 10, order: 1 }, { a: 8, b: 11, order: 1 }],
@@ -5498,8 +5498,8 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(sulfobetaine acrylamide)", aka: ["PSBAm", "poly(sulfobetaine acrylamide)", "SBAm"],
-    monomer: "sulfobetaine acrylamide", cls: "Addition (acrylate)", cas: null,
-    tags: ["acrylate", "zwitterionic", "water-soluble", "specialty"],
+    monomer: "sulfobetaine acrylamide", cls: "Addition (vinyl)", cas: null,
+    tags: ["acrylic", "zwitterionic", "water-soluble", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: "S1", el: "*" }, { id: 5, el: "C" }, { id: 6, el: "O" }, { id: 7, el: "N" }, { id: 8, el: "C" }, { id: 9, el: "C" }, { id: 10, el: "C" }, { id: 11, el: "N", charge: 1 }, { id: 12, el: "C" }, { id: 13, el: "C" }, { id: 14, el: "C" }, { id: 15, el: "C" }, { id: 16, el: "C" }, { id: 17, el: "S" }, { id: 18, el: "O" }, { id: 19, el: "O" }, { id: 20, el: "O", charge: -1 }],
     bonds: [{ a: "S0", b: 2, order: 1 }, { a: 2, b: 3, order: 1 }, { a: 3, b: "S1", order: 1 }, { a: 3, b: 5, order: 1 }, { a: 5, b: 6, order: 2 }, { a: 5, b: 7, order: 1 }, { a: 7, b: 8, order: 1 }, { a: 8, b: 9, order: 1 }, { a: 9, b: 10, order: 1 }, { a: 10, b: 11, order: 1 }, { a: 11, b: 12, order: 1 }, { a: 11, b: 13, order: 1 }, { a: 11, b: 14, order: 1 }, { a: 14, b: 15, order: 1 }, { a: 15, b: 16, order: 1 }, { a: 16, b: 17, order: 1 }, { a: 17, b: 18, order: 2 }, { a: 17, b: 19, order: 2 }, { a: 17, b: 20, order: 1 }],
@@ -5564,7 +5564,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(indenofluorene)", aka: ["PIF", "poly(indenofluorene)", "ladder-type poly(p-phenylene)"],
-    monomer: "indenofluorene", cls: "Addition (vinyl)", cas: null,
+    monomer: "indenofluorene", cls: "Step-growth (coupling)", cas: null,
     tags: ["conductive", "optical", "specialty"],
     verified: false,
     atoms: [], bonds: [],
@@ -5620,7 +5620,7 @@ window.POLYMER_DB = [
   {
     name: "Poly(azomethine)", aka: ["polyazomethine", "poly(Schiff base)", "polyimine"],
     noScheme: "made by condensing a dialdehyde with a diamine, each imine forming as the aldehyde oxygen leaves as water; that C=N double bond is not a link this tool reverses, and the monomer field names no particular pair to draw",
-    monomer: "dialdehyde + diamine", cls: "Step-growth (polyamide)", cas: null,
+    monomer: "dialdehyde + diamine", cls: "Step-growth (imine or enamine)", cas: null,
     tags: ["high-temperature", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "C" }, { id: 7, el: "C" }, { id: 8, el: "C" }, { id: 9, el: "N" }, { id: 10, el: "C" }, { id: 11, el: "C" }, { id: 12, el: "C" }, { id: 13, el: "C" }, { id: 14, el: "C" }, { id: 15, el: "C" }, { id: 16, el: "N" }, { id: 17, el: "C" }, { id: "S1", el: "*" }],
@@ -5667,7 +5667,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(bisbenzimidazobenzophenanthroline)", aka: ["BBL", "poly(benzimidazobenzophenanthroline)", "ladder BBL"],
-    monomer: "naphthalene tetracarboxylic dianhydride + tetraaminobenzene", cls: "Step-growth (polyamide)", cas: null,
+    monomer: "naphthalene tetracarboxylic dianhydride + tetraaminobenzene", cls: "Step-growth (aromatic heterocycle)", cas: null,
     tags: ["conductive", "high-temperature", "specialty"],
     verified: false,
     atoms: [], bonds: [],
@@ -5677,7 +5677,7 @@ window.POLYMER_DB = [
   {
     name: "Poly(naphthalene diimide)", aka: ["PNDI", "poly(naphthalimide)", "naphthalene diimide polyimide"],
     noScheme: "an imide is closed in a second step: the dianhydride and diamine first give a poly(amic acid), which is then cyclodehydrated, so reversing this repeat unit cuts inside the imide ring and returns a macrocyclic amic acid nobody makes",
-    monomer: "naphthalene tetracarboxylic dianhydride + hexamethylenediamine", cls: "Step-growth (polyamide)", cas: null,
+    monomer: "naphthalene tetracarboxylic dianhydride + hexamethylenediamine", cls: "Step-growth (polyimide)", cas: null,
     tags: ["conductive", "high-temperature", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "N" }, { id: 3, el: "C" }, { id: 4, el: "O" }, { id: 5, el: "C" }, { id: 6, el: "C" }, { id: 7, el: "C" }, { id: 8, el: "C" }, { id: 9, el: "C" }, { id: 10, el: "O" }, { id: 11, el: "N" }, { id: 12, el: "C" }, { id: 13, el: "C" }, { id: 14, el: "C" }, { id: 15, el: "C" }, { id: 16, el: "C" }, { id: 17, el: "C" }, { id: "S1", el: "*" }, { id: 19, el: "C" }, { id: 20, el: "O" }, { id: 21, el: "C" }, { id: 22, el: "C" }, { id: 23, el: "C" }, { id: 24, el: "C" }, { id: 25, el: "C" }, { id: 26, el: "O" }, { id: 27, el: "C" }, { id: 28, el: "C" }],
@@ -5686,7 +5686,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(perylene diimide)", aka: ["PPDI", "perylene diimide polymer", "PDI polymer"],
-    monomer: "perylene tetracarboxylic dianhydride + diamine", cls: "Step-growth (polyamide)", cas: null,
+    monomer: "perylene tetracarboxylic dianhydride + diamine", cls: "Step-growth (polyimide)", cas: null,
     tags: ["conductive", "specialty"],
     verified: false,
     atoms: [], bonds: [],
@@ -5726,7 +5726,7 @@ window.POLYMER_DB = [
   {
     name: "Polypentenamer", aka: ["trans-polypentenamer", "poly(1-pentenylene)", "TPR"],
     noScheme: "made by ring-opening metathesis, where the catalyst cuts the alkene and re-forms it in the chain - so the bond that opened is still a double bond in the polymer, and there is no saturated linkage to reverse",
-    monomer: "cyclopentene", cls: "Addition (diene)", cas: null, tg: "-99 °C", tgSource: "Poly(cyclopentene) and copolymer rubbers via ring-closing metathesis depolymerization, RSC Adv. (2024), d4ra06914e, Table 1: -99 °C by DSC, 19/81 cis/trans. Second source: Wilkes, J. Polym. Sci. Polym. Symp. 43 (1973): -91 °C extrapolated to 100% trans.",
+    monomer: "cyclopentene", cls: "Ring-opening", cas: null, tg: "-99 °C", tgSource: "Poly(cyclopentene) and copolymer rubbers via ring-closing metathesis depolymerization, RSC Adv. (2024), d4ra06914e, Table 1: -99 °C by DSC, 19/81 cis/trans. Second source: Wilkes, J. Polym. Sci. Polym. Symp. 43 (1973): -91 °C extrapolated to 100% trans.",
     tags: ["elastomer", "tire", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: 5, el: "C" }, { id: 6, el: "C" }, { id: "S1", el: "*" }],
@@ -5924,7 +5924,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(pyrrone)", aka: ["pyrrone", "polyimidazopyrrolone", "BBB polymer"],
-    monomer: "aromatic dianhydride + tetraamine", cls: "Step-growth (polyamide)", cas: null,
+    monomer: "aromatic dianhydride + tetraamine", cls: "Step-growth (aromatic heterocycle)", cas: null,
     tags: ["high-temperature", "specialty"],
     verified: false,
     atoms: [], bonds: [],
@@ -5933,7 +5933,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(benzoxazinone)", aka: ["polybenzoxazinone", "poly(benzoxazine-2,4-dione)"],
-    monomer: "aminobenzoic acid derivatives", cls: "Step-growth (polyamide)", cas: null,
+    monomer: "aminobenzoic acid derivatives", cls: "Step-growth (aromatic heterocycle)", cas: null,
     tags: ["high-temperature", "specialty"],
     verified: false,
     atoms: [], bonds: [],
@@ -5951,7 +5951,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Carboxylated nitrile rubber", aka: ["XNBR", "carboxylated NBR", "carboxylated acrylonitrile butadiene rubber"],
-    monomer: "butadiene + acrylonitrile + acrylic acid", cls: "Addition (diene)", cas: null,
+    monomer: "butadiene + acrylonitrile + acrylic acid", cls: "Copolymer (addition, diene)", cas: null,
     tags: ["elastomer", "oil-resistant", "specialty"],
     verified: false,
     atoms: [], bonds: [],
@@ -5996,7 +5996,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Eumelanin", aka: ["melanin", "eumelanin", "DHI melanin"],
-    monomer: "5,6-dihydroxyindole", cls: "Addition (vinyl)", cas: null,
+    monomer: "5,6-dihydroxyindole", cls: "Natural aromatic polymer", cas: null,
     tags: ["biopolymer", "conductive", "specialty"],
     verified: false,
     atoms: [], bonds: [],
@@ -6086,7 +6086,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(methyl cyanoacrylate)", aka: ["PMCA", "poly(methyl 2-cyanoacrylate)", "Eastman 910"],
-    monomer: "methyl 2-cyanoacrylate", cls: "Addition (vinyl)", cas: null, tg: "160 °C", tgSource: "Radical Polymerization of Alkyl 2-Cyanoacrylates, Molecules 23, 465 (2018), Table 2: 160 °C. Second source: Rev. Adhesion Adhesives 5(4) (2017), Table 1: 165 °C.",
+    monomer: "methyl 2-cyanoacrylate", cls: "Addition (acrylate)", cas: null, tg: "160 °C", tgSource: "Radical Polymerization of Alkyl 2-Cyanoacrylates, Molecules 23, 465 (2018), Table 2: 160 °C. Second source: Rev. Adhesion Adhesives 5(4) (2017), Table 1: 165 °C.",
     tags: ["adhesive", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: "S1", el: "*" }, { id: 5, el: "C" }, { id: 6, el: "N" }, { id: 7, el: "C" }, { id: 8, el: "O" }, { id: 9, el: "O" }, { id: 10, el: "C" }],
@@ -6095,7 +6095,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(ethyl cyanoacrylate)", aka: ["PECA", "poly(ethyl 2-cyanoacrylate)", "Super Glue"],
-    monomer: "ethyl 2-cyanoacrylate", cls: "Addition (vinyl)", cas: null, tg: "150 °C", tgSource: "Radical Polymerization of Alkyl 2-Cyanoacrylates, Molecules 23, 465 (2018), Table 2: 150 °C. Second source: Rev. Adhesion Adhesives 5(4) (2017), Table 1: 140 to 150 °C.",
+    monomer: "ethyl 2-cyanoacrylate", cls: "Addition (acrylate)", cas: null, tg: "150 °C", tgSource: "Radical Polymerization of Alkyl 2-Cyanoacrylates, Molecules 23, 465 (2018), Table 2: 150 °C. Second source: Rev. Adhesion Adhesives 5(4) (2017), Table 1: 140 to 150 °C.",
     tags: ["adhesive", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: "S1", el: "*" }, { id: 5, el: "C" }, { id: 6, el: "N" }, { id: 7, el: "C" }, { id: 8, el: "O" }, { id: 9, el: "O" }, { id: 10, el: "C" }, { id: 11, el: "C" }],
@@ -6113,7 +6113,7 @@ window.POLYMER_DB = [
   },
   {
     name: "Poly(dimethylaminopropyl methacrylamide)", aka: ["PDMAPMA", "poly(N-(3-dimethylaminopropyl)methacrylamide)", "DMAPMA"],
-    monomer: "N-(3-dimethylaminopropyl)methacrylamide", cls: "Addition (methacrylate)", cas: null, tg: "144 °C", tgSource: "RSC Nanoscale 11, 4287 (2019), doi:10.1039/C8NR08057G: 144 °C, DSC. Second source: Earlier literature quoted in the same paper: 137 °C.",
+    monomer: "N-(3-dimethylaminopropyl)methacrylamide", cls: "Addition (vinyl)", cas: null, tg: "144 °C", tgSource: "RSC Nanoscale 11, 4287 (2019), doi:10.1039/C8NR08057G: 144 °C, DSC. Second source: Earlier literature quoted in the same paper: 137 °C.",
     tags: ["water-soluble", "polyelectrolyte", "specialty"],
     verified: false,
     atoms: [{ id: "S0", el: "*" }, { id: 2, el: "C" }, { id: 3, el: "C" }, { id: 4, el: "C" }, { id: "S1", el: "*" }, { id: 6, el: "C" }, { id: 7, el: "O" }, { id: 8, el: "N" }, { id: 9, el: "C" }, { id: 10, el: "C" }, { id: 11, el: "C" }, { id: 12, el: "N" }, { id: 13, el: "C" }, { id: 14, el: "C" }],

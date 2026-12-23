@@ -124,7 +124,14 @@ const VALID_CLASSES = new Set([
   "Step-growth (coupling)", "Addition (alkyne)",
   "Step-growth (polyurethane)", "Step-growth (aromatic ether or sulfide)",
   "Step-growth (thermoset resin)", "Step-growth (polysulfide)", "Step-growth (polyketal)",
-  "Step-growth (inorganic)", "Bottlebrush copolymer (nucleic acid hybrid)",
+  "Step-growth (inorganic)", "Step-growth (polyimide)", "Step-growth (aromatic heterocycle)",
+  "Step-growth (imine or enamine)", "Step-growth (polyamine)", "Addition (p-xylylene)",
+  "Copolymer (addition)", "Copolymer (addition, diene)", "Copolymer (ring-opening, polyester)",
+  "Terpolymer (addition)", "Block copolymer (amphiphilic)", "Block copolymer (amphiphilic, degradable)",
+  "Block copolymer (thermoplastic elastomer)", "Bottlebrush copolymer",
+  "Bottlebrush copolymer (nucleic acid hybrid)", "Bottlebrush copolymer (ROMP grafting-through)",
+  "Bottlebrush copolymer (RAFT grafting-through)", "Bottlebrush copolymer (ATRP grafting-from)",
+  "Bottlebrush copolymer (grafting-onto)",
   "Polysaccharide", "Nucleic acid", "Natural aromatic polymer"
 ]);
 // About a hundred entries were once filed as polyesters or polyamides that are
@@ -140,8 +147,31 @@ const MISFILED = [
   [/polyketal/i, "Step-growth (polyketal)"],
   [/orthophosphate|silicic|alumin(i)?um/i, "Step-growth (inorganic)"],
   [/ribonucle|duplex DNA/i, "Nucleic acid"],
-  [/lignin|tannin|humic|sporopollenin/i, "Natural aromatic polymer"]
+  [/lignin|tannin|humic|sporopollenin/i, "Natural aromatic polymer"],
+  [/polyimide|etherimide|(naphthalene|perylene) diimide/i, "Step-growth (polyimide)"],
+  [/benzimidazo|benzoxazol|oxadiazole|triazole|pyrrone|benzoxazinone/i, "Step-growth (aromatic heterocycle)"],
+  [/azomethine|ketoenamine/i, "Step-growth (imine or enamine)"],
+  [/propylenimine/i, "Step-growth (polyamine)"],
+  [/2-oxazoline|2-oxazine/i, "Ring-opening"],
+  [/lactide|glycolide/i, "Copolymer (ring-opening, polyester)"]
 ];
+// The same mistake in the addition, diene and silicone classes: [class, words, right class].
+const MISFILED_ELSEWHERE = [
+  [/^Addition \((acrylate|methacrylate)\)$/, /acrylamide|acryloylmorpholine|acrylamido/i, "Addition (vinyl)"],
+  [/^Addition \(vinyl\)$/, /cyanoacrylate/i, "Addition (acrylate)"],
+  [/^Addition \(vinyl\)$/, /azulene|indenofluorene|dopamine/i, "Step-growth (coupling)"],
+  [/^Addition \(vinyl\)$/, /melanin/i, "Natural aromatic polymer"],
+  [/^Addition \(vinyl\)$/, /nitride/i, "Ring-opening"],
+  [/^Addition \(diene\)$/, /hydrogenated|butyl rubber|ethylene \+/i, "a copolymer class: the chain is saturated or nearly so"],
+  [/^Addition \(diene\)$/, /co-|\+ acrylonitrile/i, "a copolymer class"],
+  [/^Addition \(diene\)$/, /cyclopentene/i, "Ring-opening"],
+  [/^Ring-opening \(silicone\)$/, /silazane/i, "Step-growth (inorganic)"],
+  [/^Ring-opening \(silicone\)$/, /ferrocen/i, "Ring-opening"]
+];
+// A comb is grafted too loosely to be a bottlebrush, POEGMA is filed by its methacrylate
+// backbone and the natural ones by their protein backbone.
+const BRUSH_BY_BACKBONE = new Set(["Comb polymer", "Poly(oligo(ethylene glycol) methyl ether methacrylate)",
+  "Aggrecan", "Mucin", "Neurofilament", "Lubricin"]);
 // Its backbone ester is of phosphoric acid, which backboneLinkages reads as phosphorus.
 const PHOSPHATE_POLYESTERS = new Set(["Teichoic acid"]);
 
@@ -630,6 +660,9 @@ function checkEntry(entry, idx, errors) {
   // Copolymer entries have no single repeat unit: they carry a components list
   // of library homopolymer names instead of atoms/bonds. Validate the list and
   // skip the structure/class checks (referential integrity is checked in main).
+  if (/grafting-through/.test(entry.cls) && /backbone grafted/i.test(entry.monomer)) {
+    errors.push(where + ": filed as grafting-through but its monomer describes a finished backbone being grafted");
+  }
   if (entry.type === "copolymer") {
     if (!Array.isArray(entry.components) || entry.components.length < 2) {
       errors.push(where + ": copolymer must list 2 or more \"components\"");
@@ -654,6 +687,26 @@ function checkEntry(entry, idx, errors) {
     }
     if (links && links.indexOf("amide") === -1 && (links.indexOf("urethane") !== -1 || links.indexOf("urea") !== -1)) {
       errors.push(where + ": its backbone is a urethane or urea - use cls \"Step-growth (polyurethane)\"");
+    }
+  }
+  const names = [entry.name, entry.monomer].concat(entry.aka || []).join(" ");
+  MISFILED_ELSEWHERE.forEach(function (m) {
+    const hit = m[0].test(entry.cls) && names.match(m[1]);
+    if (hit) errors.push(where + ": filed as \"" + entry.cls + "\" but \"" + hit[0] + "\" says otherwise - use " + m[2]);
+  });
+  if (/-b-/.test(entry.name) && !/block/i.test(entry.cls)) {
+    errors.push(where + ": the name says block copolymer but the class is \"" + entry.cls + "\"");
+  }
+  if (entry.arch === "bottlebrush" && !/^Bottlebrush/.test(entry.cls) && !BRUSH_BY_BACKBONE.has(entry.name)) {
+    errors.push(where + ": a bottlebrush filed as \"" + entry.cls + "\" - use a \"Bottlebrush\" class");
+  }
+  if (entry.atoms && entry.atoms.length) {
+    const drawn = (backboneLinkages(entry.atoms, entry.bonds) || []).join(", ");
+    if (/^Addition \((vinyl|acrylate|methacrylate)\)$/.test(entry.cls) && drawn !== "all-carbon") {
+      errors.push(where + ": filed as \"" + entry.cls + "\" but its backbone is " + drawn + ", not saturated carbon");
+    }
+    if (/\(polyamide\)$/.test(entry.cls) && drawn.indexOf("amide") === -1) {
+      errors.push(where + ": filed as a polyamide but its backbone has no amide (" + drawn + ")");
     }
   }
   if (!Array.isArray(entry.atoms) || !Array.isArray(entry.bonds)) {
