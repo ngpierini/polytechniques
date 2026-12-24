@@ -3873,16 +3873,16 @@
         '</div>';
     }
 
-    // Once a structure is matched to a named polymer, pull actual publications
-    // for it from Crossref (the same free, keyless, CORS-open source the home
-    // page's feed uses) and list them with DOI links, instead of only offering
-    // "go search" hand-off buttons. This is matched by name, not a true
+    // Once a structure is matched to a named polymer, list publications on it
+    // from Crossref (journals of every field, searched by title) and Europe PMC
+    // (exact phrase in title or abstract, leaning to the life sciences). Both
+    // are free, keyless and CORS-open. This is matched by name, not a true
     // structure-indexed search of the literature (no free API offers that for
     // a polymer repeat unit) — the PubChem/Patents links on the card remain
     // the route for a structure/patent lookup.
     // Publication time-range options. "Anytime" is the default (broadest, so a
-    // match usually has something to show); the others cap how far back Crossref
-    // may reach via a from-pub-date filter, letting a user pull only what's new.
+    // match usually has something to show); the others cap how far back the
+    // search may reach, letting a user pull only what's new.
     var PUB_RANGES = [
       { id: 'week', label: 'Last week', days: 7 },
       { id: 'month', label: 'Last month', days: 30 },
@@ -3890,40 +3890,46 @@
       { id: 'anytime', label: 'Anytime', days: 0 }
     ];
     var pubRange = 'anytime';   // remembered across searches so the choice sticks
-    var pubToken = 0;
-    var lastPubPolymer = null;  // so the range buttons can re-query the same match
-    var pubPool = [];           // venue-ranked papers fetched but not yet shown
-    var pubPoolPos = 0;         // next pool index to render
-    var pubFetchOffset = 0;     // Crossref offset of the next page to fetch
-    var pubRetried = false;     // one retry per request when Crossref throttles
+    var pubToken = 0;           // bumped per search, so a stale reply is ignored
     // Crossref's polite pool wants a contact address; it triples the rate limit.
     // Already published on the founder and privacy pages, so this is not a new
     // disclosure.
     var CROSSREF_CONTACT = 'ngpierini@gmail.com';
 
-    // High-impact journal weighting. Crossref can't rank by venue, so each
+    // High-impact journal weighting. Neither index can rank by venue, so each
     // fetched page is re-ranked client-side: a paper in a flagship chemistry
     // or polymer journal floats above same-query hits in lesser-known venues,
-    // while Crossref's own relevance position still breaks ties within a tier
+    // while the index's own relevance position still breaks ties within a tier
     // and orders the unweighted remainder. The polymer terms and the date
     // filter on the query itself are untouched - this only reorders what the
-    // query already returned.
+    // query already returned. Europe PMC gives the abbreviated journal names.
     var JOURNAL_WEIGHTS = [
       { m: 'exact', t: 'macromolecules', w: 70 },
       { m: 'prefix', t: 'journal of the american chemical society', w: 70 },
+      { m: 'exact', t: 'j am chem soc', w: 70 },
       { m: 'prefix', t: 'nature', w: 70 },
       { m: 'exact', t: 'science', w: 70 },
       { m: 'prefix', t: 'angewandte chemie', w: 65 },
+      { m: 'prefix', t: 'angew chem', w: 65 },
       { m: 'prefix', t: 'chemical reviews', w: 65 },
+      { m: 'exact', t: 'chem rev', w: 65 },
       { m: 'prefix', t: 'chemical society reviews', w: 65 },
+      { m: 'exact', t: 'chem soc rev', w: 65 },
       { m: 'exact', t: 'acs macro letters', w: 60 },
+      { m: 'exact', t: 'acs macro lett', w: 60 },
       { m: 'exact', t: 'polymer chemistry', w: 60 },
+      { m: 'exact', t: 'polym chem', w: 60 },
       { m: 'prefix', t: 'progress in polymer science', w: 60 },
+      { m: 'exact', t: 'prog polym sci', w: 60 },
       { m: 'prefix', t: 'macromolecular rapid communications', w: 55 },
+      { m: 'exact', t: 'macromol rapid commun', w: 55 },
       { m: 'exact', t: 'biomacromolecules', w: 55 },
       { m: 'prefix', t: 'advanced materials', w: 50 },
+      { m: 'prefix', t: 'adv mater', w: 50 },
       { m: 'prefix', t: 'acs applied materials', w: 45 },
-      { m: 'prefix', t: 'journal of polymer science', w: 45 }
+      { m: 'prefix', t: 'acs appl mater', w: 45 },
+      { m: 'prefix', t: 'journal of polymer science', w: 45 },
+      { m: 'prefix', t: 'j polym sci', w: 45 }
     ];
     function journalWeight(name) {
       var j = String(name || '').toLowerCase().trim();
@@ -3935,7 +3941,7 @@
       return 0;
     }
 
-    // Crossref wants from-pub-date as YYYY-MM-DD; build it from "days ago".
+    // Both services want the start date as YYYY-MM-DD; build it from "days ago".
     function pubFromDate(days) {
       if (!days) return '';
       var d = new Date(Date.now() - days * 86400000);
@@ -3947,232 +3953,329 @@
     function renderPublications(polymer) {
       var el = document.getElementById('mol-publications');
       if (!el) return;
-      lastPubPolymer = polymer;
       if (!polymer || !polymer.name) { ++pubToken; el.hidden = true; el.innerHTML = ''; return; }
 
-      var name = polymer.name;
       el.hidden = false;
-      pubPool = []; pubPoolPos = 0; pubFetchOffset = 0;   // new match: top papers
       // Persistent shell: heading + range control + a results slot that each
-      // fetch refills, so re-querying on a range change doesn't rebuild (and
+      // search refills, so re-querying on a range change doesn't rebuild (and
       // re-bind) the buttons under the user's cursor.
-      el.innerHTML = '<div class="mol-pub-heading">Publications on ' + escapeHtml(name) + '</div>' +
+      el.innerHTML = '<div class="mol-pub-heading">Publications on ' + escapeHtml(polymer.name) + '</div>' +
         '<div class="mol-pub-filter" role="group" aria-label="Publication date range">' +
         PUB_RANGES.map(function (r) {
           return '<button type="button" class="mol-pub-range' + (r.id === pubRange ? ' active' : '') +
             '" data-range="' + r.id + '"' + (r.id === pubRange ? ' aria-pressed="true"' : ' aria-pressed="false"') +
             '>' + escapeHtml(r.label) + '</button>';
         }).join('') +
-        '<button type="button" class="mol-pub-refresh" title="Show a different set of papers">&#8635; New papers</button>' +
         '</div>' +
-        '<div class="mol-pub-list" id="mol-pub-list"></div>';
+        '<div id="mol-pub-list"></div>';
 
       var filter = el.querySelector('.mol-pub-filter');
-      if (filter) {
-        filter.addEventListener('click', function (e) {
-          var btn = e.target.closest('.mol-pub-range');
-          if (!btn || btn.getAttribute('data-range') === pubRange) return;
-          pubRange = btn.getAttribute('data-range');
-          pubPool = []; pubPoolPos = 0; pubFetchOffset = 0;   // new window: top papers
-          filter.querySelectorAll('.mol-pub-range').forEach(function (b) {
-            var on = b.getAttribute('data-range') === pubRange;
-            b.classList.toggle('active', on);
-            b.setAttribute('aria-pressed', on ? 'true' : 'false');
-          });
-          fetchPublications(lastPubPolymer);
+      filter.addEventListener('click', function (e) {
+        var btn = e.target.closest('.mol-pub-range');
+        if (!btn || btn.getAttribute('data-range') === pubRange) return;
+        pubRange = btn.getAttribute('data-range');
+        filter.querySelectorAll('.mol-pub-range').forEach(function (b) {
+          var on = b.getAttribute('data-range') === pubRange;
+          b.classList.toggle('active', on);
+          b.setAttribute('aria-pressed', on ? 'true' : 'false');
         });
-      }
-      // Refresh shows the next six papers from the venue-ranked pool - no
-      // network needed until the pool runs out, at which point the next
-      // Crossref page is fetched (wrapping to the top when exhausted).
-      var refreshBtn = el.querySelector('.mol-pub-refresh');
-      if (refreshBtn) {
-        refreshBtn.addEventListener('click', function () {
-          if (pubPoolPos < pubPool.length) renderPubPage();
-          else fetchPublications(lastPubPolymer);
-        });
-      }
+        fetchPublications(polymer);
+      });
       fetchPublications(polymer);
     }
 
-    // Relevance needles: the distinctive names/phrases for this polymer, used to
-    // drop Crossref hits that merely share a generic word ("methacrylate") but
-    // aren't about it. Keeps multi-word phrases (the monomer name) and long
-    // distinctive tokens, so a common polymer still matches by its phrase while a
-    // niche one ("tetrahydrogeranyl methacrylate") isn't buried under generics.
-    var PUB_STOP = { methacrylate: 1, methacrylates: 1, acrylate: 1, acrylates: 1, acrylic: 1, polymer: 1, polymers: 1, copolymer: 1, copolymers: 1, homopolymer: 1 };
-    function pubNeedles(polymer) {
-      var out = [];
-      function add(s) { s = String(s || '').toLowerCase().replace(/\s+/g, ' ').trim(); if (s) out.push(s); }
-      if (polymer.monomer) add(polymer.monomer.split('(')[0]);
-      (polymer.aka || []).forEach(add);
-      // A telechelic's end group is the whole point of the grade, and the token
-      // rule below only promotes words of seven characters or more - so "thiol"
-      // and "amine" were thrown away while "maleimide" and "acrylate" survived.
-      // Measured on the 4-arm PEGs: of thirty papers fetched, the maleimide and
-      // acrylate grades kept 17 and 14, while the thiol kept 1 and the amine and
-      // hydroxyl kept 2 each, purely because of that length cutoff. The end
-      // group and the core are named in the data, so use them directly.
-      if (polymer.telechelic) {
-        add(polymer.telechelic.endGroup);
-        add(polymer.telechelic.core);
-      }
-      var nm = String(polymer.name || '').toLowerCase();
-      add(nm);
-      add(nm.replace(/^poly\s*\(/, '').replace(/\)\s*$/, ''));
-      out.slice().forEach(function (phrase) {
-        phrase.replace(/[^a-z0-9]+/g, ' ').split(' ').forEach(function (tok) {
-          if (tok.length >= 7 && !PUB_STOP[tok]) out.push(tok);
+    // One spelling for every way of writing a name, so "Poly(lactic acid)",
+    // "polylactic acid" and "poly-lactic acid" compare equal, as do "Nylon 6",
+    // "polyamide-6" and "PA6". Padded with spaces so a match is whole words.
+    function pubKey(s) {
+      return ' ' + String(s || '').toLowerCase()
+        .replace(/ε/g, 'epsilon').replace(/α/g, 'alpha').replace(/β/g, 'beta').replace(/γ/g, 'gamma')
+        .replace(/[‐‑‒–]/g, '-')
+        .replace(/\bpoly[\s(\[-]+(?:n(?:,\s?n)?-)?/g, 'poly')
+        .replace(/\b(?:nylon|polyamide|pa)[\s-]*(?=\d)/g, 'nylon ')
+        .replace(/[^a-z0-9]+/g, ' ').trim() + ' ';
+    }
+
+    // Library synonyms that mean something else in a paper: a monomer, an
+    // everyday word, an ant (Formica), a lab method (PAGE gel).
+    var PUB_AMBIGUOUS = /^(acetal|glyme|spectra|formica|vectra|topas|maxon|radel|boltorn|halar|dgeba|dmapma|iboma|veova|bis-acrylamide|modified ppe|page gel|solvent-free gel|thiourethane|super glue|tetrafluoroethylene propylene|[dt]-\d+|(?!.*poly).*(acrylate|acrylamide|precursor|crosslinker))$/i;
+
+    // What to search for. Each entry is a list of phrases that must ALL be
+    // present: one phrase for a name, several words for a queryTerms line.
+    function pubTerms(polymer) {
+      var names = [polymer.name].concat(polymer.aka || []).map(function (n, i) {
+        // "Polyisoprene (cis-1,4)", "PEG diamine, 2 kDa": the qualifier is this
+        // library's, not something a paper prints after the name.
+        n = String(n || '').replace(/["\\]/g, '').replace(/\s+\([^)]*\)$/, '').replace(/,\s*[\d.,]+ (k?Da|cSt)$/, '').trim();
+        // Four letters or fewer (PLA, PS, PET) mean too many other things.
+        return i && (n.replace(/[^a-z0-9]/gi, '').length < 5 || PUB_AMBIGUOUS.test(n)) ? '' : n;
+      }).filter(Boolean);
+      // A one-word name ("polylactide") makes the cleanest title query.
+      function word(n) { return /^poly[a-z]+$/i.test(n) ? 0 : 1; }
+      names.sort(function (a, b) { return word(a) - word(b); });
+      var variants = [];
+      names.forEach(function (n) {
+        var inner = /^poly\(([a-z]{3,}[a-z ]*)\)$/i.exec(n), ny = /^nylon (\d+)(?:,(\d+))?$/i.exec(n);
+        if (inner) variants.push('poly' + inner[1], 'poly' + inner[1].replace(/ /g, ''));
+        if (ny) variants.push('polyamide ' + n.slice(6));
+        if (ny && ny[2]) variants.push('nylon ' + ny[1] + ny[2], 'polyamide ' + ny[1] + ny[2]);
+      });
+      var seen = {};
+      var terms = names.concat(variants).filter(function (n) {
+        var k = n.toLowerCase();
+        return seen[k] ? false : (seen[k] = true);
+      }).slice(0, 12).map(function (n) { return [n]; });
+      (polymer.queryTerms || []).forEach(function (q) {
+        terms.push(q.replace(/["\\]/g, '').match(/(?:[^\s()]|\([^)]*\))+/g) || [q]);
+      });
+      // A telechelic's end group is the whole point of the grade.
+      if (polymer.telechelic && /\bPEG\b/.test(polymer.name)) terms.push(['PEG', polymer.telechelic.endGroup]);
+      return terms;
+    }
+
+    // Words that turn this name into a different polymer's: "polyethylene" +
+    // glycol, "nylon 6" + 6, "poly(lactide" + co. Read from the library itself.
+    function pubNextWords(name) {
+      var k = pubKey(name), next = ['co', 'b', 'block', 'g', 'graft', 'alt', 'ran', 'stat'];
+      (window.POLYMER_DB || []).forEach(function (p) {
+        [p.name].concat(p.aka || []).forEach(function (n) {
+          var nk = pubKey(n), w = nk.indexOf(k) === 0 && nk.slice(k.length).split(' ')[0];
+          // The words listed here only describe the same polymer.
+          if (w && next.indexOf(w) < 0 && !/^(stereocomplex|crosslinked|random|impact|high|cis|trans|diol|1)$/.test(w)) next.push(w);
         });
       });
-      var norm = out.map(function (n) { return n.replace(/[^a-z0-9]+/g, ' ').replace(/\s+/g, ' ').trim(); })
-        .filter(function (n) { return n.length >= 4; });
-      return norm.filter(function (n, i) { return norm.indexOf(n) === i; });
-    }
-    function pubIsRelevant(title, needles) {
-      var t = ' ' + String(title || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').replace(/\s+/g, ' ').trim() + ' ';
-      return needles.some(function (n) { return t.indexOf(n) !== -1; });
+      return next;
     }
 
-    function fetchPublications(polymer) {
-      var el = document.getElementById('mol-publications');
-      var list = document.getElementById('mol-pub-list');
-      if (!el || !list || !polymer || !polymer.name) return;
-      var name = polymer.name;
-      var myToken = ++pubToken;                 // ignore any earlier in-flight request
-      var rangeDef = PUB_RANGES.filter(function (r) { return r.id === pubRange; })[0] || PUB_RANGES[3];
-      var rangeLabel = rangeDef.label.toLowerCase();
-      list.innerHTML = '<div class="mol-pub-loading guide-note">Finding publications&hellip;</div>';
+    // Does the title name the polymer? 1 yes, 0 no, -1 it names a different
+    // polymer whose name merely starts the same way.
+    function pubTitleMatch(title, terms) {
+      // Poly(L-lactide) is a polylactide, so try the title without the prefix too.
+      var keys = [pubKey(title), pubKey(String(title).replace(/\bpoly[\s(-]*(?:d,?\s?l|l|d)-/gi, 'poly('))];
+      var other = 0;
+      for (var i = 0; i < terms.length; i++) {
+        var parts = terms[i].parts.map(pubKey);
+        for (var j = 0; j < keys.length; j++) {
+          if (parts.length > 1) {
+            if (parts.every(function (p) { return keys[j].indexOf(p.slice(0, -1)) >= 0; })) return 1;
+            continue;
+          }
+          for (var at = keys[j].indexOf(parts[0]); at >= 0; at = keys[j].indexOf(parts[0], at + 1)) {
+            if (terms[i].next.indexOf(keys[j].slice(at + parts[0].length).split(' ')[0]) < 0) return 1;
+            other = -1;
+          }
+        }
+      }
+      return other;
+    }
 
-      // Query the name plus a couple of aliases so an abbreviation-only paper
-      // ("PLA") still surfaces, and anchor on "polymer" so a short common name
-      // ("Nylon 6") ranks polymer-chemistry papers above tangential hits that
-      // merely mention the word. Crossref ranks by relevance to the joined
-      // query rather than filtering, so this nudges order without dropping
-      // papers that don't happen to say "polymer".
-      // External identification can supply its own query terms (the PubChem
-      // short common name a paper would actually use) instead of a display name.
-      var terms = (polymer.queryTerms && polymer.queryTerms.length
-        ? polymer.queryTerms.slice(0, 3)
-        : [name].concat((polymer.aka || []).slice(0, 2))).concat(['polymer']);
-      var filters = ['type:journal-article'];
-      var from = pubFromDate(rangeDef.days);
-      if (from) filters.push('from-pub-date:' + from);
-      // Fetch a page of 30 so the venue re-ranking has a real pool to work
-      // with; "New papers" then walks the ranked pool six at a time without
-      // another request until it runs dry.
+    function pubEuropeQuery(terms, from) {
+      function field(s) { return 'TITLE_ABS:"' + s + '"'; }
+      return '(' + terms.map(function (t) {
+        if (t.parts.length > 1) return '(' + t.parts.map(field).join(' AND ') + ')';
+        return '(' + field(t.parts[0]) + ' NOT (' + t.next.map(function (w) {
+          return field(t.parts[0].replace(/\)$/, '') + ' ' + w);
+        }).join(' OR ') + '))';
+      }).join(' OR ') + ') AND (SRC:MED OR SRC:PMC OR SRC:AGR)' +   // journal records, not preprints or patents
+        (from ? ' AND FIRST_PDATE:[' + from + ' TO 3000-12-31]' : '');
+    }
+
+    // One retry when a service says to slow down: throttling corrects itself,
+    // and must not be reported as an empty literature.
+    function pubGet(url, retried) {
+      return Promise.race([fetch(url), new Promise(function (_, reject) {
+        setTimeout(function () { reject(new Error('timeout')); }, 20000);
+      })]).then(function (r) {
+        if (r.status === 429 && !retried) {
+          return new Promise(function (go) { setTimeout(go, 1500); }).then(function () { return pubGet(url, true); });
+        }
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json();
+      });
+    }
+
+    function newPubSearch(polymer, from) {
+      var terms = pubTerms(polymer).map(function (parts) {
+        return { parts: parts, next: parts.length > 1 ? [] : pubNextWords(parts[0]) };
+      });
+      return {
+        terms: terms, from: from, papers: [], shown: 0, seen: {},
+        // Crossref takes one spelling per request, so the spellings take turns.
+        crossref: { queue: terms.map(function (t) { return { q: t.parts.join(' '), offset: 0 }; }), failed: false },
+        europe: { cursor: '*', total: 0, failed: false }
+      };
+    }
+
+    function pubCrossrefPage(s) {
+      var turn = s.crossref.queue[0];
+      if (!turn) return Promise.resolve([]);
       // `mailto` puts this in Crossref's "polite pool". It is not etiquette
       // alone: measured against the live API, an anonymous caller is capped at
       // ONE request per second and starts returning 429 on the third rapid
-      // call, while a request carrying a contact address is allowed three. The
-      // old code turned any non-200 into an empty list, so a throttled reply
-      // was reported as "no journal articles came back" - a user clicking
-      // through several polymers, or pressing "New papers" twice, was being
-      // told the literature was empty when it was Crossref saying slow down.
-      // The address is already published on the founder and privacy pages.
-      var url = 'https://api.crossref.org/works?query.bibliographic=' +
-        encodeURIComponent(terms.join(' ')) +
-        '&filter=' + encodeURIComponent(filters.join(',')) +
-        '&rows=30' +
-        (pubFetchOffset ? '&offset=' + pubFetchOffset : '') +
+      // call, while a request carrying a contact address is allowed three.
+      return pubGet('https://api.crossref.org/works?query.title=' + encodeURIComponent(turn.q) +
+        '&filter=' + encodeURIComponent('type:journal-article' + (s.from ? ',from-pub-date:' + s.from : '')) +
+        '&rows=100' + (turn.offset ? '&offset=' + turn.offset : '') +
         '&mailto=' + encodeURIComponent(CROSSREF_CONTACT) +
-        '&select=' + encodeURIComponent('title,author,container-title,short-container-title,DOI,published,published-print,published-online');
-
-      fetch(url).then(function (r) {
-        // Throttling is a temporary, self-correcting condition and has to say so
-        // rather than masquerade as an empty result set.
-        if (r.status === 429) return { __throttled: true };
-        return r.ok ? r.json() : null;
-      }).then(function (data) {
-        if (myToken !== pubToken) return;       // a newer request superseded this
-        if (data && data.__throttled) {
-          if (pubRetried) {
-            pubRetried = false;
-            list.innerHTML = '<div class="guide-note">Crossref is limiting requests right now. Give it a few seconds and press &#8635; New papers, or use the search links on the match above.</div>';
-            return;
-          }
-          pubRetried = true;
-          list.innerHTML = '<div class="mol-pub-loading guide-note">Crossref asked us to slow down &mdash; retrying&hellip;</div>';
-          setTimeout(function () { if (myToken === pubToken) fetchPublications(polymer); }, 1500);
-          return;
-        }
-        pubRetried = false;
-        var items = (data && data.message && data.message.items) || [];
-        var papers = items.map(normalizePub).filter(function (p) { return p; });
-        // Paged past the end of what Crossref has for this query: wrap back to
-        // the top instead of showing an empty page. (Only recurses once - at
-        // offset 0 an empty result falls through to the no-results message.)
-        if (!papers.length && pubFetchOffset > 0) {
-          pubFetchOffset = 0;
-          fetchPublications(polymer);
-          return;
-        }
-        if (!papers.length) {
-          list.innerHTML = '<div class="guide-note">No indexed journal articles came back for ' +
-            (rangeDef.days ? 'the ' + escapeHtml(rangeLabel) : 'this name') +
-            '. ' + (rangeDef.days ? 'Try a wider range, or use' : 'Use') +
-            ' the search links on the match above for a broader or structure-based lookup.</div>';
-          return;
-        }
-        // Crossref ranks by relevance but never filters, so a niche polymer with
-        // no dedicated literature floats up high-impact papers that merely share
-        // a family word ("methacrylate"). Keep only papers that actually name the
-        // polymer or its monomer; if none do, say so plainly rather than mislead.
-        var needles = pubNeedles(polymer);
-        var relevant = needles.length
-          ? papers.filter(function (p) { return pubIsRelevant(p.title, needles); })
-          : papers;
-        if (!relevant.length) {
-          if (pubFetchOffset > 0) { pubFetchOffset = 0; fetchPublications(polymer); return; }
-          list.innerHTML = '<div class="guide-note">No journal articles that specifically name <strong>' +
-            escapeHtml(name) + '</strong> (or its monomer) came back' +
-            (rangeDef.days ? ' for the ' + escapeHtml(rangeLabel) : '') +
-            '. It may be too new or too niche for the Crossref index &mdash; use the PubChem, Scholar, and Patents links on the match above to look it up directly.</div>';
-          return;
-        }
-        pubFetchOffset += 30;
-        // Rank the pool: venue weight minus a relevance-position penalty, so a
-        // flagship-journal paper floats up while Crossref's order still breaks
-        // ties and ranks the unweighted remainder.
-        pubPool = relevant.map(function (p, i) { return { p: p, s: journalWeight(p.journal) - i * 2, i: i }; })
-          .sort(function (x, y) { return (y.s - x.s) || (x.i - y.i); })
-          .map(function (r) { return r.p; });
-        pubPoolPos = 0;
-        renderPubPage();
-      }).catch(function () {
-        if (myToken !== pubToken) return;
-        list.innerHTML = '<div class="guide-note">Couldn\'t reach the publication index right now. The search links on the match above still work.</div>';
+        '&select=' + encodeURIComponent('title,author,container-title,short-container-title,DOI,published,published-print,published-online')
+      ).then(function (data) {
+        // Crossref ranks but never filters, so only a title that names the
+        // polymer counts, and a page without one retires that spelling.
+        var hits = ((data.message && data.message.items) || []).map(normalizePub).filter(function (p) {
+          return p && (p.named = pubTitleMatch(p.title, s.terms)) > 0;
+        });
+        s.crossref.queue.shift();
+        turn.offset += 100;
+        if (hits.length && turn.offset < 10000) s.crossref.queue.push(turn);   // 10,000 is Crossref's offset limit
+        return hits;
       });
     }
 
-    // Render the next six papers from the ranked pool into the list slot.
-    function renderPubPage() {
-      var list = document.getElementById('mol-pub-list');
-      if (!list) return;
-      var page = pubPool.slice(pubPoolPos, pubPoolPos + 6);
-      pubPoolPos += page.length;
-      list.innerHTML = page.map(function (p) {
-          return '<a class="mol-pub-paper" href="' + escapeHtml(p.url) + '" target="_blank" rel="noopener noreferrer">' +
-            '<span class="mol-pub-paper-title">' + escapeHtml(p.title) + '</span>' +
-            '<span class="mol-pub-paper-meta">' + escapeHtml(p.meta) + '</span>' +
-            '</a>';
-        }).join('') +
-        '<div class="mol-pub-foot guide-note">Matched by name via Crossref. Not a structure-indexed search &mdash; use the PubChem / Patents links above to search by structure.</div>';
+    function pubEuropePage(s) {
+      if (!s.europe.cursor) return Promise.resolve([]);
+      return pubGet('https://www.ebi.ac.uk/europepmc/webservices/rest/search?format=json&pageSize=100&cursorMark=' +
+        encodeURIComponent(s.europe.cursor) + '&query=' + encodeURIComponent(pubEuropeQuery(s.terms, s.from))
+      ).then(function (data) {
+        var items = (data.resultList && data.resultList.result) || [];
+        s.europe.total = data.hitCount || 0;
+        s.europe.cursor = items.length === 100 && data.nextCursorMark !== s.europe.cursor ? data.nextCursorMark : '';
+        return items.map(normalizeEuropePub).filter(function (p) {
+          return p && (p.named = pubTitleMatch(p.title, s.terms)) >= 0;
+        });
+      });
     }
 
-    // Crossref metadata can arrive with HTML entities already baked in
+    // Fetch until `want` papers are waiting to be shown or both services run
+    // dry. Papers already on screen keep their place; the rest are re-ranked.
+    function loadPubs(s, want, rounds) {
+      if (s.papers.length - s.shown >= want || !rounds || !(s.crossref.queue.length || s.europe.cursor)) return Promise.resolve();
+      function page(source, get) {
+        return get(s).then(function (p) { source.failed = false; return p; }, function () { source.failed = true; return []; });
+      }
+      return Promise.all([page(s.crossref, pubCrossrefPage), page(s.europe, pubEuropePage)]).then(function (lists) {
+        var rest = s.papers.splice(s.shown);
+        lists.forEach(function (list) {
+          list.forEach(function (p, i) {
+            var title = 'title:' + pubKey(p.title), doi = p.doi ? 'doi:' + p.doi.toLowerCase() : title;
+            if (s.seen[title] || s.seen[doi]) return;
+            s.seen[title] = s.seen[doi] = true;
+            // A title that names the polymer beats an abstract that mentions it;
+            // then venue weight minus a relevance-position penalty.
+            p.score = (p.named ? 100 : 0) + journalWeight(p.journal) - i;
+            rest.push(p);
+          });
+        });
+        rest.sort(function (a, b) { return b.score - a.score; });
+        s.papers = s.papers.concat(rest);
+        if (s.crossref.failed && s.europe.failed) return;
+        return loadPubs(s, want, rounds - 1);
+      });
+    }
+
+    function fetchPublications(polymer) {
+      var list = document.getElementById('mol-pub-list');
+      if (!list) return;
+      var myToken = ++pubToken;                 // ignore any earlier in-flight request
+      var range = PUB_RANGES.filter(function (r) { return r.id === pubRange; })[0];
+      var s = newPubSearch(polymer, pubFromDate(range.days));
+      var busy = false;
+      list.innerHTML = '<div class="mol-pub-loading guide-note">Finding publications&hellip;</div>';
+      loadPubs(s, 10, 3).then(function () {
+        if (myToken !== pubToken) return;       // a newer search superseded this
+        list.innerHTML = '<div class="mol-pub-list"></div>' +
+          '<div class="mol-pub-filter"><button type="button" class="mol-pub-refresh"></button></div>' +
+          '<div class="mol-pub-foot guide-note"></div>';
+        var btn = list.querySelector('.mol-pub-refresh');
+        btn.addEventListener('click', function () {
+          if (busy) return;
+          busy = true;
+          btn.textContent = 'Loading…';
+          loadPubs(s, 20, 3).then(function () {
+            busy = false;
+            if (myToken === pubToken) showPubs(s, 20, polymer, range);
+          });
+        });
+        showPubs(s, 10, polymer, range);
+      });
+    }
+
+    // Append the next `count` papers and bring the count line up to date.
+    function showPubs(s, count, polymer, range) {
+      var list = document.getElementById('mol-pub-list');
+      var box = list.querySelector('.mol-pub-list'), btn = list.querySelector('.mol-pub-refresh');
+      var page = s.papers.slice(s.shown, s.shown + count);
+      box.insertAdjacentHTML('beforeend', page.map(function (p) {
+        return '<a class="mol-pub-paper" href="' + escapeHtml(p.url) + '" target="_blank" rel="noopener noreferrer">' +
+          '<span class="mol-pub-paper-title">' + escapeHtml(p.title) + '</span>' +
+          '<span class="mol-pub-paper-meta">' + escapeHtml(p.meta) + '</span>' +
+          '</a>';
+      }).join(''));
+      var firstNew = box.children[s.shown] || box.lastElementChild;
+      s.shown += page.length;
+
+      list.querySelector('.mol-pub-foot').textContent = pubSummary(s, polymer, range);
+      var more = s.papers.length > s.shown || s.crossref.queue.length > 0 || !!s.europe.cursor;
+      btn.textContent = s.papers.length > s.shown || !(s.crossref.failed || s.europe.failed) ? 'Show more' : 'Try again';
+      // Hiding the focused button would drop keyboard focus to the top of the page.
+      if (!more && document.activeElement === btn && firstNew) firstNew.focus();
+      btn.hidden = !more;
+    }
+
+    // The line under the list. The only total given is Europe PMC's: Crossref's
+    // own is a loose word match and says nothing about the polymer.
+    function pubSummary(s, polymer, range) {
+      var within = range.days ? ' in the ' + range.label.toLowerCase() : '';
+      var failed = [s.crossref.failed && 'Crossref', s.europe.failed && 'Europe PMC'].filter(Boolean);
+      var text = '', n = s.europe.total;
+      if (s.papers.length) {
+        text = 'Showing ' + s.shown + ' of ' + s.papers.length.toLocaleString('en-US') + ' found so far. ';
+        if (n) {
+          var broad = s.terms.some(function (t) { return t.parts.length > 1; });
+          text += n.toLocaleString('en-US') + (n === 1 ? ' paper' : ' papers') + ' in Europe PMC' + within +
+            (broad ? (n === 1 ? ' matches' : ' match') + ' its name or search terms' : (n === 1 ? ' names' : ' name') + ' it') +
+            ' in the title or abstract. ';
+        }
+        text += 'Matched by name via Crossref and Europe PMC, not by structure; the PubChem / Patents links above search by structure. ';
+      } else if (failed.length < 2) {
+        text = 'No journal articles that name ' + polymer.name + ' came back' + within +
+          (range.days ? '. Try a wider range, or use' : '. It may be too new or too niche; use') +
+          ' the PubChem, Scholar and Patents links on the match above. ';
+      }
+      if (failed.length === 1) text += failed[0] + ' did not answer, so some papers may be missing.';
+      if (failed.length === 2) text += 'Neither Crossref nor Europe PMC answered. The search links on the match above still work.';
+      return text.trim();
+    }
+
+    // Index metadata can arrive with HTML entities already baked in
     // (a journal literally containing "&amp;"). Decode to raw text here so the
     // single escapeHtml at render time doesn't double-encode it. A detached
     // textarea decodes named/numeric entities without running any markup.
     var entityDecoder = document.createElement('textarea');
     function decodeEntities(s) { entityDecoder.innerHTML = String(s); return entityDecoder.value; }
 
+    // Titles carry inline markup (<scp>, <i>, <sub>…); strip the tags so they
+    // read as plain text, and collapse the whitespace left over. A correction
+    // or retraction notice is not a paper on the polymer.
+    function pubTitle(s) {
+      var title = decodeEntities(s || '').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+      return /^\W*(correction|corrigendum|erratum|retraction|retracted|withdrawn|expression of concern)\b/i.test(title) ? '' : title;
+    }
+
+    function normalizeEuropePub(it) {
+      var title = pubTitle(it.title).replace(/\.$/, '');
+      if (!title) return null;
+      var authors = String(it.authorString || '').replace(/\.$/, '').split(', ');
+      var author = authors[0].replace(/ [A-Z-]{1,4}$/, '') + (authors.length > 1 ? ' et al.' : '');
+      var journal = decodeEntities(it.journalTitle || '');
+      var year = it.pubYear || String(it.firstPublicationDate || '').slice(0, 4);
+      return {
+        title: title, meta: [author, journal, year].filter(Boolean).join(' · '), journal: journal, doi: it.doi || '',
+        url: it.doi ? 'https://doi.org/' + it.doi : 'https://europepmc.org/article/' + it.source + '/' + it.id
+      };
+    }
+
     function normalizePub(it) {
-      if (!it) return null;
-      // Crossref titles carry inline markup (<scp>, <i>, <sub>…); strip the
-      // tags so they read as plain text, and collapse the whitespace left over.
-      var title = decodeEntities((it.title && it.title[0]) || '')
-        .replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+      var title = pubTitle(it.title && it.title[0]);
       if (!title) return null;
       var doi = it.DOI || '';
       // Prefer the full journal name for readability; the short form is often a
@@ -4191,7 +4294,7 @@
       }
       var meta = [author, journal, year].filter(Boolean).join(' · ');
       // journal rides along raw so journalWeight() can rank by venue.
-      return { title: title, meta: meta, journal: journal, url: doi ? 'https://doi.org/' + doi : (it.URL || '#') };
+      return { title: title, meta: meta, journal: journal, doi: doi, url: doi ? 'https://doi.org/' + doi : (it.URL || '#') };
     }
 
     // ---------- SMILES in/out and structure clean-up ----------
@@ -5968,7 +6071,7 @@
           el.innerHTML = HEAD + '<div class="mol-id-body">This repeat unit is consistent with a condensation polymer of ' +
             links.join(' and ') + ' (with loss of water or another condensate). Publications below cover polymers of ' +
             (names.length > 1 ? 'this pair' : 'this monomer') + '.</div>';
-          renderPublications({ name: 'polymers of ' + names.join(' + '), aka: [], queryTerms: names });
+          renderPublications({ name: 'polymers of ' + names.join(' + '), aka: [], queryTerms: [names.join(' ') + ' polymer'] });
         }).catch(function () {
           if (myToken !== identifyToken) return;
           showNoId(el, smilesList[0] || '');
@@ -6006,14 +6109,14 @@
           el.innerHTML = HEAD + '<div class="mol-id-body">' + MECH[recon.kind] + pcLink(hit.cid, common) +
             (cas ? ' (CAS ' + escapeHtml(cas) + ')' : ' (CID ' + hit.cid + ')') +
             ', so the polymer is likely <strong>' + escapeHtml(polyName) + '</strong>. Publications below are for that polymer.</div>';
-          renderPublications({ name: polyName, aka: [common], queryTerms: [polyName, common] });
+          renderPublications({ name: polyName });   // the monomer's own papers are not the polymer's
         }).catch(function () {
           if (myToken !== identifyToken) return;
           var polyName = polyNameOf(hit.title);
           liftPublications(el);
           el.innerHTML = HEAD + '<div class="mol-id-body">' + MECH[recon.kind] + pcLink(hit.cid, pcPrettyCase(hit.title)) +
             ' (CID ' + hit.cid + '), so the polymer is likely <strong>' + escapeHtml(polyName) + '</strong>.</div>';
-          renderPublications({ name: polyName, aka: [hit.title] });
+          renderPublications({ name: polyName });
         });
       }).catch(function () {
         if (myToken !== identifyToken) return;
@@ -6050,7 +6153,7 @@
             liftPublications(el);
             el.innerHTML = HEAD + '<div class="mol-id-body">That is ' + pcLink(hit.cid, common) +
               (cas ? ' (CAS ' + escapeHtml(cas) + ')' : ' (CID ' + hit.cid + ')') + '.' + TAIL + '</div>';
-            renderPublications({ name: common, aka: [], queryTerms: [common] });
+            renderPublications({ name: common, aka: [] });
           }).catch(function () {
             if (myToken !== identifyToken) return;
             liftPublications(el);
@@ -7690,8 +7793,7 @@
       var pubEl = document.getElementById('mol-publications');
       if (pubEl && resultsEl.nextSibling !== pubEl) resultsEl.parentNode.insertBefore(pubEl, resultsEl.nextSibling);
       if (!names.length) { renderPublications(null); return; }
-      var queryTerms = named ? [named.name].concat((named.aka || []).slice(0, 2))
-                             : [names.join(' ') + ' ' + ai.q];
+      var queryTerms = named ? named.queryTerms : [names.join(' ') + ' ' + ai.q];
       renderPublications({ name: named ? named.name : (ai.label + ' of ' + joinNames(names)),
                            aka: named ? (named.aka || []) : [copolyFormalName(names, arch)], queryTerms: queryTerms });
     }

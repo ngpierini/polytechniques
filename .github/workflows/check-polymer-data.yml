@@ -165,6 +165,11 @@ jobs:
       - name: Structure search still answers correctly
         run: node scripts/check-monomer-search.js
 
+      # Fixed sample replies, no network: which titles name the polymer, merging
+      # Crossref with Europe PMC, and one of the two failing.
+      - name: The journal article list still finds and merges papers
+        run: node scripts/check-paper-search.js
+
       # Fails if the AdSense publisher number stops matching between ads.txt,
       # nav.js and the page heads - a mismatch stops serving without any
       # visible error on the site itself.
