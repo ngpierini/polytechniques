@@ -3315,6 +3315,8 @@
       ];
       return '<div class="mol-pub-links">' +
         '<span class="mol-pub-label">Find publications:</span>' +
+        '<button type="button" class="mol-pub-link" style="font-family:inherit;cursor:pointer;" data-papers="' + escapeHtml(p.name) +
+        '" title="List journal articles on ' + escapeHtml(p.name) + ' here">Papers</button>' +
         sites.map(function (s) {
           return '<a class="mol-pub-link" href="' + s.url + '" target="_blank" rel="noopener noreferrer">' + s.label + '</a>';
         }).join('') +
@@ -3453,6 +3455,13 @@
         publicationLinks(p) +
         '</div>';
     }
+    // Put the publications panel back below the results. It can sit among the
+    // cards, so anything about to rewrite the results has to call this first or
+    // it would delete the panel with them.
+    function parkPubs() {
+      var resultsEl = document.getElementById('mol-results'), pubEl = document.getElementById('mol-publications');
+      if (pubEl && resultsEl && resultsEl.nextSibling !== pubEl) resultsEl.parentNode.insertBefore(pubEl, resultsEl.nextSibling);
+    }
     // Clear the previous polymer's identification and publications WITHOUT
     // touching the results list. The decline paths below need exactly this: they
     // tell the reader to use the publication links on the card, so the card has
@@ -3461,13 +3470,9 @@
     // card and its five publication links with "No matches.", and the message
     // pointed at links the same click had just deleted.
     function clearIdentification() {
-      var resultsEl = document.getElementById('mol-results');
       var idEl = document.getElementById('mol-identify');   // only the no-match path shows it
       if (idEl) { idEl.hidden = true; idEl.innerHTML = ''; }
-      // Restore the publications panel below the results (the no-match path
-      // lifts it up under the identification; put it back for exact/browse).
-      var pubEl = document.getElementById('mol-publications');
-      if (pubEl && resultsEl && resultsEl.nextSibling !== pubEl) resultsEl.parentNode.insertBefore(pubEl, resultsEl.nextSibling);
+      parkPubs();   // the no-match path lifts it up under the identification
       renderPublications(null);   // structure-search paths refill this after
     }
     function renderResults(list, schemeFor) {
@@ -3817,6 +3822,7 @@
       }
       var strong = ranked.filter(function (r) { return r.sim >= SIM_STRONG; });
       var weak = ranked.filter(function (r) { return r.sim < SIM_STRONG; });
+      parkPubs();
       resultsEl.innerHTML = tgAnaloguePanel(ranked) + strong.map(card).join('') +
         (weak.length
           ? '<details class="mol-sim-weak"><summary>' +
@@ -3929,7 +3935,33 @@
       { m: 'prefix', t: 'acs applied materials', w: 45 },
       { m: 'prefix', t: 'acs appl mater', w: 45 },
       { m: 'prefix', t: 'journal of polymer science', w: 45 },
-      { m: 'prefix', t: 'j polym sci', w: 45 }
+      { m: 'prefix', t: 'j polym sci', w: 45 },
+      { m: 'prefix', t: 'chemistry of materials', w: 45 },
+      { m: 'exact', t: 'chem mater', w: 45 },
+      { m: 'exact', t: 'soft matter', w: 40 },
+      { m: 'exact', t: 'langmuir', w: 35 },
+      { m: 'prefix', t: 'journal of materials chemistry', w: 35 },
+      { m: 'prefix', t: 'j mater chem', w: 35 },
+      { m: 'prefix', t: 'advanced functional materials', w: 35 },
+      { m: 'exact', t: 'adv funct mater', w: 35 },
+      { m: 'exact', t: 'chemical science', w: 35 },
+      { m: 'exact', t: 'chem sci', w: 35 },
+      { m: 'prefix', t: 'chemical communications', w: 35 },
+      { m: 'prefix', t: 'chem commun', w: 35 },
+      { m: 'exact', t: 'science advances', w: 35 },
+      { m: 'exact', t: 'sci adv', w: 35 },
+      { m: 'exact', t: 'nat commun', w: 35 },
+      { m: 'exact', t: 'nat mater', w: 35 },
+      { m: 'exact', t: 'nat chem', w: 35 },
+      { m: 'exact', t: 'jacs au', w: 35 },
+      { m: 'prefix', t: 'green chem', w: 35 },
+      { m: 'prefix', t: 'the journal of physical chemistry b', w: 30 },
+      { m: 'exact', t: 'j phys chem b', w: 30 },
+      { m: 'prefix', t: 'the journal of chemical physics', w: 30 },
+      { m: 'exact', t: 'j chem phys', w: 30 },
+      { m: 'prefix', t: 'journal of rheology', w: 30 },
+      { m: 'prefix', t: 'journal of membrane science', w: 30 },
+      { m: 'exact', t: 'j memb sci', w: 30 }
     ];
     function journalWeight(name) {
       var j = String(name || '').toLowerCase().trim();
@@ -3938,8 +3970,12 @@
         var e = JOURNAL_WEIGHTS[i];
         if (e.m === 'exact' ? j === e.t : j.indexOf(e.t) === 0) return e.w;
       }
-      return 0;
+      // Any other polymer journal, full name or abbreviated ("Eur Polym J",
+      // "Makromolekulare Chemie"), but not biological macromolecules.
+      return /polym|ma[ck]romol/.test(j) && !/biol/.test(j) ? 40 : 0;
     }
+    // Pollution and medicine reach the chemistry journals too.
+    var PUB_NOT_CHEMISTRY = /(micro|nano)-?plastics?\b|\btoxi(city|cology)|\b(mice|rats?|patients?|clinical|arthroplasty|lung|soils?|vaccines?)\b/i;
 
     // Both services want the start date as YYYY-MM-DD; build it from "days ago".
     function pubFromDate(days) {
@@ -3950,7 +3986,41 @@
         ('0' + d.getDate()).slice(-2);
     }
 
+    // Papers for a typed name. The list of cards is rebuilt on every keystroke,
+    // so while that runs (`pubQuiet`) renderPublications only notes which polymer
+    // was meant, and suggestPubs decides afterwards.
+    var pubQuiet = false;
+    var pubPick = null;      // the polymer noted during a quiet run
+    var pubPolymer = null;   // whose papers are on screen
+    var pubWanted = null;    // whose papers the search asked for, on screen or filtered away
+    var pubTimer = null;
+
+    function pubCard(p) {
+      var btn = p && [].filter.call(document.querySelectorAll('#mol-results [data-papers]'), function (b) {
+        return b.getAttribute('data-papers') === p.name;
+      })[0];
+      return btn ? btn.closest('.mol-result-card') : null;
+    }
+    // Right under that polymer's own card, not below all of them.
+    function placePubs(p) {
+      var card = pubCard(p), el = document.getElementById('mol-publications');
+      if (card && el) card.parentNode.insertBefore(el, card.nextSibling);
+    }
+    // Show papers for `p` once typing has stopped. The same polymer as before
+    // keeps its list and asks nothing; one filtered off the screen shows none.
+    function suggestPubs(p) {
+      clearTimeout(pubTimer);
+      var onScreen = p && ((window.POLYMER_DB || []).indexOf(p) < 0 || pubCard(p));
+      if (onScreen && pubPolymer && pubPolymer.name === p.name) { placePubs(p); pubWanted = p; return; }
+      renderPublications(null);
+      pubWanted = p || null;
+      if (onScreen) pubTimer = setTimeout(function () { renderPublications(p); placePubs(p); }, 700);
+    }
+
     function renderPublications(polymer) {
+      if (pubQuiet) { pubPick = polymer; return; }
+      clearTimeout(pubTimer);
+      pubPolymer = pubWanted = polymer && polymer.name ? polymer : null;
       var el = document.getElementById('mol-publications');
       if (!el) return;
       if (!polymer || !polymer.name) { ++pubToken; el.hidden = true; el.innerHTML = ''; return; }
@@ -3960,6 +4030,7 @@
       // search refills, so re-querying on a range change doesn't rebuild (and
       // re-bind) the buttons under the user's cursor.
       el.innerHTML = '<div class="mol-pub-heading">Publications on ' + escapeHtml(polymer.name) + '</div>' +
+        '<div class="mol-pub-loading guide-note" id="mol-pub-count" style="margin:-4px 0 10px;"></div>' +
         '<div class="mol-pub-filter" role="group" aria-label="Publication date range">' +
         PUB_RANGES.map(function (r) {
           return '<button type="button" class="mol-pub-range' + (r.id === pubRange ? ' active' : '') +
@@ -4099,10 +4170,12 @@
         return { parts: parts, next: parts.length > 1 ? [] : pubNextWords(parts[0]) };
       });
       return {
-        terms: terms, from: from, papers: [], shown: 0, seen: {},
+        // `aim` is how many should be on screen, `shown` how many are. `early`
+        // lasts until Crossref has answered, failed, or taken too long.
+        terms: terms, from: from, papers: [], shown: 0, aim: 10, early: true, seen: {},
         // Crossref takes one spelling per request, so the spellings take turns.
-        crossref: { queue: terms.map(function (t) { return { q: t.parts.join(' '), offset: 0 }; }), failed: false },
-        europe: { cursor: '*', total: 0, failed: false }
+        crossref: { queue: terms.map(function (t) { return { q: t.parts.join(' '), offset: 0 }; }), failed: false, pending: false },
+        europe: { cursor: '*', total: 0, failed: false, pending: false }
       };
     }
 
@@ -4113,6 +4186,8 @@
       // alone: measured against the live API, an anonymous caller is capped at
       // ONE request per second and starts returning 429 on the third rapid
       // call, while a request carrying a contact address is allowed three.
+      // `select` keeps a reply at 12 KB instead of 111 KB. Fewer rows would not
+      // be faster: the three to six seconds are Crossref's own search.
       return pubGet('https://api.crossref.org/works?query.title=' + encodeURIComponent(turn.q) +
         '&filter=' + encodeURIComponent('type:journal-article' + (s.from ? ',from-pub-date:' + s.from : '')) +
         '&rows=100' + (turn.offset ? '&offset=' + turn.offset : '') +
@@ -4145,31 +4220,53 @@
       });
     }
 
-    // Fetch until `want` papers are waiting to be shown or both services run
-    // dry. Papers already on screen keep their place; the rest are re-ranked.
-    function loadPubs(s, want, rounds) {
-      if (s.papers.length - s.shown >= want || !rounds || !(s.crossref.queue.length || s.europe.cursor)) return Promise.resolve();
-      function page(source, get) {
-        return get(s).then(function (p) { source.failed = false; return p; }, function () { source.failed = true; return []; });
-      }
-      return Promise.all([page(s.crossref, pubCrossrefPage), page(s.europe, pubEuropePage)]).then(function (lists) {
-        var rest = s.papers.splice(s.shown);
-        lists.forEach(function (list) {
-          list.forEach(function (p, i) {
-            var title = 'title:' + pubKey(p.title), doi = p.doi ? 'doi:' + p.doi.toLowerCase() : title;
-            if (s.seen[title] || s.seen[doi]) return;
-            s.seen[title] = s.seen[doi] = true;
-            // A title that names the polymer beats an abstract that mentions it;
-            // then venue weight minus a relevance-position penalty.
-            p.score = (p.named ? 100 : 0) + journalWeight(p.journal) - i;
-            rest.push(p);
-          });
-        });
-        rest.sort(function (a, b) { return b.score - a.score; });
-        s.papers = s.papers.concat(rest);
-        if (s.crossref.failed && s.europe.failed) return;
-        return loadPubs(s, want, rounds - 1);
+    // Merge a page into the papers waiting to be shown. Those already on screen
+    // keep their place; the rest are re-ranked.
+    function addPubs(s, list) {
+      var rest = s.papers.splice(s.shown);
+      list.forEach(function (p, i) {
+        var title = 'title:' + pubKey(p.title), doi = p.doi ? 'doi:' + p.doi.toLowerCase() : title;
+        if (s.seen[title] || s.seen[doi]) return;
+        s.seen[title] = s.seen[doi] = true;
+        // Polymer and chemistry journals come first; within them, and within the
+        // rest, a title that names the polymer beats an abstract that mentions
+        // it; then venue weight minus a relevance-position penalty.
+        var w = PUB_NOT_CHEMISTRY.test(p.title) ? 0 : journalWeight(p.journal);
+        p.score = (w ? 200 : 0) + (p.named ? 100 : 0) + w - i / 2;
+        p.core = w > 0 && p.named > 0;
+        rest.push(p);
       });
+      rest.sort(function (a, b) { return b.score - a.score; });
+      s.papers = s.papers.concat(rest);
+    }
+
+    // How many papers may be on screen now. While Crossref, which holds most of
+    // the polymer literature, is still out: at most five, core ones only.
+    function pubReady(s) {
+      if (!s.early) return Math.min(s.aim, s.papers.length);
+      var n = s.shown;
+      while (n < 5 && s.papers[n] && s.papers[n].core) n++;
+      return n;
+    }
+
+    // Ask both services, each on its own clock: Europe PMC answers in about a
+    // second, Crossref in three to six. Each takes up to three pages until
+    // there are enough papers. `update` runs after every arrival and returns
+    // false once a newer search has taken over.
+    function loadPubs(s, update) {
+      function pull(source, get, rounds) {
+        if (source.pending || !rounds || s.papers.length >= s.aim || !(source === s.europe ? source.cursor : source.queue.length)) return;
+        source.pending = true;
+        source.failed = false;
+        get(s).catch(function () { source.failed = true; return []; }).then(function (list) {
+          source.pending = false;
+          if (source === s.crossref) s.early = false;
+          addPubs(s, list);
+          if (update() && !source.failed) { pull(source, get, rounds - 1); update(); }
+        });
+      }
+      pull(s.europe, pubEuropePage, 3);
+      pull(s.crossref, pubCrossrefPage, 3);
     }
 
     function fetchPublications(polymer) {
@@ -4178,32 +4275,33 @@
       var myToken = ++pubToken;                 // ignore any earlier in-flight request
       var range = PUB_RANGES.filter(function (r) { return r.id === pubRange; })[0];
       var s = newPubSearch(polymer, pubFromDate(range.days));
-      var busy = false;
-      list.innerHTML = '<div class="mol-pub-loading guide-note">Finding publications&hellip;</div>';
-      loadPubs(s, 10, 3).then(function () {
-        if (myToken !== pubToken) return;       // a newer search superseded this
-        list.innerHTML = '<div class="mol-pub-list"></div>' +
-          '<div class="mol-pub-filter"><button type="button" class="mol-pub-refresh"></button></div>' +
-          '<div class="mol-pub-foot guide-note"></div>';
-        var btn = list.querySelector('.mol-pub-refresh');
-        btn.addEventListener('click', function () {
-          if (busy) return;
-          busy = true;
-          btn.textContent = 'Loading…';
-          loadPubs(s, 20, 3).then(function () {
-            busy = false;
-            if (myToken === pubToken) showPubs(s, 20, polymer, range);
-          });
-        });
-        showPubs(s, 10, polymer, range);
+      list.innerHTML = '<div class="mol-pub-list"></div>' +
+        '<div class="mol-pub-filter"><button type="button" class="mol-pub-refresh"></button></div>' +
+        '<div class="mol-pub-foot guide-note">Matched by name via Crossref and Europe PMC, not by structure; the PubChem / Patents links above search by structure.</div>';
+      function update() {
+        if (myToken !== pubToken) return false; // a newer search superseded this
+        showPubs(s, polymer, range);
+        return true;
+      }
+      list.querySelector('.mol-pub-refresh').addEventListener('click', function () {
+        if (s.shown < s.aim && (s.crossref.pending || s.europe.pending)) return;   // still filling the last request
+        s.aim = s.shown + 20;
+        loadPubs(s, update);
+        update();
       });
+      var line = document.getElementById('mol-pub-count');
+      line.textContent = line.style.minHeight = '';
+      loadPubs(s, update);
+      update();
+      setTimeout(function () { if (s.early) { s.early = false; update(); } }, 8000);
     }
 
-    // Append the next `count` papers and bring the count line up to date.
-    function showPubs(s, count, polymer, range) {
+    // Append the papers that are ready and bring the count line and button up to date.
+    function showPubs(s, polymer, range) {
       var list = document.getElementById('mol-pub-list');
       var box = list.querySelector('.mol-pub-list'), btn = list.querySelector('.mol-pub-refresh');
-      var page = s.papers.slice(s.shown, s.shown + count);
+      var pending = s.crossref.pending || s.europe.pending;
+      var page = s.papers.slice(s.shown, pubReady(s));
       box.insertAdjacentHTML('beforeend', page.map(function (p) {
         return '<a class="mol-pub-paper" href="' + escapeHtml(p.url) + '" target="_blank" rel="noopener noreferrer">' +
           '<span class="mol-pub-paper-title">' + escapeHtml(p.title) + '</span>' +
@@ -4213,29 +4311,38 @@
       var firstNew = box.children[s.shown] || box.lastElementChild;
       s.shown += page.length;
 
-      list.querySelector('.mol-pub-foot').textContent = pubSummary(s, polymer, range);
-      var more = s.papers.length > s.shown || s.crossref.queue.length > 0 || !!s.europe.cursor;
-      btn.textContent = s.papers.length > s.shown || !(s.crossref.failed || s.europe.failed) ? 'Show more' : 'Try again';
+      // Never shorter than it was, or losing "Still checking" would pull the papers up.
+      var line = document.getElementById('mol-pub-count');
+      line.style.minHeight = line.offsetHeight + 'px';
+      line.textContent = pubSummary(s, polymer, range);
+      list.querySelector('.mol-pub-foot').hidden = !s.shown;
+      var more = s.papers.length > s.shown || ((s.shown > 0 || !pending) && (s.crossref.queue.length > 0 || !!s.europe.cursor));
+      btn.textContent = pending && s.shown < s.aim ? 'Loading…'
+        : s.papers.length > s.shown || (s.shown > 0 && !s.crossref.failed && !s.europe.failed) ? 'Show more' : 'Try again';
       // Hiding the focused button would drop keyboard focus to the top of the page.
       if (!more && document.activeElement === btn && firstNew) firstNew.focus();
       btn.hidden = !more;
     }
 
-    // The line under the list. The only total given is Europe PMC's: Crossref's
+    // The line under the heading. The only total given is Europe PMC's: Crossref's
     // own is a loose word match and says nothing about the polymer.
     function pubSummary(s, polymer, range) {
       var within = range.days ? ' in the ' + range.label.toLowerCase() : '';
-      var failed = [s.crossref.failed && 'Crossref', s.europe.failed && 'Europe PMC'].filter(Boolean);
+      function names(state) {
+        return [s.crossref[state] && 'Crossref', s.europe[state] && 'Europe PMC'].filter(Boolean);
+      }
+      var failed = names('failed'), pending = names('pending');
       var text = '', n = s.europe.total;
+      if (!s.papers.length && pending.length) return 'Finding publications…';
       if (s.papers.length) {
-        text = 'Showing ' + s.shown + ' of ' + s.papers.length.toLocaleString('en-US') + ' found so far. ';
         if (n) {
           var broad = s.terms.some(function (t) { return t.parts.length > 1; });
           text += n.toLocaleString('en-US') + (n === 1 ? ' paper' : ' papers') + ' in Europe PMC' + within +
             (broad ? (n === 1 ? ' matches' : ' match') + ' its name or search terms' : (n === 1 ? ' names' : ' name') + ' it') +
             ' in the title or abstract. ';
         }
-        text += 'Matched by name via Crossref and Europe PMC, not by structure; the PubChem / Patents links above search by structure. ';
+        text += s.papers.length.toLocaleString('en-US') + ' found so far, showing ' + s.shown + '. ';
+        if (pending.length) text += 'Still checking ' + pending.join(' and ') + '. ';
       } else if (failed.length < 2) {
         text = 'No journal articles that name ' + polymer.name + ' came back' + within +
           (range.days ? '. Try a wider range, or use' : '. It may be too new or too niche; use') +
@@ -5518,10 +5625,16 @@
       var resultsEl = document.getElementById('mol-results');
       if (!resultsEl) return;
       resultsEl.addEventListener('click', function (e) {
-        var btn = e.target.closest && e.target.closest('.mol-draw-btn');
+        var btn = e.target.closest && e.target.closest('.mol-draw-btn, [data-papers]');
         if (!btn) return;
-        var name = btn.getAttribute('data-poly-name');
+        var name = btn.getAttribute('data-poly-name') || btn.getAttribute('data-papers');
         var p = (window.POLYMER_DB || []).filter(function (x) { return x.name === name; })[0];
+        if (btn.hasAttribute('data-papers')) {
+          if (!pubPolymer || pubPolymer.name !== name) renderPublications(p || { name: name });
+          placePubs({ name: name });
+          document.getElementById('mol-publications').scrollIntoView({ behavior: (matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'), block: 'start' });
+          return;
+        }
         // A copolymer without a structure of its own is composed from its blocks,
         // chained end to end. That is only right for a linear one: a bottlebrush's
         // side chain hangs off the backbone, not in line with it, so an entry that
@@ -7788,6 +7901,7 @@
           '<div class="mol-result-meta">This repeat unit could not be matched or named. Enclose the whole unit, or search it on its own.</div></div>';
       }).join('');
 
+      parkPubs();
       resultsEl.innerHTML = summary + blockCards;
 
       var pubEl = document.getElementById('mol-publications');
@@ -7855,6 +7969,7 @@
       if (!resultsEl) return;
       var idEl = document.getElementById('mol-identify');
       if (idEl) { idEl.hidden = true; idEl.innerHTML = ''; }
+      parkPubs();
       resultsEl.innerHTML = list.map(function (p) {
         return '<div class="mol-sim-item">' + polymerCard(p) + '</div>';
       }).join('');
@@ -8583,11 +8698,12 @@
       var statusEl = document.getElementById('mol-status');
       // Re-render from the filtered set. No scheme here on purpose: a scheme is
       // drawn for a single confident answer, and a filtered subset is a list.
-      suppressResultCapture = true;
+      suppressResultCapture = pubQuiet = true;
       try {
         renderResults(list.slice(0, FACET_PAGE));
         if (list.length > FACET_PAGE) renderMore(list.slice(FACET_PAGE), 'polymers');
-      } finally { suppressResultCapture = false; }
+      } finally { suppressResultCapture = pubQuiet = false; }
+      suggestPubs(pubWanted);
       if (statusEl) {
         statusEl.textContent = list.length === resultSet.length
           ? resultSet.length + ' matches:'
@@ -8722,6 +8838,7 @@
         if (name && name.value) { name.value = ''; }
         if (activeFacets.length) { activeFacets = []; renderFacetBar(); }
         renderFacetResults(hits, statusEl, hits.length + (hits.length === 1 ? ' match:' : ' matches:'));
+        if (hits.length === 1) suggestPubs(hits[0]);
         askStatus(f.interpretation);
       }).catch(function () {
         askStatus('Could not reach the interpreter. The name search still works.');
@@ -8979,6 +9096,12 @@
     // Also run by the Tg/Tm boxes: with a range set, every list found here goes
     // through runExploreFilter, so the two narrow each other.
     function runNameSearch() {
+      pubQuiet = true;
+      pubPick = null;
+      try { listNameMatches(); } finally { pubQuiet = false; }
+      suggestPubs(pubPick);
+    }
+    function listNameMatches() {
         var q = nameInput.value.trim().toLowerCase();
         if (activeFacets.length) { activeFacets = []; renderFacetBar(); }
         var statusEl = document.getElementById('mol-status');
@@ -9010,7 +9133,7 @@
             found.sort(special.kind === 'mass'
               ? function (a, b) { return Math.abs(entryFormula(a).mass - special.target) - Math.abs(entryFormula(b).mass - special.target); }
               : function (a, b) { return entryFormula(a).mass - entryFormula(b).mass; });
-            if (propRangeOn()) { runExploreFilter({ list: found, scheme: schemeCandidate(found.slice(0, 1)) }); return; }
+            if (propRangeOn()) { runExploreFilter({ list: found, scheme: schemeCandidate(found.slice(0, 1)) }); renderPublications(found[0]); return; }
             if (statusEl) {
               statusEl.textContent = special.kind === 'formula'
                 ? found.length + (found.length === 1 ? ' polymer has' : ' polymers have') +
@@ -9151,6 +9274,9 @@
           var scheme = (exact.length === 1 && !(facet && facet.exact)) ? exact[0].p : null;
           if (propRangeOn()) runExploreFilter({ list: matches, scheme: scheme });
           else renderFacetResults(matches, statusEl, msg, scheme);
+          // Papers for the best match: the entry with that name or alias, else
+          // the first card. A category, or one letter, does not mean a polymer.
+          if (scored.length && (scored[0].r <= 1 || (!(facet && facet.exact) && q.length > 1))) renderPublications(scored[0].p);
         } else if (facet) {
           renderFacetResults(facet.list, statusEl, facet.list.length + ' ' +
             (facet.list.length === 1 ? 'polymer is' : 'polymers are') + ' ' + facetLabel(facet.terms.join(' + ')) + ':');
@@ -9303,11 +9429,12 @@
       var byMonomer = db.filter(function (p) {
         return p.monomer && p.monomer.toLowerCase().indexOf(q) !== -1;
       });
-      if (ranged && byMonomer.length) { runExploreFilter({ list: byMonomer, how: 'made from ' }); return; }
+      if (ranged && byMonomer.length) { runExploreFilter({ list: byMonomer, how: 'made from ' }); renderPublications(byMonomer[0]); return; }
       byMonomer = byMonomer.slice(0, 20);
       if (byMonomer.length) {
         if (statusEl) statusEl.textContent = 'No polymer is named that, but ' + byMonomer.length + (byMonomer.length === 1 ? ' is' : ' are') + ' made from it:';
         renderResults(byMonomer);
+        renderPublications(byMonomer[0]);
         return;
       }
       var sugg = [];

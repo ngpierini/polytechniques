@@ -74,12 +74,12 @@ function checkNameWithRange(errors) {
     renderResults(list) { shown = list.map((p) => p.name); },
     renderFacetResults(list, statusEl, msg) { shown = list.map((p) => p.name); statusEl.textContent = msg; },
     renderCopolymer() { shown = ["(copolymer report)"]; },
-    renderFacetBar() {}, renderPublications() {}, specialQuery: () => null, escapeHtml: String,
+    renderFacetBar() {}, renderPublications() {}, suggestPubs() {}, specialQuery: () => null, escapeHtml: String,
     setTimeout() {}, clearTimeout() {}
   };
   vm.createContext(c);
   vm.runInContext(["activeFacets", "recentTimer"].map(grabVar).join("\n") +
-    ["runNameSearch", "runExploreFilter", "propRangeOn", "propInput", "parseTemp", "trueMinus", "facetNorm", "classTerms",
+    ["runNameSearch", "listNameMatches", "runExploreFilter", "propRangeOn", "propInput", "parseTemp", "trueMinus", "facetNorm", "classTerms",
       "facetTermsOf", "tacticityState", "termMatches", "facetQuery", "facetLabel", "canonName", "resolveComponent",
       "parseCopolymerQuery", "rescueNameSearch", "editDistLe2"].map(grab).join("\n"), c);
   const search = (q, tg, tm) => {
