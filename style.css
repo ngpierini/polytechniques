@@ -4496,23 +4496,6 @@ p, li, .guide-note, .hint {
   .lead-art img { height: 340px; object-position: 50% 0; }
   .lead-art .lead-title { max-width: 9em; }
 }
-/* Home banner: headline beside a still, with a film laid over it by script.
-   The film is 2.4:1; the box shows its right two thirds, where the work is. */
-.lead-film { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: center; overflow: visible; background: none; }
-.lead-film .lead-title { order: -1; grid-column: auto; position: static; color: var(--text); }
-.lead-film-frame { position: relative; overflow: hidden; border-radius: var(--radius); background: #04070f; }
-.lead-film-frame img { height: auto; aspect-ratio: 8 / 5; object-position: 100% 50%; mask-image: none; }
-.lead-film-frame video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 100% 50%; opacity: 0; transition: opacity .6s; }
-.lead-film-frame video.on { opacity: 1; }
-.lead-film-btn { position: absolute; right: 8px; bottom: 0; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; background: none; color: #b9cfe2; cursor: pointer; }
-.lead-film-btn:hover { color: #f4f8ff; }
-.lead-film-btn:focus-visible { outline: 2px solid #f4f8ff; outline-offset: -4px; border-radius: 8px; }
-.lead-film-btn[hidden] { display: none; }
-@media (max-width: 620px) {
-  .lead-film { grid-template-columns: 1fr; gap: 14px; }
-  /* The phone cut is 4:5; its upper half holds the chemist at work. */
-  .lead-film-frame img, .lead-film-frame video { object-position: 50% 8%; }
-}
 /* The same dark picture as a lower band on a content page, with no words over it. */
 .lead-art.art-band { margin: 0; }
 .card > .art-band { margin-block: 14px; }
