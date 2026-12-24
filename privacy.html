@@ -118,8 +118,8 @@
       A few more third parties are contacted by the site itself. Each receives your IP address and browser string, as any server does when your browser requests a file from it, plus what is listed here, and nothing else about you:
     </p>
     <ul class="guide-note">
-      <li><strong>api.crossref.org</strong> &mdash; the home page shows recent polymer literature, fetched live from Crossref. That query is fixed and identical for every visitor. The structure search on Polymer Search also asks Crossref for journal articles: it sends the <strong>name of the matched polymer</strong>, other names for it, and the date range you pick.</li>
-      <li><strong>www.ebi.ac.uk</strong> &mdash; Europe PMC, the literature index run by EMBL-EBI. The structure search sends it the same names and date range, for the same list of articles. The drawing itself goes to neither.</li>
+      <li><strong>api.crossref.org</strong> &mdash; the home page shows recent polymer literature, fetched live from Crossref. That query is fixed and identical for every visitor. When Polymer Search matches a polymer, whether you typed a name or drew a structure, it also asks Crossref for journal articles: it sends the <strong>name of the matched polymer</strong>, other names for it, and the date range you pick.</li>
+      <li><strong>www.ebi.ac.uk</strong> &mdash; Europe PMC, the literature index run by EMBL-EBI. Polymer Search sends it the same names and date range, for the same list of articles. What you typed and the drawing itself go to neither.</li>
       <li><strong>pubchem.ncbi.nlm.nih.gov</strong> &mdash; when a structure you search for is not in the library, the structure is sent to PubChem to be named. If it can be named, that name is what the article search then uses.</li>
       <li><strong>cdn.jsdelivr.net</strong> &mdash; hosts the in-browser OCR and PDF libraries described above. Requested only if you upload an image or a PDF.</li>
     </ul>
