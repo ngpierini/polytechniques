@@ -26,7 +26,7 @@ function grab(re, what) {
   return m[0];
 }
 const FUNCS = ["journalWeight", "pubKey", "pubTerms", "pubNextWords", "pubTitleMatch", "pubEuropeQuery", "pubGet",
-  "newPubSearch", "pubCrossrefPage", "pubEuropePage", "addPubs", "pubReady", "loadPubs", "pubSummary", "pubTitle", "normalizePub", "normalizeEuropePub"];
+  "newPubSearch", "pubCrossrefPage", "pubEuropePage", "addPubs", "pubReady", "loadPubs", "pubBroad", "pubWithin", "pubJumpText", "pubSummary", "pubTitle", "normalizePub", "normalizeEuropePub"];
 
 const window = {};
 new Function("window", fs.readFileSync(path.join(ROOT, "polymer-data.js"), "utf8"))(window);
@@ -172,6 +172,13 @@ const range = { days: 0, label: "Anytime" };
   await load(s);
   assert.deepStrictEqual(titles(s).map((t) => t.toLowerCase().split(",")[0]).sort(), ["nanoplastics in rivers", "polystyrene foams", "polystyrene glass"]);
   assert.strictEqual(text(s), "4,424 papers in Europe PMC name it in the title or abstract. 3 found so far, showing 3.");
+
+  // The link beside the Results heading: a number only when every counted paper names the polymer.
+  assert.strictEqual(ctx.pubJumpText(s, entry("Polystyrene"), range), "4,424 papers on Polystyrene");
+  assert.strictEqual(ctx.pubJumpText(s, entry("Polystyrene"), { days: 7, label: "Last week" }), "4,424 papers on Polystyrene in the last week");
+  const broad = search("4-arm PEG-thiol, 10 kDa");
+  broad.europe.total = 50;
+  assert.strictEqual(ctx.pubJumpText(broad, entry("4-arm PEG-thiol, 10 kDa"), range), "Papers on 4-arm PEG-thiol, 10 kDa");
 
   // Polymer and chemistry journals come before the rest, and a pollution or
   // medical title does not ride on its journal. Then a title match wins.

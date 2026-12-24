@@ -3315,7 +3315,7 @@
       ];
       return '<div class="mol-pub-links">' +
         '<span class="mol-pub-label">Find publications:</span>' +
-        '<button type="button" class="mol-pub-link" style="font-family:inherit;cursor:pointer;" data-papers="' + escapeHtml(p.name) +
+        '<button type="button" class="mol-pub-link" data-papers="' + escapeHtml(p.name) +
         '" title="List journal articles on ' + escapeHtml(p.name) + ' here">Papers</button>' +
         sites.map(function (s) {
           return '<a class="mol-pub-link" href="' + s.url + '" target="_blank" rel="noopener noreferrer">' + s.label + '</a>';
@@ -4023,6 +4023,7 @@
       pubPolymer = pubWanted = polymer && polymer.name ? polymer : null;
       var el = document.getElementById('mol-publications');
       if (!el) return;
+      document.getElementById('mol-pub-jump').hidden = true;   // showPubs brings it back
       if (!polymer || !polymer.name) { ++pubToken; el.hidden = true; el.innerHTML = ''; return; }
 
       el.hidden = false;
@@ -4276,7 +4277,7 @@
       var range = PUB_RANGES.filter(function (r) { return r.id === pubRange; })[0];
       var s = newPubSearch(polymer, pubFromDate(range.days));
       list.innerHTML = '<div class="mol-pub-list"></div>' +
-        '<div class="mol-pub-filter"><button type="button" class="mol-pub-refresh"></button></div>' +
+        '<div class="mol-pub-filter"><button type="button" class="copy-btn mol-pub-refresh"></button></div>' +
         '<div class="mol-pub-foot guide-note">Matched by name via Crossref and Europe PMC, not by structure; the PubChem / Patents links above search by structure.</div>';
       function update() {
         if (myToken !== pubToken) return false; // a newer search superseded this
@@ -4303,9 +4304,11 @@
       var pending = s.crossref.pending || s.europe.pending;
       var page = s.papers.slice(s.shown, pubReady(s));
       box.insertAdjacentHTML('beforeend', page.map(function (p) {
+        var venue = [p.journal, p.year].filter(Boolean).join(' · ');
         return '<a class="mol-pub-paper" href="' + escapeHtml(p.url) + '" target="_blank" rel="noopener noreferrer">' +
           '<span class="mol-pub-paper-title">' + escapeHtml(p.title) + '</span>' +
-          '<span class="mol-pub-paper-meta">' + escapeHtml(p.meta) + '</span>' +
+          '<span class="mol-pub-paper-meta">' + escapeHtml(p.author) + (p.author && venue ? ' · ' : '') +
+          '<span class="mol-pub-venue">' + escapeHtml(venue) + '</span></span>' +
           '</a>';
       }).join(''));
       var firstNew = box.children[s.shown] || box.lastElementChild;
@@ -4315,6 +4318,9 @@
       var line = document.getElementById('mol-pub-count');
       line.style.minHeight = line.offsetHeight + 'px';
       line.textContent = pubSummary(s, polymer, range);
+      var jump = document.getElementById('mol-pub-jump');
+      jump.textContent = pubJumpText(s, polymer, range);
+      jump.hidden = !s.papers.length;
       list.querySelector('.mol-pub-foot').hidden = !s.shown;
       var more = s.papers.length > s.shown || ((s.shown > 0 || !pending) && (s.crossref.queue.length > 0 || !!s.europe.cursor));
       btn.textContent = pending && s.shown < s.aim ? 'Loading…'
@@ -4324,10 +4330,20 @@
       btn.hidden = !more;
     }
 
+    function pubBroad(s) { return s.terms.some(function (t) { return t.parts.length > 1; }); }
+    function pubWithin(range) { return range.days ? ' in the ' + range.label.toLowerCase() : ''; }
+
+    // The link beside the Results heading. No number when the total also counts
+    // loose search terms: those papers are not all on this polymer.
+    function pubJumpText(s, polymer, range) {
+      var n = pubBroad(s) ? 0 : s.europe.total;
+      return (n ? n.toLocaleString('en-US') + (n === 1 ? ' paper' : ' papers') : 'Papers') + ' on ' + polymer.name + pubWithin(range);
+    }
+
     // The line under the heading. The only total given is Europe PMC's: Crossref's
     // own is a loose word match and says nothing about the polymer.
     function pubSummary(s, polymer, range) {
-      var within = range.days ? ' in the ' + range.label.toLowerCase() : '';
+      var within = pubWithin(range);
       function names(state) {
         return [s.crossref[state] && 'Crossref', s.europe[state] && 'Europe PMC'].filter(Boolean);
       }
@@ -4336,7 +4352,7 @@
       if (!s.papers.length && pending.length) return 'Finding publications…';
       if (s.papers.length) {
         if (n) {
-          var broad = s.terms.some(function (t) { return t.parts.length > 1; });
+          var broad = pubBroad(s);
           text += n.toLocaleString('en-US') + (n === 1 ? ' paper' : ' papers') + ' in Europe PMC' + within +
             (broad ? (n === 1 ? ' matches' : ' match') + ' its name or search terms' : (n === 1 ? ' names' : ' name') + ' it') +
             ' in the title or abstract. ';
@@ -4376,7 +4392,7 @@
       var journal = decodeEntities(it.journalTitle || '');
       var year = it.pubYear || String(it.firstPublicationDate || '').slice(0, 4);
       return {
-        title: title, meta: [author, journal, year].filter(Boolean).join(' · '), journal: journal, doi: it.doi || '',
+        title: title, author: author, year: year, journal: journal, doi: it.doi || '',
         url: it.doi ? 'https://doi.org/' + it.doi : 'https://europepmc.org/article/' + it.source + '/' + it.id
       };
     }
@@ -4399,9 +4415,8 @@
         var a0 = it.author[0];
         author = (a0.family || a0.name || '') + (it.author.length > 1 ? ' et al.' : '');
       }
-      var meta = [author, journal, year].filter(Boolean).join(' · ');
-      // journal rides along raw so journalWeight() can rank by venue.
-      return { title: title, meta: meta, journal: journal, doi: doi, url: doi ? 'https://doi.org/' + doi : (it.URL || '#') };
+      // journalWeight() also ranks by the journal name.
+      return { title: title, author: author, year: year, journal: journal, doi: doi, url: doi ? 'https://doi.org/' + doi : (it.URL || '#') };
     }
 
     // ---------- SMILES in/out and structure clean-up ----------
