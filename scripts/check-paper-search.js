@@ -1,5 +1,6 @@
 // Checks the journal article list under a matched polymer: which titles count,
-// how Crossref and Europe PMC results merge, and what happens when one fails.
+// how Crossref and Europe PMC results merge in either order, and what happens
+// when one fails.
 //
 // Why this exists. The list once kept only a handful of papers for polymers with
 // thousands, and every other check passed. The replies here are fixed samples,
@@ -24,12 +25,12 @@ function grab(re, what) {
   return m[0];
 }
 const FUNCS = ["journalWeight", "pubKey", "pubTerms", "pubNextWords", "pubTitleMatch", "pubEuropeQuery", "pubGet",
-  "newPubSearch", "pubCrossrefPage", "pubEuropePage", "loadPubs", "pubSummary", "pubTitle", "normalizePub", "normalizeEuropePub"];
+  "newPubSearch", "pubCrossrefPage", "pubEuropePage", "addPubs", "loadPubs", "pubSummary", "pubTitle", "normalizePub", "normalizeEuropePub"];
 
 const window = {};
 new Function("window", fs.readFileSync(path.join(ROOT, "polymer-data.js"), "utf8"))(window);
 
-let reply;   // each case sets this: (url) => { status, body }
+let reply;   // each case sets this: (url) => { status, body }, a promise of it, or null for no answer
 const asked = [];
 const ctx = {
   window,
@@ -37,8 +38,10 @@ const ctx = {
   decodeEntities: (s) => String(s).replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&"),
   fetch(url) {
     asked.push(url);
-    const r = reply(url);
-    return r ? Promise.resolve({ status: r.status || 200, ok: !r.status, json: () => Promise.resolve(r.body) }) : Promise.reject(new Error("offline"));
+    return Promise.resolve(reply(url)).then((r) => {
+      if (!r) throw new Error("offline");
+      return { status: r.status || 200, ok: !r.status, json: () => Promise.resolve(r.body) };
+    });
   },
   // The 429 pause runs at once; the 20 s timeout never fires.
   setTimeout: (f, ms) => { if (ms < 5000) setImmediate(f); }
@@ -55,6 +58,16 @@ const crossref = (rows) => ({ body: { message: { items: rows.map(([title, DOI, j
 const europe = (rows, hitCount, nextCursorMark) => ({ body: { hitCount, nextCursorMark, resultList: { result: rows.map(([title, doi], i) => ({ id: "" + i, source: "MED", title, doi })) } } });
 const isCrossref = (url) => url.startsWith("https://api.crossref.org/");
 const titles = (s) => Array.from(s.papers, (p) => p.title);
+const text = (s) => ctx.pubSummary(s, entry("Polystyrene"), range);
+const tick = () => new Promise((go) => setImmediate(go));
+// Start a load that puts papers "on screen" on each arrival, as the page does.
+function start(s) {
+  ctx.loadPubs(s, () => { s.shown = Math.min(s.aim, s.papers.length); return true; });
+}
+async function load(s) {
+  start(s);
+  while (s.crossref.pending || s.europe.pending) await tick();
+}
 const range = { days: 0, label: "Anytime" };
 
 (async () => {
@@ -86,16 +99,20 @@ const range = { days: 0, label: "Anytime" };
   assert(/TITLE_ABS:"polyethylene" NOT \(.*TITLE_ABS:"polyethylene glycol"/i.test(ctx.pubEuropeQuery(search("Polyethylene").terms, "")));
 
   // Merge: duplicates go by DOI in any case, then by title; notices and other
-  // polymers are dropped; a title match outranks an abstract match.
+  // polymers are dropped.
   reply = (url) => isCrossref(url)
     ? crossref([["Polystyrene <i>foams</i>", "10.1/A"], ["Styrene kinetics", "10.1/x"], ["Polystyrene glass", "10.1/b", "Macromolecules"]])
     : europe([["Nanoplastics in rivers.", "10.1/n"], ["Polystyrene foams, again.", "10.1/a"], ["Polystyrene Glass.", ""],
       ["Correction: polystyrene foams", "10.1/c"], ["Polystyrene sulfonate resin", "10.1/s"]], 4424, "*");
   let s = search("Polystyrene");
-  await ctx.loadPubs(s, 10, 1);
-  assert.deepStrictEqual(titles(s), ["Polystyrene glass", "Polystyrene foams", "Nanoplastics in rivers"]);
-  s.shown = 3;
-  assert(ctx.pubSummary(s, entry("Polystyrene"), range).startsWith("Showing 3 of 3 found so far. 4,424 papers in Europe PMC name it in the title or abstract."));
+  await load(s);
+  assert.deepStrictEqual(titles(s).map((t) => t.toLowerCase().split(",")[0]).sort(), ["nanoplastics in rivers", "polystyrene foams", "polystyrene glass"]);
+  assert.strictEqual(text(s), "4,424 papers in Europe PMC name it in the title or abstract. 3 found so far, showing 3.");
+
+  // Waiting papers: a title match outranks an abstract match, then the journal.
+  s = search("Polystyrene");
+  ctx.addPubs(s, [{ title: "a", named: 0, journal: "Nature" }, { title: "b", named: 1, journal: "J" }, { title: "c", named: 1, journal: "Macromolecules" }]);
+  assert.deepStrictEqual(titles(s), ["c", "b", "a"]);
 
   // Later pages add to the list without moving what is already on screen.
   let page = 0;
@@ -103,11 +120,12 @@ const range = { days: 0, label: "Anytime" };
     ? crossref(Array.from({ length: 100 }, (_, i) => ["Polystyrene study " + (page++), "10.2/" + page]))
     : europe([], 0);
   s = search("Polystyrene");
-  await ctx.loadPubs(s, 10, 3);
+  await load(s);
   assert.strictEqual(s.papers.length, 100);
   s.shown = 90;
   const before = titles(s).slice(0, 90);
-  await ctx.loadPubs(s, 20, 3);
+  s.aim = 110;
+  await load(s);
   assert.strictEqual(s.papers.length, 200);
   assert.deepStrictEqual(titles(s).slice(0, 90), before);
   assert(asked.some((u) => /&offset=100&/.test(u)));
@@ -117,21 +135,53 @@ const range = { days: 0, label: "Anytime" };
     reply = (url) => isCrossref(url) === (down === "Crossref") ? null
       : isCrossref(url) ? crossref([["Polystyrene A", "10.3/a"]]) : europe([["Polystyrene A", "10.3/a"]], 1);
     s = search("Polystyrene");
-    await ctx.loadPubs(s, 10, 1);
+    await load(s);
     assert.deepStrictEqual(titles(s), ["Polystyrene A"]);
-    assert(ctx.pubSummary(s, entry("Polystyrene"), range).endsWith(down + " did not answer, so some papers may be missing."));
+    assert(text(s).endsWith(down + " did not answer, so some papers may be missing."));
   }
   reply = () => null;
   s = search("Polystyrene");
-  await ctx.loadPubs(s, 10, 3);
-  assert(/^Neither Crossref nor Europe PMC answered/.test(ctx.pubSummary(s, entry("Polystyrene"), range)));
+  await load(s);
+  assert(/^Neither Crossref nor Europe PMC answered/.test(text(s)));
 
   // Throttled once: one retry, then a normal list.
   let calls = 0;
   reply = (url) => isCrossref(url) ? (calls++ ? crossref([["Polystyrene rheology", "10.4/b"]]) : { status: 429 }) : europe([], 0);
   s = search("Polystyrene");
-  await ctx.loadPubs(s, 10, 1);
+  await load(s);
   assert.deepStrictEqual(titles(s), ["Polystyrene rheology"]);
+
+  // Arrival order. Whichever service answers first is shown at once; the late
+  // one fills up the first ten if they are short, joins the waiting papers, and
+  // never moves what is on screen. A late failure is named and costs nothing.
+  const rows = (who, n) => Array.from({ length: n }, (_, i) => ["Polystyrene " + who + " " + i, "10.5/" + who + i, "Macromolecules"]);
+  for (const [first, n] of [["Europe PMC", 100], ["Europe PMC", 4], ["Crossref", 100], ["Crossref", 4]]) {
+    for (const lateFails of [false, true]) {
+      const late = first === "Crossref" ? "Europe PMC" : "Crossref";
+      const answer = (who, count) => who === "Crossref" ? crossref(rows("crossref", count)) : europe(rows("europe", count), 500);
+      const waiting = [];
+      let open = false;
+      reply = (url) => (isCrossref(url) ? "Crossref" : "Europe PMC") === first ? answer(first, n)
+        : new Promise((go) => { const send = () => go(lateFails ? null : answer(late, 50)); if (open) send(); else waiting.push(send); });
+      const label = first + " first with " + n + (lateFails ? ", the other fails" : "");
+      s = search("Polystyrene");
+      start(s);
+      assert.strictEqual(text(s), "Finding publications…");
+      for (let i = 0; i < 20; i++) await tick();
+      const early = titles(s).slice(0, s.shown);
+      assert.strictEqual(early.length, Math.min(n, 10), label);
+      assert(text(s).endsWith(n + " found so far, showing " + early.length + ". Still checking " + late + "."), label + ": " + text(s));
+      assert.strictEqual(waiting.length, 1, label + ": one request at a time");
+      open = true;
+      waiting[0]();
+      while (s.crossref.pending || s.europe.pending) await tick();
+      assert.deepStrictEqual(titles(s).slice(0, early.length), early, label + ": papers on screen moved");
+      assert.strictEqual(s.papers.length, lateFails ? n : n + 50, label);
+      assert.strictEqual(s.shown, Math.min(10, s.papers.length), label);
+      assert.strictEqual(text(s).includes(late + " did not answer"), lateFails, label);
+      assert(!/Still checking/.test(text(s)), label);
+    }
+  }
 
   // The contact address goes to Crossref only.
   assert(asked.filter((u) => /mailto|contact/.test(u)).every(isCrossref));
