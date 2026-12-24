@@ -4482,8 +4482,6 @@ p, li, .guide-note, .hint {
   line-height: 1.02;
   letter-spacing: -0.025em;
 }
-.lead-note { grid-column: 1; margin: 0; max-width: 30ch; color: var(--text-dim); font-size: var(--fs-sm); line-height: 1.5; }
-.lead-text { grid-column: 2 / span 2; margin: 0; max-width: 76ch; font-size: var(--fs-base); line-height: 1.55; }
 /* The picture is dark in both themes, so its text colors are fixed. */
 .lead-art { grid-column: 1 / -1; position: relative; margin: 0 0 6px; border-radius: var(--radius); overflow: hidden; background: #04070f; }
 .lead-art img { display: block; width: 100%; height: clamp(280px, 25vw, 440px); object-fit: cover; object-position: 100% 50%; mask-image: linear-gradient(#000 88%, transparent); }
@@ -4493,31 +4491,27 @@ p, li, .guide-note, .hint {
 @media (min-width: 621px) { .lead-title { text-wrap: wrap; } }   /* keeps "bench guides" on one line */
 @media (max-width: 900px) {
   .lead { grid-template-columns: 1fr; row-gap: 10px; }
-  .lead-note, .lead-text { grid-column: 1; max-width: 76ch; }
 }
 @media (max-width: 620px) {
   .lead-art img { height: 340px; object-position: 50% 0; }
   .lead-art .lead-title { max-width: 9em; }
 }
-/* Home banner: a still with a film laid over it by script. Both are 2.4:1, with
-   the headline over the dark cupboards; the shade keeps it readable. */
-.lead-film-frame { position: relative; mask-image: linear-gradient(#000 88%, transparent); }
-.lead-film-frame img { height: auto; aspect-ratio: 2.4 / 1; min-height: 230px; max-height: 680px; object-position: 80% 50%; mask-image: none; }
-.lead-film-frame video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 80% 50%; opacity: 0; transition: opacity .6s; }
+/* Home banner: headline beside a still, with a film laid over it by script.
+   The film is 2.4:1; the box shows its right two thirds, where the work is. */
+.lead-film { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: center; overflow: visible; background: none; }
+.lead-film .lead-title { order: -1; grid-column: auto; position: static; color: var(--text); }
+.lead-film-frame { position: relative; overflow: hidden; border-radius: var(--radius); background: #04070f; }
+.lead-film-frame img { height: auto; aspect-ratio: 8 / 5; object-position: 100% 50%; mask-image: none; }
+.lead-film-frame video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 100% 50%; opacity: 0; transition: opacity .6s; }
 .lead-film-frame video.on { opacity: 1; }
-.lead-film-frame::after { content: ""; position: absolute; inset: 0; background: radial-gradient(48% 90% at 14% 22%, rgb(4 7 15 / .7) 45%, transparent); }
 .lead-film-btn { position: absolute; right: 8px; bottom: 0; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; background: none; color: #b9cfe2; cursor: pointer; }
 .lead-film-btn:hover { color: #f4f8ff; }
 .lead-film-btn:focus-visible { outline: 2px solid #f4f8ff; outline-offset: -4px; border-radius: 8px; }
 .lead-film-btn[hidden] { display: none; }
-@media (min-width: 1200px) { .lead-film .lead-title { font-size: clamp(2.1rem, 3.1vw, 3.4rem); } }
-@media (min-width: 621px) and (max-width: 900px) { .lead-film .lead-title { font-size: 4.1vw; } }   /* stays clear of the lit hood */
 @media (max-width: 620px) {
-  /* The phone cut is 4:5 with the chemist filling it, so the headline goes above it. */
-  .lead-film-frame img { height: auto; aspect-ratio: 4 / 5; }
-  .lead-film-frame::after { content: none; }
-  .lead-film { display: flex; flex-direction: column; }
-  .lead-film .lead-title { order: -1; position: static; max-width: none; padding: 20px 20px 16px; }
+  .lead-film { grid-template-columns: 1fr; gap: 14px; }
+  /* The phone cut is 4:5; its upper half holds the chemist at work. */
+  .lead-film-frame img, .lead-film-frame video { object-position: 50% 8%; }
 }
 /* The same dark picture as a lower band on a content page, with no words over it. */
 .lead-art.art-band { margin: 0; }
