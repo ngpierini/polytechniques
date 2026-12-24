@@ -2580,6 +2580,8 @@ button.mol-search-btn:hover { color: var(--card-bg); border-color: var(--primary
   padding: 3px 8px;
   text-decoration: none;
 }
+/* "Papers" lists them on this page; the links beside it leave the site. */
+button.mol-pub-link { font-family: inherit; cursor: pointer; border-color: var(--primary); }
 .mol-pub-link:hover { border-color: var(--primary); text-decoration: underline; }
 
 /* Inline publication listings under a structure match (Crossref by name). */
@@ -2650,7 +2652,11 @@ input.mol-prop-input {
 .mol-id-body a { color: var(--primary); }
 .mol-publications { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border); }
 .mol-publications[hidden] { display: none; }
-.mol-pub-heading { font-size: var(--fs-sm); font-weight: 700; margin-bottom: 8px; }
+.mol-pub-heading { font-family: "Iowan Old Style", "Palatino Linotype", Cambria, Charter, Georgia, serif; font-weight: 600; font-size: 1.12rem; line-height: 1.25; margin-bottom: 8px; }
+/* Beside the Results heading, so its arrival moves nothing below it. */
+.card > h2:has(+ .mol-pub-jump) { display: inline-block; margin-right: 14px; margin-bottom: 4px; }
+.mol-pub-jump { display: inline-block; max-width: calc(100% - 140px); vertical-align: middle; font-size: var(--fs-sm); font-weight: 600; line-height: 1.35; color: var(--primary); }
+.mol-pub-jump[hidden] { display: none; }
 .mol-pub-filter { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
 .mol-pub-range {
   font: inherit;
@@ -2670,20 +2676,7 @@ input.mol-prop-input {
   color: var(--on-primary);
   font-weight: 600;
 }
-.mol-pub-refresh {
-  font: inherit;
-  font-size: var(--fs-2xs);
-  font-weight: 600;
-  margin-left: auto;
-  padding: 4px 10px;
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  background: var(--card-bg);
-  color: var(--primary);
-  cursor: pointer;
-  transition: background 0.12s ease, color 0.12s ease, border-color 0.12s ease;
-}
-.mol-pub-refresh:hover { border-color: var(--primary); background: var(--primary); color: var(--on-primary); }
+.mol-pub-refresh { margin: 4px auto 0; }
 /* A reading list, not a stack of cards: hairline dividers instead of a
    boxed, blue-barred tile per paper. */
 .mol-pub-paper {
@@ -2691,12 +2684,13 @@ input.mol-prop-input {
   text-decoration: none;
   color: var(--text);
   border-bottom: 1px solid var(--border);
-  padding: 10px 2px;
+  padding: 10px 0;
 }
 .mol-pub-paper:last-child { border-bottom: 0; }
 .mol-pub-paper:hover .mol-pub-paper-title { text-decoration: underline; }
 .mol-pub-paper-title { display: block; font-size: var(--fs-sm); font-weight: 600; line-height: 1.35; color: var(--primary); }
-.mol-pub-paper-meta { display: block; font-size: var(--fs-2xs); color: var(--text-dim); margin-top: 2px; }
+.mol-pub-paper-meta { display: block; font-size: var(--fs-xs); color: var(--text-dim); margin-top: 2px; }
+.mol-pub-venue { color: var(--text); font-weight: 600; }
 .mol-pub-foot { margin-top: 6px; font-size: var(--fs-2xs); }
 
 .mol-tag-filter { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
@@ -2893,6 +2887,9 @@ input.mol-prop-input {
 
 @media (max-width: 640px) {
   button.mol-search-btn { margin-left: 0; width: 100%; justify-content: center; }
+  /* All four ranges on one row of a phone. */
+  .mol-pub-filter { gap: 4px; }
+  .mol-pub-range { padding: 4px 7px; }
 }
 
 .mol-modal-overlay {
@@ -4432,6 +4429,9 @@ p, li, .guide-note, .hint {
     font-size: 1.3rem;
     line-height: 1.2;
   }
+  /* In the status line's row, so its arrival moves nothing here either. */
+  .mol-pub-jump { grid-row: 1; justify-self: end; align-self: baseline; max-width: 45%; }
+  .mol-pub-jump + #mol-status { grid-row: 1; align-self: baseline; }
   #guide .card > p,
   #guide .card > .guide-note,
   #guide .card > ul.guide-list,
