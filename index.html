@@ -42,7 +42,7 @@
 <meta name="theme-color" content="#f5f6f8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#16151a" media="(prefers-color-scheme: dark)">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="stylesheet" href="style.css?v=232">
+<link rel="stylesheet" href="style.css?v=233">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9553775926809206" crossorigin="anonymous"></script>
 <style>
   /* ---- Arcade band ----
@@ -143,15 +143,7 @@
 <main class="home-body">
 
   <section class="lead">
-    <figure class="lead-art lead-film">
-      <div class="lead-film-frame">
-        <picture>
-          <source media="(max-width: 620px)" srcset="figures/home-lab-phone.webp?v=3" width="640" height="800">
-          <img src="figures/home-lab.webp?v=3" srcset="figures/home-lab-1600.webp?v=3 1600w, figures/home-lab.webp?v=3 1920w" sizes="(min-width: 621px) 75vw, 100vw" width="1920" height="800" fetchpriority="high" alt="A polymer lab at night: a chemist in a lab coat works along one bench with a lit fume hood, a rotary evaporator and a chromatograph.">
-        </picture>
-      </div>
-      <h1 class="lead-title">Calculators and bench guides for polymer chemists</h1>
-    </figure>
+    <h1 class="lead-title">Calculators and bench guides for polymer chemists</h1>
   </section>
 
   <!-- gallery:start -->
@@ -1678,56 +1670,6 @@ if ("serviceWorker" in navigator) {
 
   if (still) { lab.start(); setTimeout(function () { lab.stop(); }, 400); }   // one frame, then hold
   else sync();
-})();
-</script>
-<script>
-// Home banner film. The still is the page's picture; the film is added over it
-// after load, and never for reduced motion or data saver.
-(function () {
-  var fig = document.querySelector('.lead-film');
-  if (!fig || !window.IntersectionObserver || !window.matchMedia) return;
-  var calm = matchMedia('(prefers-reduced-motion: reduce)'), phone = matchMedia('(max-width: 620px)');
-  var net = navigator.connection || {};
-  var video, btn, onScreen = false, paused = false;
-
-  function setPaused(p) {
-    paused = p;
-    btn.setAttribute('aria-label', p ? 'Play banner film' : 'Pause banner film');
-    btn.innerHTML = '<svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="' +
-      (p ? 'M4 2l10 6-10 6z' : 'M3 2h3.5v12H3zM9.5 2H13v12H9.5z') + '"/></svg>';
-  }
-  function source() { video.src = phone.matches ? 'films/home-lab-phone.mp4?v=3' : 'films/home-lab.mp4?v=3'; }
-  function build() {
-    video = document.createElement('video');
-    video.muted = video.loop = video.playsInline = true;
-    video.setAttribute('aria-hidden', 'true');
-    video.disablePictureInPicture = true;
-    video.addEventListener('playing', function () { video.classList.add('on'); });
-    // A rotated phone: back to the still until the other cut plays.
-    phone.addEventListener('change', function () { video.classList.remove('on'); source(); sync(); });
-    source();
-    fig.querySelector('.lead-film-frame').appendChild(video);
-    btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = 'lead-film-btn';
-    btn.addEventListener('click', function () { setPaused(!paused); sync(); });
-    fig.querySelector('.lead-film-frame').appendChild(btn);
-    setPaused(false);
-  }
-  function sync() {
-    var allowed = !calm.matches && !net.saveData;
-    if (allowed && onScreen && !document.hidden && !paused) {
-      if (!video) build();
-      video.play().catch(function (e) { if (e.name === 'NotAllowedError') setPaused(true); });
-    } else if (video) video.pause();
-    if (video) { video.hidden = btn.hidden = !allowed; }
-  }
-  function start() {
-    new IntersectionObserver(function (es) { onScreen = es[es.length - 1].isIntersecting; sync(); }, { threshold: 0.1 }).observe(fig);
-    document.addEventListener('visibilitychange', sync);
-    calm.addEventListener('change', sync);
-  }
-  if (document.readyState === 'complete') start(); else window.addEventListener('load', start);
 })();
 </script>
 </body>
