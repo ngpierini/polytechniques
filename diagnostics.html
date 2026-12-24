@@ -107,7 +107,7 @@
     <h2>What the findings mean</h2>
     <ul class="guide-steps">
       <li><strong>JavaScript, Canvas, and same-origin data all pass:</strong> the core tools should work. The calculators (ATRP/RAFT/NMP, dispersity, T<sub>g</sub>, GPC, copolymer composition) and drawing/searching a structure need nothing beyond this.</li>
-      <li><strong>Same-origin data passes but the outside services fail:</strong> the calculators and structure drawing work, but the features that reach the public internet do not, because this network blocks them. That covers the live <em>publications</em> search (Crossref), <em>naming an unknown drawn structure</em> (PubChem), <em>reading text off a photo</em> (a public code CDN), and <em>AI photo-to-structure</em> (the site's API). These degrade on their own and should not stop the rest of the page.</li>
+      <li><strong>Same-origin data passes but the outside services fail:</strong> the calculators and structure drawing work, but the features that reach the public internet do not, because this network blocks them. That covers the live <em>publications</em> search (Crossref and Europe PMC), <em>naming an unknown drawn structure</em> (PubChem), <em>reading text off a photo</em> (a public code CDN), and <em>AI photo-to-structure</em> (the site's API). These degrade on their own and should not stop the rest of the page.</li>
       <li><strong>Even same-origin data or Canvas fails:</strong> the browser here is very heavily restricted; the tools can't run until that is relaxed.</li>
       <li><strong>WebAssembly fails:</strong> only the structure <em>similarity</em> ranking uses it. Drawing a repeat unit, exact-match search, and name/browse search all still work without it.</li>
     </ul>
@@ -271,6 +271,7 @@
         });
     } },
     { name: "Crossref (publications)", affects: "The live publications search and Hot Off the Press", run: function () { return probe("https://api.crossref.org/works?rows=1", false); } },
+    { name: "Europe PMC (publications)", affects: "The live publications search", run: function () { return probe("https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=polymer&pageSize=1&format=json", false); } },
     { name: "PubChem", affects: "Naming an unknown drawn structure", run: function () { return probe("https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/962/property/Title/JSON", false); } },
     { name: "Public CDN (jsdelivr)", affects: "Reading text off an uploaded photo (OCR)", run: function () { return probe("https://cdn.jsdelivr.net/npm/tesseract.js@5/package.json", false); } }
   ];
@@ -313,7 +314,7 @@
     function st(name) { var r = results.filter(function (x) { return x.name === name; })[0]; return r ? r.status : "?"; }
     var core = ["Canvas drawing", "Same-origin data (this site)"];
     var coreOk = core.every(function (n) { return st(n) === "ok"; });
-    var externals = ["Crossref (publications)", "PubChem", "Public CDN (jsdelivr)", "Site API (/api/health)"];
+    var externals = ["Crossref (publications)", "Europe PMC (publications)", "PubChem", "Public CDN (jsdelivr)", "Site API (/api/health)"];
     var extBlocked = externals.filter(function (n) { return st(n) === "fail"; }).length;
     var el = document.getElementById("diag-summary");
     var msg, color = "var(--primary)";

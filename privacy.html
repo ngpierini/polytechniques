@@ -33,10 +33,10 @@
 
   <div class="card">
     <p class="guide-note">
-      PolyTechniques is a free polymer chemistry toolkit built and maintained by Nicholas Pierini. There is no account to create and nothing to buy. This page sets out exactly what happens to data when you use the site. Last updated August 2026.
+      PolyTechniques is a free polymer chemistry toolkit built and maintained by Nicholas Pierini. There is no account to create and nothing to buy. This page sets out exactly what happens to data when you use the site. Last updated December 2026.
     </p>
     <p class="guide-note">
-      <strong>The short version.</strong> Your calculations, drawn structures and preferences are held in your own browser and are never sent anywhere. There is no analytics script: visitor numbers come from the web host's own request logs. What does leave your device is requests to a few outside services described below, and &mdash; only if you choose to have a drawn structure recognised &mdash; that one image. The site itself sets no cookies; <strong>Google, which serves the advertising, does</strong>. Each is set out below.
+      <strong>The short version.</strong> Your calculations and preferences are held in your own browser and are never sent anywhere. A drawn structure is matched in your browser too; only one the library does not know is looked up at PubChem. There is no analytics script: visitor numbers come from the web host's own request logs. What does leave your device is requests to a few outside services described below, and &mdash; only if you choose to have a drawn structure recognised &mdash; that one image. The site itself sets no cookies; <strong>Google, which serves the advertising, does</strong>. Each is set out below.
     </p>
   </div>
 
@@ -115,14 +115,16 @@
   <div class="card">
     <h2>Other services the pages call</h2>
     <p class="guide-note">
-      Two more third parties are contacted by the site itself. In both cases they receive your IP address and browser string, as any server does when your browser requests a file from it, and nothing else about you:
+      A few more third parties are contacted by the site itself. Each receives your IP address and browser string, as any server does when your browser requests a file from it, plus what is listed here, and nothing else about you:
     </p>
     <ul class="guide-note">
-      <li><strong>api.crossref.org</strong> &mdash; the home page shows recent polymer literature, fetched live from Crossref. The query is fixed and identical for every visitor; nothing you type is sent.</li>
+      <li><strong>api.crossref.org</strong> &mdash; the home page shows recent polymer literature, fetched live from Crossref. That query is fixed and identical for every visitor. The structure search on Polymer Search also asks Crossref for journal articles: it sends the <strong>name of the matched polymer</strong>, other names for it, and the date range you pick.</li>
+      <li><strong>www.ebi.ac.uk</strong> &mdash; Europe PMC, the literature index run by EMBL-EBI. The structure search sends it the same names and date range, for the same list of articles. The drawing itself goes to neither.</li>
+      <li><strong>pubchem.ncbi.nlm.nih.gov</strong> &mdash; when a structure you search for is not in the library, the structure is sent to PubChem to be named. If it can be named, that name is what the article search then uses.</li>
       <li><strong>cdn.jsdelivr.net</strong> &mdash; hosts the in-browser OCR and PDF libraries described above. Requested only if you upload an image or a PDF.</li>
     </ul>
     <p class="guide-note">
-      Both are optional. On restricted networks that block them the pages still work; the literature panel falls back to a built-in list and the OCR feature says so plainly. The <a href="diagnostics.html">Diagnostics</a> page will tell you which of them your network allows.
+      All are optional. On restricted networks that block them the pages still work; the home page literature panel falls back to a built-in list, and the article search and the OCR feature say so plainly. The <a href="diagnostics.html">Diagnostics</a> page will tell you which of them your network allows.
     </p>
   </div>
 
@@ -148,7 +150,7 @@
       An <strong>ads.txt</strong> file at the root of this site names the single account authorised to sell advertising on it, so that nobody else can pass off inventory as mine.
     </p>
     <p class="guide-note">
-      <strong>No data is sold, rented or shared with anyone</strong>, for any purpose, ever. Advertising is the only third party in the list above that gets anything at all beyond a page request, and even it gets nothing you type.
+      <strong>No data is sold, rented or shared with anyone</strong>, for any purpose, ever. The literature and structure lookups described above receive the polymer name or structure being looked up and nothing about you beyond the request itself; advertising gets nothing you type.
     </p>
     <p class="guide-note">
       What will not change: nothing you type into a calculator, draw in the editor, or upload is passed to an advertiser, and <strong>no data is sold</strong>.
